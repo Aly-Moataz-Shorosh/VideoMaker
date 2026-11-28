@@ -40,6 +40,9 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
 - **Big photo BEHIND him** (`portal_world`, his cut-out in front) — "فكرة حلوة اوي".
 - Dense motion: never > 3 s without motion or zoom (`fill()` zoom fillers in make_plan).
 - Real logos from the internet, his packs (charcoal etc.), not Claude's default colors.
+- **ONE mind map that builds itself while the camera walks down it** (aiFullVideoCost shorts v2, short 04 «حوّلت كتاب لكتاب صوتي», 2026-11-28:
+  «ممتاز.. احفظ المعرفة إن ده حلو»): book -> his twin inside a plane window («أنا مسافر») -> folder -> Claude Code -> OCR/TTS -> mp3 chapters,
+  icons with small labels, arrows drawing themselves, nothing pops out (comp ai-world-vshort2, recipe tools/recipes/aiworld/shorts2).
 - **He (or his AI twin) FULL SCREEN in 9:16 with a DARK layer over him, motion on top** (aiFullVideoCost short 12,
   2026-11-28: «عجبني أوي») — he asked for that whole short this way from start to end.
 
