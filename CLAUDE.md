@@ -34,6 +34,7 @@ Full context: `docs/01-about-aly.md`.
    files `brand/avatar-studio/` (kit.json).
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
+6c. Vertical SHORTS from an AI long video with his talking twin (mind maps, circle/full-frame twin, CTA sync, face + name lessons): `docs/39-recipe-ai-shorts-v3.md`.
 7. Only if needed: `docs/02-current-workflow.md`, `docs/04-pipeline-plan.md`, `docs/08-token-rules.md`,
    `docs/09-chat-history.md`.
 
@@ -441,3 +442,10 @@ Done (2026-10-06):
   Reviews (same day): title only the first 4 s; lyric line raised a little; my beat/float/tilt motion = «over» -> lyrics EXACTLY like the original v11 Lyr
   (whole line dim, each word rises + turns gold on its time). APPROVED ("thanks"). Older versions in output/shorts/archive_song_v1 + v2 (ask before deleting).
   Lessons in skill aly-video-motion «Whole SONG as a vertical reel» + memory aly-lyrics-whole-line.
+- 2026-11-28/29 aiFullVideoCost SHORTS v2 → v3 (24 reels, CTA on all): round 1 = 31 notes (review_shorts_notes.md → output/shorts/v2), round 2 = 70 notes
+  + 71–74 (review_shorts_v2_notes.md → output/shorts/v3). Comp `ai-world-vshort2` (VShort12.tsx): growing mind maps + camera walking down (short 04 LOVED),
+  talking circle r150 the whole short or full-frame twin under a dark layer (face keep-out), silhouettes that light up, book page / typed prompt /
+  phone reel / stamps with thud, captions & labels RTL-safe. Audio padded to the picture → CTA 0 ms. **Full recipe + every lesson: `docs/39-recipe-ai-shorts-v3.md`.**
+  Face lesson: ONLY HeyGen's twin render looks natural (ElevenLabs Sync = mouth too fast; image avatars redraw his face; ElevenLabs has no video twin).
+  His name «علي شُرُش»: ElevenLabs right but other timbre; HeyGen voice says «شورش» (IPA ignored for Arabic) — open. Open: CTA pick (cta_sync_test.mp4),
+  re-render 03 (new HeyGen twin ready), name in HeyGen's voice; HeyGen credits 0 until 2026-12-20. Temp D:/Temp/bundle_s3b, s3, n01 (delete when done).

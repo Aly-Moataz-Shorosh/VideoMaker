@@ -43,7 +43,7 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
 - **ONE mind map that builds itself while the camera walks down it** (aiFullVideoCost shorts v2, short 04 «حوّلت كتاب لكتاب صوتي», 2026-11-28:
   «ممتاز.. احفظ المعرفة إن ده حلو»): book -> his twin inside a plane window («أنا مسافر») -> folder -> Claude Code -> OCR/TTS -> mp3 chapters,
   icons with small labels, arrows drawing themselves, nothing pops out (comp ai-world-vshort2, recipe tools/recipes/aiworld/shorts2).
-  v3 (Aly 2026-11-28): circle r150, twin zoom 1.75 fy .315 / batch bz 1.95 fy .505 (face centred, shoulders in); full-frame twin = keep-out box on his face; every Arabic label/stamp container dir=rtl; caption runs: «Adobe Firefly،» / «وDeepSeek V4.1» stay ONE LTR run; no HeyGen credits -> ElevenLabs Sync 2 Pro on the real twin clip.
+  v3 (Aly 2026-11-28): circle r150, twin zoom 1.75 fy .315 / batch bz 1.95 fy .505 (face centred, shoulders in); full-frame twin = keep-out box on his face; every Arabic label/stamp container dir=rtl; caption runs: «Adobe Firefly،» / «وDeepSeek V4.1» stay ONE LTR run; his face = HeyGen twin render ONLY (ElevenLabs Sync = mouth too fast — never). Full recipe: docs/39-recipe-ai-shorts-v3.md.
 - **He (or his AI twin) FULL SCREEN in 9:16 with a DARK layer over him, motion on top** (aiFullVideoCost short 12,
   2026-11-28: «عجبني أوي») — he asked for that whole short this way from start to end.
 
