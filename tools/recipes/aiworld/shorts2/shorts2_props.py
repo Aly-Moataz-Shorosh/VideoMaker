@@ -14,8 +14,16 @@ LINE_LEN = float(json.load(open(os.path.join(WORK, '../assets/ai/heygen/shorts_v
 LOOKS3 = S2 + 'looks3/'   # the 6 looks lip-synced on the SAME words (v2 note 7), made by Sync on each look clip (assets/ai/elevenlabs/shorts_v3)
 @short(1, 'not_the_real_aly', 'ده مش أنا.. ده الـ AI')
 def s01():
-    s = Short([(0.02, 11.569, 'voice'), (209.176, 220.16)])   # v2 note 2: the first piece from the voice stem = no glitch sound
-    TW = S2 + 'twin_short01.mp4'
+    # v3 note 71: his name said right («علي شُرُش», his pick on ElevenLabs, voice Hakayetna) twice, ON THE CURRENT VIDEO (Aly: no new face):
+    # piece 1 = voice01_fixed.wav (12.36 s: new «أهلاً أنا علي شُرُش» + the original middle + new «بإشراف علي شُرُش», NOT sped up:
+    # sped-up the name sounds «شورش» again); the existing twin is only slowed in those 2 windows (1.50->2.12 s, 1.32->1.82 s) = twin_short01retimed.mp4
+    FIX = 'assets/ai/elevenlabs/name_test/voice01_fixed.wav'
+    s = Short([(0, 12.36, FIX), (209.176, 220.16)])
+    old = Short([(0.02, 11.569, 'voice')])
+    def nt(t):   # old piece-1 time -> new time
+        return t * 2.12 / 1.50 if t < 1.50 else t + 0.62 if t < 9.92 else 10.54 + (t - 9.92) * 1.82 / 1.32
+    s.words = [dict(a=round(nt(w['a']), 3), b=round(nt(min(w['b'], 11.24)), 3), w=w['w']) for w in old.words if w['a'] < 11.2] +               [w for w in s.words if w['a'] >= 12.36 - 0.01]
+    TW = S2 + 'twin_short01retimed.mp4'
     it = []
     tF = s.w('الوش'); tV = s.w('والصوت'); tP = s.w('والمكان'); tG = s.w('كله'); p2 = s.t(209.176)
     # v2 note 1: 0 -> «الوش» = the twin FULL frame (not a frame in the middle)
@@ -40,11 +48,10 @@ def s01():
     # v2 notes 7-8: the 6 looks ALL say these words with the same mouth (lip-synced on this piece), bigger
     it.append(hub(540, 380, 'looks', tL, logo=LG('heygen.ico'), size=34))
     names = ['الستوديو', 'البحر', 'ستوديو بودكاست', 'مقدم واقف', 'في الغابة', 'جلابية فوق برج خليفة']
+    t6 = s.t(215.34)   # v3 note 72: the 6 looks come in TOGETHER, each saying the line in sync; the sound = his voice only (no chorus)
     for i, n in enumerate(names):
-        at = tL + 0.2 + i * 0.25
-        it.append(card(785 if i % 2 == 0 else 295, 580 + (i // 2) * 322, 480, LOOKS3 + f'look{i}.mp4', at, label=n, ls=26, skip=round(at - tL, 3), loop=False))
-    # v2 note 66: it sounds like the 6 of them talk at once (5 more copies of the line, slightly late, other pitch, left/right)
-    return s, it, {'sfx': [dict(t=round(s.t(215.34), 3), f='projects/aiworld/shorts2/looks_chorus.wav', g=1.0)]}
+        it.append(card(785 if i % 2 == 0 else 295, 580 + (i // 2) * 322, 480, LOOKS3 + f'look{i}.mp4', t6, label=n, ls=26, skip=0, loop=False))
+    return s, it, {}
 
 # ---------------------------------------------------------------- 02 (v1 notes 7-8, v2 note 10)
 @short(2, 'ai_avatar_3_tests', 'جربنا 3 طرق نعمل نسخة مني')
