@@ -71,6 +71,8 @@
   "name_pronunciation": {
     "write": "علي شُرُش",
     "why": "Aly picked this spelling 2026-11-28 by ear (ElevenLabs voice \"Aly Shorosh - Hakayetna\" eXI6Aav1MNPeoXcPWDTH, eleven_v4): short damma on ش and ر, not a long «شوروش»",
-    "test": "projects/2026-11-20 avatar aiFullVideoCost/assets/ai/elevenlabs/name_test/name_4_spellings.mp3 (take 1)"
+    "test": "projects/2026-11-20 avatar aiFullVideoCost/assets/ai/elevenlabs/name_test/name_4_spellings.mp3 (take 1)",
+    "heygen_voice": "HeyGen twin voice 68fd7b29 says «شورش»; IPA <pron> tags seem ignored for Arabic (3 variants same length, 2026-11-28); not fixed yet",
+    "never": "do not time-stretch the name audio (sped up it sounds «شورش» again)"
   }
 }
