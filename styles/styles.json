@@ -1,257 +1,267 @@
 {
- "_about": "Numbered styles Aly picks from (notes.txt: 'الستايل: 04'). For Claude: what each number means and how to build it. Sample = styles/<folder>/sample.mp4.",
- "styles": {
-  "01": {
-   "folder": "01 youtube-motion",
-   "name": "YouTube motion on his final edit (16:9)",
-   "approved": "figmaMake review_02 (2026-10-08, 'كدا احسن بكتير')",
-   "input": "his finished edit (any length)",
-   "build": "tools/build_edit.py, composition 'edit'",
-   "recipe": "docs/17-recipe-youtube-motion-only.md",
-   "scripts": "tools/recipes/figmaMake/"
+  "_about": "Numbered styles Aly picks from (notes.txt: 'الستايل: 04'). For Claude: what each number means and how to build it. Sample = styles/<folder>/sample.mp4.",
+  "styles": {
+    "01": {
+      "folder": "01 youtube-motion",
+      "name": "YouTube motion on his final edit (16:9)",
+      "approved": "figmaMake review_02 (2026-10-08, 'كدا احسن بكتير')",
+      "input": "his finished edit (any length)",
+      "build": "tools/build_edit.py, composition 'edit'",
+      "recipe": "docs/17-recipe-youtube-motion-only.md",
+      "scripts": "tools/recipes/figmaMake/"
+    },
+    "02": {
+      "folder": "02 reels-roto",
+      "name": "Vertical reels, ROTO MODE: he is cut out at the bottom over grainy two-blue background, screen recordings big on top",
+      "approved": "figmaMake reels (2026-10-08, 'زي الفل')",
+      "input": "his edited long video (with screen recordings)",
+      "build": "composition 'edit-v' + work/scripts/make_reels.py",
+      "recipe": "skill aly-video-motion (Vertical reels section)",
+      "scripts": "tools/recipes/figmaMake/make_reels.py"
+    },
+    "03": {
+      "folder": "03 tutorial-short",
+      "name": "One condensed tutorial short: his face 9:16 + real screen UI cards with click marks",
+      "approved": "RippleCutToll short_02 (2026-10-06)",
+      "input": "his raw/edited tutorial + screen recording",
+      "build": "tools/build_edit.py --vertical",
+      "recipe": "docs/16-recipe-tutorial-short.md",
+      "scripts": ""
+    },
+    "04": {
+      "folder": "04 film-faceless",
+      "name": "Faceless-first shorts, darkroom collage look (paper, B&W cut-outs, red marker, grain)",
+      "approved": "theodesy (2026-10-08, animation 'ممتاز ممتاز ممتاز')",
+      "input": "long video or YouTube link",
+      "build": "composition 'film-short' look 'film', kit src/film/",
+      "recipe": "docs/18-recipe-faceless-film-shorts.md",
+      "scripts": "tools/recipes/theodesy/"
+    },
+    "05": {
+      "folder": "05 film-face",
+      "name": "Same as 04 but his cut-out stays the WHOLE short at the bottom, scenes as a card on top (layout 'v4')",
+      "approved": "theodesy short 2 v4 (2026-10-09, closed the job)",
+      "input": "long video + raw clips (or the video itself)",
+      "build": "film-short layout 'v4'",
+      "recipe": "docs/18 (v4 section)",
+      "scripts": "tools/recipes/theodesy/make_v4.py, faces_full.py"
+    },
+    "06": {
+      "folder": "06 vhs-faceless",
+      "name": "Faceless-first shorts, VHS tape look (CRT, VCR, cassettes, RCA cables, OSD, scanlines)",
+      "approved": "vhstodigital v2 (2026-10-09, 'زي الفل')",
+      "input": "long video or YouTube link",
+      "build": "composition 'film-short' look 'vhs', kit src/vhs/",
+      "recipe": "docs/19-recipe-vhs-shorts.md",
+      "scripts": "tools/recipes/vhstodigital/"
+    },
+    "07": {
+      "folder": "07 map-history",
+      "name": "History MAP shorts: tilted 3D map built from HIS Google Earth KMZ (cities rise era by era, years, countryball cities, walls, canals, crown hops, his old maps on taped paper); he is big cut-out in the opening, then a small round webcam (no roto) to the end",
+      "approved": "cairohistory v2 shorts 4/5/6 (2026-10-10, motion 'ممتاز جدا جدا جدا', layout 'ممتاز')",
+      "input": "long video or YouTube link + his KMZ (search E:/root/output/GoogleEarth, myplaces.kml)",
+      "build": "composition 'film-short' look 'cairo', scene 'cmap' (src/cairo/map.tsx) + overlays ct/cpaper/cchip; V=v2 layout = big 'anchor' roto in piece 0, 'bubble' camr_ clips after",
+      "recipe": "docs/20-recipe-map-history-shorts.md",
+      "scripts": "tools/recipes/cairohistory/"
+    },
+    "08": {
+      "folder": "08 timeline-history",
+      "name": "ONE-SHOT timeline world (flat warm drawing, paper grain): old LEFT -> new RIGHT, camera walks / stops / zooms per era, each era animates, HUD era+year + 3 criteria meters, small photo/clip circles, his face = big circle opening that shrinks into a small circle to the end",
+      "approved": "historyOfGraphics 9 shorts (2026-10-10, 'الجودة حلوة اوي اوي اوي ممتاز')",
+      "input": "long video or YouTube link (history / evolution of something)",
+      "build": "composition 'film-short' look 'hist', scene 'hworld' (src/hist/world.tsx + stations.tsx); his face modes bubble-big -> bubble-s; music prop",
+      "recipe": "docs/21-recipe-timeline-history-shorts.md",
+      "scripts": "tools/recipes/historyOfGraphics/",
+      "music": "calm tracks only (Aly: curious_mind of short 1 too busy/loud) - Pixabay WITHOUT Content ID"
+    },
+    "09": {
+      "folder": "09 pop-studio",
+      "name": "Faceless POP STUDIO shorts: electric violet + neon lime design-tool world (grid, pixel dissolves, Figma selection boxes, cursor clicks, echo italic type, tickers, polaroids, lavender HUD); software UI rebuilt as clean vector, his screen recording only as small polaroid proof",
+      "approved": "ffmpeg v2 one full short (2026-10-14, animation 'حلوين كا animation اوي', full short 'تمام')",
+      "input": "long video or YouTube link (tutorials / tech explainers)",
+      "build": "composition 'film-short' look 'pop', kit src/pop/ (kit.tsx + f1..f4 scenes)",
+      "recipe": "docs/23-recipe-pop-studio-shorts.md",
+      "scripts": "tools/recipes/ffmpeg/",
+      "rules": "ASK one short or several first; one = whole goal of the video; never >= 3:00"
+    },
+    "10": {
+      "folder": "10 glass-face",
+      "name": "GLASS + his face ALWAYS on screen: frosted glass cards on charcoal-navy glows in HIS channel colours (sky blue, royal, gold pill), words typing grey->white, Light-Studio style toggle panel clicked on the real moment, cursor, glowing light dots, clean vector diagrams; his camera stays on screen the whole short (full/low/wide/mini/hide layouts, wide on every change in the room)",
+      "approved": "lighting one full short (2026-10-15, 'الستايل حلو')",
+      "input": "long video or YouTube link where his real picture matters (light, camera, setup, room)",
+      "build": "composition 'film-short' look 'glass' (src/glass/kit.tsx + scenes.tsx), prop cam {file: cam.mp4 of the kept pieces, keys}",
+      "recipe": "docs/24-recipe-glass-face-shorts.md",
+      "scripts": "tools/recipes/lighting/"
+    },
+    "11": {
+      "folder": "11 tutorial-hook-glass",
+      "name": "TUTORIAL with a before/after HOOK, glass look: opens with HIS real before/after demo (his own clip big in the middle via cam 'wide' + voice bars; demo audio untouched), then straight to the steps: his real screen recording in a big glass card that zooms onto every click (gold box + cursor ripple + label), chapter chip, current step line, progress dots; his face = small round webcam from the corner of his screen recording (cam 'cmini'); end = all steps list + QR of the full video; CTA with QR at the top",
+      "approved": "adobeaudition v4 one full short (2026-10-15, 'تمام')",
+      "input": "long tutorial video with a screen recording (or YouTube link); find the before/after he already shows (often the first seconds)",
+      "build": "composition 'film-short' look 'glass', scenes src/glass/audition.tsx (au_hook2, au_tool, au_step, au_end), kit Screen/Sound/AuLogo in src/glass/kit.tsx, CommentCta qr/qrAt",
+      "recipe": "docs/25-recipe-tutorial-hook-glass.md",
+      "scripts": "tools/recipes/adobeaudition/ (make_short_v4.py = the approved one)"
+    },
+    "12": {
+      "folder": "12 lottie-mix",
+      "name": "SIMPLE + FAST tutorial short (~1 min) in a mixed look 02+06+10: grainy two-blue background, glass cards + typed titles + gold pill, light VHS OSD (PLAY + timecode, scanlines); the thing he explains rebuilt in vector as the motif; code typed in a vector editor; his real screen only where readable with gold click boxes; round webcam (bigger in the opening if his source webcam is big)",
+      "approved": "aftereffects-to-code v3 (2026-10-16, 'ده ممتاز حلو اوي')",
+      "input": "long tutorial video or YouTube link",
+      "build": "composition 'film-short' look 'lottie' (src/glass/lottie.tsx), Cam modes lbig/lmini (glass/kit.tsx)",
+      "recipe": "docs/26-recipe-lottie-mixed-short.md",
+      "scripts": "tools/recipes/aftereffects2code/ (make_short_v3.py = the approved one)",
+      "rules": "~1 min, one key sentence per step: hook, tool + what it's FOR, download, real look in the program, convert, code, result + his 'trying it' clip + use cases, compare (explain every term), summary + QR, CTA"
+    },
+    "13": {
+      "folder": "13 lecture-stage",
+      "name": "SERIES of viral shorts from a stage lecture: he FILLS the 9:16 frame the whole time (tracked crop from the RAW HLG file), hook sentence first + 0.9 s rewind, top band (lecture + NN/30 + headline with coloured word), exact-word captions, motion panel under him = REAL material (his slides/slide videos, real logos, web clips, his YouTube thumbs + QR) or Fluent 3D emoji, concept motions (material ball, 3D rotate, moving map), side badge + QR of the full lecture, no CTA",
+      "approved": "newstage19 v3 (2026-10-19, 'حلو اوي اوي ممتاز') + review fixes",
+      "input": "lecture video (+ RAW camera file for quality) + pptx + full-lecture YouTube link",
+      "build": "composition 'stage-short' (src/stage/: kit, emo, emo2, extra, three = @remotion/three)",
+      "recipe": "docs/28-recipe-lecture-stage-shorts.md",
+      "scripts": "tools/recipes/newstage19/ (build.sh N.. = make_short -> cam.py -> qc_cam -> render -> level; qc_sync.py)",
+      "rules": "no blur (he does it), no roto, never a small card, every word whole + sentence finished, no repeated speech between shorts, real material first, audio/video concat separately (lip sync), < 3:00"
+    },
+    "14": {
+      "folder": "14 online-interview",
+      "name": "ONLINE interview from a Google Meet screen recording: Meet UI hidden, webcam tiles on a calm dark bg (MeetBg), cadre switches (two / one big / person + card) with a soft 14-frame slide instead of zoom, zoom only inside a tile <= 1.08, sides by gaze (usually Aly left / guest right), term card with a plain definition for every term ('مثال' only for my own simplification), full-screen QA-style boards with the speaker circle (pip) on boards > 5 s, bottom notes instead of captions, his intro as is ('full' shot)",
+      "approved": "enta cs ep01 review_02 (2026-10-20, cadre switching + background 'حلوة جدا جدا')",
+      "input": "his edited episode (Meet recording) + guest links",
+      "build": "composition 'edit' with prop meet {G,A,left} + cues shot/pip (src/enta/Meet.tsx), boards src/enta/BoardQA.tsx, cards src/enta/EntaTerm/EntaPop, vector stickers vstick.tsx",
+      "recipe": "docs/22-show-enta-btshtghl-eh.md (section 'حاسبات ep01')",
+      "scripts": "tools/recipes/enta_cs01/ (voices -> speakers -> gaze_tl -> make_plan -> build.sh -> render.sh = 5-min muted chunks + mix_audio.py)",
+      "rules": "30 fps proxy + PNG grain (render speed), no captions, original voice + sfx, long videos: ask before compressing"
+    },
+    "15": {
+      "folder": "15 glass-face-talk",
+      "name": "Several shorts from a TALKING video: style 10 glass look with his camera always on (tfull hook, tlow, tlowr while his picture-in-picture inserts are on, wbig/tbig for his full-frame footage, hide + big cards where the footage shows someone else), his own inserts shown BIG on the stage (tb_clip), idea scenes from his words (lit checklist, two-kind comparison, tablet->screen mapping, keyboard vs pen, whiteboard -> story map), hook + rewind, END = the full video's THUMBNAIL + QR (no face CTA clip)",
+      "approved": "graphictablet 5 shorts (2026-10-21, 'الفيديوهات ممتازة'); v2 = thumbnail added beside the QR",
+      "input": "his talking video (YouTube link or file)",
+      "build": "composition 'film-short' look 'glass', scenes src/glass/tablet.tsx (tb_free declarative items, tb_clip, tb_check, tb_types, tb_map, tb_math, tb_board, tb_rewind, tb_end thumb+qr), camera modes in src/glass/kit.tsx",
+      "recipe": "docs/29-recipe-glass-face-talk-shorts.md",
+      "scripts": "tools/recipes/graphictablet/ (shorts_data.py -> make_shorts.py -> qc_cam.py -> render.sh -> finalize.py; write_meta.py, export_sfx.py; v2_end.sh = re-render only the end and splice)",
+      "rules": "ask one or many first, list ideas with motion %; original voice + sfx; any YouTube QR goes WITH that video's thumbnail; camera mp4 = split+trim+concat in order; never >= 3:00"
+    },
+    "16": {
+      "folder": "16 journey-series",
+      "name": "A SERIES of shorts from a whole PLAYLIST in playlist order: series bar with his 3 exact stage logos + section label, his channel logo + name at the bottom, calm backgrounds per stage; his own episode motion big (jy_clip) with key-word chips, my motion where it explains more; real examples (his work -> his videos -> Commons, Behance QR on strong works); story chapters drawn (Oz cast) with his face in a circle or a 4:3 rectangle showing his room; three.js for 3D; END = playlist thumb + name + QR, under it the episode thumb (no QR), no CTA clip",
+      "approved": "Journey pilot v4 (2026-10-23, 'حلو اوي انت كدا فهمت زوقي') -> 47 shorts in output/series; review notes applied to the named ones",
+      "input": "playlist link or the episodes in input/; his logos + clean voice files from F: (copy only)",
+      "build": "composition 'film-short' look 'journey', src/journey/ (kit, clip, real, oz/oz2/cast, prog, three, intro, pedit, end); props per short from work/scripts/*_data.py",
+      "recipe": "docs/30-recipe-journey-series-shorts.md",
+      "scripts": "tools/recipes/journey/ (shorts_data/huwa_data/oz_data/prog_data/intro_data -> make_shorts.py N.. -> render.sh N.. (rebundles when public or src changed) -> finalize.py N.. with meta_all.py)",
+      "rules": "file number = playlist position; his EXACT logos; clean voice only where it matches (else published audio with music, one gain); no overlaps / nothing outside the frame; emoji <= Emoji 12; whole sentences at every edge; never >= 3:00 (merge = drop repeats only); in reviews redo ONLY named videos, originals to archive/"
+    },
+    "17": {
+      "folder": "17 online-episode-3d",
+      "name": "ONLINE episode (style 14) + a BLENDER 3D opening (RWA-like studio -> city -> gold tower, chess + gold queen), Aly visible the whole opening, guest behind a curtain; full biz_free boards with RTL-correct text; recurring-idea motif (planets 'العالم بتاعك'); the guest as a Captain-Azouz character (his real head cut from the call on a cartoon body); explained examples (cake) and jokes (cards); both speaker circles when one explains; sources on screen; name tag علي شُرُش; Meet dots patched",
+      "approved": "biz ep01 Karim Tamer review_02 (2026-10-28; Aly: 'save knowledge and styles')",
+      "input": "Meet recording in input/, notes.txt 'الستايل: 17', project logos + links, guest photos for the character",
+      "build": "composition 'edit' + meet, cues biz_open / biz_free (items planet/char/cake/card), tools/blender/biz_scenes.py (+ --save .blend)",
+      "recipe": "docs/22-show-enta-btshtghl-eh.md (biz ep01 sections)",
+      "scripts": "tools/recipes/enta_biz01/ (make_plan.py, build.sh, render.sh; review redo: redo_parts.py + render_redo.sh + compose_redo.py)"
+    },
+    "18": {
+      "folder": "18 meet-shorts",
+      "name": "Vertical shorts from an ONLINE episode: Meet tiles stacked (Aly top), speaker big, the approved long edit's boards on top at their moments, hook + rewind, headline + series tag + exact captions, our name tags over Meet labels, END = episode thumbnail + QR",
+      "approved": "biz ep01 shorts 01-05 (2026-10-28) after cs ep01 shorts",
+      "input": "the approved long edit, the episode YouTube link + thumbnail (input/eN.png), Aly picks the ideas from a list with motion %",
+      "build": "composition 'meet-short' (src/enta/MeetShort.tsx, masks)",
+      "recipe": "docs/22 (cs ep01 shorts + biz ep01 shorts)",
+      "scripts": "tools/recipes/enta_biz01_shorts/ (shorts_data, caps, cap_words, make_short, build_shorts.sh, level, qc_av, qc_sync, make_txt)"
+    },
+    "19": {
+      "folder": "19 trend-reel-3d",
+      "name": "Trend reel from his 9:16 phone talk: his face fills the frame almost all the time (zoom in/out), big text BEHIND him via his matte, Vox-style paper/marker cards under his face with a net picture/clip/logo on every word, a grid of many shots at once in the hook, real vs other-version SAME-moment split with his face bubble, real 3D (21-point skeleton, Playmobil body, Aly as a 3D reporter with lip-moving mouth), claim-safe clips (short, mirrored, smaller, muted, credited)",
+      "approved": "livematchligo reel v3 (2026-11-01, 'ممتاز')",
+      "input": "his phone video 9:16 + any reference links; TikTok clips must be downloaded by him",
+      "build": "composition 'match-reel' (src/match/MatchReel.tsx + fig3d.tsx), matte via tools/matte.py (whole video)",
+      "recipe": "docs/31-recipe-trend-reel-3d.md",
+      "scripts": "tools/recipes/livematch/ (clips.sh, make_props.py)"
+    },
+    "20": {
+      "folder": "20 scene-analysis",
+      "name": "Film scene analysis 16:9 (from the script to the screen): film RIGHT untouched, real script PDF LEFT (SOUND + PICTURE windows, FILM ≠ SCRIPT / SOUND ≠ PICTURE), shot label with a drawing per term + full names of abbreviations, terms panel (Egyptian Arabic definitions) or technique card under the film, 3D set diorama (camera move + actors + lights, approx.), Premiere timeline V1/A1/A2/A3 with markers and lead-in spans",
+      "approved": "ibrahimLabyad review_02 (2026-11-06, 'thank you')",
+      "input": "OBS recording of the scene + the script PDF (pages) + his notes",
+      "build": "composition 'scene-analysis' (src/scene/SceneAnalysis.tsx, anims.tsx, set3d.tsx)",
+      "recipe": "docs/32-recipe-scene-analysis.md",
+      "scripts": "tools/recipes/ibrahimLabyad/ (cuts.py, contact.py, bg_motion.py, onion.py, retr.py, sfx_detect.py, make_props.py, make_sss.py)"
+    },
+    "21": {
+      "folder": "21 ai-live-action",
+      "name": "AI live action (علي الـ AI في أماكن حقيقية)",
+      "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
+      "build": "HeyGen create_video_from_avatar: look a7e1bb9b7018931d094475ee25d87042 + reference_look_id twin c7e371d6395d4e0aa59618d58f57e326، صوت twin 68fd7b29cfa643748b68c0992c1dc70c (كتابة عادية، «علي شُرُش»). المكان: look جديد جوه المكان (create_avatar_looks) مش keying.",
+      "look": "علي الـ AI (HeyGen twin) جوه مكان متولّد بإضاءة واحدة، كاميرا بتتحرك (orbit / push-in)، objects طايرة حواليه",
+      "prompt": "Prompt: «Aly, same face and outfit as reference, standing inside <place>, soft key light from the left matching the set, cinematic 35mm, shallow depth of field, calm natural gestures, eyes to camera». Look = اللوك يتولد جوه المكان (Tip 3).",
+      "project": "projects/2026-11-20 avatar aiFullVideoCost"
+    },
+    "22": {
+      "folder": "22 ai-cinematic-3d",
+      "name": "Cinematic 3D (طيارة، معمل، كوبري، خزنة)",
+      "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
+      "build": "Blender 5.2 tools/blender/aiworld_blockouts.py (jet / lab / bridge) ← Higgsfield Kling 3.0 Omni Edit (video-to-video، 10 كريدت/5 ث) أو Seedance 2.5 start frame = <scene>_last.png",
+      "look": "Blender blockout رمادي للحركة والكاميرا ← Higgsfield يلبّس الشكل الواقعي؛ قبل/بعد كلحظة flex",
+      "prompt": "Prompt: «photoreal cinematic, metallic fighter-jet parts floating in an exploded view, thin glowing cyan cables between parts, dark hangar, volumetric light, anamorphic flare, keep the exact camera move and object motion of the reference video»",
+      "project": "projects/2026-11-20 avatar aiFullVideoCost"
+    },
+    "23": {
+      "folder": "23 ai-toy-3d",
+      "name": "Toy 3D (شخصيات أصلية بس)",
+      "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
+      "build": "Higgsfield nano_banana_2 (keyframe، 1.5 كريدت) ← Kling 4.0 image-to-video (16.25 / 5 ث 1080p)",
+      "look": "بلاستيك لامع زي أفلام الأنيميشن العائلية، الأدوات = لعب على مكتب بتشتغل مع بعض، نسخة لعبة من علي (نفس الملامح)",
+      "prompt": "Prompt: «original toy figures (NOT any known character or brand design), glossy vinyl plastic, rounded shapes, soft studio light, tilt-shift desk scene, toy version of the man in the reference photo, warm colors». ممنوع أي IP معروف.",
+      "project": "projects/2026-11-20 avatar aiFullVideoCost"
+    },
+    "24": {
+      "folder": "24 ai-2d-cartoon",
+      "name": "2D cartoon (الـ skills، الدوشة → صورة، الأغنية)",
+      "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
+      "build": "Higgsfield nano_banana_2 keyframes + Remotion/HyperFrames أنيميشن (مجاني) أو Kling 4.0 للحركة",
+      "look": "كرتون 2D خطوط نضيفة، كراسات بتتفتح وبيطلع منها رسومات، noise بيتحول لصورة",
+      "prompt": "Prompt: «flat 2D cartoon, clean bold outlines, limited palette navy/cyan/gold, paper texture, original characters only»",
+      "project": "projects/2026-11-20 avatar aiFullVideoCost"
+    },
+    "25": {
+      "folder": "25 ai-hud-motion",
+      "name": "HUD motion (كروت، أرقام، خريطة، كابشن) — layers شفافة",
+      "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
+      "build": "Remotion composition ai-world-hud (src/aiworld/AiWorld.tsx): kinds badge / families / counter / card → WebM VP9 alpha أو ProRes 4444 (--image-format=png) → layer فوق الفيديو في CapCut/Premiere",
+      "look": "كروت زجاج داكن بحدود cyan، عدّادات Montserrat 900، Cairo للعربي، badge «AI × بإشراف علي» ثابت فوق شمال",
+      "prompt": "ألوان: ink #EAF2FF، cyan #38E1FF، gold #FFC24B، violet #8B7BFF، bg #05070D. خط: Cairo (عربي) + Montserrat (أرقام/إنجليزي).",
+      "project": "projects/2026-11-20 avatar aiFullVideoCost"
+    },
+    "26": {
+      "folder": "26 event-talk-reel",
+      "name": "Reel from an event Aly attended: his vertical phone recording of a foreign guest fills 9:16 (calm zoom per scene), hook = strongest line + rewind, event tag + English title (yellow keyword box) with the Arabic title under it, English captions (ElevenLabs Scribe, fixed by ear + sources) with Egyptian Arabic translation under each line, tray of REAL pictures on every sentence (official film videos via yt_frames.py, Commons portraits) + who-is card, event card, term cards, counter, VS, credits line, centred footer = channel face + YT/TikTok/IG @alyshorosh + FB aly.shorosh",
+      "approved": "Garrett Warren UTH reel v2 (2026-11-22, 'thanks save knowledge and style')",
+      "input": "his vertical phone video + event name + guest + start sentence",
+      "build": "composition 'uth-reel' (src/uth/UthReel.tsx)",
+      "recipe": "docs/35-recipe-event-talk-reel.md",
+      "scripts": "tools/recipes/uthgarrett/ (transcribe_en.py, yt_sheet.py, yt_frames.py, plan.py, make_cam.py, make_props.py)"
+    },
+    "27": {
+      "folder": "27 ai-world-explainer",
+      "name": "AI-world explainer: long 16:9 YouTube video made entirely with AI — Aly's HeyGen twin (full-frame + talking circle top-left), families/sub-parts with TreeMap separators + kids shouting the name, breadcrumb, star background, one explaining board per sentence (real pictures / logos on their REAL word / diagrams / counters / typed code), examples explained step by step before «تعالوا نسمع النتيجة» + the result, real-number bill, Suno song with static faint watermarks, summary map, «الـ AI مش ساحر», CTA with his real photo",
+      "approved": "«عالم الـ AI كله» rough cut v11 (2026-11-24, «دي تكون النسخة الاخيرة» + «save knowledge and the new style»)",
+      "input": "script (or idea -> script in his words), credit OK for HeyGen / ElevenLabs / Higgsfield, his real material (PDF, recordings, screenshots)",
+      "build": "composition 'ai-world-v11' (src/aiworld/V11.tsx + enta kit)",
+      "recipe": "docs/36-recipe-ai-world-explainer.md (+ docs/33 avatar mode)",
+      "scripts": "tools/recipes/aiworld/ (make_timeline_v11, words_real_v11, v11_new, make_props_v11, v11_resolve, check_overlap_v11, make_sfx_v11, redo_v11, render_v11.sh, qa_v11, make_thumbnail_v11)",
+      "replaces": "drafts 21–25 (parts of this video before approval)"
+    },
+    "28": {
+      "folder": "28 ai-shorts-mindmap",
+      "name": "AI shorts with a growing mind map: vertical 9:16 reels cut from an AI long video — little text (icons / real pictures with small labels), ONE mind map that builds itself while the camera walks down a tall canvas, Aly's HeyGen twin in a wide talking circle the whole short (or full frame under a dark layer with nothing on his face), plane window / book page read live / dark silhouettes that light up / red stamp with thud / centred step row / typed prompt / phone with a real reel, RTL-safe labels & captions, footer, skydive CTA with its sound in sync",
+      "approved": "aiFullVideoCost shorts v2/v3 (2026-11-28/29); short 04 «ممتاز، احفظ المعرفة إن ده حلو»; Aly «save the new style»",
+      "input": "the long video (or its parts), his review notes (recorded, executed on «نفذ»), HeyGen credits for his twin (~0.36/s)",
+      "build": "composition 'ai-world-vshort2' (src/aiworld/VShort12.tsx)",
+      "recipe": "docs/39-recipe-ai-shorts-v3.md",
+      "scripts": "tools/recipes/aiworld/shorts2/ (shorts2_lib, shorts2_props + specs_a/b/c, shorts3_audio, render_shorts3.sh, qa_shorts3, av_offset)",
+      "sample": "short 04 book_to_audiobook (v3)"
+    }
   },
-  "02": {
-   "folder": "02 reels-roto",
-   "name": "Vertical reels, ROTO MODE: he is cut out at the bottom over grainy two-blue background, screen recordings big on top",
-   "approved": "figmaMake reels (2026-10-08, 'زي الفل')",
-   "input": "his edited long video (with screen recordings)",
-   "build": "composition 'edit-v' + work/scripts/make_reels.py",
-   "recipe": "skill aly-video-motion (Vertical reels section)",
-   "scripts": "tools/recipes/figmaMake/make_reels.py"
-  },
-  "03": {
-   "folder": "03 tutorial-short",
-   "name": "One condensed tutorial short: his face 9:16 + real screen UI cards with click marks",
-   "approved": "RippleCutToll short_02 (2026-10-06)",
-   "input": "his raw/edited tutorial + screen recording",
-   "build": "tools/build_edit.py --vertical",
-   "recipe": "docs/16-recipe-tutorial-short.md",
-   "scripts": ""
-  },
-  "04": {
-   "folder": "04 film-faceless",
-   "name": "Faceless-first shorts, darkroom collage look (paper, B&W cut-outs, red marker, grain)",
-   "approved": "theodesy (2026-10-08, animation 'ممتاز ممتاز ممتاز')",
-   "input": "long video or YouTube link",
-   "build": "composition 'film-short' look 'film', kit src/film/",
-   "recipe": "docs/18-recipe-faceless-film-shorts.md",
-   "scripts": "tools/recipes/theodesy/"
-  },
-  "05": {
-   "folder": "05 film-face",
-   "name": "Same as 04 but his cut-out stays the WHOLE short at the bottom, scenes as a card on top (layout 'v4')",
-   "approved": "theodesy short 2 v4 (2026-10-09, closed the job)",
-   "input": "long video + raw clips (or the video itself)",
-   "build": "film-short layout 'v4'",
-   "recipe": "docs/18 (v4 section)",
-   "scripts": "tools/recipes/theodesy/make_v4.py, faces_full.py"
-  },
-  "06": {
-   "folder": "06 vhs-faceless",
-   "name": "Faceless-first shorts, VHS tape look (CRT, VCR, cassettes, RCA cables, OSD, scanlines)",
-   "approved": "vhstodigital v2 (2026-10-09, 'زي الفل')",
-   "input": "long video or YouTube link",
-   "build": "composition 'film-short' look 'vhs', kit src/vhs/",
-   "recipe": "docs/19-recipe-vhs-shorts.md",
-   "scripts": "tools/recipes/vhstodigital/"
-  },
-  "07": {
-   "folder": "07 map-history",
-   "name": "History MAP shorts: tilted 3D map built from HIS Google Earth KMZ (cities rise era by era, years, countryball cities, walls, canals, crown hops, his old maps on taped paper); he is big cut-out in the opening, then a small round webcam (no roto) to the end",
-   "approved": "cairohistory v2 shorts 4/5/6 (2026-10-10, motion 'ممتاز جدا جدا جدا', layout 'ممتاز')",
-   "input": "long video or YouTube link + his KMZ (search E:/root/output/GoogleEarth, myplaces.kml)",
-   "build": "composition 'film-short' look 'cairo', scene 'cmap' (src/cairo/map.tsx) + overlays ct/cpaper/cchip; V=v2 layout = big 'anchor' roto in piece 0, 'bubble' camr_ clips after",
-   "recipe": "docs/20-recipe-map-history-shorts.md",
-   "scripts": "tools/recipes/cairohistory/"
-  },
-  "08": {
-   "folder": "08 timeline-history",
-   "name": "ONE-SHOT timeline world (flat warm drawing, paper grain): old LEFT -> new RIGHT, camera walks / stops / zooms per era, each era animates, HUD era+year + 3 criteria meters, small photo/clip circles, his face = big circle opening that shrinks into a small circle to the end",
-   "approved": "historyOfGraphics 9 shorts (2026-10-10, 'الجودة حلوة اوي اوي اوي ممتاز')",
-   "input": "long video or YouTube link (history / evolution of something)",
-   "build": "composition 'film-short' look 'hist', scene 'hworld' (src/hist/world.tsx + stations.tsx); his face modes bubble-big -> bubble-s; music prop",
-   "recipe": "docs/21-recipe-timeline-history-shorts.md",
-   "scripts": "tools/recipes/historyOfGraphics/",
-   "music": "calm tracks only (Aly: curious_mind of short 1 too busy/loud) - Pixabay WITHOUT Content ID"
-  },
-  "09": {
-   "folder": "09 pop-studio",
-   "name": "Faceless POP STUDIO shorts: electric violet + neon lime design-tool world (grid, pixel dissolves, Figma selection boxes, cursor clicks, echo italic type, tickers, polaroids, lavender HUD); software UI rebuilt as clean vector, his screen recording only as small polaroid proof",
-   "approved": "ffmpeg v2 one full short (2026-10-14, animation 'حلوين كا animation اوي', full short 'تمام')",
-   "input": "long video or YouTube link (tutorials / tech explainers)",
-   "build": "composition 'film-short' look 'pop', kit src/pop/ (kit.tsx + f1..f4 scenes)",
-   "recipe": "docs/23-recipe-pop-studio-shorts.md",
-   "scripts": "tools/recipes/ffmpeg/",
-   "rules": "ASK one short or several first; one = whole goal of the video; never >= 3:00"
-  },
-  "10": {
-   "folder": "10 glass-face",
-   "name": "GLASS + his face ALWAYS on screen: frosted glass cards on charcoal-navy glows in HIS channel colours (sky blue, royal, gold pill), words typing grey->white, Light-Studio style toggle panel clicked on the real moment, cursor, glowing light dots, clean vector diagrams; his camera stays on screen the whole short (full/low/wide/mini/hide layouts, wide on every change in the room)",
-   "approved": "lighting one full short (2026-10-15, 'الستايل حلو')",
-   "input": "long video or YouTube link where his real picture matters (light, camera, setup, room)",
-   "build": "composition 'film-short' look 'glass' (src/glass/kit.tsx + scenes.tsx), prop cam {file: cam.mp4 of the kept pieces, keys}",
-   "recipe": "docs/24-recipe-glass-face-shorts.md",
-   "scripts": "tools/recipes/lighting/"
-  },
-  "11": {
-   "folder": "11 tutorial-hook-glass",
-   "name": "TUTORIAL with a before/after HOOK, glass look: opens with HIS real before/after demo (his own clip big in the middle via cam 'wide' + voice bars; demo audio untouched), then straight to the steps: his real screen recording in a big glass card that zooms onto every click (gold box + cursor ripple + label), chapter chip, current step line, progress dots; his face = small round webcam from the corner of his screen recording (cam 'cmini'); end = all steps list + QR of the full video; CTA with QR at the top",
-   "approved": "adobeaudition v4 one full short (2026-10-15, 'تمام')",
-   "input": "long tutorial video with a screen recording (or YouTube link); find the before/after he already shows (often the first seconds)",
-   "build": "composition 'film-short' look 'glass', scenes src/glass/audition.tsx (au_hook2, au_tool, au_step, au_end), kit Screen/Sound/AuLogo in src/glass/kit.tsx, CommentCta qr/qrAt",
-   "recipe": "docs/25-recipe-tutorial-hook-glass.md",
-   "scripts": "tools/recipes/adobeaudition/ (make_short_v4.py = the approved one)"
-  },
-  "12": {
-   "folder": "12 lottie-mix",
-   "name": "SIMPLE + FAST tutorial short (~1 min) in a mixed look 02+06+10: grainy two-blue background, glass cards + typed titles + gold pill, light VHS OSD (PLAY + timecode, scanlines); the thing he explains rebuilt in vector as the motif; code typed in a vector editor; his real screen only where readable with gold click boxes; round webcam (bigger in the opening if his source webcam is big)",
-   "approved": "aftereffects-to-code v3 (2026-10-16, 'ده ممتاز حلو اوي')",
-   "input": "long tutorial video or YouTube link",
-   "build": "composition 'film-short' look 'lottie' (src/glass/lottie.tsx), Cam modes lbig/lmini (glass/kit.tsx)",
-   "recipe": "docs/26-recipe-lottie-mixed-short.md",
-   "scripts": "tools/recipes/aftereffects2code/ (make_short_v3.py = the approved one)",
-   "rules": "~1 min, one key sentence per step: hook, tool + what it's FOR, download, real look in the program, convert, code, result + his 'trying it' clip + use cases, compare (explain every term), summary + QR, CTA"
-  },
-  "13": {
-   "folder": "13 lecture-stage",
-   "name": "SERIES of viral shorts from a stage lecture: he FILLS the 9:16 frame the whole time (tracked crop from the RAW HLG file), hook sentence first + 0.9 s rewind, top band (lecture + NN/30 + headline with coloured word), exact-word captions, motion panel under him = REAL material (his slides/slide videos, real logos, web clips, his YouTube thumbs + QR) or Fluent 3D emoji, concept motions (material ball, 3D rotate, moving map), side badge + QR of the full lecture, no CTA",
-   "approved": "newstage19 v3 (2026-10-19, 'حلو اوي اوي ممتاز') + review fixes",
-   "input": "lecture video (+ RAW camera file for quality) + pptx + full-lecture YouTube link",
-   "build": "composition 'stage-short' (src/stage/: kit, emo, emo2, extra, three = @remotion/three)",
-   "recipe": "docs/28-recipe-lecture-stage-shorts.md",
-   "scripts": "tools/recipes/newstage19/ (build.sh N.. = make_short -> cam.py -> qc_cam -> render -> level; qc_sync.py)",
-   "rules": "no blur (he does it), no roto, never a small card, every word whole + sentence finished, no repeated speech between shorts, real material first, audio/video concat separately (lip sync), < 3:00"
-  },
-  "14": {
-   "folder": "14 online-interview",
-   "name": "ONLINE interview from a Google Meet screen recording: Meet UI hidden, webcam tiles on a calm dark bg (MeetBg), cadre switches (two / one big / person + card) with a soft 14-frame slide instead of zoom, zoom only inside a tile <= 1.08, sides by gaze (usually Aly left / guest right), term card with a plain definition for every term ('مثال' only for my own simplification), full-screen QA-style boards with the speaker circle (pip) on boards > 5 s, bottom notes instead of captions, his intro as is ('full' shot)",
-   "approved": "enta cs ep01 review_02 (2026-10-20, cadre switching + background 'حلوة جدا جدا')",
-   "input": "his edited episode (Meet recording) + guest links",
-   "build": "composition 'edit' with prop meet {G,A,left} + cues shot/pip (src/enta/Meet.tsx), boards src/enta/BoardQA.tsx, cards src/enta/EntaTerm/EntaPop, vector stickers vstick.tsx",
-   "recipe": "docs/22-show-enta-btshtghl-eh.md (section 'حاسبات ep01')",
-   "scripts": "tools/recipes/enta_cs01/ (voices -> speakers -> gaze_tl -> make_plan -> build.sh -> render.sh = 5-min muted chunks + mix_audio.py)",
-   "rules": "30 fps proxy + PNG grain (render speed), no captions, original voice + sfx, long videos: ask before compressing"
-  },
-  "15": {
-   "folder": "15 glass-face-talk",
-   "name": "Several shorts from a TALKING video: style 10 glass look with his camera always on (tfull hook, tlow, tlowr while his picture-in-picture inserts are on, wbig/tbig for his full-frame footage, hide + big cards where the footage shows someone else), his own inserts shown BIG on the stage (tb_clip), idea scenes from his words (lit checklist, two-kind comparison, tablet->screen mapping, keyboard vs pen, whiteboard -> story map), hook + rewind, END = the full video's THUMBNAIL + QR (no face CTA clip)",
-   "approved": "graphictablet 5 shorts (2026-10-21, 'الفيديوهات ممتازة'); v2 = thumbnail added beside the QR",
-   "input": "his talking video (YouTube link or file)",
-   "build": "composition 'film-short' look 'glass', scenes src/glass/tablet.tsx (tb_free declarative items, tb_clip, tb_check, tb_types, tb_map, tb_math, tb_board, tb_rewind, tb_end thumb+qr), camera modes in src/glass/kit.tsx",
-   "recipe": "docs/29-recipe-glass-face-talk-shorts.md",
-   "scripts": "tools/recipes/graphictablet/ (shorts_data.py -> make_shorts.py -> qc_cam.py -> render.sh -> finalize.py; write_meta.py, export_sfx.py; v2_end.sh = re-render only the end and splice)",
-   "rules": "ask one or many first, list ideas with motion %; original voice + sfx; any YouTube QR goes WITH that video's thumbnail; camera mp4 = split+trim+concat in order; never >= 3:00"
-  },
-  "16": {
-   "folder": "16 journey-series",
-   "name": "A SERIES of shorts from a whole PLAYLIST in playlist order: series bar with his 3 exact stage logos + section label, his channel logo + name at the bottom, calm backgrounds per stage; his own episode motion big (jy_clip) with key-word chips, my motion where it explains more; real examples (his work -> his videos -> Commons, Behance QR on strong works); story chapters drawn (Oz cast) with his face in a circle or a 4:3 rectangle showing his room; three.js for 3D; END = playlist thumb + name + QR, under it the episode thumb (no QR), no CTA clip",
-   "approved": "Journey pilot v4 (2026-10-23, 'حلو اوي انت كدا فهمت زوقي') -> 47 shorts in output/series; review notes applied to the named ones",
-   "input": "playlist link or the episodes in input/; his logos + clean voice files from F: (copy only)",
-   "build": "composition 'film-short' look 'journey', src/journey/ (kit, clip, real, oz/oz2/cast, prog, three, intro, pedit, end); props per short from work/scripts/*_data.py",
-   "recipe": "docs/30-recipe-journey-series-shorts.md",
-   "scripts": "tools/recipes/journey/ (shorts_data/huwa_data/oz_data/prog_data/intro_data -> make_shorts.py N.. -> render.sh N.. (rebundles when public or src changed) -> finalize.py N.. with meta_all.py)",
-   "rules": "file number = playlist position; his EXACT logos; clean voice only where it matches (else published audio with music, one gain); no overlaps / nothing outside the frame; emoji <= Emoji 12; whole sentences at every edge; never >= 3:00 (merge = drop repeats only); in reviews redo ONLY named videos, originals to archive/"
-  },
-  "17": {
-   "folder": "17 online-episode-3d",
-   "name": "ONLINE episode (style 14) + a BLENDER 3D opening (RWA-like studio -> city -> gold tower, chess + gold queen), Aly visible the whole opening, guest behind a curtain; full biz_free boards with RTL-correct text; recurring-idea motif (planets 'العالم بتاعك'); the guest as a Captain-Azouz character (his real head cut from the call on a cartoon body); explained examples (cake) and jokes (cards); both speaker circles when one explains; sources on screen; name tag علي شُرُش; Meet dots patched",
-   "approved": "biz ep01 Karim Tamer review_02 (2026-10-28; Aly: 'save knowledge and styles')",
-   "input": "Meet recording in input/, notes.txt 'الستايل: 17', project logos + links, guest photos for the character",
-   "build": "composition 'edit' + meet, cues biz_open / biz_free (items planet/char/cake/card), tools/blender/biz_scenes.py (+ --save .blend)",
-   "recipe": "docs/22-show-enta-btshtghl-eh.md (biz ep01 sections)",
-   "scripts": "tools/recipes/enta_biz01/ (make_plan.py, build.sh, render.sh; review redo: redo_parts.py + render_redo.sh + compose_redo.py)"
-  },
-  "18": {
-   "folder": "18 meet-shorts",
-   "name": "Vertical shorts from an ONLINE episode: Meet tiles stacked (Aly top), speaker big, the approved long edit's boards on top at their moments, hook + rewind, headline + series tag + exact captions, our name tags over Meet labels, END = episode thumbnail + QR",
-   "approved": "biz ep01 shorts 01-05 (2026-10-28) after cs ep01 shorts",
-   "input": "the approved long edit, the episode YouTube link + thumbnail (input/eN.png), Aly picks the ideas from a list with motion %",
-   "build": "composition 'meet-short' (src/enta/MeetShort.tsx, masks)",
-   "recipe": "docs/22 (cs ep01 shorts + biz ep01 shorts)",
-   "scripts": "tools/recipes/enta_biz01_shorts/ (shorts_data, caps, cap_words, make_short, build_shorts.sh, level, qc_av, qc_sync, make_txt)"
-  },
-  "19": {
-   "folder": "19 trend-reel-3d",
-   "name": "Trend reel from his 9:16 phone talk: his face fills the frame almost all the time (zoom in/out), big text BEHIND him via his matte, Vox-style paper/marker cards under his face with a net picture/clip/logo on every word, a grid of many shots at once in the hook, real vs other-version SAME-moment split with his face bubble, real 3D (21-point skeleton, Playmobil body, Aly as a 3D reporter with lip-moving mouth), claim-safe clips (short, mirrored, smaller, muted, credited)",
-   "approved": "livematchligo reel v3 (2026-11-01, 'ممتاز')",
-   "input": "his phone video 9:16 + any reference links; TikTok clips must be downloaded by him",
-   "build": "composition 'match-reel' (src/match/MatchReel.tsx + fig3d.tsx), matte via tools/matte.py (whole video)",
-   "recipe": "docs/31-recipe-trend-reel-3d.md",
-   "scripts": "tools/recipes/livematch/ (clips.sh, make_props.py)"
-  },
-  "20": {
-   "folder": "20 scene-analysis",
-   "name": "Film scene analysis 16:9 (from the script to the screen): film RIGHT untouched, real script PDF LEFT (SOUND + PICTURE windows, FILM ≠ SCRIPT / SOUND ≠ PICTURE), shot label with a drawing per term + full names of abbreviations, terms panel (Egyptian Arabic definitions) or technique card under the film, 3D set diorama (camera move + actors + lights, approx.), Premiere timeline V1/A1/A2/A3 with markers and lead-in spans",
-   "approved": "ibrahimLabyad review_02 (2026-11-06, 'thank you')",
-   "input": "OBS recording of the scene + the script PDF (pages) + his notes",
-   "build": "composition 'scene-analysis' (src/scene/SceneAnalysis.tsx, anims.tsx, set3d.tsx)",
-   "recipe": "docs/32-recipe-scene-analysis.md",
-   "scripts": "tools/recipes/ibrahimLabyad/ (cuts.py, contact.py, bg_motion.py, onion.py, retr.py, sfx_detect.py, make_props.py, make_sss.py)"
-  },
-  "21": {
-   "folder": "21 ai-live-action",
-   "name": "AI live action (علي الـ AI في أماكن حقيقية)",
-   "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
-   "build": "HeyGen create_video_from_avatar: look a7e1bb9b7018931d094475ee25d87042 + reference_look_id twin c7e371d6395d4e0aa59618d58f57e326، صوت twin 68fd7b29cfa643748b68c0992c1dc70c (كتابة عادية، «علي شُرُش»). المكان: look جديد جوه المكان (create_avatar_looks) مش keying.",
-   "look": "علي الـ AI (HeyGen twin) جوه مكان متولّد بإضاءة واحدة، كاميرا بتتحرك (orbit / push-in)، objects طايرة حواليه",
-   "prompt": "Prompt: «Aly, same face and outfit as reference, standing inside <place>, soft key light from the left matching the set, cinematic 35mm, shallow depth of field, calm natural gestures, eyes to camera». Look = اللوك يتولد جوه المكان (Tip 3).",
-   "project": "projects/2026-11-20 avatar aiFullVideoCost"
-  },
-  "22": {
-   "folder": "22 ai-cinematic-3d",
-   "name": "Cinematic 3D (طيارة، معمل، كوبري، خزنة)",
-   "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
-   "build": "Blender 5.2 tools/blender/aiworld_blockouts.py (jet / lab / bridge) ← Higgsfield Kling 3.0 Omni Edit (video-to-video، 10 كريدت/5 ث) أو Seedance 2.5 start frame = <scene>_last.png",
-   "look": "Blender blockout رمادي للحركة والكاميرا ← Higgsfield يلبّس الشكل الواقعي؛ قبل/بعد كلحظة flex",
-   "prompt": "Prompt: «photoreal cinematic, metallic fighter-jet parts floating in an exploded view, thin glowing cyan cables between parts, dark hangar, volumetric light, anamorphic flare, keep the exact camera move and object motion of the reference video»",
-   "project": "projects/2026-11-20 avatar aiFullVideoCost"
-  },
-  "23": {
-   "folder": "23 ai-toy-3d",
-   "name": "Toy 3D (شخصيات أصلية بس)",
-   "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
-   "build": "Higgsfield nano_banana_2 (keyframe، 1.5 كريدت) ← Kling 4.0 image-to-video (16.25 / 5 ث 1080p)",
-   "look": "بلاستيك لامع زي أفلام الأنيميشن العائلية، الأدوات = لعب على مكتب بتشتغل مع بعض، نسخة لعبة من علي (نفس الملامح)",
-   "prompt": "Prompt: «original toy figures (NOT any known character or brand design), glossy vinyl plastic, rounded shapes, soft studio light, tilt-shift desk scene, toy version of the man in the reference photo, warm colors». ممنوع أي IP معروف.",
-   "project": "projects/2026-11-20 avatar aiFullVideoCost"
-  },
-  "24": {
-   "folder": "24 ai-2d-cartoon",
-   "name": "2D cartoon (الـ skills، الدوشة → صورة، الأغنية)",
-   "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
-   "build": "Higgsfield nano_banana_2 keyframes + Remotion/HyperFrames أنيميشن (مجاني) أو Kling 4.0 للحركة",
-   "look": "كرتون 2D خطوط نضيفة، كراسات بتتفتح وبيطلع منها رسومات، noise بيتحول لصورة",
-   "prompt": "Prompt: «flat 2D cartoon, clean bold outlines, limited palette navy/cyan/gold, paper texture, original characters only»",
-   "project": "projects/2026-11-20 avatar aiFullVideoCost"
-  },
-  "25": {
-   "folder": "25 ai-hud-motion",
-   "name": "HUD motion (كروت، أرقام، خريطة، كابشن) — layers شفافة",
-   "approved": "NO — draft style card (RUN_v9 2026-11-20), not reviewed by Aly",
-   "build": "Remotion composition ai-world-hud (src/aiworld/AiWorld.tsx): kinds badge / families / counter / card → WebM VP9 alpha أو ProRes 4444 (--image-format=png) → layer فوق الفيديو في CapCut/Premiere",
-   "look": "كروت زجاج داكن بحدود cyan، عدّادات Montserrat 900، Cairo للعربي، badge «AI × بإشراف علي» ثابت فوق شمال",
-   "prompt": "ألوان: ink #EAF2FF، cyan #38E1FF، gold #FFC24B، violet #8B7BFF، bg #05070D. خط: Cairo (عربي) + Montserrat (أرقام/إنجليزي).",
-   "project": "projects/2026-11-20 avatar aiFullVideoCost"
-  },
-  "26": {
-   "folder": "26 event-talk-reel",
-   "name": "Reel from an event Aly attended: his vertical phone recording of a foreign guest fills 9:16 (calm zoom per scene), hook = strongest line + rewind, event tag + English title (yellow keyword box) with the Arabic title under it, English captions (ElevenLabs Scribe, fixed by ear + sources) with Egyptian Arabic translation under each line, tray of REAL pictures on every sentence (official film videos via yt_frames.py, Commons portraits) + who-is card, event card, term cards, counter, VS, credits line, centred footer = channel face + YT/TikTok/IG @alyshorosh + FB aly.shorosh",
-   "approved": "Garrett Warren UTH reel v2 (2026-11-22, 'thanks save knowledge and style')",
-   "input": "his vertical phone video + event name + guest + start sentence",
-   "build": "composition 'uth-reel' (src/uth/UthReel.tsx)",
-   "recipe": "docs/35-recipe-event-talk-reel.md",
-   "scripts": "tools/recipes/uthgarrett/ (transcribe_en.py, yt_sheet.py, yt_frames.py, plan.py, make_cam.py, make_props.py)"
-  },
-  "27": {
-   "folder": "27 ai-world-explainer",
-   "name": "AI-world explainer: long 16:9 YouTube video made entirely with AI — Aly's HeyGen twin (full-frame + talking circle top-left), families/sub-parts with TreeMap separators + kids shouting the name, breadcrumb, star background, one explaining board per sentence (real pictures / logos on their REAL word / diagrams / counters / typed code), examples explained step by step before «تعالوا نسمع النتيجة» + the result, real-number bill, Suno song with static faint watermarks, summary map, «الـ AI مش ساحر», CTA with his real photo",
-   "approved": "«عالم الـ AI كله» rough cut v11 (2026-11-24, «دي تكون النسخة الاخيرة» + «save knowledge and the new style»)",
-   "input": "script (or idea -> script in his words), credit OK for HeyGen / ElevenLabs / Higgsfield, his real material (PDF, recordings, screenshots)",
-   "build": "composition 'ai-world-v11' (src/aiworld/V11.tsx + enta kit)",
-   "recipe": "docs/36-recipe-ai-world-explainer.md (+ docs/33 avatar mode)",
-   "scripts": "tools/recipes/aiworld/ (make_timeline_v11, words_real_v11, v11_new, make_props_v11, v11_resolve, check_overlap_v11, make_sfx_v11, redo_v11, render_v11.sh, qa_v11, make_thumbnail_v11)",
-   "replaces": "drafts 21–25 (parts of this video before approval)"
-  }
- },
- "_always": "Every style: his ORIGINAL voice (only per-sentence gain to one level, no cleanup), edges fitted on the waveform, sfx, CTA clip + comment card at the end of shorts, <video>.txt beside every output, sfx + voice stems. Word script only on request. Shorts: ASK one short (whole goal of the video) or several (suggestions, he picks) first; no short ever reaches 3:00."
+  "_always": "Every style: his ORIGINAL voice (only per-sentence gain to one level, no cleanup), edges fitted on the waveform, sfx, CTA clip + comment card at the end of shorts, <video>.txt beside every output, sfx + voice stems. Word script only on request. Shorts: ASK one short (whole goal of the video) or several (suggestions, he picks) first; no short ever reaches 3:00."
 }
