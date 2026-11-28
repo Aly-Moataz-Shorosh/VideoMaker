@@ -18,9 +18,10 @@ const S = (p?: string) => (p ? staticFile(p) : '');
 const item = z.record(z.string(), z.any());
 export const vshort2Schema = z.object({
   fps: z.number().default(25), duration: z.number().default(10), title: z.string().default(''),
-  bg: z.string().default('stars'), bgVideo: z.string().optional(), dim: z.number().default(0.55),
+  bg: z.string().default('stars'), bgVideo: z.string().optional(), bgSkip: z.number().optional(), dim: z.number().default(0.55),
   face: z.object({x: z.number(), y: z.number(), r: z.number(), fx: z.number().default(0.53), fy: z.number().default(0.3), zoom: z.number().default(2.4), ar: z.number().default(9 / 16),
-    segs: z.array(z.object({src: z.string(), from: z.number(), dur: z.number(), skip: z.number().default(0), fx: z.number().optional(), fy: z.number().optional(), ar: z.number().optional()}))}).optional(),
+    bz: z.number().optional(),
+    segs: z.array(z.object({src: z.string().optional(), img: z.string().optional(), from: z.number(), dur: z.number(), skip: z.number().default(0), fx: z.number().optional(), fy: z.number().optional(), ar: z.number().optional()}))}).optional(),
   cam: z.array(z.array(z.number())).default([]),
   items: z.array(item).default([]),
   words: z.array(z.object({a: z.number(), b: z.number(), w: z.string()})).default([]),
@@ -76,13 +77,15 @@ const Card: React.FC<{d: It}> = ({d}) => {
   const zoom = d.kb ? interpolate(f, [a, a + (d.kb * fps)], [1, 1.08], clamp) : 1;
   return (
     <div style={{position: 'absolute', left: d.x - w / 2, top: d.y - h / 2, width: w, display: 'flex', flexDirection: 'column', alignItems: 'center',
-      opacity: op * (d.dimAt != null && f >= d.dimAt * fps ? 0.35 : 1), transform: `translateY(${(1 - Math.min(1, p)) * 30}px) scale(${0.85 + 0.15 * Math.min(1, p)})`}}>
-      <div style={{width: w, height: h, borderRadius: d.round ? '50%' : 16, overflow: 'hidden', border: `${d.bw ?? 5}px solid ${d.border ?? E.white}`,
-        boxShadow: '0 16px 34px rgba(0,0,0,.55)', background: '#0b0f1c', position: 'relative'}}>
-        <div style={{width: '100%', height: '100%', transform: `scale(${zoom})`}}>{media}</div>
+      opacity: d.full ? 1 : op * (d.dimAt != null && f >= d.dimAt * fps ? 0.35 : 1), transform: d.full ? 'none' : `translateY(${(1 - Math.min(1, p)) * 30}px) scale(${0.85 + 0.15 * Math.min(1, p)})`}}>
+      <div style={{width: w, height: h, borderRadius: d.full ? 0 : d.round ? '50%' : 16, overflow: 'hidden', border: d.full ? 'none' : `${d.bw ?? 5}px solid ${d.border ?? E.white}`,
+        boxShadow: d.full ? 'none' : d.glow ? `0 0 0 4px ${gold}, 0 0 34px ${gold}` : '0 16px 34px rgba(0,0,0,.55)', background: '#0b0f1c', position: 'relative'}}>
+        <div style={{width: '100%', height: '100%', transform: `scale(${zoom * (d.zs ?? 1)})`, transformOrigin: d.zo ?? '50% 50%'}}>{media}</div>
         {d.badge ? <div style={{position: 'absolute', top: 10, right: 10, background: d.badge === '✓' ? green : d.badge === '✗' ? red : gold, color: '#fff',
           fontFamily: 'Montserrat', fontWeight: 900, fontSize: 30, width: 50, height: 50, borderRadius: 25, display: 'flex', alignItems: 'center', justifyContent: 'center',
           boxShadow: '0 4px 12px rgba(0,0,0,.5)'}}>{d.badge}</div> : null}
+        {d.dur ? <div style={{position: 'absolute', bottom: 10, right: 10, background: 'rgba(0,0,0,.85)', color: '#fff', fontFamily: 'Montserrat', fontWeight: 800,
+          fontSize: d.durSize ?? 26, padding: '2px 10px', borderRadius: 8}}>{d.dur}</div> : null}
       </div>
       <Label text={d.label} w={w} size={d.ls} color={d.lc} />
     </div>
@@ -91,18 +94,21 @@ const Card: React.FC<{d: It}> = ({d}) => {
 
 // an icon (Fluent emoji) or a tool logo with a small label under it
 const Icon: React.FC<{d: It}> = ({d}) => {
-  const {f, p, op, show} = useVis(d);
+  const {f, fps, p, op, show} = useVis(d);
   if (!show) return null;
   const s = d.size ?? 110;
+  const hid = d.sil != null && f < d.sil * fps, rk = d.sil != null ? interpolate(f, [d.sil * fps, d.sil * fps + 8], [0, 1], clamp) : 1;
   const bob = d.bob ? Math.sin(f / 9) * 5 : 0;
   return (
-    <div style={{position: 'absolute', left: d.x - 200, top: d.y - s / 2, width: 400, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: op,
-      transform: `translateY(${bob}px) scale(${0.5 + 0.5 * Math.min(1.08, p)})`}}>
+    <div style={{position: 'absolute', left: d.x - 200, top: d.y - s / 2, width: 400, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: op * (d.dim ? 0.35 : 1),
+      transform: `translateY(${bob}px) scale(${(0.5 + 0.5 * Math.min(1.08, p)) * (d.sil != null ? 0.92 + 0.08 * rk + 0.1 * Math.sin(Math.PI * rk) : 1)})`}}>
       <div style={{width: s, height: s, borderRadius: d.logo ? s * 0.22 : 0, background: d.logo && !d.bare ? E.white : 'transparent', display: 'flex', alignItems: 'center',
-        justifyContent: 'center', boxShadow: d.logo && !d.bare ? '0 10px 24px rgba(0,0,0,.45)' : 'none', filter: d.emo ? 'drop-shadow(0 8px 14px rgba(0,0,0,.5))' : 'none'}}>
+        justifyContent: 'center', boxShadow: d.logo && !d.bare ? '0 10px 24px rgba(0,0,0,.45)' : 'none',
+        filter: hid ? 'brightness(0) drop-shadow(0 0 2px rgba(233,185,73,.55))' : d.emo ? 'drop-shadow(0 8px 14px rgba(0,0,0,.5))' : 'none', opacity: hid ? 0.75 : 1}}>
         <Img src={d.emo ? staticFile(`fluent/${d.emo}.png`) : S(d.logo)} style={{width: d.logo && !d.bare ? s * 0.72 : s, height: d.logo && !d.bare ? s * 0.72 : s, objectFit: 'contain'}} />
       </div>
-      <Label text={d.label} size={d.ls} color={d.lc} />
+      {hid ? <div style={{marginTop: 10, fontFamily: 'Montserrat', fontWeight: 900, fontSize: (d.ls ?? 30) * 1.1, color: gold, opacity: 0.8}}>?</div>
+        : <div style={{opacity: rk}}><Label text={d.label} size={d.ls} color={d.lc} /></div>}
     </div>
   );
 };
@@ -112,7 +118,7 @@ const Hub: React.FC<{d: It}> = ({d}) => {
   const {p, op, show} = useVis(d);
   if (!show) return null;
   return (
-    <div style={{position: 'absolute', left: d.x, top: d.y, transform: `translate(-50%,-50%) scale(${0.6 + 0.4 * Math.min(1.05, p)})`, opacity: op,
+    <div style={{position: 'absolute', left: d.x, top: d.y, transform: `translate(-50%,-50%) scale(${0.6 + 0.4 * Math.min(1.05, p)})`, opacity: op * (d.dim ? 0.4 : 1),
       display: 'flex', alignItems: 'center', gap: 14, background: d.bgc ?? E.paper, color: E.ink, borderRadius: 18, padding: '10px 26px', ...stickerBorder(5),
       fontFamily: 'Cairo', fontWeight: 900, fontSize: d.size ?? 40, whiteSpace: 'nowrap', direction: 'rtl'}}>
       {d.emo ? <Img src={staticFile(`fluent/${d.emo}.png`)} style={{width: (d.size ?? 40) * 1.3, height: (d.size ?? 40) * 1.3}} /> : null}
@@ -260,8 +266,102 @@ const Window: React.FC<{d: It}> = ({d}) => {
   );
 };
 
+// the dashed «jet» outline behind the 6 families (07 note 24, same drawing as v11)
+const Jet: React.FC<{d: It}> = ({d}) => {
+  const {op, show} = useVis(d);
+  if (!show) return null;
+  return (
+    <svg width={1080} height={1920} viewBox="-540 -960 1080 1920" style={{position: 'absolute', left: 0, top: (d.y ?? 960) - 960, opacity: op}}>
+      <g transform={`translate(0,${d.dy ?? -80}) scale(${d.s ?? 1.55})`}>
+        <path d="M0,-330 L50,-120 L290,0 L290,45 L50,10 L35,190 L100,240 L100,265 L0,245 L-100,265 L-100,240 L-35,190 L-50,10 L-290,45 L-290,0 L-50,-120 Z"
+          fill="rgba(95,211,230,.08)" stroke="#5FD3E6" strokeOpacity={0.7} strokeWidth={2} strokeDasharray="10 7" />
+      </g>
+    </svg>
+  );
+};
+
+// a book page with the lines being read; the line read now is marked (04 note 16)
+const Page: React.FC<{d: It}> = ({d}) => {
+  const {f, fps, p, op, show} = useVis(d);
+  if (!show) return null;
+  const t = f / fps, w = d.w ?? 760, lines: [number, number, string][] = d.lines ?? [];
+  return (
+    <div style={{position: 'absolute', left: d.x - w / 2, top: d.y, width: w, opacity: op, transform: `translateY(${(1 - Math.min(1, p)) * 30}px) rotate(-1deg)`,
+      background: '#f4ecd8', borderRadius: 6, padding: '34px 44px', boxShadow: '0 18px 40px rgba(0,0,0,.55), inset 0 0 60px rgba(120,90,40,.18)', direction: 'rtl'}}>
+      {d.head ? <div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 24, color: '#8a6d3b', marginBottom: 8, textAlign: 'center'}}>{d.head}</div> : null}
+      {lines.map(([a, b, txt], i) => {
+        const on = t >= a && t < b, done = t >= b;
+        return <div key={i} style={{fontFamily: 'Cairo', fontWeight: 700, fontSize: d.size ?? 34, lineHeight: 1.6, color: on ? '#1b1b1b' : done ? '#6b5d45' : '#a39578',
+          background: on ? 'rgba(233,185,73,.55)' : 'transparent', borderRadius: 6, padding: '0 8px'}}>{txt}</div>;
+      })}
+    </div>
+  );
+};
+
+// a prompt box that types itself (09 note 32)
+const Typed: React.FC<{d: It}> = ({d}) => {
+  const {f, fps, a, p, op, show} = useVis(d);
+  if (!show) return null;
+  const w = d.w ?? 760, txt: string = d.text, n = Math.floor(interpolate(f, [a + 4, a + (d.dur ?? 3) * fps], [0, txt.length], clamp));
+  return (
+    <div style={{position: 'absolute', left: d.x - w / 2, top: d.y - 10, width: w, opacity: op, transform: `scale(${0.85 + 0.15 * Math.min(1, p)})`,
+      background: '#151a2e', border: `3px solid ${gold}`, borderRadius: 18, padding: '16px 22px', boxShadow: '0 14px 30px rgba(0,0,0,.55)'}}>
+      <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 24, color: gold, marginBottom: 6, direction: 'rtl'}}>{d.head ?? 'البرومبت'}</div>
+      <div style={{fontFamily: 'Cairo', fontWeight: 700, fontSize: d.size ?? 28, color: ink, lineHeight: 1.45, direction: 'rtl', minHeight: (d.size ?? 28) * 1.45 * (d.rows ?? 3)}}>
+        {txt.slice(0, n)}<span style={{opacity: f % 16 < 8 ? 1 : 0, color: gold}}>|</span></div>
+    </div>
+  );
+};
+
+// a phone with a real reel playing inside: shots one after another + a caption line + music note (09 note 33)
+const Phone: React.FC<{d: It}> = ({d}) => {
+  const {f, fps, a, p, op, show} = useVis(d);
+  if (!show) return null;
+  const w = d.w ?? 340, h = w * 16 / 9, shots: {src: string; dur: number; skip?: number; pos?: string}[] = d.shots ?? [];
+  const lt = (f - a) / fps, total = shots.reduce((x, s) => x + s.dur, 0), lp = total > 0 ? lt % total : 0;
+  const cap = (d.caps ?? []).find((c: [number, number, string]) => lp >= c[0] && lp < c[1]);
+  let o = 0; const cur = shots.find((s) => { const ok = lp >= o && lp < o + s.dur; if (!ok) o += s.dur; return ok; });
+  return (
+    <div style={{position: 'absolute', left: d.x - w / 2 - 14, top: d.y - h / 2 - 14, opacity: op, transform: `scale(${0.85 + 0.15 * Math.min(1, p)})`,
+      padding: 14, background: '#0d0d10', borderRadius: 46, boxShadow: '0 20px 44px rgba(0,0,0,.6), 0 0 0 3px #3a3a44'}}>
+      <div style={{width: w, height: h, borderRadius: 34, overflow: 'hidden', position: 'relative', background: '#000'}}>
+        {cur ? <Sequence key={cur.src + o} from={f - Math.round((lp - o) * fps)} layout="none">
+          <OffthreadVideo src={S(cur.src)} muted startFrom={Math.round((cur.skip ?? 0) * fps)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: cur.pos ?? '50% 50%'}} />
+        </Sequence> : null}
+        {cap ? <div style={{position: 'absolute', left: 10, right: 10, bottom: h * 0.2, textAlign: 'center', fontFamily: 'Cairo', fontWeight: 900, fontSize: w * 0.085, color: '#fff',
+          textShadow: '0 3px 10px rgba(0,0,0,.95)', direction: 'rtl'}}><Rtl text={cap[2]} hi={gold} /></div> : null}
+        <div style={{position: 'absolute', top: 14, left: 14, display: 'flex', alignItems: 'center', gap: 6, background: 'rgba(0,0,0,.55)', borderRadius: 20, padding: '4px 10px'}}>
+          <Img src={staticFile('fluent/musical_notes.png')} style={{width: 26, height: 26, transform: `rotate(${Math.sin(f / 5) * 12}deg)`}} />
+          {[0, 1, 2, 3].map((i) => <div key={i} style={{width: 4, height: 6 + 12 * Math.abs(Math.sin(f / 3 + i)), background: gold, borderRadius: 2}} />)}
+        </div>
+      </div>
+      <Label text={d.label} w={w} size={d.ls} />
+    </div>
+  );
+};
+
+// grey text lines drawing themselves under an icon = «a long list» (05 note 19)
+const Lines: React.FC<{d: It}> = ({d}) => {
+  const {f, a, op, show} = useVis(d);
+  if (!show) return null;
+  const n = d.n ?? 5, w = d.w ?? 260;
+  return (
+    <div style={{position: 'absolute', left: d.x - w / 2, top: d.y, width: w, opacity: op, direction: 'rtl'}}>
+      {Array.from({length: n}).map((_, i) => {
+        const k = interpolate(f, [a + i * 5, a + i * 5 + 10], [0, 1], clamp), lw = w * (0.55 + 0.45 * ((i * 37) % 10) / 10);
+        return <div key={i} style={{height: 9, width: lw * k, marginBottom: 13, marginLeft: 'auto', borderRadius: 5, background: 'rgba(243,238,223,.55)'}} />;
+      })}
+    </div>
+  );
+};
+
 const Item: React.FC<{d: It}> = ({d}) => {
   switch (d.k) {
+    case 'jet': return <Jet d={d} />;
+    case 'page': return <Page d={d} />;
+    case 'typed': return <Typed d={d} />;
+    case 'phone': return <Phone d={d} />;
+    case 'lines': return <Lines d={d} />;
     case 'card': return <Card d={d} />;
     case 'icon': return <Icon d={d} />;
     case 'hub': return <Hub d={d} />;
@@ -285,10 +385,11 @@ const FaceCircle: React.FC<{c: NonNullable<P['face']>}> = ({c}) => {
     <div style={{position: 'absolute', left: c.x - c.r, top: c.y - c.r, width: D, height: D, borderRadius: '50%', overflow: 'hidden', border: `6px solid ${E.white}`,
       boxShadow: '0 14px 30px rgba(0,0,0,.55)', background: navy, transform: `scale(${0.7 + 0.3 * Math.min(1, k)})`}}>
       {c.segs.map((g, i) => {
-        const ar = g.ar ?? c.ar ?? 9 / 16, VH = D * (ar > 1 ? 2.9 : (c.zoom ?? 2.4) * 16 / 9), VW = VH * ar, fx = g.fx ?? (ar > 1 ? 0.51 : (c.fx ?? 0.53)), fy = g.fy ?? (ar > 1 ? 0.42 : (c.fy ?? 0.3));
+        const ar = g.ar ?? c.ar ?? 9 / 16, VH = D * (ar > 1 ? ((c as It).bz ?? 2.9) : (c.zoom ?? 2.4) * 16 / 9), VW = VH * ar, fx = g.fx ?? (ar > 1 ? 0.51 : (c.fx ?? 0.53)), fy = g.fy ?? (ar > 1 ? 0.42 : (c.fy ?? 0.3));
         return (
           <Sequence key={i} from={Math.round(g.from * fps)} durationInFrames={Math.max(1, Math.round(g.dur * fps))} layout="none">
-            <OffthreadVideo src={S(g.src)} muted startFrom={Math.round(g.skip * fps)} style={{position: 'absolute', width: VW, height: VH, left: c.r - fx * VW, top: c.r - fy * VH}} />
+            {g.img ? <Img src={S(g.img)} style={{position: 'absolute', width: VW, height: VH, left: c.r - fx * VW, top: c.r - fy * VH}} />
+              : <OffthreadVideo src={S(g.src)} muted startFrom={Math.round((g.skip ?? 0) * fps)} style={{position: 'absolute', width: VW, height: VH, left: c.r - fx * VW, top: c.r - fy * VH}} />}
           </Sequence>);
       })}
     </div>
@@ -378,10 +479,11 @@ export const AiWorldVShort12: React.FC<P> = (p) => {
     <AbsoluteFill style={{background: navy, overflow: 'hidden'}}>
       <style>{fontCss}</style>
       {p.bg === 'face' && p.bgVideo ? (
-        <AbsoluteFill><OffthreadVideo src={S(p.bgVideo)} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+        <AbsoluteFill><OffthreadVideo src={S(p.bgVideo)} muted startFrom={Math.round(((p as It).bgSkip ?? 0) * fps)} style={{width: 1080, height: 1920, objectFit: 'cover'}} />
           <AbsoluteFill style={{background: `rgba(5,8,21,${p.dim ?? 0.55})`}} /></AbsoluteFill>) : <VStars />}
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 8000, transform: `translateY(${-cy}px)`}}>
-        {(p.items ?? []).map((d, i) => <Item key={i} d={d} />)}
+        {(p.items ?? []).filter((d) => d.k === 'link' || d.k === 'jet').map((d, i) => <Item key={'l' + i} d={d} />)}
+        {(p.items ?? []).filter((d) => d.k !== 'link' && d.k !== 'jet').map((d, i) => <Item key={i} d={d} />)}
       </div>
       <Title text={p.title} right={p.face ? 2 * p.face.r + 80 : 50} />
       {p.face ? <FaceCircle c={p.face} /> : null}

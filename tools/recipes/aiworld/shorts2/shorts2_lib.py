@@ -20,11 +20,16 @@ def norm(s): return re.sub(r'[.،,:؟?!«»"]+', '', s)
 
 class Short:
     def __init__(self, pieces):
+        # a piece = (a, b) of the v11 mix, (a, b, 'voice') = the voice stem only (no sfx), (a, b, '<file>') = another sound file (no v11 words)
         self.pieces, o = [], 0.0
-        for a, b in pieces: self.pieces.append(dict(a=round(a, 3), b=round(b, 3), o=round(o, 3))); o += b - a
+        for pc in pieces:
+            a, b = pc[0], pc[1]; d = dict(a=round(a, 3), b=round(b, 3), o=round(o, 3))
+            if len(pc) > 2: d['src'] = pc[2]
+            self.pieces.append(d); o += b - a
         self.dur = round(o, 3)
         self.words = []
         for pc in self.pieces:
+            if pc.get('src') not in (None, 'voice'): continue
             for w in W:
                 if w['a'] >= pc['a'] - 0.05 and w['b'] <= pc['b'] + 0.1:
                     self.words.append(dict(a=round(max(pc['o'], pc['o'] + w['a'] - pc['a']), 3), b=round(pc['o'] + w['b'] - pc['a'], 3), w=w['w']))
@@ -69,6 +74,7 @@ def wave(x, y, at, out=None, **kw): return _base('wave', at, out, x=x, y=y, **kw
 # ---------- the OVERLAP LAW: boxes of everything visible at the same time must not touch ----------
 def box(d):
     k = d['k']
+    if d.get('full') or d.get('nobox'): return None   # full-frame picture = the background of that moment
     if k == 'card':
         w = d['w']; h = d.get('h') or w / d.get('ar', 16 / 9); lab = 0
         if d.get('label'): lab = 10 + 40 * (1 + len(d['label']) * d.get('ls', 30) * 0.55 // max(w, 220))
@@ -88,13 +94,18 @@ def box(d):
     if k == 'steps':
         n = d.get('n', 11); s = d.get('size', 62) * 1.18; g = d.get('gap', 20); W_ = n * s + (n - 1) * g
         return (d['x'] - W_ / 2, d['y'] - s / 2, d['x'] + W_ / 2, d['y'] + s / 2)
+    if k == 'page': return (d['x'] - d.get('w', 760) / 2, d['y'], d['x'] + d.get('w', 760) / 2, d['y'] + 70 + len(d['lines']) * d.get('size', 34) * 1.6 + (40 if d.get('head') else 0))
+    if k == 'typed': sz = d.get('size', 28); return (d['x'] - d.get('w', 760) / 2, d['y'] - 10, d['x'] + d.get('w', 760) / 2, d['y'] + 60 + sz * 1.45 * d.get('rows', 3) + 20)
+    if k == 'phone': w = d.get('w', 340); h = w * 16 / 9; return (d['x'] - w / 2 - 14, d['y'] - h / 2 - 14, d['x'] + w / 2 + 14, d['y'] + h / 2 + 14 + (50 if d.get('label') else 0))
+    if k == 'lines': return (d['x'] - d.get('w', 260) / 2, d['y'], d['x'] + d.get('w', 260) / 2, d['y'] + d.get('n', 5) * 22)
     if k == 'window': return (d['x'] - d.get('w', 360) / 2, d['y'] - d.get('h', 500) / 2, d['x'] + d.get('w', 360) / 2, d['y'] + d.get('h', 500) / 2 + 50)
     if k == 'bar':
         if d.get('dir') == 'v': w = d.get('w', 150); return (d['x'] - w / 2, d['base'] - d.get('h', 500) * d['val'] - 160, d['x'] + w / 2, d['base'] + 90)
         return (d['x0'] - 600, d['y'] - 40, d['x0'], d['y'] + 40)   # rtl: grows to the left of x0
     return None   # links, stamps: drawn on purpose over things
 
-def check(items, dur, cam=None, safe=(50, 300, 1030, 1460), name=''):
+BGFACE_BOX = (370, 360, 710, 800)   # the twin's face (head + neck) when he fills the frame under the dark layer: nothing may sit on it
+def check(items, dur, cam=None, safe=(50, 300, 1030, 1460), name='', face=None, bgface=False):
     """count overlaps between items visible at the same time (0.2 s steps) + items outside the safe area while on screen"""
     bad = set(); out = set()
     def cy(t):
@@ -107,6 +118,13 @@ def check(items, dur, cam=None, safe=(50, 300, 1030, 1460), name=''):
         y0 = cy(t)
         vis = [(i, box(d)) for i, d in enumerate(items) if box(d) and d['at'] <= t < d.get('out', 1e9) - 0.15]
         vis = [(i, b) for i, b in vis if b[3] - y0 > 0 and b[1] - y0 < 1920]   # scrolled away by the camera = not on screen
+        moving = any(c[0] - 0.05 <= t <= c[0] + 1.0 for c in (cam or []))
+        fixed = []
+        if face: fixed.append((face['x'] - face['r'] - 8, face['y'] - face['r'] - 8 + y0, face['x'] + face['r'] + 8, face['y'] + face['r'] + 8 + y0))
+        if bgface: fixed.append((BGFACE_BOX[0], BGFACE_BOX[1] + y0, BGFACE_BOX[2], BGFACE_BOX[3] + y0))
+        for i, b in ([] if moving else vis):   # while the camera walks, things slide past the circle on purpose (they fade out)
+            for F in fixed:
+                if b[0] < F[2] and F[0] < b[2] and b[1] < F[3] and F[1] < b[3]: bad.add((i, -1))
         moving = any(c[0] - 0.05 <= t <= c[0] + 1.0 for c in (cam or []))   # the camera is walking: things slide through the edges on purpose
         for i, b in ([] if moving else vis):
             if b[0] < safe[0] - 1 or b[2] > safe[2] + 1 or b[1] - y0 < safe[1] - 1 or b[3] - y0 > safe[3] + 1: out.add(i)
@@ -115,16 +133,19 @@ def check(items, dur, cam=None, safe=(50, 300, 1030, 1460), name=''):
                 (i, A), (j, B) = vis[a], vis[c]
                 if A[0] < B[2] - 2 and B[0] < A[2] - 2 and A[1] < B[3] - 2 and B[1] < A[3] - 2: bad.add((i, j))
         t += 0.2
-    for i, j in sorted(bad): print(f'  OVERLAP {name}: #{i} {items[i]["k"]} {items[i].get("label") or items[i].get("text") or items[i].get("src", "")[-30:]}  x  #{j} {items[j]["k"]} {items[j].get("label") or items[j].get("text") or items[j].get("src", "")[-30:]}')
+    nm = lambda j: 'FACE' if j < 0 else f'#{j} {items[j]["k"]} {items[j].get("label") or items[j].get("text") or items[j].get("src", "")[-30:]}'
+    for i, j in sorted(bad): print(f'  OVERLAP {name}: {nm(i)}  x  {nm(j)}')
     for i in sorted(out): print(f'  OUTSIDE {name}: #{i} {items[i]["k"]} {box(items[i])}')
     return len(bad) + len(out)
 
 # ---------- the talking face circle ----------
 FACES = json.load(open(os.path.join(WORK, 'props_v11.json'), encoding='utf-8'))['faces']
-def twin_face(src, dur, **kw):
-    """the HeyGen portrait twin made on THIS short's voice: one segment, in sync from output 0"""
-    return dict(x=935, y=205, r=100, segs=[dict(src=src, **{'from': 0}, dur=round(dur, 3), skip=0)], **kw)
-def batch_face(s, gap=1.0):
+FACE_R = 150   # v3 (Aly v2 notes 17/23/30/42/43/54/64): a BIGGER circle and a WIDER frame (face + shoulders), never only the face
+FACE_XY = dict(x=1080 - 40 - FACE_R, y=60 + FACE_R, r=FACE_R)
+def twin_face(src, dur, start=0, skip=0, **kw):
+    """the HeyGen portrait twin made on THIS short's voice: one segment, in sync from output `start`"""
+    d = dict(FACE_XY, zoom=1.45, fy=0.37, segs=[dict(src=src, **{'from': start}, dur=round(dur, 3), skip=skip)]); d.update(kw); return d
+def batch_face(s, gap=1.0, fill=None):
     """v11's lip-synced HeyGen batch windows (16:9 S4g look) mapped onto the short; gaps <= `gap` s are bridged by the previous window.
     Returns (face props or None, covered share)."""
     segs = []
@@ -143,7 +164,14 @@ def batch_face(s, gap=1.0):
         out.append(g)
     if out and s.dur - (out[-1]['from'] + out[-1]['dur']) <= gap: out[-1]['dur'] = round(s.dur - out[-1]['from'], 3)
     holes = (out[0]['from'] if out else s.dur) + sum(max(0, b['from'] - (a['from'] + a['dur'])) for a, b in zip(out, out[1:])) + (s.dur - (out[-1]['from'] + out[-1]['dur']) if out else 0)
-    return (dict(x=935, y=205, r=100, segs=out) if out and holes < 0.05 else None), round(cov, 3)
+    if fill and out:   # holes (no speech: a song/book plays) = a still frame of him, mouth closed — the circle never leaves
+        t, filled = 0.0, []
+        for g in out:
+            if g['from'] - t > 0.04: filled.append(dict(img=fill, **{'from': round(t, 3)}, dur=round(g['from'] - t, 3), skip=0, ar=16 / 9))
+            filled.append(g); t = g['from'] + g['dur']
+        if s.dur - t > 0.04: filled.append(dict(img=fill, **{'from': round(t, 3)}, dur=round(s.dur - t, 3), skip=0, ar=16 / 9))
+        out, holes = filled, 0
+    return (dict(FACE_XY, bz=1.65, segs=[{**g, 'fy': 0.55} for g in out]) if out and holes < 0.05 else None), round(cov, 3)
 
 def snap(a, b, pa=0.10, pb=0.18):
     """a piece on whole words: from the first word that starts at/after a to the last word that ends by b (like shorts_cut.py)"""
