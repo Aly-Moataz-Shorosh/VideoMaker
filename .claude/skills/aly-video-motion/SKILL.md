@@ -40,6 +40,8 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
 - **Big photo BEHIND him** (`portal_world`, his cut-out in front) — "فكرة حلوة اوي".
 - Dense motion: never > 3 s without motion or zoom (`fill()` zoom fillers in make_plan).
 - Real logos from the internet, his packs (charcoal etc.), not Claude's default colors.
+- **He (or his AI twin) FULL SCREEN in 9:16 with a DARK layer over him, motion on top** (aiFullVideoCost short 12,
+  2026-11-28: «عجبني أوي») — he asked for that whole short this way from start to end.
 
 - Show intro video (enta, 2026-10-16) APPROVED first time ("حلو جدا"): his proof screenshot (file dates) on the words, his intros as
   MUTED few-second teasers on the side, idea boards from his talk (3 guest types, the drawer 2023 → today), his old designs, tool logos.
