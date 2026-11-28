@@ -45,6 +45,9 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
   MUTED few-second teasers on the side, idea boards from his talk (3 guest types, the drawer 2023 → today), his old designs, tool logos.
 
 ## 3. Mistakes from his review — NEVER again (check all before rendering)
+0. GENERAL RULE (Aly 2026-11-28): «مش عايزين في الفيديو text كتير». No random popping text cards — explain with motion,
+   icons, drawings, real pictures of the action (he says "travelled" → show him travelling + the book), and ONE mind map of the
+   explanation that grows in a single picture instead of cards appearing/disappearing.
 1. Greeting "علي شو": no gold calligraphy signature picture → `brand/video-blog-badge.png` or channel logo, or nothing.
 2. A topic picture appears ON its word, not before.
 3. Never crop faces: `python tools/face_pos.py <img>`; tall photo in a wide card → side_picture `panFrom:100 → panTo:<face%>`
