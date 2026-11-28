@@ -48,6 +48,8 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
 0. GENERAL RULE (Aly 2026-11-28): «مش عايزين في الفيديو text كتير». No random popping text cards — explain with motion,
    icons, drawings, real pictures of the action (he says "travelled" → show him travelling + the book), and ONE mind map of the
    explanation that grows in a single picture instead of cards appearing/disappearing.
+   «show better than text»: a word card → a drawing/icon with a SMALL label under it, or moving motion graphics.
+   Numbers/text never huge; a step counter (1…11) sits in ONE row.
 1. Greeting "علي شو": no gold calligraphy signature picture → `brand/video-blog-badge.png` or channel logo, or nothing.
 2. A topic picture appears ON its word, not before.
 3. Never crop faces: `python tools/face_pos.py <img>`; tall photo in a wide card → side_picture `panFrom:100 → panTo:<face%>`
