@@ -402,7 +402,13 @@ const FaceCircle: React.FC<{c: NonNullable<P['face']>}> = ({c}) => {
 
 const runs = (ws: {a: number; b: number; w: string}[]) => {
   const out: {ar: boolean; w: typeof ws}[] = [];
-  for (const w of ws) { const ar = /[؀-ۿ]/.test(w.w); const l = out[out.length - 1]; if (l && !ar && !l.ar) l.w.push(w); else out.push({ar, w: [w]}); }
+  // v3 (Aly «غلطة متكررة»): «Adobe Firefly،» / «وDeepSeek V4.1،» = ONE left-to-right run: Arabic punctuation at the end and a lone «و» before
+  // an English word (dropped on screen) don't make the word Arabic
+  for (const w of ws) {
+    const core = w.w.replace(/[.،,:؟?!؛]+$/, ''), m = core.match(/^([؀-ۿ]+)([A-Za-z0-9].*)$/);
+    const ar = !(/^[A-Za-z0-9]/.test(core) || (m && m[1] === 'و'));
+    const l = out[out.length - 1]; if (l && !ar && !l.ar) l.w.push(w); else out.push({ar, w: [w]});
+  }
   return out;
 };
 const Caps: React.FC<{words: P['words']; t: number; top: number}> = ({words, t, top}) => {

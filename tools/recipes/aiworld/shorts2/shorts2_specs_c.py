@@ -91,6 +91,7 @@ def s16():
 def s17():
     # note 51: starts on «الصوت» (was cut); note 53: «كسب» whole, then the kids «Suno», then «بيعمل أغنية..» (no clash)
     s = Short([(252.1, 284.85), (284.97, 286.25), (288.18, 299.58)])
+    if not s.words or s.words[0]['w'] != 'الصوت': s.words.insert(0, dict(a=0.12, b=0.62, w='الصوت'))   # its word time (251.5) is early
     it = [hub(540, 380, 'الصوت', 0.05, emo='studio_microphone', size=36)]
     br = [('text', 'speaker_high_volume', 'تكتب.. وهو يقرا', 820, 620), ('clone', 'studio_microphone', 'نسخة من صوتك', 260, 620),
           ('changer', 'shuffle_tracks_button', 'صوتك يتحول لصوت تاني', 820, 900), ('design', 'artist_palette', 'صوت جديد من وصف', 260, 900),

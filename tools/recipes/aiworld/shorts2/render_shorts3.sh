@@ -23,7 +23,7 @@ for n in "$@"; do
   SLUG=$(python -c "import json;print(json.load(open(r'$J',encoding='utf-8'))['slug'])")
   python -I "$(cygpath -w "$W/scripts/shorts3_audio.py")" "$J" "$(cygpath -w "$SRC")" "$(cygpath -w "$VOI")" "$(cygpath -w $T/a_$N.wav)" "$(cygpath -w "$W/..")"
   NF=$(python -c "import json;print(round(json.load(open(r'$J',encoding='utf-8'))['props']['duration']*25))")
-  (cd "$ML" && TEMP='D:\Temp\s3\t' TMP='D:\Temp\s3\t' npx remotion render D:/Temp/bundle_s3 ai-world-vshort2 "$(cygpath -w $T/v_$N.mp4)" --muted --crf=18 \
+  (cd "$ML" && TEMP='D:\Temp\s3\t' TMP='D:\Temp\s3\t' npx remotion render D:/Temp/bundle_s3b ai-world-vshort2 "$(cygpath -w $T/v_$N.mp4)" --muted --crf=18 \
      --concurrency=6 --timeout=240000 --props="$P" > $T/log_$N.txt 2>&1) || { echo "#$N render FAILED"; tail -5 $T/log_$N.txt; continue; }
   rm -rf $T/t
   got=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of default=nk=1:nw=1 $T/v_$N.mp4 | tr -cd 0-9)
