@@ -84,7 +84,9 @@ def s16():
     it.append(card(150, Y3 + 650, 150, V5 + 'channel__qr_8d4jkySoXe4.png', tq + 0.4, ar=1, bw=5))
     it.append(card(930, Y3 + 1100, 150, V5 + 'channel__qr_PJTcdeSiDUI.png', tfi + 0.4, ar=1, bw=5))
     cam = [[tc - 0.2, Y], [tv - 0.2, Yv], [tg - 0.2, Y2], [tq - 0.2, Y3]]
-    return s, it, {'cam': cam, 'hold': 3.0, 'face': twin_face(S2 + 'twin_short16.mp4', s.dur)}
+    face = twin_face(S2 + 'twin_short16.mp4', s.dur)
+    face['segs'].append(dict(img=S2 + 'twin_short16_last.png', **{'from': s.dur}, dur=3.0, skip=0))   # the 3 s hold: his last frame (the circle never empties)
+    return s, it, {'cam': cam, 'hold': 3.0, 'face': face}
 
 # ---------------------------------------------------------------- 17 voice + music (v2 notes 50-53)
 @short(17, 'ai_voice_music', 'الصوت والمزيكا بالـ AI')
@@ -193,6 +195,14 @@ def s20():
 @short(21, 'how_agents_work', 'الـ agent مش بيرسم الفيديو.. بيكتب كود')
 def s21():
     s = Short([snap(781.5, 809.4), snap(812.0, 827.0)])
+    # captions: the transcript put «After» before «لبرنامجك» and «Remotion» twice -> say it as spoken
+    ws = []
+    for i, w in enumerate(s.words):
+        if ws and w['w'] == ws[-1]['w']: continue
+        if w['w'] == 'After' and i + 1 < len(s.words) and s.words[i + 1]['w'].startswith('لبرنامجك'): continue
+        if w['w'].startswith('Effects') and not (ws and ws[-1]['w'].endswith('After')): w = {**w, 'w': 'After ' + w['w']}
+        ws.append(w)
+    s.words = ws
     it = []; p2 = s.t(snap(812.0, 827.0)[0]); tb = s.w('المتصفح')
     for i, (wd, lg, lab) in enumerate([('Claude', 'claude.svg', 'Claude Code'), ('وCodex', 'openai-codex.png', 'Codex'), ('وAntigravity', 'antigravity.png', 'Antigravity'), ('Qwen', 'qwen.png', 'Qwen Code')]):
         it.append(icon(190 if i < 2 else 890, 450 + (i % 2) * 210, s.w(wd), s.w('بيرسم') - 0.1, logo=LG(lg), size=80, label=lab, ls=24))
