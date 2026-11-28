@@ -31,9 +31,11 @@ class Short:
         for pc in self.pieces:
             if pc.get('src') not in (None, 'voice'): continue
             for w in W:
-                if w['a'] >= pc['a'] - 0.05 and w['b'] <= pc['b'] + 0.1:
+                if w['a'] >= pc['a'] - 0.05 and w['a'] < pc['b'] - 0.05 and w['b'] <= pc['b'] + 0.25:
                     self.words.append(dict(a=round(max(pc['o'], pc['o'] + w['a'] - pc['a']), 3), b=round(pc['o'] + w['b'] - pc['a'], 3), w=w['w']))
     def t(self, v):
+        for pc in self.pieces:   # exact piece first (pieces can touch: 707.45-713.40 then 713.42-..)
+            if pc['a'] <= v <= pc['b']: return round(pc['o'] + v - pc['a'], 3)
         for pc in self.pieces:
             if pc['a'] - 0.3 <= v <= pc['b'] + 0.3: return round(pc['o'] + v - pc['a'], 3)
         raise ValueError(f'v11 second {v} not in the short')
@@ -144,7 +146,7 @@ FACE_R = 150   # v3 (Aly v2 notes 17/23/30/42/43/54/64): a BIGGER circle and a W
 FACE_XY = dict(x=1080 - 40 - FACE_R, y=60 + FACE_R, r=FACE_R)
 def twin_face(src, dur, start=0, skip=0, **kw):
     """the HeyGen portrait twin made on THIS short's voice: one segment, in sync from output `start`"""
-    d = dict(FACE_XY, zoom=1.45, fy=0.37, segs=[dict(src=src, **{'from': start}, dur=round(dur, 3), skip=skip)]); d.update(kw); return d
+    d = dict(FACE_XY, zoom=1.75, fy=0.34, segs=[dict(src=src, **{'from': start}, dur=round(dur, 3), skip=skip)]); d.update(kw); return d
 def batch_face(s, gap=1.0, fill=None):
     """v11's lip-synced HeyGen batch windows (16:9 S4g look) mapped onto the short; gaps <= `gap` s are bridged by the previous window.
     Returns (face props or None, covered share)."""
@@ -171,7 +173,7 @@ def batch_face(s, gap=1.0, fill=None):
             filled.append(g); t = g['from'] + g['dur']
         if s.dur - t > 0.04: filled.append(dict(img=fill, **{'from': round(t, 3)}, dur=round(s.dur - t, 3), skip=0, ar=16 / 9))
         out, holes = filled, 0
-    return (dict(FACE_XY, bz=1.65, segs=[{**g, 'fy': 0.55} for g in out]) if out and holes < 0.05 else None), round(cov, 3)
+    return (dict(FACE_XY, bz=1.95, segs=[{**g, 'fy': 0.53} for g in out]) if out and holes < 0.05 else None), round(cov, 3)
 
 def snap(a, b, pa=0.10, pb=0.18):
     """a piece on whole words: from the first word that starts at/after a to the last word that ends by b (like shorts_cut.py)"""

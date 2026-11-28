@@ -58,7 +58,7 @@ const useVis = (d: It) => {
 
 const Label: React.FC<{text?: string; w?: number; size?: number; color?: string}> = ({text, w, size = 30, color = ink}) => text ? (
   <div style={{marginTop: 10, maxWidth: w ? Math.max(w, 220) : 420, textAlign: 'center', fontFamily: 'Cairo', fontWeight: 800, fontSize: size, lineHeight: 1.25,
-    color, textShadow: '0 2px 8px rgba(0,0,0,.9)'}}><Rtl text={text} hi={gold} /></div>) : null;
+    color, textShadow: '0 2px 8px rgba(0,0,0,.9)', direction: /[؀-ۿ]/.test(text) ? 'rtl' : 'ltr', unicodeBidi: 'isolate'}}><Rtl text={text} hi={gold} /></div>) : null;   // v3 note 67: Arabic label = RTL even when it starts with an English word
 
 // a picture or a clip with a thin white border + small label under it
 const Card: React.FC<{d: It}> = ({d}) => {
@@ -150,12 +150,16 @@ const Link: React.FC<{d: It}> = ({d}) => {
 const Stamp: React.FC<{d: It}> = ({d}) => {
   const {f, fps, a, op, show} = useVis(d);
   if (!show) return null;
+  const ar = /[؀-ۿ]/.test(d.text ?? '');   // Arabic stamp text: Cairo, one line, right-to-left (v3: «ده كله AI.. صوت وصورة»)
   const k = interpolate(f, [a, a + 6], [2.4, 1], {...clamp, easing: Easing.in(Easing.cubic)}), shake = f < a + 10 ? Math.sin((f - a) * 2.5) * (10 - (f - a)) : 0;
   return (
     <div style={{position: 'absolute', left: d.x, top: d.y, transform: `translate(-50%,-50%) translate(${shake}px,0) rotate(${d.rot ?? -12}deg) scale(${k})`, opacity: op * 0.95,
-      border: `12px solid ${red}`, borderRadius: 26, padding: '6px 46px', color: red, fontFamily: 'Montserrat', fontWeight: 900, fontSize: d.size ?? 150, letterSpacing: 6,
-      background: 'rgba(224,53,43,.08)', textShadow: '0 0 1px rgba(0,0,0,.3)', boxShadow: `inset 0 0 0 4px rgba(224,53,43,.35)`, mixBlendMode: 'normal', lineHeight: 1}}>
-      {d.text ?? 'AI'}
+      border: `12px solid ${red}`, borderRadius: 26, padding: ar ? '10px 34px' : '6px 46px', color: red, fontFamily: ar ? 'Cairo' : 'Montserrat', fontWeight: 900, fontSize: d.size ?? 150,
+      letterSpacing: ar ? 0 : 6, whiteSpace: 'nowrap', direction: ar ? 'rtl' : 'ltr', width: 'max-content',
+      background: 'rgba(224,53,43,.08)', textShadow: '0 0 1px rgba(0,0,0,.3)', boxShadow: `inset 0 0 0 4px rgba(224,53,43,.35)`, mixBlendMode: 'normal', lineHeight: ar ? 1.25 : 1}}>
+      {ar ? <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        {String(d.text).split('|').map((ln: string, i: number) => <div key={i} style={{whiteSpace: 'nowrap', direction: 'rtl', unicodeBidi: 'plaintext', lineHeight: 1.35,
+          fontSize: i ? (d.size ?? 150) * 0.72 : d.size ?? 150}}>{ln}</div>)}</div> : (d.text ?? 'AI')}
     </div>
   );
 };

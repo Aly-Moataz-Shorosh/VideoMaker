@@ -138,10 +138,11 @@ def s06():
     Y = 1300
     it.append(hub(420, Y + 420, 'كان فين؟', p2 + 0.1, emo='hourglass_not_done', size=36))
     # v2 notes 21-22: his REAL photos: at work as a software tester (PaySky) + standing in a lecture, under the icons
-    it.append(icon(800, Y + 560, s.w('software'), emo='briefcase', size=80, label='software tester · full-time', ls=26))
-    it.append(card(800, Y + 800, 400, V5 + 'pdf13__p03_1.png', s.w('software') + 0.3, ar=709 / 515))
-    it.append(icon(300, Y + 560, s.w('وقت', after=p2), emo='hourglass_not_done', size=80, label='مفيش وقت للمونتاج', ls=26))
-    it.append(card(300, Y + 800, 400, V5 + 'pdf13__p03_2.png', s.w('وقت', after=p2) + 0.3, ar=668 / 473))
+    tI = s.w('الإنترو')   # the 2 photos + their icons stay together until the camera walks on
+    it.append(icon(800, Y + 560, s.w('software'), tI - 0.4, emo='briefcase', size=80, label='software tester · full-time', ls=26))
+    it.append(card(800, Y + 800, 400, V5 + 'pdf13__p03_1.png', s.w('software') + 0.3, tI - 0.4, ar=709 / 515))
+    it.append(icon(300, Y + 560, s.w('وقت', after=p2), tI - 0.4, emo='hourglass_not_done', size=80, label='مفيش وقت للمونتاج', ls=26))
+    it.append(card(300, Y + 800, 400, V5 + 'pdf13__p03_2.png', s.w('وقت', after=p2) + 0.3, tI - 0.4, ar=668 / 473))
     it.append(icon(540, Y + 1080, s.w('سنين', after=p2), emo='spiral_calendar', size=90, label='3 سنين من غير فيديو', ls=28))
     tc = s.w('كورسات')
     for i, f in enumerate(['pdf13__p03_7.png', 'pdf13__p05_7.png', 'pdf13__p03_8.png']):
@@ -187,7 +188,7 @@ def s06():
     it.append(link(690, Y5 + 900, 410, Y5 + 900, ta + 0.5, arrow=True))
     it.append(icon(300, Y5 + 900, ta + 1.0, emo='gear', size=100, label='السكريبت يشتغل.. توفير'))
     it.append(icon(540, Y5 + 1200, te, emo='thinking_face', size=110, label='مفيش مكان للـ ego'))
-    cam = [[p2, Y], [s.w('سنين', after=p2) - 0.6, Y + 330], [s.w('الإنترو') - 0.5, Y + 560], [th - 0.3, Y2], [tb - 0.3, Y3], [t3 - 0.3, Y4], [tco - 0.5, Y4 + 300], [p3, Y5]]
+    cam = [[p2, Y], [s.w('الإنترو') - 0.4, Y + 420], [th - 0.3, Y2], [tb - 0.3, Y3], [t3 - 0.3, Y4], [tco - 0.5, Y4 + 300], [p3, Y5]]
     ex = {'cam': cam}
     face, cov = batch_face(s)
     if face: ex['face'] = face

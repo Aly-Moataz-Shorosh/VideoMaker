@@ -55,7 +55,7 @@ def s09():
     for wd in steps:
         t = s.w(wd, after=after); T.append(t); after = t + 0.2
     T.append(s.dur)
-    it.append(dict(k='steps', at=T[0] - 0.3, x=430, y=420, n=11, size=46, gap=12, cur=[[T[i] - 0.2, i + 1] for i in range(11)]))
+    it.append(dict(k='steps', at=T[0] - 0.3, x=540, y=420, n=11, size=46, gap=12, cur=[[T[i] - 0.2, i + 1] for i in range(11)]))
     six = [('وش', 'card', V5 + 'v6__face_gen.jpg', 1, 'وش'), ('وصوت', 'icon', 'studio_microphone', None, 'صوت'), ('وستوديو', 'card', V5 + 'studio_look_v2__plate_S4g_empty.png', 16 / 9, 'ستوديو'),
            ('ولقطة', 'card', V5 + 'clips_v1__look_bridge.mp4', 16 / 9, 'لقطة سينمائية'), ('وكابشن', 'icon', 'speech_balloon', None, 'كابشن'), ('ومزيكا', 'icon', 'musical_notes', None, 'مزيكا')]
     it.append(icon(540, 520, s.w('ريل'), T[0] - 0.2, emo='clapper_board', size=70, label='ريل 30 ثانية', ls=26))
@@ -74,7 +74,7 @@ def s09():
     it.append(card(280, 810, 260, V5 + 'avatar_clips_v2_gen__avatar_012_C02.mp4', T[4] + 0.8, o(4), ar=16 / 9, label='الـ digital twin', skip=0))
     it.append(icon(540, 1170, s.w('موافقة'), o(4), emo='handshake', size=110, label='فيديو موافقة إن ده وشك'))
     it.append(card(540, 820, 700, V5 + 'avatar_clips_v2_gen__avatar_015_C02.mp4', T[5], o(5), label='look جوه الستوديو نفسه', badge='✓', border='#4CD37A', skip=0))
-    it.append(stamp(540, 880, T[5] + 1.2, o(5), text='ده كله AI.. صوت وصورة', size=54, rot=-8))   # v2 note 31: the red stamp (+ thud)
+    it.append(stamp(540, 880, T[5] + 1.2, o(5), text='ده كله AI|صوت وصورة', size=60, rot=-8))   # v2 note 31: the red stamp (+ thud)
     it.append(icon(540, 1250, s.w('الإضاءة'), o(5), emo='light_bulb', size=90, label='الإضاءة واحدة', ls=28))
     it.append(icon(760, 820, T[6] + 0.3, o(6), emo='file_folder', size=150, label='فولدر للمشروع'))
     it.append(icon(320, 820, s.w('CLAUDE.md'), o(6), emo='page_facing_up', size=150, label='CLAUDE.md: قواعدك'))
@@ -103,8 +103,7 @@ def s09():
                    caps=[[0, 2.2, 'عالم الـ AI كله'], [2.2, 3.8, 'لقطة متولّدة'], [3.8, 5.0, 'بصوتي ووشي']]))
     ex = {'sfx': [dict(t=round(T[10] + 0.2, 2), f='projects/aiworld/shorts2/reel_music.wav', g=0.35)]}
     face, cov = batch_face(s)
-    if face:   # v2 note 30: wider, down to his hands
-        face['bz'] = 1.32; face['segs'] = [{**g, 'fy': 0.6} for g in face['segs']]; ex['face'] = face
+    if face: ex['face'] = face   # v2 note 68: closer again (face bigger, shoulders still in) — the v11 footage has no hands in frame
     return s, it, ex
 
 # ---------------------------------------------------------------- 10 (v1 note 24; v2 notes 34-35)
@@ -141,7 +140,7 @@ def s10():
 def s11():
     # v2 note 38: every cut on whole words (no broken sound); the hook keeps «.. لحد ما الشغل يخلص»
     s = Short([(707.45, 713.40), (687.34, 707.42), (713.42, 730.78), (563.52, 566.22)])   # cut points measured on the voice (gaps at 707.40-707.52 and 713.40)
-    it = []; p2 = s.t(s.pieces[1]['a']); p3 = s.t(s.pieces[2]['a']); p4 = s.t(s.pieces[3]['a'])
+    it = []; p2 = s.pieces[1]['o']; p3 = s.pieces[2]['o']; p4 = s.pieces[3]['o']
     face = twin_face(S2 + 'twin_short11v3.mp4', s.dur)        # re-made on the NEW cut (ElevenLabs Sync on his HeyGen twin)
     # hook: v2 note 36 the 4 parts of the loop are there from the start (dark), each lights up on its word and STAYS to the end of the hook
     loop = [('يفهم', 'brain', 540, 540), ('يأمر', 'megaphone', 820, 840), ('يستنى', 'hourglass_not_done', 540, 1140), ('تاني', 'counterclockwise_arrows_button', 260, 840)]

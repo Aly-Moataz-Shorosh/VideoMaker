@@ -51,7 +51,7 @@ def s01():
 def s02():
     LINE = 'assets/ai/heygen/shorts_v3/line02.wav'          # the twin says «وكل ده متولّد بـ HeyGen» (HeyGen, his voice); 1.2 s of quiet before it
     s = Short([(224.92, 238.04), (0, LINE_LEN, LINE)])
-    lw = ['وكل', 'ده', 'متولّد', 'بـ', 'HeyGen.']; t0 = s.t(224.92) + 13.12 + 1.2; ln = (LINE_LEN - 1.2) / len(lw)
+    lw = ['وكل', 'ده', 'متولّد', 'بـHeyGen.']; t0 = s.t(224.92) + 13.12 + 1.2; ln = (LINE_LEN - 1.2) / len(lw)
     s.words += [dict(a=round(t0 + i * ln, 3), b=round(t0 + (i + 1) * ln - 0.03, 3), w=w) for i, w in enumerate(lw)]
     it = [hub(540, 370, '3 محاولات', 0.1, emo='test_tube', size=38)]
     rows = [
@@ -67,7 +67,7 @@ def s02():
         it.append(link(578, y + 20, 482, y + 20, t0_ + 0.3, arrow=True, sw=7))
         it.append(card(270, y, 400, asrc, t1, label=alab, skip=0, badge=badge, border='#4CD37A' if badge == '✓' else None))
     # v2 note 10: the videos keep playing, then «وكل ده متولّد بـ HeyGen» + the HeyGen logo, then the CTA
-    it.append(icon(540, 1395, t0, logo=LG('heygen.ico'), size=90))
+    it.append(icon(250, 370, t0, logo=LG('heygen.ico'), size=80))
     return s, it, {}
 
 import shorts2_specs_a, shorts2_specs_b, shorts2_specs_c   # noqa: E402  (03-24 register themselves)
