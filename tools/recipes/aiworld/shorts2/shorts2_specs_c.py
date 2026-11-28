@@ -17,8 +17,8 @@ def s15():
     tk = s.w('كلام'); tp = s.w('وصورة')
     it.append(icon(820, 600, tk, emo='memo', size=100, label='وصف مكتوب', ls=28))
     it.append(link(700, 600, 540, 600, tk + 0.4, arrow=True))
-    it.append(card(330, 600, 380, V5 + 'keyframes_final__kf_019_C02a.png', tk + 0.6, label='صورة', ls=28))
-    it.append(card(820, 900, 300, V5 + 'keyframes_final__kf_019_C02a.png', tp, label='صورة', ls=28))
+    it.append(card(330, 600, 380, 'projects/aiworld/v6/imgs/keyframes_final__kf_019_C02a.png', tk + 0.6, label='صورة', ls=28))
+    it.append(card(820, 900, 300, 'projects/aiworld/v6/imgs/keyframes_final__kf_019_C02a.png', tp, label='صورة', ls=28))
     it.append(link(660, 900, 540, 900, s.w('عدّل'), arrow=True))
     it.append(card(330, 900, 380, 'projects/aiworld/v6/imgs/keyframes_final__kf_019_C02a_EDIT_red_noBeard.png', s.w('عدّل'), label='عدّلها', ls=28))
     for i, (wd, e, lab) in enumerate([('غيّر', 'scissors', 'الخلفية'), ('امسح', 'sponge', 'امسح حاجة'), ('كمّل', 'left-right_arrow', 'برا الكادر'), ('بستايل', 'artist_palette', 'ستايل تاني')]):
@@ -71,7 +71,7 @@ def s16():
 def s17():
     s = Short([snap(252.0, 284.6), snap(288.5, 299.7)])
     it = [hub(540, 380, 'الصوت', 0.05, emo='studio_microphone', size=36)]
-    br = [('text', 'speaker_high_volume', 'تكتب.. وهو يقرا', 820, 600), ('clone', 'bust_in_silhouette', 'نسخة من صوتك', 260, 600),
+    br = [('text', 'speaker_high_volume', 'تكتب.. وهو يقرا', 820, 600), ('clone', 'studio_microphone', 'نسخة من صوتك', 260, 600),
           ('changer', 'shuffle_tracks_button', 'صوتك يتحول لصوت تاني', 820, 880), ('design', 'artist_palette', 'صوت جديد من وصف', 260, 880),
           ('مؤثرات', 'collision', 'مؤثرات من وصف', 820, 1160), ('وتنضيف', 'broom', 'تنضيف من الدوشة', 540, 1160), ('وفصل', 'scissors', 'فصل الصوت عن المزيكا', 260, 1160)]
     for wd, e, lab, x, y in br:
@@ -120,7 +120,7 @@ def s18():
 def s19():
     s = Short([snap(499.7, 522.0)])
     it = []
-    it.append(icon(540, 440, s.w('ComfyUI'), logo=LG('comfyui.png'), size=120, label='ComfyUI: nodes على جهازك'))
+    it.append(icon(540, 440, 0.1, logo=LG('comfyui.png'), size=120, label='ComfyUI: nodes على جهازك'))
     for i, (wd, lg, lab) in enumerate([('LTX', 'ltx.png', 'LTX 2.5: 4K + صوت'), ('وWan', 'wan.ico', 'Wan'), ('وFlux', 'flux.png', 'Flux: صور'), ('وQwen', 'qwen.png', 'Qwen')]):
         it.append(icon(780 if i % 2 == 0 else 300, 740 + (i // 2) * 260, s.w(wd), logo=LG(lg), size=100, label=lab, ls=26))
     it.append(icon(540, 1240, s.w('ضعيف'), emo='cloud', size=90, label='جهازك ضعيف؟ Comfy Cloud', ls=26))
@@ -186,12 +186,12 @@ def s21():
 def s22():
     s = Short([snap(1207.0, 1252.6)])
     it = []
-    tr = [('سبعة', 'bust_in_silhouette', '7. ثبّت الشخصية بصور مرجع'), ('تمانية', 'money_bag', '8. رخيص الأول.. 4K في الآخر'),
+    tr = [('سبعة', 'framed_picture', '7. ثبّت الشخصية بصور مرجع'), ('تمانية', 'money_bag', '8. رخيص الأول.. 4K في الآخر'),
           ('تسعة', 'scissors', '9. قص الصمت + الشابترز من Whisper'), ('عشرة', 'level_slider', '10. stems: وطّي المزيكا'),
           ('حداشر', 'loudspeaker', '11. صوت يوتيوب: -14 LUFS'), ('اتناشر', 'mobile_phone', '12. reframe 9:16 + نفس الكابشن'),
           ('تلاتاشر', 'package', '13. مكتبة لوجوهات بمصدرها'), ('أربعتاشر', 'card_index', '14-15. كارت لكل ستايل')]
     for i, (wd, e, lab) in enumerate(tr):
-        it.append(icon(790 if i % 2 == 0 else 290, 420 + (i // 2) * 265, s.w(wd), emo=e, size=90, label=lab, ls=26))
+        it.append(icon(790 if i % 2 == 0 else 290, 430 + (i // 2) * 265, s.w(wd), emo=e, size=115, label=lab, ls=28))
     ex = {}
     face, cov = batch_face(s)
     if face: ex['face'] = face
@@ -212,13 +212,13 @@ def s23():
         t = s.w(wd, after=td); it.append(link(540, 760, x, y - 60, t, op=0.5, sw=4)); it.append(icon(x, y, t, emo=e, size=90, label=lab, ls=26))
     Y = 1300; tm = s.w('مثال')
     it.append(card(540, Y + 560, 760, 'projects/aiworld/v6/imgs/output__keyframes_v4_test_compare.jpg', tm, label='اتجرب كذا مرة لحد ما بقى قريب', ls=28))
-    it.append(icon(780, Y + 960, s.w('والاسم'), emo='speaking_head', size=90, label='الاسم اتنطق غلط.. اتصلح', ls=26))
+    it.append(icon(780, Y + 960, s.w('والاسم'), emo='confused_face', size=90, label='الاسم اتنطق غلط.. اتصلح', ls=26))
     it.append(card(300, Y + 960, 360, 'projects/aiworld/v6/imgs/bts__decisions.png', s.w('ومعلومات'), label='اتراجعت على المواقع الرسمية', ls=24))
     it.append(icon(540, Y + 1270, s.w('غير', after=tm + 5), emo='warning', size=80, label='من غيرها كان هيطلع فيه غلط', ls=26))
     return s, it, {'cam': [[tm - 0.2, Y]]}
 
 # ---------------------------------------------------------------- 24 the AI is not a magician
-@short(24, 'ai_not_magic', 'الـ AI مش ساحر')
+@short(24, 'ai_not_magic', 'فيديو كامل بالـ AI.. خد كام يوم؟')
 def s24():
     s = Short([snap(1603.2, 1627.9)])
     it = [hub(540, 400, 'الـ AI مش ساحر', 0.05, emo='magic_wand', size=38)]

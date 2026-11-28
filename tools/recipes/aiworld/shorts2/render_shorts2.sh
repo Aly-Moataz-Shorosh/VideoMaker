@@ -17,9 +17,9 @@ for n in "$@"; do
   if [ "$n" = 14 ]; then
     cta "$W/../output/shorts/14_ai_song.mp4" "$W/../output/shorts/v2/14_ai_song.mp4"; echo "#14 done (song + CTA)"; continue
   fi
-  J="$W/shorts2/props_$N.json"; P="$(cygpath -w "$W/shorts2/vprops_$N.json")"
+  J="$(cygpath -w "$W/shorts2/props_$N.json")"; P="$(cygpath -w "$W/shorts2/vprops_$N.json")"
   SLUG=$(python -c "import json;print(json.load(open(r'$J',encoding='utf-8'))['slug'])")
-  python -I - "$(cygpath -w "$J")" "$(cygpath -w "$SRC")" "$(cygpath -w $T/a_$N.wav)" <<'PY'
+  python -I - "$J" "$(cygpath -w "$SRC")" "$(cygpath -w $T/a_$N.wav)" <<'PY'
 import json, subprocess, sys
 d = json.load(open(sys.argv[1], encoding='utf-8')); p = d['props']; src, out = sys.argv[2], sys.argv[3]
 fl, ins = [], []

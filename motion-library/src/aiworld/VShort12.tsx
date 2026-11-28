@@ -285,7 +285,7 @@ const FaceCircle: React.FC<{c: NonNullable<P['face']>}> = ({c}) => {
     <div style={{position: 'absolute', left: c.x - c.r, top: c.y - c.r, width: D, height: D, borderRadius: '50%', overflow: 'hidden', border: `6px solid ${E.white}`,
       boxShadow: '0 14px 30px rgba(0,0,0,.55)', background: navy, transform: `scale(${0.7 + 0.3 * Math.min(1, k)})`}}>
       {c.segs.map((g, i) => {
-        const ar = g.ar ?? c.ar, VH = D * (ar > 1 ? 2.9 : c.zoom * 16 / 9), VW = VH * ar, fx = g.fx ?? (ar > 1 ? 0.51 : c.fx), fy = g.fy ?? (ar > 1 ? 0.42 : c.fy);
+        const ar = g.ar ?? c.ar ?? 9 / 16, VH = D * (ar > 1 ? 2.9 : (c.zoom ?? 2.4) * 16 / 9), VW = VH * ar, fx = g.fx ?? (ar > 1 ? 0.51 : (c.fx ?? 0.53)), fy = g.fy ?? (ar > 1 ? 0.42 : (c.fy ?? 0.3));
         return (
           <Sequence key={i} from={Math.round(g.from * fps)} durationInFrames={Math.max(1, Math.round(g.dur * fps))} layout="none">
             <OffthreadVideo src={S(g.src)} muted startFrom={Math.round(g.skip * fps)} style={{position: 'absolute', width: VW, height: VH, left: c.r - fx * VW, top: c.r - fy * VH}} />
@@ -314,6 +314,7 @@ const Caps: React.FC<{words: P['words']; t: number; top: number}> = ({words, t, 
       {runs(g.w).map((r, i) => <bdi key={i} style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 54, textShadow: '0 5px 18px rgba(0,0,0,.85)', display: 'inline-flex', gap: '0 14px',
         direction: r.ar ? 'rtl' : 'ltr', flexWrap: 'wrap', justifyContent: 'center'}}>{r.w.map((w, j) => {
           const txt = w.w.replace(/[.،,:؟?!]+$/, ''), m = txt.match(/^([؀-ۿ]+)([A-Za-z0-9].*)$/), c = t >= w.a ? gold : ink;
+          if (m && m[1] === 'و') return <span key={j} style={{color: c}}>{m[2]}</span>;   // «وRemotion»: the lone «و» reads like «g» beside English (Aly) -> captions show the English word only
           return m ? <span key={j} style={{color: c, display: 'inline-flex', flexDirection: 'row-reverse', gap: 10, whiteSpace: 'nowrap', direction: 'ltr'}}><span>{m[1]}</span><span>{m[2]}</span></span>
             : <span key={j} style={{color: c}}>{txt}</span>;
         })}</bdi>)}
@@ -372,19 +373,19 @@ const camY = (cam: number[][], t: number) => {
 
 export const AiWorldVShort12: React.FC<P> = (p) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps;
-  const cy = camY(p.cam, t);
+  const cy = camY(p.cam ?? [], t);
   return (
     <AbsoluteFill style={{background: navy, overflow: 'hidden'}}>
       <style>{fontCss}</style>
       {p.bg === 'face' && p.bgVideo ? (
         <AbsoluteFill><OffthreadVideo src={S(p.bgVideo)} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
-          <AbsoluteFill style={{background: `rgba(5,8,21,${p.dim})`}} /></AbsoluteFill>) : <VStars />}
+          <AbsoluteFill style={{background: `rgba(5,8,21,${p.dim ?? 0.55})`}} /></AbsoluteFill>) : <VStars />}
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 8000, transform: `translateY(${-cy}px)`}}>
-        {p.items.map((d, i) => <Item key={i} d={d} />)}
+        {(p.items ?? []).map((d, i) => <Item key={i} d={d} />)}
       </div>
       <Title text={p.title} right={p.face ? 2 * p.face.r + 80 : 50} />
       {p.face ? <FaceCircle c={p.face} /> : null}
-      <Caps words={p.words} t={t} top={p.capTop} />
+      <Caps words={p.words ?? []} t={t} top={p.capTop ?? 1480} />
       <Footer />
       {p.end ? <Sequence from={Math.round(p.end.from * fps)}><EndCard e={p.end} /></Sequence> : null}
     </AbsoluteFill>

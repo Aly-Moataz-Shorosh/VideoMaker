@@ -52,6 +52,7 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
    explanation that grows in a single picture instead of cards appearing/disappearing.
    «show better than text»: a word card → a drawing/icon with a SMALL label under it, or moving motion graphics.
    Numbers/text never huge; a step counter (1…11) sits in ONE row.
+   Captions: a lone «و» glued to an English word («وRemotion») reads like «g» even with a gap -> show the English word only (2026-11-28).
 1. Greeting "علي شو": no gold calligraphy signature picture → `brand/video-blog-badge.png` or channel logo, or nothing.
 2. A topic picture appears ON its word, not before.
 3. Never crop faces: `python tools/face_pos.py <img>`; tall photo in a wide card → side_picture `panFrom:100 → panTo:<face%>`

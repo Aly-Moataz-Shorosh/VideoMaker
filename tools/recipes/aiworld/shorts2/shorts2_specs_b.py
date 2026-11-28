@@ -87,7 +87,7 @@ def s09():
         if prev: it.append(link(prev[0] + (-80 if prev[0] > x else 80 if prev[0] < x else 0), prev[1] + (0 if prev[1] == y else 110), x + (80 if prev[0] > x else -80 if prev[0] < x else 0), y - (0 if prev[1] == y else 80), t, o(8), arrow=True, sw=5))
         it.append(icon(x, y, t, o(8), logo=LG(lg), size=100, label=lab, ls=26)); prev = (x, y)
     it.append(icon(540, 640, T[9] + 0.2, o(9), emo='magnifying_glass_tilted_left', size=110, label='المراجعة'))
-    for j, (wd, e, lab) in enumerate([('الاسم', 'speaking_head', 'الاسم اتنطق غلط'), ('والصوت', 'studio_microphone', 'الصوت مش شبهه'), ('والحركة', 'person_running', 'الحركة زيادة')]):
+    for j, (wd, e, lab) in enumerate([('الاسم', 'confused_face', 'الاسم اتنطق غلط'), ('والصوت', 'studio_microphone', 'الصوت مش شبهه'), ('والحركة', 'person_running', 'الحركة زيادة')]):
         it.append(icon(820 - j * 280, 960, s.w(wd, after=T[9]), o(9), emo=e, size=100, label=lab, ls=26))
     it.append(icon(540, 1260, s.w('اتصلحت', after=T[9]), o(9), emo='check_mark_button', size=100, label='كله اتصلح'))
     it.append(card(540, 900, 380, 'projects/aiworld/shorts/v916/avatar_001_C00.mp4', T[10], ar=9 / 16, label='الريل النهائي', skip=0))
@@ -104,7 +104,7 @@ def s10():
     BL = V5 + 'blockouts_v6__bridge_static_blockout.mp4'; LB = V5 + 'clips_v1__look_bridge.mp4'
     it.append(card(540, 860, 940, LB, 0.0, p2 - 0.1, skip=0))     # hook: the result first
     # the map: Blender (motion + camera) -> a video model dresses it -> the result; before/after stay side by side
-    tb = s.w('Blender', after=p2); tm = s.w('لموديل', after=p2); ts = s.w('الشكل', after=p2)
+    tb = p2 + 0.1; tm = s.w('لموديل', after=p2); ts = s.w('الشكل', after=p2)
     it.append(icon(540, 390, tb, logo=LG('blender.svg'), size=80))
     it.append(card(540, 630, 600, BL, tb + 0.2, label='الحركة والكاميرا: مكعبات رمادي', ls=28, skip=0))
     it.append(link(540, 860, 540, 935, tm, arrow=True))
@@ -209,7 +209,7 @@ def s13():
     it.append(icon(330, y - 10, s.w('متركّبش', after=t3), emo='cross_mark', size=80, label='متركّبش الأفاتار على خلفية', ls=24))
     y = 1350
     it.append(num(990, y, 4, t4))
-    it.append(icon(780, y, s.w('كلمة', after=t4), emo='speaking_head', size=76, label='كلمة بتتنطق غلط', ls=24))
+    it.append(icon(780, y, s.w('كلمة', after=t4), emo='confused_face', size=76, label='كلمة بتتنطق غلط', ls=24))
     it.append(link(660, y - 10, 470, y - 10, s.w('غيّر', after=t4), arrow=True, sw=5))
     it.append(icon(340, y, s.w('غيّر', after=t4), emo='pencil', size=76, label='غيّر الجملة نفسها', ls=24))
     ex = {}
