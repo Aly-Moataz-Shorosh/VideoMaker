@@ -14,16 +14,9 @@ LINE_LEN = float(json.load(open(os.path.join(WORK, '../assets/ai/heygen/shorts_v
 LOOKS3 = S2 + 'looks3/'   # the 6 looks lip-synced on the SAME words (v2 note 7), made by Sync on each look clip (assets/ai/elevenlabs/shorts_v3)
 @short(1, 'not_the_real_aly', 'ده مش أنا.. ده الـ AI')
 def s01():
-    # v3 note 71: his name said right («علي شُرُش», his pick on ElevenLabs, voice Hakayetna) twice, ON THE CURRENT VIDEO (Aly: no new face):
-    # piece 1 = voice01_fixed.wav (12.36 s: new «أهلاً أنا علي شُرُش» + the original middle + new «بإشراف علي شُرُش», NOT sped up:
-    # sped-up the name sounds «شورش» again); the existing twin is only slowed in those 2 windows (1.50->2.12 s, 1.32->1.82 s) = twin_short01retimed.mp4
-    FIX = 'assets/ai/elevenlabs/name_test/voice01_fixed.wav'
-    s = Short([(0, 12.36, FIX), (209.176, 220.16)])
-    old = Short([(0.02, 11.569, 'voice')])
-    def nt(t):   # old piece-1 time -> new time
-        return t * 2.12 / 1.50 if t < 1.50 else t + 0.62 if t < 9.92 else 10.54 + (t - 9.92) * 1.82 / 1.32
-    s.words = [dict(a=round(nt(w['a']), 3), b=round(nt(min(w['b'], 11.24)), 3), w=w['w']) for w in old.words if w['a'] < 11.2] +               [w for w in s.words if w['a'] >= 12.36 - 0.01]
-    TW = S2 + 'twin_short01retimed.mp4'
+    # v3 review note 1 (2026-11-29): the ElevenLabs name (v2 note 71) sounded like another voice -> back to the HeyGen voice + original twin
+    s = Short([(0.02, 11.569, 'voice'), (209.176, 220.16)])   # v2 note 2: the first piece from the voice stem = no glitch sound
+    TW = S2 + 'twin_short01.mp4'
     it = []
     tF = s.w('الوش'); tV = s.w('والصوت'); tP = s.w('والمكان'); tG = s.w('كله'); p2 = s.t(209.176)
     # v2 note 1: 0 -> «الوش» = the twin FULL frame (not a frame in the middle)

@@ -166,6 +166,8 @@ def batch_face(s, gap=1.0, fill=None):
         out.append(g)
     if out and s.dur - (out[-1]['from'] + out[-1]['dur']) <= gap: out[-1]['dur'] = round(s.dur - out[-1]['from'], 3)
     holes = (out[0]['from'] if out else s.dur) + sum(max(0, b['from'] - (a['from'] + a['dur'])) for a, b in zip(out, out[1:])) + (s.dur - (out[-1]['from'] + out[-1]['dur']) if out else 0)
+    if fill == 'hide' and out:   # shorts v3 review note 2 (04): no still frame — the circle leaves while he is silent, back when he talks
+        return dict(FACE_XY, bz=1.95, hide=True, segs=[{**g, 'fy': 0.505} for g in out]), round(cov, 3)
     if fill and out:   # holes (no speech: a song/book plays) = a still frame of him, mouth closed — the circle never leaves
         t, filled = 0.0, []
         for g in out:

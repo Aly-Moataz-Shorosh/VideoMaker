@@ -384,14 +384,28 @@ const Item: React.FC<{d: It}> = ({d}) => {
 // the talking twin in a circle that stays the whole short (notes 21 / 26)
 const FaceCircle: React.FC<{c: NonNullable<P['face']>}> = ({c}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
-  const k = enter(f, fps, 0), D = c.r * 2;
+  const D = c.r * 2;
+  // frames of each window are exact (start = round(from), end = round(from + dur)): rounding each one apart left an EMPTY frame between two windows
+  // (Aly, shorts v3 review note 3: «flicker أسود على صورتي» in 04 at 0:15)
+  const fr = c.segs.map((g) => [Math.round(g.from * fps), Math.max(Math.round(g.from * fps) + 1, Math.round((g.from + g.dur) * fps))]);
+  // c.hide: no still frame in the holes — the circle leaves while he is silent and comes back when he talks (note 2, short 04)
+  let k = enter(f, fps, 0);
+  if ((c as It).hide) {
+    // visible only inside a window (never an empty ring): pops in over 5 frames from the window start, out over the last 5 frames of a run
+    const inSeg = fr.find(([a, b]) => f >= a && f < b);
+    if (!inSeg) return null;
+    let a0 = inSeg[0], b0 = inSeg[1];
+    for (let moved = true; moved;) {moved = false; for (const [x, y] of fr) {if (x <= b0 + 1 && y > b0) {b0 = y; moved = true;} if (y >= a0 - 1 && x < a0) {a0 = x; moved = true;}}}
+    k = Math.min(1, (f - a0 + 1) / 5, (b0 - f) / 5);
+    if (k <= 0) return null;
+  }
   return (
     <div style={{position: 'absolute', left: c.x - c.r, top: c.y - c.r, width: D, height: D, borderRadius: '50%', overflow: 'hidden', border: `6px solid ${E.white}`,
-      boxShadow: '0 14px 30px rgba(0,0,0,.55)', background: navy, transform: `scale(${0.7 + 0.3 * Math.min(1, k)})`}}>
+      boxShadow: '0 14px 30px rgba(0,0,0,.55)', background: navy, transform: `scale(${0.7 + 0.3 * Math.min(1, k)})`, opacity: (c as It).hide ? Math.min(1, k) : 1}}>
       {c.segs.map((g, i) => {
         const ar = g.ar ?? c.ar ?? 9 / 16, VH = D * (ar > 1 ? ((c as It).bz ?? 2.9) : (c.zoom ?? 2.4) * 16 / 9), VW = VH * ar, fx = g.fx ?? (ar > 1 ? 0.51 : (c.fx ?? 0.53)), fy = g.fy ?? (ar > 1 ? 0.42 : (c.fy ?? 0.3));
         return (
-          <Sequence key={i} from={Math.round(g.from * fps)} durationInFrames={Math.max(1, Math.round(g.dur * fps))} layout="none">
+          <Sequence key={i} from={fr[i][0]} durationInFrames={fr[i][1] - fr[i][0]} layout="none">
             {g.img ? <Img src={S(g.img)} style={{position: 'absolute', width: VW, height: VH, left: c.r - fx * VW, top: c.r - fy * VH}} />
               : <OffthreadVideo src={S(g.src)} muted startFrom={Math.round((g.skip ?? 0) * fps)} style={{position: 'absolute', width: VW, height: VH, left: c.r - fx * VW, top: c.r - fy * VH}} />}
           </Sequence>);

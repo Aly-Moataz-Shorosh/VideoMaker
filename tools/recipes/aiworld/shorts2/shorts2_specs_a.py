@@ -71,8 +71,9 @@ def s04():
     it.append(icon(260, 2330, s.w('Cursor', after=p4), logo=LG('cursor.png'), size=100, label='Cursor'))
     it.append(icon(540, 2590, s.w('برنامج', after=p4), emo='gear', size=90, label='برنامج على قد احتياجك', bob=True))
     cam = [[tL - 0.2, 0], [tCh - 0.4, 420], [p3 + 0.5, 820], [p4, 1250]]
-    # v2 note 14: his talking twin in the circle while he talks (batch windows, sound checked 0 ms); a still of him while the book plays
-    face, cov = batch_face(s, fill=S2 + 'batch_still.png')
+    # v2 note 14: his talking twin in the circle while he talks (batch windows, sound checked 0 ms)
+    # v3 review note 2: while the book plays (0:00-0:03, 0:29-0:34) NO still face — the circle leaves and comes back when he talks
+    face, cov = batch_face(s, fill='hide')
     return s, it, {'cam': cam, 'face': face}
 
 # ---------------------------------------------------------------- 05 (note 15: calm, organised, explaining)

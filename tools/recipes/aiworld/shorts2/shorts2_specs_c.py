@@ -194,7 +194,8 @@ def s20():
 # ---------------------------------------------------------------- 21 how agents work (v2 note 59)
 @short(21, 'how_agents_work', 'الـ agent مش بيرسم الفيديو.. بيكتب كود')
 def s21():
-    s = Short([snap(781.5, 809.4), snap(812.0, 827.0)])
+    # v3 review note 6: kids' voices between the pauses came from the v11 MIX -> the pieces come from the voice stem only
+    s = Short([(*snap(781.5, 809.4), 'voice'), (*snap(812.0, 827.0), 'voice')])
     # captions: the transcript put «After» before «لبرنامجك» and «Remotion» twice -> say it as spoken
     ws = []
     for i, w in enumerate(s.words):
@@ -222,7 +223,7 @@ def s21():
         it.append(icon(820 - (i % 3) * 280 if i < 3 else 680 - (i - 3) * 280, 1070 + (i // 3) * 230, s.w(wd, after=p2), tq - 0.1, logo=LG(lg), size=76, label=lab, ls=24))
     it.append(card(620, 1150, 440, V5 + 'channel__thumb_5C4KNFiJFjA.jpg', tq, label='After Effects ← كود', ls=26))
     it.append(card(220, 1140, 170, V5 + 'channel__qr_5C4KNFiJFjA.png', tq + 0.3, ar=1, bw=6))
-    return s, it, bg_face(21)
+    return s, it, {**bg_face(21), 'dim': 0}   # v3 review note 5: no dark layer on the twin, the same HeyGen clip (no new generation)
 
 # ---------------------------------------------------------------- 22 tricks 7-15 (v2 notes 60-62)
 @short(22, 'ai_tricks_part2', '8 تريكات AI تانية بتوفر وقت')
@@ -242,13 +243,19 @@ def s22():
           ('level_slider', '10. stems من Suno: وطّي المزيكا', [(V5 + 'evidence_shots_v1__suno_edit.png', None, 660)]),
           ('loudspeaker', '11. صوت يوتيوب: -14 LUFS', None),
           ('mobile_phone', '12. reframe 9:16 + نفس الكابشن', [(V5 + 'clips_v1__clip_006_C01.mp4', '16:9', 460), (VF + 'clip_006_C01.mp4', '9:16', 190)]),
-          ('package', '13. مكتبة لوجوهات بمصدرها', [(V5 + 'v5__demo_logos.jpg', None, 660)]),
+          ('package', '13. مكتبة لوجوهات بمصدرها', 'logos'),   # v3 review note 7: real tool logos from the net, each with its site (not his own logo/sheet)
           ('card_index', '14-15. كارت لكل ستايل', [(S2 + 'styles/cover_07.jpg', None, 170), (S2 + 'styles/cover_16.jpg', None, 170), (S2 + 'styles/cover_19.jpg', None, 170)])]
     for i, (e, lab, pics) in enumerate(ex):
         a, o = T[i], T[i + 1] - 0.1
         it.append(icon(540, 880, a, o, emo=e, size=80, label=lab, ls=30))
         if pics is None:
             it.append(wave(540, 1200, a + 0.3, o, w=640, h=150)); continue
+        if pics == 'logos':   # official logo files (brand/logos-tools/index.md) + the site each one came from
+            lg = [('heygen.ico', 'heygen.com'), ('elevenlabs.png', 'elevenlabs.io'), ('higgsfield.png', 'higgsfield.ai'), ('suno.png', 'suno.com'),
+                  ('claude.svg', 'claude.com'), ('remotion.png', 'remotion.dev'), ('blender.svg', 'blender.org'), ('kling.png', 'klingai.com')]
+            for j, (f, site) in enumerate(lg):
+                it.append(icon(870 - (j % 4) * 220, 1130 + (j // 4) * 230, a + 0.3 + 0.08 * j, o, logo=LG(f), size=86, label=site, ls=24))
+            continue
         n = len(pics); W_ = sum(p[2] for p in pics) + 40 * (n - 1); x = 540 + W_ / 2
         for j, (src, l2, w) in enumerate(pics):
             x -= w / 2
