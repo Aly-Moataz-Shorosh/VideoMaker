@@ -299,7 +299,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
      plain «نزل» only when the thing itself comes out (الفيلم نزل). Without the shadda it sounds like «WhatsApp went down». Recurring mistake.
   2. Every English word in LATIN letters (thumbnail, story, drone, models…), never Arabized spelling; drop Arabic plural endings («الـ models»).
   3. Names as said in English: MrBeast = «beast» (long ii), not «best».
-  4. Numbers as spoken Egyptian words, checked by ear («مية» not «مياة»).
+  4. Numbers as spoken Egyptian words WITH «و» between parts («مية وتلاتاشر»، «ألف وتمنمية وتسعة وخمسين»), ear-checked («مية» not «مياة»).
   5. No «...» (long pauses); a question that ends a line («فاتك إيه؟») must end closed, and cut right after it (no breath / half word).
 - VISUAL RULE (Aly 2026-11-30): for EVERY news item look first for the OFFICIAL video (company YouTube / blog embed / X / newsroom) and show
   real short pieces of it on the words they explain (muted, credited, frames via yt_frames.py or a short cut). The marked source page stays
