@@ -143,3 +143,13 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
 - Mug: badly cut when pasted from another render -> ask the image model for a PLAIN white mug inside the final plate (native
   light + edges), then print his logo by code (cylinder warp, shading, faint reflection), keep the print BELOW the rim (W 64 px).
   Plate = `assets/ai/studio_v3_final.png` (؟ mirrored by code again). Demo v4: design/preview/fatek_demo_v4.mp4.
+- Review 5 (logo «ممتاز حلو اوي اوي اوي»): the ف dot stuck out of the paper -> strip taller (top 268, h 345) + AI box taller.
+  Intro: add his cartoon (mascot sheet brand/logo/mascot-sheet-2026.png) + REAL him (Soul ID 3ded5063-e8ff-4c86-93a1-0d7962dce0fb)
+  flying in the vortex, gathering newspaper pages, stretched by the swirl, quick, keep his features. Notes while building:
+  characters must be IN the same world (on the side of the vortex, the camera zooms through), the cartoon's face changed after
+  ~1.5 s (use only the first 1.5 s), the whole intro must feel CONNECTED (no cut feeling), he loves the reverb shout of theme B's
+  start (Hadota-like) -> shout.wav (demucs vocals of theme_v4b 18.6-21.8 s) placed twice over theme A.
+  Built: comp `fatek-intro-flow` (zoom-through joins + keyed flyers fly past across the joins + shouts), keys: real = code key
+  (green dominance, keeps the black clothes), toon = ffmpeg chromakey; props design/flow_props_G.json.
+  Then Aly: «حاسس انها كلها تتولد ب higgsfield فيديو واقعي افضل» -> one continuous 10 s generation tested: Grok 1.5 720p with 4
+  image refs (45 cr) + Seedance 2.5 omni_reference draft with the approved intro clips as video refs (30 cr).

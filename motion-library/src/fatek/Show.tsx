@@ -23,7 +23,7 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
   return (
     <AbsoluteFill style={{transform: `scale(${scale}) scaleY(${sy})`, opacity: 1 - interpolate(collapse, [.8, 1], [0, 1], cl)}}>
       <style>{fatekFontCss}</style>
-      <div style={{position: 'absolute', left: 420, top: 350, width: 1080, height: 260, background: `url(${PAPER})`, clipPath: tornPoly(1000),
+      <div style={{position: 'absolute', left: 420, top: 268, width: 1080, height: 345, background: `url(${PAPER})`, clipPath: tornPoly(1000),
         transform: `rotate(${-2.5 - (1 - strip) * 8}deg) scale(${0.3 + strip * 0.7})`, opacity: strip > 0 ? 1 : 0, boxShadow: '0 20px 50px rgba(0,0,0,.5)'}}>
         <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(11,16,38,.22) 1.4px, transparent 1.6px)', backgroundSize: '7px 7px', opacity: .55}} />
       </div>
@@ -33,8 +33,8 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
         <div style={{...wordS, color: C.ink, transform: `scale(${0.6 + word * 0.4})`}}>فاتك إيه<span style={{color: C.lime, display: 'inline-block',
           transform: `scale(${q})`, textShadow: `0 0 ${25 + 20 * Math.sin(f * .9)}px rgba(200,255,46,.95)`}}>؟</span></div>
       </>}
-      {box > 0 && <div style={{position: 'absolute', left: 330 - (1 - box) * 80, top: 300 - (1 - box) * 50, width: 1260 + (1 - box) * 160,
-        height: 370 + (1 - box) * 100, border: '1.5px solid rgba(200,255,46,.85)', opacity: box}}>
+      {box > 0 && <div style={{position: 'absolute', left: 330 - (1 - box) * 80, top: 228 - (1 - box) * 50, width: 1260 + (1 - box) * 160,
+        height: 442 + (1 - box) * 100, border: '1.5px solid rgba(200,255,46,.85)', opacity: box}}>
         <div style={{position: 'absolute', left: -4, top: -4, width: 22, height: 22, borderLeft: `4px solid ${C.lime}`, borderTop: `4px solid ${C.lime}`}} />
         <div style={{position: 'absolute', right: -4, bottom: -4, width: 22, height: 22, borderRight: `4px solid ${C.lime}`, borderBottom: `4px solid ${C.lime}`}} />
         <div style={{position: 'absolute', left: 0, top: -30, background: C.lime, color: C.ink, font: '600 15px Consolas, monospace', padding: '2px 7px'}}>NEWS_DETECTED 0.99</div>
@@ -87,6 +87,59 @@ export const FatekHfIntro: React.FC<z.infer<typeof hfIntroSchema>> = ({week, sou
       {f >= F && <Logo t={t} collapse={born} week={week} sub />}
       <Finish />
       {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)} volume={(fr) => interpolate(fr, [0, 274, 280], [1, 1, 0], cl)} />}
+    </AbsoluteFill>
+  );
+};
+
+// ---- intro as ONE continuous flight (Aly 2026-11-29: «عايز الفيديو يكون كله مربوط ببعضه محسش اكن في قطعة») ----
+// Segments overlap with a zoom-through (outgoing grows + fades, incoming comes from inside), every segment keeps pushing in,
+// and the keyed characters fly past the camera ACROSS the joins so no join reads as a cut.
+const seg = z.object({src: z.string(), from: z.number(), start: z.number(), end: z.number()});
+const flyer = z.object({src: z.string(), start: z.number(), dur: z.number(), from: z.number().default(0),
+  x0: z.number(), y0: z.number(), s0: z.number(), x1: z.number(), y1: z.number(), s1: z.number(), flip: z.boolean().default(false)});
+export const flowSchema = z.object({
+  week: z.string().default('WEEK 01 · 2026'), sound: z.boolean().default(true),
+  music: z.string().default('projects/fatek/theme_v4a.mp3'), musicFrom: z.number().default(20.76),
+  logoAt: z.number().default(216), T: z.number().default(10),
+  segs: z.array(seg).default([]), flyers: z.array(flyer).default([]),
+  shouts: z.array(z.object({at: z.number(), vol: z.number().default(1)})).default([]),   // reverb vocal call (from theme B)
+});
+export const FatekIntroFlow: React.FC<z.infer<typeof flowSchema>> = ({week, sound, music, musicFrom, logoAt, T, segs, flyers, shouts}) => {
+  const f = useCurrentFrame();
+  const t = interpolate(f, [logoAt + 4, logoAt + 22], [0, 1], cl);
+  const born = interpolate(f, [logoAt, logoAt + 8], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});
+  return (
+    <AbsoluteFill style={{background: C.ink, overflow: 'hidden'}}>
+      {segs.map((s, i) => {
+        const a = s.start - (i ? T / 2 : 0), b = s.end + (i < segs.length - 1 ? T / 2 : 0);
+        if (f < a || f > b) return null;
+        const inP = i ? interpolate(f, [a, a + T], [0, 1], {...cl, easing: Easing.out(Easing.cubic)}) : 1;
+        const outP = i < segs.length - 1 ? interpolate(f, [b - T, b], [0, 1], {...cl, easing: Easing.in(Easing.cubic)}) : 0;
+        const push = interpolate(f, [a, b], [1, 1.1], cl);
+        const sc = push * (0.6 + 0.4 * inP) * (1 + 0.9 * outP);
+        const op = Math.min(inP, 1 - outP);
+        return <Sequence key={i} from={Math.round(a)} durationInFrames={Math.round(b - a) + 1} layout="none">
+          <AbsoluteFill style={{transform: `scale(${sc})`, opacity: op, filter: `blur(${outP * 6 + (1 - inP) * 4}px)`}}>
+            <OffthreadVideo src={staticFile(s.src)} startFrom={Math.round(s.from * 30)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          </AbsoluteFill>
+        </Sequence>;
+      })}
+      {flyers.map((c, i) => {
+        if (f < c.start || f > c.start + c.dur) return null;
+        const p = interpolate(f, [c.start, c.start + c.dur], [0, 1], {...cl, easing: Easing.bezier(.35, .1, .75, .9)});
+        const x = c.x0 + (c.x1 - c.x0) * p, y = c.y0 + (c.y1 - c.y0) * p, s = c.s0 * Math.pow(c.s1 / c.s0, p);
+        const op = interpolate(f, [c.start, c.start + 5, c.start + c.dur - 3, c.start + c.dur], [0, 1, 1, 0], cl);
+        return <Sequence key={'f' + i} from={c.start} durationInFrames={c.dur + 1} layout="none">
+          <div style={{position: 'absolute', left: x, top: y, width: 1280, height: 720, transform: `translate(-50%,-50%) scale(${s}) scaleX(${c.flip ? -1 : 1})`,
+            opacity: op, filter: `drop-shadow(0 0 10px rgba(200,255,46,.55)) drop-shadow(0 0 2px rgba(43,75,255,.9)) brightness(.95) contrast(1.08) blur(${p > .8 ? (p - .8) * 10 : 0}px)`}}>
+            <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(c.from * 30)} muted transparent style={{width: '100%', height: '100%'}} />
+          </div>
+        </Sequence>;
+      })}
+      {f >= logoAt && <Logo t={t} collapse={born} week={week} sub />}
+      <Finish />
+      {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)} />}
+      {sound && shouts.map((h, i) => <Sequence key={'s' + i} from={h.at} layout="none"><Audio src={staticFile('projects/fatek/shout.wav')} volume={h.vol} /></Sequence>)}
     </AbsoluteFill>
   );
 };
