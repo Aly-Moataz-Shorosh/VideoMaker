@@ -174,3 +174,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   partly behind objects) -> Grok 1.5 i2v 3 s from that frame (start_image cannot be combined with image refs in Grok) -> replace
   that shot in the beat cut. Real him = robot-hand shot (seg 3), cartoon = phone/controller shot (seg 8, use 0.4-1.23 s before the
   face drifts). Intro = `public/projects/fatek/intro_mix4.mp4`, props design/intro_props_v7.json, demo preview/fatek_demo_v7.mp4.
+- Review 9 («كدا احسن بكتير»): do NOT replace shots - keep the original shots with the SAME camera motion and speed, the
+  characters only added inside them -> Seedance video_edit per SHOT (2 s source pieces of intro_v2b 0.3-2.3 / intro_v2a 3.6-5.6,
+  480p drafts) with the integrated first frame (gpt edit) as the placement/size reference. Logo: extra paper on the right after
+  the ف -> strip width 1165, box width 1300.
