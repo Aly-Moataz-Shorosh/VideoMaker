@@ -23,7 +23,7 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
   return (
     <AbsoluteFill style={{transform: `scale(${scale}) scaleY(${sy})`, opacity: 1 - interpolate(collapse, [.8, 1], [0, 1], cl)}}>
       <style>{fatekFontCss}</style>
-      <div style={{position: 'absolute', left: 420, top: 268, width: 1148, height: 345, background: `url(${PAPER})`, clipPath: tornPoly(1000),
+      <div style={{position: 'absolute', left: 420, top: 322, width: 1148, height: 306, background: `url(${PAPER})`, clipPath: tornPoly(1000),
         transform: `rotate(${-2.5 - (1 - strip) * 8}deg) scale(${0.3 + strip * 0.7})`, opacity: strip > 0 ? 1 : 0, boxShadow: '0 20px 50px rgba(0,0,0,.5)'}}>
         <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(11,16,38,.22) 1.4px, transparent 1.6px)', backgroundSize: '7px 7px', opacity: .55}} />
       </div>
@@ -33,8 +33,8 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
         <div style={{...wordS, color: C.ink, transform: `scale(${0.6 + word * 0.4})`}}>فاتك إيه<span style={{color: C.lime, display: 'inline-block',
           transform: `scale(${q})`, textShadow: `0 0 ${25 + 20 * Math.sin(f * .9)}px rgba(200,255,46,.95)`}}>؟</span></div>
       </>}
-      {box > 0 && <div style={{position: 'absolute', left: 330 - (1 - box) * 80, top: 228 - (1 - box) * 50, width: 1282 + (1 - box) * 160,
-        height: 442 + (1 - box) * 100, border: '1.5px solid rgba(200,255,46,.85)', opacity: box}}>
+      {box > 0 && <div style={{position: 'absolute', left: 330 - (1 - box) * 80, top: 290 - (1 - box) * 50, width: 1282 + (1 - box) * 160,
+        height: 372 + (1 - box) * 100, border: '1.5px solid rgba(200,255,46,.85)', opacity: box}}>
         <div style={{position: 'absolute', left: -4, top: -4, width: 22, height: 22, borderLeft: `4px solid ${C.lime}`, borderTop: `4px solid ${C.lime}`}} />
         <div style={{position: 'absolute', right: -4, bottom: -4, width: 22, height: 22, borderRight: `4px solid ${C.lime}`, borderBottom: `4px solid ${C.lime}`}} />
         <div style={{position: 'absolute', left: 0, top: -30, background: C.lime, color: C.ink, font: '600 15px Consolas, monospace', padding: '2px 7px'}}>NEWS_DETECTED 0.99</div>
@@ -63,7 +63,6 @@ export const FatekHfSting: React.FC<z.infer<typeof hfStingSchema>> = ({week, mus
     <AbsoluteFill style={{background: C.ink}}>
       <OffthreadVideo src={staticFile('projects/fatek/trans_ramp.mp4')} muted style={{width: '100%', height: '100%'}} />
       {f >= 5 && <Logo t={t} collapse={collapse} week={week} scale={.92} />}
-      {(f === 4 || f === 5) && <AbsoluteFill style={{background: f === 4 ? C.mag : '#fff', opacity: .7, mixBlendMode: 'screen'}} />}
       <Finish />
       {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)}
         volume={(fr) => interpolate(fr, [0, 26, 34], [1, 1, 0], cl)} />}

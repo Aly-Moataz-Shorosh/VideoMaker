@@ -188,3 +188,10 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   builds in frames 3-11 (؟ fills from t .45) and holds to 25. Unified quality = finalize ALL 480p drafts at the same resolution
   (Seedance draft_job_id): v1 f6f6eea5, v2a 290ab25f, v2b 437a6dc4 (6 s ~96 cr each), edits 998dcfd0 / e05c8b3d (~80 each),
   sting trans 807eda6f -> ~510 cr, waiting for Aly. Demo v9 = preview/fatek_demo_v9.mp4.
+- Review 11: him further LEFT with his legs half BEHIND the floating camera so his arm + newspaper read -> new reference frame
+  from the camera moment (sf_cam_real.png) + Seedance video_edit of the same 2 s piece. Logo: strip tighter top/bottom too
+  (top 322 h 306, box top 290 h 372); sting: magenta/white flash frames removed (read as a glitch).
+- Review 12: legs must not stick out left of the camera («الرجل طويلة اوي», he is at an angle) -> sf_cam_real2 (legs end behind the
+  camera); edit on the CAMERA part of the shot (i2b 0.9-2.9, edA3, used from 0.3 at 2x). Then: he moves like a scaled picture ->
+  he must be ALIVE: whole body moving, newspaper fluttering, hands moving, slight 3D roll/pitch/yaw -> two tries: video_edit with a
+  motion description, and omni_reference (start = sf_cam_real2, video ref = the original piece for the camera motion).
