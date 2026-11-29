@@ -1,7 +1,7 @@
 // «فاتك إيه؟» — reusable show pieces on Higgsfield clips (Aly 2026-11-29: Higgsfield intro + transition, logo on top,
 // no radial lines). Logo = torn newspaper strip + ink word + lime/magenta echo outlines + neon ؟ + AI tracking box.
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {z} from 'zod';
 import {C, fatekFontCss, tornPoly} from './Sting';
 
@@ -145,6 +145,56 @@ export const FatekIntroFlow: React.FC<z.infer<typeof flowSchema>> = ({week, soun
       <Finish />
       {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)} />}
       {sound && shouts.map((h, i) => <Sequence key={'s' + i} from={h.at} layout="none"><Audio src={staticFile('projects/fatek/shout.wav')} volume={h.vol} /></Sequence>)}
+    </AbsoluteFill>
+  );
+};
+
+// ---- handles ticker (shown SOMETIMES in studio shots, Aly 2026-11-29): strip wipes in at the bottom, handles drift past, wipes out ----
+export const tickerSchema = z.object({bg: z.boolean().default(false)});
+const IgIcon: React.FC<{s: number}> = ({s}) => (
+  <svg width={s} height={s} viewBox="0 0 48 48">
+    <defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stopColor="#fdf497" /><stop offset=".05" stopColor="#fdf497" />
+      <stop offset=".45" stopColor="#fd5949" /><stop offset=".6" stopColor="#d6249f" /><stop offset=".9" stopColor="#285AEB" /></radialGradient></defs>
+    <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#igg)" />
+    <rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" strokeWidth="3.2" />
+    <circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" strokeWidth="3.2" /><circle cx="32.4" cy="15.6" r="2" fill="#fff" />
+  </svg>);
+export const FatekTicker: React.FC<z.infer<typeof tickerSchema>> = ({bg}) => {
+  const f = useCurrentFrame();
+  const D = 210;                                                   // 7 s
+  const inP = interpolate(f, [0, 12], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+  const outP = interpolate(f, [D - 12, D], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
+  const W = 1920, H = 74, Y = 960;
+  const x0 = (1 - inP) * 102, x1 = 102 - outP * 104;           // enters from the right, leaves to the left (same direction)
+  const clip = `polygon(${x0 + 1.5}% 0, ${x1 + 1.5}% 0, ${x1}% 100%, ${x0}% 100%)`;
+  const items: [React.ReactNode, string][] = [
+    [<Img src={staticFile('projects/fatek/handles/youtube.png')} style={{width: 40, height: 40, objectFit: 'contain'}} />, '@AlyShorosh'],
+    [<Img src={staticFile('projects/fatek/handles/tiktok.png')} style={{width: 40, height: 40, objectFit: 'contain'}} />, '@alyshorosh'],
+    [<IgIcon s={40} />, '@alyshorosh'],
+    [<Img src={staticFile('projects/fatek/handles/facebook.png')} style={{width: 38, height: 38, objectFit: 'contain', borderRadius: 8}} />, 'aly.shorosh'],
+  ];
+  const drift = interpolate(f, [0, D], [30, -30]);                 // slow pass, readable the whole time
+  return (
+    <AbsoluteFill style={{background: bg ? '#333a55' : 'transparent'}}>
+      <style>{fatekFontCss}</style>
+      <div style={{position: 'absolute', left: 0, top: Y, width: W, height: H, clipPath: clip}}>
+        <div style={{position: 'absolute', inset: 0, background: C.blue, boxShadow: '0 10px 30px rgba(0,0,0,.45)'}} />
+        <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 5, background: C.lime}} />
+        {/* torn paper tag with his channel face on the right (RTL show) */}
+        <div style={{position: 'absolute', right: 110, top: 7, width: 300, height: H - 7, background: `url(${PAPER})`, clipPath: tornPoly(77, 2, 24), display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, direction: 'rtl'}}>
+          <Img src={staticFile('projects/fatek/handles/face.png')} style={{width: 58, height: 58}} />
+          <span style={{fontFamily: 'Safaa', fontSize: 40, color: C.ink, lineHeight: 1}}>تابعنا</span>
+        </div>
+        <div style={{position: 'absolute', left: 140 + drift, right: 470 - drift, top: 0, height: H, display: 'flex', alignItems: 'center',
+          justifyContent: 'space-between', direction: 'ltr'}}>
+          {items.map(([ic, t], i) => {
+            const pop = interpolate(f, [8 + i * 5, 16 + i * 5], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
+            return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12, transform: `scale(${pop})`, opacity: pop}}>
+              {ic}<span style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 30, color: '#fff', letterSpacing: .5}}>{t}</span>
+            </div>;
+          })}
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };

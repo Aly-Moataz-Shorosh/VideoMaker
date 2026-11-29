@@ -220,3 +220,10 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   DUPLICATION (minterpolate made blocky frames that the model copied) -> hq_him3.mp4 played 4.8x, NO frame blend (tmix = ghosts)
   -> him_slot.mp4. Omni without an end frame dropped him 6 of 8 times (it copies the reference video instead).
   Intro = intro_mix10.mp4, props design/intro_props_v13.json, demo preview/fatek_demo_v13.mp4.
+- INTRO APPROVED (Aly «Good, continue», 2026-11-29) = intro v13 (`motion-library/out/intro_v13.mp4`, props design/intro_props_v13.json,
+  comp `fatek-intro-flow`) + sting v12 (`out/sting_v12.mp4`, comp `fatek-hf-sting`, music theme_v4a from 11.35). Reuse as-is every week.
+- HANDLES TICKER (2026-11-29): comp `fatek-ticker` (7 s, `FatekTicker` in src/fatek/Show.tsx): blue strip + lime line wipes in
+  from the right at the bottom (y 960, h 74), torn-paper tag «تابعنا» + his channel face on the right, YouTube @AlyShorosh /
+  TikTok @alyshorosh / Instagram @alyshorosh (vector icon - the .ico is 32 px) / Facebook aly.shorosh, slow drift, wipes out left.
+  Alpha file: design/fatek_ticker_alpha.mov (ProRes 4444); preview on the studio: design/preview/fatek_ticker_on_studio.mp4.
+  Use it SOMETIMES (Aly): ~once every 3-4 minutes in studio shots, never over a lower third.
