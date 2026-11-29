@@ -16,7 +16,8 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
   const word = interpolate(t, [.25, .6], [0, 1], {...cl, easing: Easing.out(Easing.back(2.6))});
   const echo = interpolate(t, [.3, 1], [3, 1], {...cl, easing: Easing.bezier(.2, .9, .2, 1)});
   const box = interpolate(t, [.55, .85], [0, 1], cl);
-  const q = interpolate(t, [.45, .65, .85], [0, 1.5, 1], cl);
+  const q = interpolate(t, [.25, .5, .7], [0, 1.35, 1], cl);   // the ؟ is born WITH the word (never an empty outline first)
+  const eo = interpolate(t, [.5, .8], [0, 1], cl);              // echo outlines only after the solid word is there
   const wordS: React.CSSProperties = {position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center', fontFamily: 'Safaa',
     fontSize: 215, lineHeight: 1, direction: 'rtl', whiteSpace: 'nowrap'};
   const sy = 1 - collapse * 0.985;
@@ -28,8 +29,8 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
         <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(11,16,38,.22) 1.4px, transparent 1.6px)', backgroundSize: '7px 7px', opacity: .55}} />
       </div>
       {word > 0 && <>
-        <div style={{...wordS, color: 'transparent', WebkitTextStroke: `3px ${C.mag}`, opacity: .6, transform: `translate(${-28 * echo}px, ${-24 * echo}px) scale(${0.6 + word * 0.4})`}}>فاتك إيه؟</div>
-        <div style={{...wordS, color: 'transparent', WebkitTextStroke: `4px ${C.lime}`, opacity: .9, transform: `translate(${-14 * echo}px, ${-12 * echo}px) scale(${0.6 + word * 0.4})`}}>فاتك إيه؟</div>
+        <div style={{...wordS, color: 'transparent', WebkitTextStroke: `3px ${C.mag}`, opacity: .6 * eo, transform: `translate(${-28 * echo}px, ${-24 * echo}px) scale(${0.6 + word * 0.4})`}}>فاتك إيه؟</div>
+        <div style={{...wordS, color: 'transparent', WebkitTextStroke: `4px ${C.lime}`, opacity: .9 * eo, transform: `translate(${-14 * echo}px, ${-12 * echo}px) scale(${0.6 + word * 0.4})`}}>فاتك إيه؟</div>
         <div style={{...wordS, color: C.ink, transform: `scale(${0.6 + word * 0.4})`}}>فاتك إيه<span style={{color: C.lime, display: 'inline-block',
           transform: `scale(${q})`, textShadow: `0 0 ${25 + 20 * Math.sin(f * .9)}px rgba(200,255,46,.95)`}}>؟</span></div>
       </>}
@@ -101,10 +102,11 @@ export const flowSchema = z.object({
   week: z.string().default('WEEK 01 · 2026'), sound: z.boolean().default(true),
   music: z.string().default('projects/fatek/theme_v4a.mp3'), musicFrom: z.number().default(20.76),
   logoAt: z.number().default(216), T: z.number().default(10),
+  push: z.number().default(0.1),   // slow zoom over each seg; 0 = the clip untouched (sharp, original camera motion)
   segs: z.array(seg).default([]), flyers: z.array(flyer).default([]),
   shouts: z.array(z.object({at: z.number(), vol: z.number().default(1)})).default([]),   // reverb vocal call (from theme B)
 });
-export const FatekIntroFlow: React.FC<z.infer<typeof flowSchema>> = ({week, sound, music, musicFrom, logoAt, T, segs, flyers, shouts}) => {
+export const FatekIntroFlow: React.FC<z.infer<typeof flowSchema>> = ({week, sound, music, musicFrom, logoAt, T, push: pushAmt, segs, flyers, shouts}) => {
   const f = useCurrentFrame();
   const t = interpolate(f, [logoAt + 4, logoAt + 22], [0, 1], cl);
   const born = interpolate(f, [logoAt, logoAt + 8], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});
@@ -115,11 +117,11 @@ export const FatekIntroFlow: React.FC<z.infer<typeof flowSchema>> = ({week, soun
         if (f < a || f > b) return null;
         const inP = i ? interpolate(f, [a, a + T], [0, 1], {...cl, easing: Easing.out(Easing.cubic)}) : 1;
         const outP = i < segs.length - 1 ? interpolate(f, [b - T, b], [0, 1], {...cl, easing: Easing.in(Easing.cubic)}) : 0;
-        const push = interpolate(f, [a, b], [1, 1.1], cl);
+        const push = interpolate(f, [a, b], [1, 1 + pushAmt], cl);
         const sc = push * (0.6 + 0.4 * inP) * (1 + 0.9 * outP);
         const op = Math.min(inP, 1 - outP);
         return <Sequence key={i} from={Math.round(a)} durationInFrames={Math.round(b - a) + 1} layout="none">
-          <AbsoluteFill style={{transform: `scale(${sc})`, opacity: op, filter: `blur(${outP * 6 + (1 - inP) * 4}px)`}}>
+          <AbsoluteFill style={{transform: `scale(${sc})`, opacity: op, filter: outP > 0 || inP < 1 ? `blur(${outP * 6 + (1 - inP) * 4}px)` : 'none'}}>
             <OffthreadVideo src={staticFile(s.src)} startFrom={Math.round(s.from * 30)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
           </AbsoluteFill>
         </Sequence>;

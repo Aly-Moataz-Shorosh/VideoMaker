@@ -199,3 +199,13 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   approved integrated frame + video_references = the original 2 s piece (camera motion) + face ref; 4 s 480p draft. video_edit
   keeps him stiff (moves like a scaled picture) and returns half speed. Intro v11 = intro_mix8.mp4 (seg 3 = omniA_alive from 0 at 1x),
   demo preview/fatek_demo_v11.mp4.
+- Review 13 («خليت الفيديو مبكسل اكتر … عايز الفيديو اللي جي يطلع perfect»). ROOT CAUSES measured (Laplacian sharpness per shot):
+  (1) every piece was a 480p Seedance DRAFT upscaled (sharpness 1.3-2.0); (2) mixed speeds (video_edit pieces at 2x) = shots
+  with different motion feel; (3) `fatek-intro-flow` zoomed the whole clip 1.0 -> 1.1 (`push`) = softer + a camera move the
+  liked intro never had; (4) the sting's ؟ showed as an EMPTY outline for a few frames (echo outlines came before the solid word).
+  FIX: cartoon remade the living way (omni_reference: start = sf_phone_toon, video ref = original i2a 3.8-5.8, sheet ref) ->
+  ALL pieces finalized at 1080p via draft_job_id (him, toon, v1, v2a, v2b, sting trans: 6 x 64-96 cr), every shot at 1x (24 fps
+  sources -> 30 fps, same for all), intro_mix9 (crf 8) -> render crf 12, `push: 0` (new flow prop), sting: ؟ born with the word,
+  echo outlines fade in after (`eo`). Sharpness now 2.0-3.7 (= the source clips). Files: public/projects/fatek/hq_*.mp4,
+  intro_mix9.mp4, trans_ramp.mp4 (old draft kept as trans_ramp_draft.mp4); demo preview/fatek_demo_v12.mp4, intro_props_v12.json.
+  RULE: never show Aly a 480p draft inside an assembled video - finalize first; render with no extra zoom on generated clips.
