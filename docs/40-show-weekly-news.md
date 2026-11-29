@@ -304,3 +304,6 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
 - VISUAL RULE (Aly 2026-11-30): for EVERY news item look first for the OFFICIAL video (company YouTube / blog embed / X / newsroom) and show
   real short pieces of it on the words they explain (muted, credited, frames via yt_frames.py or a short cut). The marked source page stays
   as proof but is not the only picture. If no official video exists, say so in the notes. Same for any explainer video, not only the news show.
+- SOURCE SHOTS (Aly 2026-11-30): a shot must show the page as a reader sees it — images LOADED (evidence.py used to block images = empty
+  grey boxes; wait for network idle + scroll + every visible img loaded) and NO cookie / consent popup (click Reject All / Reject Optional /
+  Decline, never Accept; else hide the overlay). Look at every shot before it goes in the video.
