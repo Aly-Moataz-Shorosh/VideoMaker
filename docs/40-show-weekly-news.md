@@ -290,3 +290,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   head + shoulders; (4) studio title ONLY at the bottom, centred on the desk front, clear of hands + mug; (5) every picture WHOLE
   (contain, no zoom). Render: `sh ../tools/recipes/fatek/render_episode.sh <props> <out>` (from motion-library, bundle/TEMP on D:).
   HeyGen render audio = our joined voice +23 ms (corr 1.0) -> fine.
+- EP01 DELIVERED for review (2026-11-30): `ep01/output/ep01_review_02.mp4` (7:52, leveled -16 LUFS by tools/recipes/fatek/level_episode.py)
+  + ep01_review_02.txt. QA (tools/recipes/fatek/qa_episode.py): black 0, freeze 0 (boards = whole card floats), voice sync 0.4 ms.
+  Kept (ask before deleting): ep01_review_01.mp4 (first render, centred title, frozen boards) + ep01_review_02_raw.mp4 (before leveling).
+  Fixed opening clip for every episode: brand/avatar-studio/fatek_open_line.mp4. After Aly uploads: news_db.py publish 1 --url … --starts.
