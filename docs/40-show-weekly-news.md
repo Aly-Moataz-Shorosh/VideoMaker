@@ -125,3 +125,12 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   grows, oriental orchestra, heavy low strings, ≈112 BPM). -> theme_v3a (oud/qanun Hijaz + heavy slow groove + synth ticks) and
   theme_v3b (epic orchestral + tabla + synth bass). Intro prop musicFrom = the big hit lands on the logo.
 - Demos: design/preview/fatek_demo_v2_A.mp4 (intro A + v3a), _B (intro B + v3b).
+- Review 3: music v3 was slow / not news-like. What he liked in his refs: Hadota = a wordless human shout drenched in reverb that
+  comes TWICE (measured: ~2 s each, at 0:24-0:26/0:30-0:32 and 1:27-1:29/1:33-1:35); El Sett = its SPEED (≈144 BPM, 5.5 onsets/s).
+  -> theme_v4a (144 BPM strings ostinato + news beat) / theme_v4b (152 BPM, reverb vocal call around 18.5-22 s; intro starts the
+  track at 12 s so the call lands on the logo). Intro = MIX cut on a 0.4 s beat grid: v1 paper vortex + objects A + objects B +
+  vortex again + flare (`public/projects/fatek/intro_mix.mp4`, flare 6.35 s, comp 270 f).
+- Studio must NOT be eye-catching (news on the screen behind him) and NO green screen (keying would eat the green lights):
+  studio v3 = dark matte navy screen, calm muted panels, gold trims, Arabic ؟ (mirrored by code), mug re-pasted by code:
+  `assets/ai/studio_v3_final.png`. News go on the screen by its rectangle + the twin's matte.
+- Demos v3: design/preview/fatek_demo_v3_A.mp4 (v4a) / _B.mp4 (v4b).

@@ -83,10 +83,10 @@ export const FatekHfIntro: React.FC<z.infer<typeof hfIntroSchema>> = ({week, sou
   const born = interpolate(f, [F, F + 8], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});   // opens from the flare line
   return (
     <AbsoluteFill style={{background: C.ink}}>
-      <Sequence durationInFrames={181}><OffthreadVideo src={staticFile(video)} muted style={{width: '100%', height: '100%'}} /></Sequence>
+      <Sequence durationInFrames={300}><OffthreadVideo src={staticFile(video)} muted style={{width: '100%', height: '100%'}} /></Sequence>
       {f >= F && <Logo t={t} collapse={born} week={week} sub />}
       <Finish />
-      {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)} volume={(fr) => interpolate(fr, [0, 215, 240], [1, 1, 0], cl)} />}
+      {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)} volume={(fr) => interpolate(fr, [0, 245, 270], [1, 1, 0], cl)} />}
     </AbsoluteFill>
   );
 };
