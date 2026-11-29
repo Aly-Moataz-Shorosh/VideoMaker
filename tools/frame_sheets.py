@@ -23,7 +23,7 @@ def main():
         tmp = Path(url[4:])
     else:
         tmp = Path(tempfile.mkdtemp(prefix='fs_'))
-    cmd = ['ffmpeg', '-v', 'error', '-referer', 'https://www.behance.net/']
+    cmd = ['ffmpeg', '-v', 'error'] + (['-referer', 'https://www.behance.net/'] if url.startswith('http') else [])
     if start:
         cmd += ['-ss', str(start)]
     cmd += ['-i', url]

@@ -104,3 +104,14 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
 - Separator between items = NOT a number: the show name «فاتك إيه؟» animated creatively, ~1 s, + creative show MUSIC.
   Made ONCE and reused every episode (saves time/tokens). The item number stays only small in the lower-third chip.
 - Show music: one theme (ElevenLabs Music via Higgsfield) cut into: intro, 1 s sting motif, ending.
+- (same day, more notes) Radial paper LINES around the name rejected («مش لايقة الخطوط مع الاسم»). Intro + transition made on
+  Higgsfield (seedance_2_5 t2v, 480p DRAFTS first, finalize with draft_job_id), logo overlaid in Remotion (video models break Arabic).
+  Comps `fatek-hf-intro` (8 s: tunnel of paper + neon pyramids / Cairo Tower / lotus / eye, logo born from the lime flare) and
+  `fatek-hf-sting` (34 f: paper storm ramped 4x, logo slams, squashes into the lime line), `src/fatek/Show.tsx` (Logo reusable).
+  Clips/music in motion-library/public/projects/fatek (move to the show folder's motion_public when idle).
+- Studio = studio_a (Aly liked) + Egyptian-tech side panels (pyramids, Cairo Tower, eye of Horus, lotus, ankh, mashrabiya +
+  circuit lines) + a white MUG with his channel cartoon face (pp 2.png) on the desk right: `assets/ai/studio_eg1/2.png`.
+  Next: HeyGen look inside his twin from this plate; the green wall = our news screen (mask by rectangle + twin matte, NOT a
+  colour key: the lime LEDs are green too).
+- Handles ticker: a strip with his handles passing, SOMETIMES (not all the time), in studio shots.
+- Costs so far (Higgsfield): music 8.7 + studio 1.5 + studio edit 4 + 2 video drafts ~30.

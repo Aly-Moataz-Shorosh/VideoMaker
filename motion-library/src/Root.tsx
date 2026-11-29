@@ -24,6 +24,8 @@ import {AiWorldShort11, short11Schema} from './aiworld/Short11';
 import {AiWorldVShort11, vshortSchema} from './aiworld/VShort11';
 import {AiWorldVShort12, vshort2Schema} from './aiworld/VShort12';
 import {AiWorldVSong11, vsongSchema} from './aiworld/VSong11';
+import {FatekSting, stingSchema} from './fatek/Sting';
+import {FatekHfSting, hfStingSchema, FatekHfIntro, hfIntroSchema} from './fatek/Show';
 
 // Every template: 16:9 composition `<id-with-dashes>` and, when v, 9:16 `<id>-v`.
 export const Root: React.FC = () => (
@@ -36,6 +38,13 @@ export const Root: React.FC = () => (
           defaultProps={t.schema.parse({}) as any} durationInFrames={t.frames} fps={30} width={f.w} height={f.h} />
       ));
     })}
+    {/* «فاتك إيه؟» weekly news: the 1 s name sting between items (alpha overlay) */}
+    <Composition id="fatek-sting" component={FatekSting} schema={stingSchema} defaultProps={stingSchema.parse({})}
+      durationInFrames={33} fps={30} width={1920} height={1080} />
+    <Composition id="fatek-hf-sting" component={FatekHfSting} schema={hfStingSchema} defaultProps={hfStingSchema.parse({})}
+      durationInFrames={34} fps={30} width={1920} height={1080} />
+    <Composition id="fatek-hf-intro" component={FatekHfIntro} schema={hfIntroSchema} defaultProps={hfIntroSchema.parse({})}
+      durationInFrames={240} fps={30} width={1920} height={1080} />
     {/* Whole edit: duration from edit.json. edit-v = 9:16 (shorts), footage reframed around Aly. */}
     {[{id: 'edit', w: 1920, h: 1080}, {id: 'edit-v', w: 1080, h: 1920}].map((c) => (
       <Composition key={c.id} id={c.id} component={Edit} schema={editSchema} defaultProps={editSchema.parse({})}
