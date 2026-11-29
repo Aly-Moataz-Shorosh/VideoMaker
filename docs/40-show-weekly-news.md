@@ -276,3 +276,11 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   73989837371404bc11e84c17899bb7cf (own group), picture `brand/avatar-studio/fatek_cartoon_presenter_desk.png`, his HeyGen voice speed 1.12,
   no «...», 0.2 s gaps (fast news). Details in kit.json `fatek_cartoon_presenter`. Real-face looks (Higgsfield / HeyGen prompt looks) all drifted
   from his face -> a REAL presenter later needs a NEW twin trained on more footage (he records + HeyGen consent). Ep01 jobs: ep01/assets/jobs_ep01.md.
+- EP01 PRODUCTION (2026-11-29 evening): fixed OPENING line every week (Aly «دباجة ثابتة») = «أهلًا بيكم في «فاتك إيه؟»، وإليكم موجز أخبار
+  التقنية والفنون واليوتيوب في آخر أسبوع.» (TTS d6f65141…, cut the rendered clip from ep01 and reuse it). Voice = 19 HeyGen TTS pieces
+  (speed 1.12, numbers as Egyptian words, Whisper hear-check) joined -> one HeyGen cartoon render 64dabcba… (433 s). Comp `fatek-episode`
+  (src/fatek/Episode.tsx): hook (torn-paper lines) -> intro v13 -> studio -> [sting -> item = studio head (title on the big screen + lower
+  third) + board (real source page with the marked quote, fact cards on their WORD max 3, cartoon circle)] -> studio S99 -> outro.
+  Props: ep01/work/make_props_ep01.py + ep01_data.py (copies in tools/recipes/fatek/). news.db: all ep01 sources checked (export = no WARNING),
+  headline of item 1 fixed (no «Claude» claim). Deliverable text: ep01/output/ep01.txt. NEXT: download the presenter -> public/projects/fatek/ep01/
+  presenter.mp4 -> render fatek-episode (props ep01/work/props_ep01.json) on D:/Temp -> QA (black/freeze, lip sync, levels) -> deliver.
