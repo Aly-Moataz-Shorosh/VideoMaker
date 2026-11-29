@@ -34,6 +34,7 @@ Full context: `docs/01-about-aly.md`.
    files `brand/avatar-studio/` (kit.json).
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
+6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
 6c. Vertical SHORTS from an AI long video with his talking twin (mind maps, circle/full-frame twin, CTA sync, face + name lessons): `docs/39-recipe-ai-shorts-v3.md`.
 7. Only if needed: `docs/02-current-workflow.md`, `docs/04-pipeline-plan.md`, `docs/08-token-rules.md`,
    `docs/09-chat-history.md`.
@@ -453,3 +454,10 @@ Done (2026-10-06):
   new twin, SOLVED — kit.json + docs/39 §9), 04 face hidden while silent + frame-exact face windows (flicker fix, also 05/06/24), 21 voice stem + no dim,
   22 real tool logos with sites. Old versions in output/shorts/v3/archive_before_1129. HeyGen 589 credits. Aly moved the project OFF the PC:
   its public assets are in `<project>/motion_public/aiworld` (move back to motion-library/public/projects/aiworld to re-render). Open: CTA pick, 03 render.
+- 2026-11-29 NEW SHOW weekly news «النشرة الأسبوعية» (working name; Aly picks the name + gives the STYLE later — nothing rendered yet):
+  last week's news in graphics/art/video/film/industry/AI/models/Higgsfield/CS/tech/digital/products/YouTubers, made with his AI twin,
+  fast + light + a few jokes, quick intro, picture+sound transition between items, sources on screen + in the description.
+  Show bible `docs/40-show-weekly-news.md`; news db `tools/news/news_db.py` (SQLite `projects/النشرة الأسبوعية/news.db`, text backup
+  `data/weekly-news/news.json` in git): DUPLICATE skipped, UPDATE = new part only + «زي ما قلنا في حلقة N» with thumb + date + QR to the
+  minute. Episodes via `projects/النشرة الأسبوعية/new-episode.bat` -> `<date> epNN/`. Platforms: YT + FB full 16:9, IG/TikTok/Shorts =
+  vertical cut per item (Claude's opinion, waiting for Aly).
