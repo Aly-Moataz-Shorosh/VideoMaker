@@ -459,5 +459,5 @@ Done (2026-10-06):
   fast + light + a few jokes, quick intro, picture+sound transition between items, sources on screen + in the description.
   Show bible `docs/40-show-weekly-news.md`; news db `tools/news/news_db.py` (SQLite `projects/النشرة الأسبوعية/news.db`, text backup
   `data/weekly-news/news.json` in git): DUPLICATE skipped, UPDATE = new part only + «زي ما قلنا في حلقة N» with thumb + date + QR to the
-  minute. Episodes via `projects/النشرة الأسبوعية/new-episode.bat` -> `<date> epNN/`. Platforms: YT + FB full 16:9, IG/TikTok/Shorts =
-  vertical cut per item (Claude's opinion, waiting for Aly).
+  minute. Episodes via `projects/النشرة الأسبوعية/new-episode.bat` -> `<date> epNN/`. Platforms (Aly): full 16:9 on all four + vertical
+  reels only for the very big news (1-2 per episode).

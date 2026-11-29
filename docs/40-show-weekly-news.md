@@ -54,11 +54,13 @@ and by `backup`). NEVER move the show root folder off the PC (episode folders ma
 9. After Aly uploads: `publish N --url https://youtu.be/ID --thumb <thumb> --starts starts.json` (item -> start second
    = the chapter times), so later callbacks get the right minute. Then commit the backup json.
 
-## Platforms (Claude's opinion 2026-11-29, Aly to confirm)
-- YouTube: the full episode 16:9 (as he asked) + chapters per item.
-- Facebook: the full episode 16:9 too (FB plays long horizontal videos well) + the vertical cuts as Reels.
-- Instagram + TikTok: NOT the full horizontal episode (horizontal = small video with black bars on a phone, reach is low,
-  IG Reels max length also limits it). Instead: each strong item = its own vertical 9:16 reel (native relayout, his rule
-  `aly-vertical-native`: never a 16:9 frame inside 9:16), 30-60 s, end card = episode thumbnail + QR.
-  Optional: one weekly «أهم 3 أخبار» vertical recap (~60-90 s) linking the full episode.
-- YouTube Shorts = the same vertical cuts.
+## Platforms (Aly 2026-11-29)
+- The full episode 16:9 on ALL FOUR (YouTube with chapters; TikTok and Instagram now support long horizontal video with a
+  full-screen view, Aly). First 3 s = big readable text in the middle (in the feed it shows small until tapped).
+- Vertical reels: NOT one per item (too many = crowded, they compete with each other and with his other content).
+  Only the VERY big news: 1-2 per episode, sometimes 0. A reel-worthy item = at least one of: huge launch everyone talks
+  about, something the viewer can try today, a surprise / strong reaction, directly about his audience's tools
+  (Adobe, Blender, Higgsfield, Premiere, ...). Native 9:16 relayout (`aly-vertical-native`), 30-60 s, end card =
+  episode thumbnail + QR. Same reel on IG / TikTok / FB Reels / YouTube Shorts.
+- After 4 episodes: compare reach + full-watch of the horizontal episode vs the reels per platform (reach method loop)
+  and adjust.
