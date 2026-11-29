@@ -2,7 +2,7 @@
 
 Job: `projects/2026-11-20 avatar aiFullVideoCost` — 24 vertical reels cut from the 27-min «عالم الـ AI كله» (style 27).
 Aly reviewed in 3 rounds. Round 1 = 31 notes (`review_shorts_notes.md` → shorts v2). Round 2 = 70 notes (`review_shorts_v2_notes.md` → shorts v3).
-Round 3 = notes 71–74 on v3 (same sheet, end). Output: `output/shorts/v3/NN_slug.mp4` + `.txt`. v2 kept in `output/shorts/v2/`.
+Round 3 = notes 71–74 on v3 (same sheet, end). Round 4 = `review_shorts_v3_notes.md` (10 notes, 2026-11-29, §9). Output: `output/shorts/v3/NN_slug.mp4` + `.txt`. v2 kept in `output/shorts/v2/`.
 Scripts: project `work/scripts/` (archived in `tools/recipes/aiworld/shorts2/`). Composition `ai-world-vshort2` (`motion-library/src/aiworld/VShort12.tsx`).
 
 ## 1. How Aly reviews (process — do exactly this)
@@ -86,5 +86,25 @@ Scripts: project `work/scripts/` (archived in `tools/recipes/aiworld/shorts2/`).
 ## 8. Costs of this job
 HeyGen: 124 → 0 (v2 twins 01/08/11/12, v3 twins 19–23 + 02 line + 03). ElevenLabs: ~163k of 174k (Sync tests/twins, 6 looks, face tests, name TTS).
 
-## 9. Open (next chat)
-CTA pick (1/2/3) → apply to all 24 · re-render 03 with the new HeyGen twin · his name in HeyGen's own voice · delete D:/Temp/bundle_s3b, s3, n01 when done.
+## 9. Round 4 (2026-11-29, sheet `review_shorts_v3_notes.md`, 10 notes) — lessons
+- **His name in HeyGen's voice = SOLVED.** HeyGen TTS (voice 68fd7b29, `language: ar`) with the name written «علي شُرُشْ» (sukun on the last ش).
+  Aly picked it by ear out of 5 spellings (sukun / plain + IPA dictionary / split «شُ رُش» / «Shorosh» / slower) — test them as one numbered video.
+  Generate the WHOLE sentence that holds the name, then a NEW twin on that audio (create_video_from_avatar, look d16362fc…, engine Avatar 6 Turbo,
+  ref c7e371d6…, motion less, 9:16 1080p; audioUrl = the TTS url). 01 = 11.6 s ≈ 4 credits; the whole hunt cost 11 credits.
+  Rejected: ElevenLabs name (other timbre), the name cut from another short («سريع ومتاكل»), HeyGen voice changer on the ElevenLabs take («غريب»).
+  Reference audio: `brand/avatar-studio/name_heygen_shorosh_sukun.wav`. Joining a new twin to an old one: cut where no card shows the face.
+- **Face circle flicker**: every window was rounded to frames on its own -> one EMPTY frame between two windows (04, 05, 06, 24). FaceCircle now
+  uses exact frames (start = round(from), end = round(from + dur)). Check any segment list the same way.
+- **Silent face = gone** (04, «شيله طالما ثابت لحد ما يتكلم»): `batch_face(s, fill='hide')` -> face `hide: true`; the circle only shows inside a
+  talking window (pops in with the face, never an empty ring), instead of a still frame. Use it where the book / a clip plays.
+- **Kids / sfx leaking between pauses** (21): pieces from the v11 MIX carry quiet kids/sfx (~-28 dB) -> use `'voice'` pieces when he talks over a
+  full-frame twin.
+- **Dark layer** over the full-frame twin is not a must: Aly asked for none in 21 (`'dim': 0`).
+- **«مكتبة لوجوهات بمصدرها»** = real tool logos from the net, each with its site under it (22) — never his own signature/sheet for a library.
+- HeyGen plan renewed 2026-11-29: 600 credits (589 after this round).
+
+## 10. Open (next time — the project folder may be off the PC)
+- CTA pick (v2 sheet note 73: `review_shorts_refs/cta_sync_test.mp4`, +0.1/0.2/0.3 s) -> apply to all 24.
+- 03 re-render with the HeyGen twin `twin_short03.mp4` (v2 note 74).
+- To re-render anything: move `<project>/motion_public/aiworld` back to `motion-library/public/projects/aiworld`, re-bundle
+  (`npx remotion bundle --out-dir D:/Temp/bundle_s3b`), scripts in the project `work/scripts/` (copy in `tools/recipes/aiworld/shorts2/`).

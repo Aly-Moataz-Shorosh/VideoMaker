@@ -448,4 +448,8 @@ Done (2026-10-06):
   phone reel / stamps with thud, captions & labels RTL-safe. Audio padded to the picture → CTA 0 ms. **Full recipe + every lesson: `docs/39-recipe-ai-shorts-v3.md`.** Saved as **style 28 ai-shorts-mindmap** (styles/28, sample = short 04).
   Face lesson: ONLY HeyGen's twin render looks natural (ElevenLabs Sync = mouth too fast; image avatars redraw his face; ElevenLabs has no video twin).
   His name «علي شُرُش»: ElevenLabs right but other timbre; HeyGen voice says «شورش» (IPA ignored for Arabic) — open. Open: CTA pick (cta_sync_test.mp4),
-  re-render 03 (new HeyGen twin ready), name in HeyGen's voice; HeyGen credits 0 until 2026-12-20. Temp D:/Temp/bundle_s3b, s3, n01 (delete when done).
+  re-render 03 (new HeyGen twin ready). 
+- 2026-11-29 aiFullVideoCost shorts round 4 (sheet `review_shorts_v3_notes.md`, 10 notes ✓): 01 name «علي شُرُشْ» in HeyGen's own voice (whole sentence TTS +
+  new twin, SOLVED — kit.json + docs/39 §9), 04 face hidden while silent + frame-exact face windows (flicker fix, also 05/06/24), 21 voice stem + no dim,
+  22 real tool logos with sites. Old versions in output/shorts/v3/archive_before_1129. HeyGen 589 credits. Aly moved the project OFF the PC:
+  its public assets are in `<project>/motion_public/aiworld` (move back to motion-library/public/projects/aiworld to re-render). Open: CTA pick, 03 render.

@@ -460,3 +460,11 @@ Comp `ai-world-vsong` (src/aiworld/VSong11.tsx), props `song_vreel_props.py`, re
 - End card 8 s: thumbnail + «مدة الفيديو: mm:ss» + QR of the full video (+ calm instrumental under it, -14 dB).
 - Mixed Arabic/English lyric: English words = one LTR token; «و»/«الـ»/«للـ»/«بالـ» glued to the English in one no-wrap block (else «و» shows like «g»
   or sits alone at the line end); straight quotes -> «»; punctuation after English drawn outside the LTR part.
+
+## AI shorts with his twin — round 4 lessons (aiFullVideoCost shorts v3, 2026-11-29, docs/39 §9)
+- His NAME in HeyGen's voice: write «علي شُرُشْ» (sukun) in HeyGen TTS, generate the whole sentence, then a new twin on it. Never a spliced name,
+  never a voice changer, never ElevenLabs inside a HeyGen-voiced video. Test spellings as ONE numbered video; he picks by ear.
+- Talking circle: no still frame while he is silent — hide it and bring it back with his first word (never an empty ring). Frame-exact windows
+  (an empty frame between two windows = «flicker أسود»).
+- Over a full-frame twin, take his words from the VOICE stem — the mix leaks kids/sfx into the pauses.
+- A «library of logos» on screen = real tool logos with their site under each, never his own signature/sheet.
