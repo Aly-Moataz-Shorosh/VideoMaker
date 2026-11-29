@@ -306,4 +306,5 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   as proof but is not the only picture. If no official video exists, say so in the notes. Same for any explainer video, not only the news show.
 - SOURCE SHOTS (Aly 2026-11-30): a shot must show the page as a reader sees it — images LOADED (evidence.py used to block images = empty
   grey boxes; wait for network idle + scroll + every visible img loaded) and NO cookie / consent popup (click Reject All / Reject Optional /
-  Decline, never Accept; else hide the overlay). Look at every shot before it goes in the video.
+  Decline, never Accept; else hide the overlay), login walls closed (✕ / Escape; Facebook «See more» dialog), NO random shot:
+  look at every shot before it goes in the video; a page that stays walled = use another source page or a clean crop of the post.
