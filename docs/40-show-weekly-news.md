@@ -209,3 +209,14 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   echo outlines fade in after (`eo`). Sharpness now 2.0-3.7 (= the source clips). Files: public/projects/fatek/hq_*.mp4,
   intro_mix9.mp4, trans_ramp.mp4 (old draft kept as trans_ramp_draft.mp4); demo preview/fatek_demo_v12.mp4, intro_props_v12.json.
   RULE: never show Aly a 480p draft inside an assembled video - finalize first; render with no extra zoom on generated clips.
+- Review 14 (v12 «كدا افضل»): (1) he is completely STILL in his 0.83 s slot -> must blink, arm + body + newspaper move, even a
+  little; same for the cartoon. (2) the cartoon is covered by the colour swirl/phone and then REAPPEARS -> reads as a glitch/flicker:
+  once a character is covered it must not come back. -> new omni drafts with motion from FRAME 1 (no «slowly») + the cartoon flies
+  out left when the phone passes; safety net: cut from hq_toon to hq_v2a at the frame where the phone covers the whole picture.
+  DONE (v13): cartoon = omni with the original piece SLOWED 2x as video ref (camera stays exact), played back 2x (his motion
+  doubles inside the 0.83 s slot) -> hq_toon2.mp4; cover-cut at frame 14 (phone fills the frame) to hq_v2a 4.4167 so he never
+  reappears (toon_slot.mp4). Him = omni with START frame (hq_him f0) + END frame (same frame 0.83 s later, pose changed by
+  gpt_image_2_6: head toward viewer, smile, arm up, newspaper flapping) + the original 0.83 s piece slowed 4.8x by FRAME
+  DUPLICATION (minterpolate made blocky frames that the model copied) -> hq_him3.mp4 played 4.8x, NO frame blend (tmix = ghosts)
+  -> him_slot.mp4. Omni without an end frame dropped him 6 of 8 times (it copies the reference video instead).
+  Intro = intro_mix10.mp4, props design/intro_props_v13.json, demo preview/fatek_demo_v13.mp4.
