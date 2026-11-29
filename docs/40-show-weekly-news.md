@@ -134,3 +134,12 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   studio v3 = dark matte navy screen, calm muted panels, gold trims, Arabic ؟ (mirrored by code), mug re-pasted by code:
   `assets/ai/studio_v3_final.png`. News go on the screen by its rectangle + the twin's matte.
 - Demos v3: design/preview/fatek_demo_v3_A.mp4 (v4a) / _B.mp4 (v4b).
+- Review 4: music A (theme_v4a) chosen, but the picture didn't follow it and the ending was off -> intro = the LAST 9.28 s of
+  theme_v4a (musicFrom 20.76, natural ending), picture cut on its real beats (librosa beat times: 20.76 21.59 22.41 23.24 24.06
+  24.89 25.31 25.73 26.56 27.38 27.80), logo born on the final hit 28.0 (flare 7.18), comp 280 f, `public/projects/fatek/intro_mix2.mp4`.
+  Sting music from 11.28 so the 11.45 hit lands on the logo slam (frame 5).
+- BED for under his talk = the same theme_v4a without vocals: demucs other 0.65 + bass 0.6 + drums (HP 180 Hz) 0.3, low-pass 4.5 kHz,
+  bars 3.81-27.21 looped with 0.35 s crossfades to 120 s, -30 LUFS: `assets/ai/bed_music_A_-30LUFS.wav` (public: fatek/bed_A.wav).
+- Mug: badly cut when pasted from another render -> ask the image model for a PLAIN white mug inside the final plate (native
+  light + edges), then print his logo by code (cylinder warp, shading, faint reflection), keep the print BELOW the rim (W 64 px).
+  Plate = `assets/ai/studio_v3_final.png` (؟ mirrored by code again). Demo v4: design/preview/fatek_demo_v4.mp4.

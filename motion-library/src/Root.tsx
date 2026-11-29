@@ -44,7 +44,7 @@ export const Root: React.FC = () => (
     <Composition id="fatek-hf-sting" component={FatekHfSting} schema={hfStingSchema} defaultProps={hfStingSchema.parse({})}
       durationInFrames={34} fps={30} width={1920} height={1080} />
     <Composition id="fatek-hf-intro" component={FatekHfIntro} schema={hfIntroSchema} defaultProps={hfIntroSchema.parse({})}
-      durationInFrames={270} fps={30} width={1920} height={1080} />
+      durationInFrames={280} fps={30} width={1920} height={1080} />
     {/* Whole edit: duration from edit.json. edit-v = 9:16 (shorts), footage reframed around Aly. */}
     {[{id: 'edit', w: 1920, h: 1080}, {id: 'edit-v', w: 1080, h: 1920}].map((c) => (
       <Composition key={c.id} id={c.id} component={Edit} schema={editSchema} defaultProps={editSchema.parse({})}
