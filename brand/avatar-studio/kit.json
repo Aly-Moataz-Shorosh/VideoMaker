@@ -83,6 +83,11 @@
   "image": "fatek_cartoon_presenter_desk.png (ElevenLabs gemini-3-pro-image from mascot-sheet-2026 + studio_v3 plate, generation GnDbPPEFtZSmsOvckdXK)",
   "render": "create_video_from_avatar(avatarId=look, audio=his HeyGen voice 68fd7b29 TTS, engine default Avatar 6 Turbo, NO reference_look_id, motionPrompt 'cartoon news presenter talking to camera, clear mouth shapes on every word, blinks, small head nods, hands stay on the desk with small gestures, studio stays still', 16:9 1080p)",
   "voice": "HeyGen voice 68fd7b29…, speed 1.12, no «...» in the text (fast news), 0.2 s between lines",
-  "rejected": "ElevenLabs LTX audio-to-video = mouth does not move; real-face looks generated from looks = face drifts (eyes, dark spot, hands)"
+  "rejected": "ElevenLabs LTX audio-to-video = mouth does not move; real-face looks generated from looks = face drifts (eyes, dark spot, hands)",
+  "open_line": {
+   "text": "أهلًا بيكم في «فاتك إيه؟»، وإليكم موجز أخبار التقنية والفنون واليوتيوب في آخر أسبوع.",
+   "clip": "brand/avatar-studio/fatek_open_line.mp4 (5.07 s, cartoon at the desk + voice; reuse EVERY episode right after the intro, no new generation)",
+   "tts_id": "d6f65141ed8745c39019ddcead6372b5"
+  }
  }
 }

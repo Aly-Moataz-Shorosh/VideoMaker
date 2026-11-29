@@ -26,11 +26,11 @@ for s in P['segs']:
     n = s['n']
     # studio head: title ONLY at the bottom (Aly note 4), one line, centred on the desk front, inside the safe area
     w = tw(s['title'], 38) + 130; sw = tw('المصدر: ' + s['src'], 22, .5) + 40
-    chk(f'item {n} studio', {'lower3': (960 - w / 2, 862, 960 + w / 2, 958), 'cartoon hands+mug': (700, 680, 1560, 805)})
+    chk(f'item {n} studio', {'lower3': (1824 - w, 862, 1824, 958), 'cartoon hands+mug': (700, 680, 1560, 805)})
     if w > 1728 or sw > 1728: print(f'item {n}: lower third too wide'); bad += 1
     tl = tw(s['title'], 58) + 120 + (70 if s.get('logo') else 0)
     boxes = {'title': (1824 - tl, 66, 1824, 136), 'source': (1824 - tw(s['src'], 22, .5), 140, 1824, 172),
-             'page': (96, 196, 1176, 916), 'facts': (1230, 196, 1824, 656), 'circle': (1515, 673, 1765, 923)}
+             'page': (100, 186, 1176, 914), 'facts': (1230, 196, 1824, 656), 'circle': (1515, 673, 1765, 923)}
     if s.get('qr'): boxes['qr'] = (1240, 712, 1400, 872)
     chk(f'item {n}', boxes)
     for x in s['facts']:                                              # each card must fit its column width (wrap max 2 lines)

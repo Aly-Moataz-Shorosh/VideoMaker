@@ -56,7 +56,7 @@ const Hook: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, present
   return <AbsoluteFill>
     <BoardBg />
     {cur && <div style={{position: 'absolute', left: 120, right: 120, top: 330, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: `url(${PAPER})`, clipPath: tornPoly(77 + i * 31, 2.2, 40), padding: '34px 70px 44px', transform: `scale(${0.6 + 0.4 * p}) rotate(${(i % 2 ? 1.5 : -1.5) * (2 - p)}deg)`, opacity: p,
+      <div style={{background: `url(${PAPER})`, clipPath: tornPoly(77 + i * 31, 2.2, 40), padding: '34px 70px 44px', transform: `scale(${(0.6 + 0.4 * p) * (1 + 0.025 * Math.min(f - (cur.at - 4), 120) / 120)}) rotate(${(i % 2 ? 1.5 : -1.5) * (2 - p) + 0.4 * Math.sin(f / 20)}deg) translateY(${3 * Math.sin(f / 15)}px)`, opacity: p,
         boxShadow: '0 30px 60px rgba(0,0,0,.55)'}}>
         <span style={{fontFamily: 'Safaa', fontSize: 92, color: C.ink, lineHeight: 1.25, textAlign: 'center', display: 'block', ...rtl}}>{cur.text}</span>
       </div>
@@ -73,9 +73,9 @@ const Studio: React.FC<{s: Seg; presenter: string; still: boolean; item?: boolea
     {!still ? <OffthreadVideo src={staticFile(presenter)} startFrom={s.vFrom || 0} muted style={{width: '100%', height: '100%'}} />
       : <Img src={staticFile('projects/fatek/ep01/presenter_still.png')} style={{width: '100%', height: '100%'}} />}
     {item && <>
-      {/* title ONLY at the bottom, centred on the desk front (Aly note 4) */}
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 122, display: 'flex', flexDirection: 'column', alignItems: 'center',
-        clipPath: `inset(0 ${(1 - inP) * 50}% 0 ${(1 - inP) * 50}%)`}}>
+      {/* title ONLY at the bottom (note 4), coming in from the RIGHT side, not centred (note 6) */}
+      <div style={{position: 'absolute', right: 96, bottom: 122, display: 'flex', flexDirection: 'column', alignItems: 'flex-end',
+        transform: `translateX(${(1 - inP) * 160}px)`, clipPath: `inset(0 0 0 ${(1 - inP) * 100}%)`}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 12, background: C.blue, padding: '4px 20px 6px', borderTop: `4px solid ${C.lime}`}}>
           <span style={{fontFamily: 'Safaa', fontSize: 38, color: '#fff', whiteSpace: 'nowrap', lineHeight: 1.25, ...rtl}}>{s.title}</span><Chip n={s.n || 1} s={.65} />
         </div>
@@ -110,8 +110,10 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
     </div>
     <div style={{position: 'absolute', right: 96, top: 140, fontFamily: 'Cairo', fontSize: 22, color: C.lime, opacity: titleP * .9, ...rtl}}>المصدر: {s.src}</div>
     {/* source page / thumbnail card */}
-    {cur && <div style={{position: 'absolute', left: 96, top: 196, width: 1080, height: 720, borderRadius: 16, overflow: 'hidden', background: '#fff',
-      boxShadow: '0 30px 70px rgba(0,0,0,.6), 0 0 0 4px rgba(43,75,255,.6)', transform: `translateX(${(1 - swap) * -60}px)`, opacity: .35 + .65 * swap}}>
+    {cur && <div style={{position: 'absolute', left: 110, top: 200, width: 1056, height: 704, borderRadius: 16, overflow: 'hidden', background: '#fff',
+      boxShadow: '0 30px 70px rgba(0,0,0,.6), 0 0 0 4px rgba(43,75,255,.6)', opacity: .35 + .65 * swap,
+      // the WHOLE card floats (no zoom inside the picture = nothing cropped, Aly note 5; a still page reads as a freeze)
+      transform: `translate(${(1 - swap) * -60 + 5 * Math.sin(f / 37)}px, ${4 * Math.cos(f / 51)}px) scale(${1 + 0.012 * Math.min(since, 240) / 240}) rotate(${0.25 * Math.sin(f / 63)}deg)`}}>
       <Img src={staticFile(cur.src)} style={{width: '100%', height: '100%', objectFit: 'contain', background: cur.thumb ? C.ink : '#fff', objectPosition: 'center',
         transform: `scale(${zoom})`, transformOrigin: cur.thumb ? '50% 50%' : '50% 45%'}} />
       {shots.length > 1 && <div style={{position: 'absolute', left: 16, bottom: 14, display: 'flex', gap: 8}}>
