@@ -23,7 +23,7 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
   return (
     <AbsoluteFill style={{transform: `scale(${scale}) scaleY(${sy})`, opacity: 1 - interpolate(collapse, [.8, 1], [0, 1], cl)}}>
       <style>{fatekFontCss}</style>
-      <div style={{position: 'absolute', left: 330, top: 268, width: 1390, height: 345, background: `url(${PAPER})`, clipPath: tornPoly(1000),
+      <div style={{position: 'absolute', left: 420, top: 268, width: 1235, height: 345, background: `url(${PAPER})`, clipPath: tornPoly(1000),
         transform: `rotate(${-2.5 - (1 - strip) * 8}deg) scale(${0.3 + strip * 0.7})`, opacity: strip > 0 ? 1 : 0, boxShadow: '0 20px 50px rgba(0,0,0,.5)'}}>
         <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(11,16,38,.22) 1.4px, transparent 1.6px)', backgroundSize: '7px 7px', opacity: .55}} />
       </div>
@@ -33,7 +33,7 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
         <div style={{...wordS, color: C.ink, transform: `scale(${0.6 + word * 0.4})`}}>فاتك إيه<span style={{color: C.lime, display: 'inline-block',
           transform: `scale(${q})`, textShadow: `0 0 ${25 + 20 * Math.sin(f * .9)}px rgba(200,255,46,.95)`}}>؟</span></div>
       </>}
-      {box > 0 && <div style={{position: 'absolute', left: 270 - (1 - box) * 80, top: 228 - (1 - box) * 50, width: 1510 + (1 - box) * 160,
+      {box > 0 && <div style={{position: 'absolute', left: 330 - (1 - box) * 80, top: 228 - (1 - box) * 50, width: 1375 + (1 - box) * 160,
         height: 442 + (1 - box) * 100, border: '1.5px solid rgba(200,255,46,.85)', opacity: box}}>
         <div style={{position: 'absolute', left: -4, top: -4, width: 22, height: 22, borderLeft: `4px solid ${C.lime}`, borderTop: `4px solid ${C.lime}`}} />
         <div style={{position: 'absolute', right: -4, bottom: -4, width: 22, height: 22, borderRight: `4px solid ${C.lime}`, borderBottom: `4px solid ${C.lime}`}} />
@@ -96,7 +96,8 @@ export const FatekHfIntro: React.FC<z.infer<typeof hfIntroSchema>> = ({week, sou
 // and the keyed characters fly past the camera ACROSS the joins so no join reads as a cut.
 const seg = z.object({src: z.string(), from: z.number(), start: z.number(), end: z.number()});
 const flyer = z.object({src: z.string(), start: z.number(), dur: z.number(), from: z.number().default(0),
-  x0: z.number(), y0: z.number(), s0: z.number(), x1: z.number(), y1: z.number(), s1: z.number(), flip: z.boolean().default(false)});
+  x0: z.number(), y0: z.number(), s0: z.number(), x1: z.number(), y1: z.number(), s1: z.number(), flip: z.boolean().default(false),
+  r0: z.number().default(0), r1: z.number().default(0), wob: z.number().default(0), grade: z.boolean().default(false)});
 export const flowSchema = z.object({
   week: z.string().default('WEEK 01 · 2026'), sound: z.boolean().default(true),
   music: z.string().default('projects/fatek/theme_v4a.mp3'), musicFrom: z.number().default(20.76),
@@ -130,8 +131,11 @@ export const FatekIntroFlow: React.FC<z.infer<typeof flowSchema>> = ({week, soun
         const x = c.x0 + (c.x1 - c.x0) * p, y = c.y0 + (c.y1 - c.y0) * p, s = c.s0 * Math.pow(c.s1 / c.s0, p);
         const op = interpolate(f, [c.start, c.start + 5, c.start + c.dur - 3, c.start + c.dur], [0, 1, 1, 0], cl);
         return <Sequence key={'f' + i} from={c.start} durationInFrames={c.dur + 1} layout="none">
-          <div style={{position: 'absolute', left: x, top: y, width: 1280, height: 720, transform: `translate(-50%,-50%) scale(${s}) scaleX(${c.flip ? -1 : 1})`,
-            opacity: op, filter: `drop-shadow(0 0 10px rgba(200,255,46,.55)) drop-shadow(0 0 2px rgba(43,75,255,.9)) brightness(.95) contrast(1.08) blur(${p > .8 ? (p - .8) * 10 : 0}px)`}}>
+          <div style={{position: 'absolute', left: x + Math.sin(f * 0.35) * c.wob, top: y + Math.cos(f * 0.27) * c.wob * 0.7, width: 1280, height: 720,
+            transform: `translate(-50%,-50%) rotate(${c.r0 + (c.r1 - c.r0) * p + Math.sin(f * 0.4) * c.wob * 0.15}deg) scale(${s}) scaleX(${c.flip ? -1 : 1})`,
+            opacity: op, filter: c.grade
+              ? `brightness(.78) contrast(1.12) saturate(.8) sepia(.15) hue-rotate(185deg) saturate(1.1) drop-shadow(-3px 0 3px rgba(200,255,46,.75)) drop-shadow(4px 0 4px rgba(43,120,255,.8)) blur(${0.6 + (p > .8 ? (p - .8) * 8 : 0)}px)`
+              : `drop-shadow(0 0 10px rgba(200,255,46,.55)) drop-shadow(0 0 2px rgba(43,75,255,.9)) brightness(.95) contrast(1.08) blur(${p > .8 ? (p - .8) * 10 : 0}px)`}}>
             <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(c.from * 30)} muted transparent style={{width: '100%', height: '100%'}} />
           </div>
         </Sequence>;

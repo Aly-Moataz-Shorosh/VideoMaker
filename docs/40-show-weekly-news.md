@@ -162,3 +162,15 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   plus the two characters flying inside it like the papers, drawn like the world (realistic + creative), not pasted.
   -> Seedance 2.5 mode video_edit on intro_mix2 (media 181a1f04-7760-45ef-ad6e-4ca0b82f63aa) + the two green keyframes as refs,
   480p draft 33 cr first. Logo: the ف + its dot were outside the paper on the RIGHT -> strip left 330 w 1390, AI box left 270 w 1510.
+- Logo again: «مش اوي كدا» -> only a little wider on the RIGHT (strip left 420 w 1235, box left 330 w 1375); the ؟ stays OUTSIDE the
+  paper on the left like the original.
+- Seedance video_edit draft 1 kept the intro exactly and put HIM in (robot-hand shot) with the scene's light, but the cartoon was
+  missing and Aly: his character must NOT be huge or centered -> both characters SMALL (~1/4 frame height) on the EDGES (him right,
+  cartoon left), gadgets stay in the center -> video_edit draft 2. NB: video_edit output is 9.04 s for a 9.27 s input (24 fps) ->
+  stretch back by 9.27/9.04 before laying the music/logo.
+- Review 8: composited characters rejected for good («كل مشاكلي بسبب انه بيتحط اكنه فوق الحاجة و كبير») -> characters must be
+  GENERATED inside the 3D world, small, among the objects. Seedance video_edit draft 2 added nobody (unreliable). WORKING METHOD:
+  take the FIRST FRAME of a shot of the liked intro -> gpt_image_2_6 edit adds the character small inside the scene (scene light,
+  partly behind objects) -> Grok 1.5 i2v 3 s from that frame (start_image cannot be combined with image refs in Grok) -> replace
+  that shot in the beat cut. Real him = robot-hand shot (seg 3), cartoon = phone/controller shot (seg 8, use 0.4-1.23 s before the
+  face drifts). Intro = `public/projects/fatek/intro_mix4.mp4`, props design/intro_props_v7.json, demo preview/fatek_demo_v7.mp4.
