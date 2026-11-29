@@ -272,3 +272,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   Instinct billing line + Nikocado «experiment» removed; PetaPixel blocks bots -> 9to5Mac. Out of window (Aly decides): Instinct
   (Aug), Instagram Features (26 Oct), Claude Meetings (10 Nov) -> Aly: KEEP them (2026-11-29). Talk ≈ 1163 words ≈ 530 s -> HeyGen twin ≈ 185 credits.
   LESSON: run the sentence-by-sentence check BEFORE showing a script; a blocked page (403/Cloudflare) is not a source.
+- PRESENTER APPROVED (Aly 2026-11-29 «الكرتوني حلو اوي ثبت ده»): his CARTOON mascot at the news desk of studio v3 = HeyGen photo look
+  73989837371404bc11e84c17899bb7cf (own group), picture `brand/avatar-studio/fatek_cartoon_presenter_desk.png`, his HeyGen voice speed 1.12,
+  no «...», 0.2 s gaps (fast news). Details in kit.json `fatek_cartoon_presenter`. Real-face looks (Higgsfield / HeyGen prompt looks) all drifted
+  from his face -> a REAL presenter later needs a NEW twin trained on more footage (he records + HeyGen consent). Ep01 jobs: ep01/assets/jobs_ep01.md.
