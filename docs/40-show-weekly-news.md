@@ -270,5 +270,5 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   `research/factcheck_v2.md`. Fixed: Final Cut 13 MotionVFX/AI roto/3D tracking = Creator Studio ONLY; Riemann = no readable
   source says «Anthropic / Claude» (only Lean FRO + Andrew Ng «AI solved») -> removed; Hadouta 145.6M not found -> elCinema 116M;
   Instinct billing line + Nikocado «experiment» removed; PetaPixel blocks bots -> 9to5Mac. Out of window (Aly decides): Instinct
-  (Aug), Instagram Features (26 Oct), Claude Meetings (10 Nov). Talk ≈ 1163 words ≈ 530 s -> HeyGen twin ≈ 185 credits.
+  (Aug), Instagram Features (26 Oct), Claude Meetings (10 Nov) -> Aly: KEEP them (2026-11-29). Talk ≈ 1163 words ≈ 530 s -> HeyGen twin ≈ 185 credits.
   LESSON: run the sentence-by-sentence check BEFORE showing a script; a blocked page (403/Cloudflare) is not a source.

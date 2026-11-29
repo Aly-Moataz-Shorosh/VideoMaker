@@ -32,8 +32,9 @@ Files + IDs: `brand/avatar-studio/` (kit.json = every ID, اقرأني.txt = Aly
    his face in ONE place at a time.
 
 ## New place for him (new look) — when a topic needs it
-- Never let an image model redraw his face for a talking look (rejected): make the place as a NEW LOOK inside his twin's group
-  (HeyGen look from the empty plate / a Higgsfield place image with his face reference), then lip-sync through the twin as above.
+- Never let an image model redraw his face for a talking look (rejected, again 2026-11-29 with Higgsfield gpt_image): make the place as a NEW LOOK inside his twin's group
+  via HeyGen create_prompt_avatar(avatarId = twin, referenceImages = [empty studio plate], 16:9) — no cut-out, no mask;
+  then lip-sync through the twin as above. (A Higgsfield place image with his face reference = rejected.)
 - Keep the main S4g studio as the channel's «home»; other looks only when the topic needs the place.
 
 ## Thumbnails with him
