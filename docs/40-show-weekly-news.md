@@ -284,3 +284,9 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   Props: ep01/work/make_props_ep01.py + ep01_data.py (copies in tools/recipes/fatek/). news.db: all ep01 sources checked (export = no WARNING),
   headline of item 1 fixed (no «Claude» claim). Deliverable text: ep01/output/ep01.txt. NEXT: download the presenter -> public/projects/fatek/ep01/
   presenter.mp4 -> render fatek-episode (props ep01/work/props_ep01.json) on D:/Temp -> QA (black/freeze, lip sync, levels) -> deliver.
+- EP01 review notes (sheet ep01/review_ep01_notes.md, 5/5 ✓): (1) a video item shows REAL frames of that video on the second it talks
+  about (tools/recipes/uthgarrett/yt_frames.py + the video's subtitles for the times), never its thumbnail as content («متتأثرش بال
+  thumbnail»); (2) overlap check `tools/recipes/fatek/check_overlap_fatek.py <props>` must print 0 + stills; (3) presenter circle r125 =
+  head + shoulders; (4) studio title ONLY at the bottom, centred on the desk front, clear of hands + mug; (5) every picture WHOLE
+  (contain, no zoom). Render: `sh ../tools/recipes/fatek/render_episode.sh <props> <out>` (from motion-library, bundle/TEMP on D:).
+  HeyGen render audio = our joined voice +23 ms (corr 1.0) -> fine.

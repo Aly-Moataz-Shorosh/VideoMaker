@@ -14,6 +14,7 @@ os.makedirs(os.path.join(PUB, 'shots'), exist_ok=True); os.makedirs(os.path.join
 
 def at(key, anchor, nth=0):
     """voice-file second (in the joined file) where `anchor` is said inside piece `key`"""
+    if '#' in anchor: anchor, nth = anchor.split('#')[0], int(anchor.split('#')[1])
     p = parts[key]; hits = [w for w in words[key] if anchor in w['w']]
     if not hits: raise SystemExit(f'anchor not found: {key} {anchor}')
     return p['t0'] + max(0.0, hits[min(nth, len(hits) - 1)]['s'] - p['trim_start'])
@@ -24,6 +25,10 @@ def F(s): return int(round(s * FPS))
 for it in ITEMS:
     for sid, _ in it['shots']:
         if sid.startswith('thumb:'): continue
+        if sid.startswith('frame:'):
+            dst = os.path.join(PUB, 'shots', sid[6:] + '.jpg')
+            if not os.path.exists(dst): shutil.copy(os.path.join(EP, 'research/mb_frames', sid[6:] + '.jpg'), dst)
+            continue
         dst = os.path.join(PUB, 'shots', sid + '.png')
         if not os.path.exists(dst): shutil.copy(os.path.join(EP, 'research/shots', sid + '.png'), dst)
     for vid in it.get('thumbs', []):
@@ -57,7 +62,7 @@ for i, it in enumerate(ITEMS):
     first = min(at(it['sec'], fa) for fa, _, _ in it['facts']) - v0
     head = F(min(max(2.6, first - 0.2), 4.5))           # studio head: until just before the first fact card
     facts = [dict(at=max(head, F(at(it['sec'], an) - v0)), big=bg, small=sm) for an, bg, sm in it['facts']]
-    shots = [dict(at=max(head, F(at(it['sec'], an) - v0)) if k else head, src=(f'projects/fatek/ep01/thumbs/{sid[6:]}.jpg' if sid.startswith('thumb:') else f'projects/fatek/ep01/shots/{sid}.png'), thumb=sid.startswith('thumb:'))
+    shots = [dict(at=max(head, F(at(it['sec'], an) - v0)) if k else head, src=(f'projects/fatek/ep01/thumbs/{sid[6:]}.jpg' if sid.startswith('thumb:') else f'projects/fatek/ep01/shots/{sid[6:]}.jpg' if sid.startswith('frame:') else f'projects/fatek/ep01/shots/{sid}.png'), thumb=sid.startswith(('thumb:', 'frame:')))
              for k, (sid, an) in enumerate(it['shots'])]
     add('item', dur, vFrom=F(v0), head=head, n=it['n'], title=it['title'], src=it['src'], facts=facts, shots=shots,
         thumbs=[f'projects/fatek/ep01/thumbs/{v}.jpg' for v in it.get('thumbs', [])], qr='projects/fatek/ep01/qr.png' if it.get('qr') else '',

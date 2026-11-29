@@ -26,10 +26,10 @@ const FACE = {x: 962, y: 372};                                        // cartoon
 
 // presenter as a talking circle (face centred), used on boards + hook
 const Circle: React.FC<{src: string; vFrom: number; cx: number; cy: number; r: number; still: boolean}> = ({src, vFrom, cx, cy, r, still}) => {
-  const s = (r * 2) / 300;                                            // face box ~300 px -> circle
+  const s = (r * 2) / 470;                                            // head + shoulders inside the circle (Aly: face was too big)
   return <div style={{position: 'absolute', left: cx - r, top: cy - r, width: r * 2, height: r * 2, borderRadius: '50%', overflow: 'hidden',
     border: `5px solid ${C.lime}`, boxShadow: '0 0 0 6px rgba(43,75,255,.55), 0 18px 40px rgba(0,0,0,.55)', background: C.ink}}>
-    <div style={{position: 'absolute', left: r - FACE.x * s, top: r - (FACE.y + 40) * s, width: 1920 * s, height: 1080 * s}}>
+    <div style={{position: 'absolute', left: r - FACE.x * s, top: r - (FACE.y + 70) * s, width: 1920 * s, height: 1080 * s}}>
       {!still ? <OffthreadVideo src={staticFile(src)} startFrom={vFrom} muted style={{width: '100%', height: '100%'}} />
         : <Img src={staticFile('projects/fatek/ep01/presenter_still.png')} style={{width: '100%', height: '100%'}} />}
     </div>
@@ -61,7 +61,7 @@ const Hook: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, present
         <span style={{fontFamily: 'Safaa', fontSize: 92, color: C.ink, lineHeight: 1.25, textAlign: 'center', display: 'block', ...rtl}}>{cur.text}</span>
       </div>
     </div>}
-    <Circle src={presenter} vFrom={s.vFrom || 0} cx={1640} cy={820} r={115} still={still} />
+    <Circle src={presenter} vFrom={s.vFrom || 0} cx={1640} cy={798} r={125} still={still} />
   </AbsoluteFill>;
 };
 
@@ -73,17 +73,13 @@ const Studio: React.FC<{s: Seg; presenter: string; still: boolean; item?: boolea
     {!still ? <OffthreadVideo src={staticFile(presenter)} startFrom={s.vFrom || 0} muted style={{width: '100%', height: '100%'}} />
       : <Img src={staticFile('projects/fatek/ep01/presenter_still.png')} style={{width: '100%', height: '100%'}} />}
     {item && <>
-      <div style={{position: 'absolute', left: 380, width: 1160, top: 84, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 22,
-        opacity: inP, transform: `translateY(${(1 - inP) * -20}px)`}}>
-        <span style={{fontFamily: 'Safaa', fontSize: Math.min(64, Math.round(1900 / Math.max(10, (s.title || '').length))), whiteSpace: 'nowrap', color: '#fff', textShadow: '0 0 26px rgba(120,160,255,.7)', ...rtl}}>{s.title}</span>
-        <Chip n={s.n || 1} s={1.1} />
-      </div>
-      <div style={{position: 'absolute', right: 96, bottom: 120, display: 'flex', flexDirection: 'column', alignItems: 'flex-end',
-        clipPath: `inset(0 0 0 ${(1 - inP) * 100}%)`}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 14, background: C.blue, padding: '10px 22px', borderTop: `5px solid ${C.lime}`}}>
-          <span style={{fontFamily: 'Cairo', fontWeight: 700, fontSize: 34, color: '#fff', ...rtl}}>{s.title}</span><Chip n={s.n || 1} s={.7} />
+      {/* title ONLY at the bottom, centred on the desk front (Aly note 4) */}
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 122, display: 'flex', flexDirection: 'column', alignItems: 'center',
+        clipPath: `inset(0 ${(1 - inP) * 50}% 0 ${(1 - inP) * 50}%)`}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 12, background: C.blue, padding: '4px 20px 6px', borderTop: `4px solid ${C.lime}`}}>
+          <span style={{fontFamily: 'Safaa', fontSize: 38, color: '#fff', whiteSpace: 'nowrap', lineHeight: 1.25, ...rtl}}>{s.title}</span><Chip n={s.n || 1} s={.65} />
         </div>
-        <div style={{background: 'rgba(11,16,38,.88)', padding: '6px 18px', fontFamily: 'Cairo', fontSize: 22, color: C.lime, ...rtl}}>المصدر: {s.src}</div>
+        <div style={{background: 'rgba(11,16,38,.88)', padding: '2px 16px', fontFamily: 'Cairo', fontSize: 19, color: C.lime, ...rtl}}>المصدر: {s.src}</div>
       </div>
     </>}
     {s.ticker && <Sequence from={90} durationInFrames={210} layout="none"><FatekTicker bg={false} ad={false} /></Sequence>}
@@ -99,7 +95,7 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
   const ci = cur ? shots.indexOf(cur) : 0;
   const since = cur ? f - Math.max(cur.at, head) : 0;
   const swap = interpolate(since, [0, 9], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
-  const zoom = 1 + Math.min(since, 300) / 300 * 0.05;
+  const zoom = 1;                                                       // no zoom: pictures always whole (Aly note 5)
   const facts = (s.facts || []).filter(x => f >= x.at);
   const shown = facts.slice(-3);                                       // max 3 cards (column ends above the circle): older ones slide out (no crowding)
   const titleP = interpolate(f, [head, head + 10], [0, 1], cl);
@@ -116,13 +112,13 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
     {/* source page / thumbnail card */}
     {cur && <div style={{position: 'absolute', left: 96, top: 196, width: 1080, height: 720, borderRadius: 16, overflow: 'hidden', background: '#fff',
       boxShadow: '0 30px 70px rgba(0,0,0,.6), 0 0 0 4px rgba(43,75,255,.6)', transform: `translateX(${(1 - swap) * -60}px)`, opacity: .35 + .65 * swap}}>
-      <Img src={staticFile(cur.src)} style={{width: '100%', height: '100%', objectFit: cur.thumb ? 'contain' : 'cover', background: cur.thumb ? C.ink : '#fff', objectPosition: 'top center',
+      <Img src={staticFile(cur.src)} style={{width: '100%', height: '100%', objectFit: 'contain', background: cur.thumb ? C.ink : '#fff', objectPosition: 'center',
         transform: `scale(${zoom})`, transformOrigin: cur.thumb ? '50% 50%' : '50% 45%'}} />
       {shots.length > 1 && <div style={{position: 'absolute', left: 16, bottom: 14, display: 'flex', gap: 8}}>
         {shots.map((_, k) => <div key={k} style={{width: 34, height: 8, borderRadius: 4, background: k === ci ? C.lime : 'rgba(11,16,38,.35)'}} />)}</div>}
     </div>}
     {/* fact cards on their word */}
-    <div style={{position: 'absolute', left: 1230, width: 594, top: 196, height: 470, overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'flex-start'}}>
+    <div style={{position: 'absolute', left: 1230, width: 594, top: 196, height: 460, overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'flex-start'}}>
       {shown.map((x, k) => {
         const p = interpolate(f, [x.at, x.at + 8], [0, 1], {...cl, easing: Easing.out(Easing.back(1.8))});
         const isNew = k === shown.length - 1;
@@ -134,9 +130,9 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
         </div>;
       })}
     </div>
-    {s.qr && f > (s.facts?.[s.facts.length - 1]?.at || 0) && <div style={{position: 'absolute', left: 1236, top: 560, background: '#fff', padding: 10, borderRadius: 10}}>
+    {s.qr && f > (s.facts?.[s.facts.length - 1]?.at || 0) && <div style={{position: 'absolute', left: 1240, top: 712, background: '#fff', padding: 10, borderRadius: 10}}>
       <Img src={staticFile(s.qr)} style={{width: 120, height: 120}} /></div>}
-    <Circle src={presenter} vFrom={(s.vFrom || 0) + head} cx={1640} cy={800} r={112} still={still} />
+    <Circle src={presenter} vFrom={(s.vFrom || 0) + head} cx={1640} cy={798} r={125} still={still} />
   </AbsoluteFill>;
 };
 
