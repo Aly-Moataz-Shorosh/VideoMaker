@@ -64,3 +64,35 @@ and by `backup`). NEVER move the show root folder off the PC (episode folders ma
   episode thumbnail + QR. Same reel on IG / TikTok / FB Reels / YouTube Shorts.
 - After 4 episodes: compare reach + full-watch of the horizontal episode vs the reels per platform (reach method loop)
   and adjust.
+
+## Look proposal v1 (2026-11-29, waiting for Aly) — mix of his 4 Behance refs
+Refs studied frame by frame (sheets in `references/style-sheets/weekly-news/`, local only, made with `tools/frame_sheets.py`
+= ffmpeg reads the stream, no video saved): US Open 2026 promo + brand film (GB Studios), Josephine Baker tribute (NBC Sports),
+R6 Six Invitational 2027, The Football Show (Sky Sports News).
+What each gives us:
+- US Open: cuts every 6-18 frames; PHOTO-MOTION (a still + 2-3 echo copies trailing it, slow push); photo CARDS slamming in
+  one by one (each new card on top, small tilt, every ~6 frames); zoom-out reveals the picture is on a stadium screen, then a
+  defocus blur (4 frames) into the next screen; light-energy ribbons around the subject; whip-streak cut; end card = bokeh +
+  glowing bold wide title.
+- Josephine: paper collage 2.5D (B&W cut-outs on coloured paper), HUGE serif word behind the person, spotlight cones,
+  FOREGROUND WIPE (a dark blurred shape crosses the lens in ~10 frames and the next scene is behind it), RADIAL BURST of
+  paper strips (strips shoot from the centre in 8 frames, fill the frame, new subject pops in the middle), gold frames on a
+  wall, film-burn flashes. Palette: coral, navy, mint, mustard, cream.
+- R6: NEON OUTLINES drawn around people (grey pixel mask first, then the glowing line), echo outlines, 2-frame colour-INVERT
+  flashes (blue / magenta), dither-pixel fill, AI TRACKING BOXES with tiny data labels, threshold B&W crowds, torn strips,
+  liquid blue + lime background.
+- Sky: broadcast package: logo sting (logo shrinks to a point -> red streak -> title slams huge then settles), boxed title
+  bars, diagonal glass BLADES as wipes, line-up of cut-outs with rack focus.
+Mix = «paper + neon newsroom»: newspaper paper (news) + R6 neon/AI boxes (tech) + US Open photo-motion/cards (energy) +
+Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past (callbacks).
+- Palette: ink navy #0B1026 (bg), electric blue #2B4BFF (bars, blades), neon lime #C8FF2E (signature: outlines, numbers,
+  boxes), magenta #FF2E9A (flashes/echo only), paper #EFE6D2, mustard #F2B33D + gold frames = OLD episodes only.
+- Type: TS Safaa Bold (logo, headlines), Cairo (body, chips), Montserrat 900 (numbers, English), Consolas (data labels).
+- Name proposal: «فاتك إيه؟» (logo = torn paper strip + lime ؟ + echo outlines + tracking box). Others offered: «آخر تحديث»,
+  «ريفرش», «حصاد الأسبوع», «7 أيام».
+- Beats: intro sting (Sky logic, ~6 s) -> host + item (cards + photo-motion, lower third: number chip + blue bar + source
+  strip) -> TRANSITION between items (~1.2 s: neon outline traces the host, 2-frame invert flash, radial paper-strip burst
+  reveals the next number «02», blades wipe into the item; sound = whoosh + paper rip + digital blip + bass hit) ->
+  callback (Josephine wall: gold frame with the old thumbnail, spotlight, «زي ما قلنا في حلقة N», date + minute, QR) ->
+  end (sources list, «المصادر كلها في الوصف», next Friday, subscribe, handles).
+- Style frames: `projects/النشرة الأسبوعية/design/` (HTML -> PNG with `tools/news/shot.py`; board style_board_v1.jpg).
