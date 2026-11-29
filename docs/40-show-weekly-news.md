@@ -266,3 +266,9 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   NEXT CHAT (Aly says «اعمل حلقة الأخبار الأولى»): Aly reviews script -> HeyGen twin in studio_v3 look (say the cost first,
   shortest test first) -> boards per item in the show look -> intro v13 + sting v12 between groups + outro -> render ->
   epNN.txt (sources from `news_db.py sources 1`) -> deliver for Monday 7 PM (exception), then every Saturday 7 PM.
+- EP01 SCRIPT v2 (2026-11-29, production chat): every sentence checked against the cached page text -> `script_v2.md` +
+  `research/factcheck_v2.md`. Fixed: Final Cut 13 MotionVFX/AI roto/3D tracking = Creator Studio ONLY; Riemann = no readable
+  source says «Anthropic / Claude» (only Lean FRO + Andrew Ng «AI solved») -> removed; Hadouta 145.6M not found -> elCinema 116M;
+  Instinct billing line + Nikocado «experiment» removed; PetaPixel blocks bots -> 9to5Mac. Out of window (Aly decides): Instinct
+  (Aug), Instagram Features (26 Oct), Claude Meetings (10 Nov). Talk ≈ 1163 words ≈ 530 s -> HeyGen twin ≈ 185 credits.
+  LESSON: run the sentence-by-sentence check BEFORE showing a script; a blocked page (403/Cloudflare) is not a source.
