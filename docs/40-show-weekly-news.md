@@ -115,3 +115,13 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   colour key: the lime LEDs are green too).
 - Handles ticker: a strip with his handles passing, SOMETIMES (not all the time), in studio shots.
 - Costs so far (Higgsfield): music 8.7 + studio 1.5 + studio edit 4 + 2 video drafts ~30.
+- Review 2 (same day): studio art was too Pharaonic -> v2 panels = world tech + art news objects (AI chip, robot hand, VR,
+  cinema camera, film, drawing tablet, 3D, phone, controller, paint, satellite) + LIGHT Egyptian identity (Islamic mashrabiya/
+  arabesque, one small pyramid) + a lime neon «؟» sign (v2b drew the Arabic ؟ correctly). Mug = his EXACT channel logo pasted by
+  code (cylinder warp + new reflection) — never let an image model redraw the logo. File `assets/ai/studio_v2_final.png`.
+- Intro must show floating objects that tell the news types -> intro v2 drafts A (lime/blue palette) / B (teal).
+- Music must be more distinctive; Aly's references (inspiration only, never copied): Hadota Main Theme 0:20-0:33 + 1:25-1:35
+  (≈84 BPM heavy drums+bass ~75 % of the energy, D Hijaz, dark/warm) and El Sett OST by Hesham Nazih first 20 s (quiet start that
+  grows, oriental orchestra, heavy low strings, ≈112 BPM). -> theme_v3a (oud/qanun Hijaz + heavy slow groove + synth ticks) and
+  theme_v3b (epic orchestral + tabla + synth bass). Intro prop musicFrom = the big hit lands on the logo.
+- Demos: design/preview/fatek_demo_v2_A.mp4 (intro A + v3a), _B (intro B + v3b).

@@ -53,8 +53,9 @@ const Finish: React.FC = () => <>
 </>;
 
 // ---- sting between items: 34 frames (Higgsfield paper storm, ramped 4x) ----
-export const hfStingSchema = z.object({week: z.string().default('WEEK 01 · 2026'), musicFrom: z.number().default(20), sound: z.boolean().default(true)});
-export const FatekHfSting: React.FC<z.infer<typeof hfStingSchema>> = ({week, musicFrom, sound}) => {
+export const hfStingSchema = z.object({week: z.string().default('WEEK 01 · 2026'), music: z.string().default('projects/fatek/theme_v1.mp3'),
+  musicFrom: z.number().default(20), sound: z.boolean().default(true)});
+export const FatekHfSting: React.FC<z.infer<typeof hfStingSchema>> = ({week, music, musicFrom, sound}) => {
   const f = useCurrentFrame();
   const t = interpolate(f, [5, 15], [0, 1], cl);
   const collapse = interpolate(f, [24, 29], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
@@ -64,24 +65,28 @@ export const FatekHfSting: React.FC<z.infer<typeof hfStingSchema>> = ({week, mus
       {f >= 5 && <Logo t={t} collapse={collapse} week={week} scale={.92} />}
       {(f === 4 || f === 5) && <AbsoluteFill style={{background: f === 4 ? C.mag : '#fff', opacity: .7, mixBlendMode: 'screen'}} />}
       <Finish />
-      {sound && <Audio src={staticFile('projects/fatek/theme_v1.mp3')} startFrom={Math.round(musicFrom * 30)}
+      {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)}
         volume={(fr) => interpolate(fr, [0, 26, 34], [1, 1, 0], cl)} />}
     </AbsoluteFill>
   );
 };
 
 // ---- intro: Higgsfield tunnel (6 s), logo is born from the lime flare at 5.1 s, holds ----
-export const hfIntroSchema = z.object({week: z.string().default('WEEK 01 · 2026'), sound: z.boolean().default(true)});
-export const FatekHfIntro: React.FC<z.infer<typeof hfIntroSchema>> = ({week, sound}) => {
+export const hfIntroSchema = z.object({week: z.string().default('WEEK 01 · 2026'), sound: z.boolean().default(true),
+  video: z.string().default('projects/fatek/intro_hf.mp4'), music: z.string().default('projects/fatek/theme_v1.mp3'),
+  flare: z.number().default(5.0),
+  musicFrom: z.number().default(0)});   // start the music later so its big hit lands on the logo    // second of the lime flare in the clip = where the logo is born
+export const FatekHfIntro: React.FC<z.infer<typeof hfIntroSchema>> = ({week, sound, video, music, flare, musicFrom}) => {
   const f = useCurrentFrame();
-  const t = interpolate(f, [154, 172], [0, 1], cl);
-  const born = interpolate(f, [150, 158], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});   // opens from the flare line
+  const F = Math.round(flare * 30);
+  const t = interpolate(f, [F + 4, F + 22], [0, 1], cl);
+  const born = interpolate(f, [F, F + 8], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});   // opens from the flare line
   return (
     <AbsoluteFill style={{background: C.ink}}>
-      <Sequence durationInFrames={181}><OffthreadVideo src={staticFile('projects/fatek/intro_hf.mp4')} muted style={{width: '100%', height: '100%'}} /></Sequence>
-      {f >= 150 && <Logo t={t} collapse={born} week={week} sub />}
+      <Sequence durationInFrames={181}><OffthreadVideo src={staticFile(video)} muted style={{width: '100%', height: '100%'}} /></Sequence>
+      {f >= F && <Logo t={t} collapse={born} week={week} sub />}
       <Finish />
-      {sound && <Audio src={staticFile('projects/fatek/theme_v1.mp3')} volume={(fr) => interpolate(fr, [0, 215, 240], [1, 1, 0], cl)} />}
+      {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)} volume={(fr) => interpolate(fr, [0, 215, 240], [1, 1, 0], cl)} />}
     </AbsoluteFill>
   );
 };
