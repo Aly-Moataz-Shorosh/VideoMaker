@@ -238,3 +238,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   (lime box + AD_SLOT label + YOUR BRAND HERE, in the TOP part of the glass, clear of the host's head) = comp `fatek-studio`
   (screen 'ad'; glass measured x 370-1549, y 67-532 @1920x1080) -> still assets/ai/studio_v3_ad.png, preview
   design/preview/fatek_studio_ad.mp4. When a real sponsor comes: their logo/offer replaces the text in the same spots.
+- SHOW DAY (Aly 2026-11-29, from his YouTube «When your viewers are on YouTube», GMT+2, last 28 days: peak every day 8-11 PM,
+  Fri + Sat evenings strongest): episode = SATURDAY, publish 7 PM Cairo (1 h before the peak). Not Friday (his main long video
+  day; US Friday news arrives Friday night). Week window = Saturday -> Friday (yesterday). Outro line = «نتقابل السبت الجاي».
+  Ep01 (made now) covers Sat 2026-11-22 -> Sat 2026-11-28; from ep02 every Saturday, window Sun -> Fri continuing ep01's end.

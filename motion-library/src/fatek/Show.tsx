@@ -239,7 +239,7 @@ export const FatekOutro: React.FC<z.infer<typeof outroSchema>> = ({week, sound, 
         transform: `translateY(${Math.sin(f * 0.35) * 10}px)`}}>
         <svg width="70" height="70" viewBox="0 0 70 70"><path d="M35 8 V54 M14 34 L35 58 L56 34" stroke={C.lime} strokeWidth="9" fill="none"
           strokeLinecap="round" strokeLinejoin="round" style={{filter: 'drop-shadow(0 0 10px rgba(200,255,46,.8))'}} /></svg></div>}
-      <PaperLine f={f} a={134} b={300} text="نتقابل الجمعة الجاية" seed={512} />
+      <PaperLine f={f} a={134} b={300} text="نتقابل السبت الجاي" seed={512} />
       <Sequence from={150} durationInFrames={120} layout="none">
         <SubscribePress pressAt={18} bellAt={30} signature={false} platform="youtube" x={0.5} y={0.66} previewBg="" />
       </Sequence>
