@@ -153,3 +153,12 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   (green dominance, keeps the black clothes), toon = ffmpeg chromakey; props design/flow_props_G.json.
   Then Aly: «حاسس انها كلها تتولد ب higgsfield فيديو واقعي افضل» -> one continuous 10 s generation tested: Grok 1.5 720p with 4
   image refs (45 cr) + Seedance 2.5 omni_reference draft with the approved intro clips as video refs (30 cr).
+- Review 6: of the 3 intros only A (one Grok shot) is good; B (Seedance) and C (montage) rejected. Wanted: he appears like the
+  floating CAMERA object did (appears, rotates, leaves the frame with the vortex), about the camera's size or bigger, leaning/sitting
+  on it, gathering pages, then THROWS them to the cartoon who appears in the next beat and catches them. -> Grok 1.5 10 s x2
+  (90 cr) with 5 refs (vortex frame, objects frame, camera frame, real-Aly green keyframe, cartoon green keyframe) and a
+  timed choreography in the prompt (0-2 gadgets, 2-5 him on the camera, 5-7 cartoon catches, 7-10 clear navy + flare).
+- Review 7: both «ride» versions rejected. Wanted: the LIKED intro (intro_mix2, the beat-cut vortex + objects) EXACTLY as it is,
+  plus the two characters flying inside it like the papers, drawn like the world (realistic + creative), not pasted.
+  -> Seedance 2.5 mode video_edit on intro_mix2 (media 181a1f04-7760-45ef-ad6e-4ca0b82f63aa) + the two green keyframes as refs,
+  480p draft 33 cr first. Logo: the ف + its dot were outside the paper on the RIGHT -> strip left 330 w 1390, AI box left 270 w 1510.

@@ -23,7 +23,7 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
   return (
     <AbsoluteFill style={{transform: `scale(${scale}) scaleY(${sy})`, opacity: 1 - interpolate(collapse, [.8, 1], [0, 1], cl)}}>
       <style>{fatekFontCss}</style>
-      <div style={{position: 'absolute', left: 420, top: 268, width: 1080, height: 345, background: `url(${PAPER})`, clipPath: tornPoly(1000),
+      <div style={{position: 'absolute', left: 330, top: 268, width: 1390, height: 345, background: `url(${PAPER})`, clipPath: tornPoly(1000),
         transform: `rotate(${-2.5 - (1 - strip) * 8}deg) scale(${0.3 + strip * 0.7})`, opacity: strip > 0 ? 1 : 0, boxShadow: '0 20px 50px rgba(0,0,0,.5)'}}>
         <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(11,16,38,.22) 1.4px, transparent 1.6px)', backgroundSize: '7px 7px', opacity: .55}} />
       </div>
@@ -33,7 +33,7 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
         <div style={{...wordS, color: C.ink, transform: `scale(${0.6 + word * 0.4})`}}>فاتك إيه<span style={{color: C.lime, display: 'inline-block',
           transform: `scale(${q})`, textShadow: `0 0 ${25 + 20 * Math.sin(f * .9)}px rgba(200,255,46,.95)`}}>؟</span></div>
       </>}
-      {box > 0 && <div style={{position: 'absolute', left: 330 - (1 - box) * 80, top: 228 - (1 - box) * 50, width: 1260 + (1 - box) * 160,
+      {box > 0 && <div style={{position: 'absolute', left: 270 - (1 - box) * 80, top: 228 - (1 - box) * 50, width: 1510 + (1 - box) * 160,
         height: 442 + (1 - box) * 100, border: '1.5px solid rgba(200,255,46,.85)', opacity: box}}>
         <div style={{position: 'absolute', left: -4, top: -4, width: 22, height: 22, borderLeft: `4px solid ${C.lime}`, borderTop: `4px solid ${C.lime}`}} />
         <div style={{position: 'absolute', right: -4, bottom: -4, width: 22, height: 22, borderRight: `4px solid ${C.lime}`, borderBottom: `4px solid ${C.lime}`}} />
