@@ -178,3 +178,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   characters only added inside them -> Seedance video_edit per SHOT (2 s source pieces of intro_v2b 0.3-2.3 / intro_v2a 3.6-5.6,
   480p drafts) with the integrated first frame (gpt edit) as the placement/size reference. Logo: extra paper on the right after
   the ف -> strip width 1165, box width 1300.
+- Per-shot video_edit WORKED: the original camera motion/speed kept, characters added (him under the robot hand, cartoon left of
+  the controller). Output 4.04 s for a 2 s input (the first 2 s follow the source timing) -> take from 0.2 s. Intro =
+  `public/projects/fatek/intro_mix5.mp4`, props design/intro_props_v8.json, demo preview/fatek_demo_v8.mp4. Recipe for any new
+  shot: integrated first frame (gpt_image_2_6 edit) + Seedance video_edit of the 2 s source piece with that frame as reference.
