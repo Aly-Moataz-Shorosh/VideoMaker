@@ -72,7 +72,7 @@
     "write": "علي شُرُش",
     "why": "Aly picked this spelling 2026-11-28 by ear (ElevenLabs voice \"Aly Shorosh - Hakayetna\" eXI6Aav1MNPeoXcPWDTH, eleven_v4): short damma on ش and ر, not a long «شوروش»",
     "test": "projects/2026-11-20 avatar aiFullVideoCost/assets/ai/elevenlabs/name_test/name_4_spellings.mp3 (take 1)",
-    "heygen_voice": "HeyGen twin voice 68fd7b29 says «شورش»; IPA <pron> tags seem ignored for Arabic (3 variants same length, 2026-11-28); not fixed yet",
+    "heygen_voice": "SOLVED 2026-11-29: HeyGen TTS (voice 68fd7b29, language ar) with the name written «علي شُرُشْ» (damma + damma + SUKUN at the end) — Aly picked it by ear out of 5 spellings. Generate the WHOLE sentence that holds the name (never splice the name alone, never time-stretch, no voice changer: STS sounded strange) and render a new twin on it. Plain «شُرُش» said «شورش»; IPA tags ignored for Arabic.",
     "never": "do not time-stretch the name audio (sped up it sounds «شورش» again)"
   }
 }

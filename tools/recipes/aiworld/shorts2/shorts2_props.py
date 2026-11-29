@@ -14,9 +14,14 @@ LINE_LEN = float(json.load(open(os.path.join(WORK, '../assets/ai/heygen/shorts_v
 LOOKS3 = S2 + 'looks3/'   # the 6 looks lip-synced on the SAME words (v2 note 7), made by Sync on each look clip (assets/ai/elevenlabs/shorts_v3)
 @short(1, 'not_the_real_aly', 'ده مش أنا.. ده الـ AI')
 def s01():
-    # v3 review note 1 (2026-11-29): the ElevenLabs name (v2 note 71) sounded like another voice -> back to the HeyGen voice + original twin
-    s = Short([(0.02, 11.569, 'voice'), (209.176, 220.16)])   # v2 note 2: the first piece from the voice stem = no glitch sound
-    TW = S2 + 'twin_short01.mp4'
+    # v3 review notes 1/9/10 (2026-11-29): ElevenLabs name = other voice (rejected), voice changer = strange (rejected) -> piece 1 = HeyGen TTS
+    # of the whole sentence in the twin voice, name written «شُرُشْ» (Aly picked spelling 1 of 5 by ear), + a NEW HeyGen twin on it;
+    # twin_short01n.mp4 = that twin (from 0.15 s) + the old twin from piece 2 on (the junction is under no card)
+    N1 = 'assets/ai/heygen/shorts_v3/name01/'
+    s = Short([(0.15, 11.635, N1 + 'piece1_tts.wav'), (209.176, 220.16)])
+    w1 = json.load(open(os.path.join(WORK, '..', N1, 'piece1_words.json'), encoding='utf-8'))
+    s.words = [dict(a=round(w['a'] - 0.15, 3), b=round(w['b'] - 0.15, 3), w=w['w']) for w in w1] + [w for w in s.words if w['a'] >= 11.485 - 0.01]
+    TW = S2 + 'twin_short01n.mp4'
     it = []
     tF = s.w('الوش'); tV = s.w('والصوت'); tP = s.w('والمكان'); tG = s.w('كله'); p2 = s.t(209.176)
     # v2 note 1: 0 -> «الوش» = the twin FULL frame (not a frame in the middle)

@@ -64,7 +64,7 @@ Scripts: project `work/scripts/` (archived in `tools/recipes/aiworld/shorts2/`).
   lip-sync models. Always say which tool made each face. Uploads for ElevenLabs = HeyGen assets (public URL) → `creative_attach_reference_file`.
 - Checks: `av_offset.py gen.mp4 voice.mp3` (sound of the generated clip vs our voice, must be 0 ms). `lip_lag.py` (mouth vs sound) was NOT reliable.
 
-## 6. His name
+## 6. His name (SOLVED 2026-11-29: HeyGen TTS «علي شُرُشْ» with sukun, whole sentence + new twin — see brand/avatar-studio/kit.json)
 - «علي شُرُش»: short damma on ش and ر (Shorosh, not «شوروش»). His recording: `input/alyshorosh.mp4`.
 - ElevenLabs «Aly Shorosh - Hakayetna» (eXI6Aav1MNPeoXcPWDTH, eleven_v4) says it right with the text «علي شُرُش» — but its timbre differs from
   the HeyGen voice of the video → Aly wants it in HeyGen's voice.
