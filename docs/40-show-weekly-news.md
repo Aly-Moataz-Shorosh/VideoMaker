@@ -96,3 +96,11 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   callback (Josephine wall: gold frame with the old thumbnail, spotlight, «زي ما قلنا في حلقة N», date + minute, QR) ->
   end (sources list, «المصادر كلها في الوصف», next Friday, subscribe, handles).
 - Style frames: `projects/النشرة الأسبوعية/design/` (HTML -> PNG with `tools/news/shot.py`; board style_board_v1.jpg).
+
+## Aly's notes on look v1 (2026-11-29)
+- Name «فاتك إيه؟» + the whole look APPROVED.
+- Add a STUDIO where he sits for the talking parts (variety vs the blue collage boards): plate via Higgsfield (no face) ->
+  new HeyGen look inside his twin; the big screen behind him = one flat colour so our news graphics go on it.
+- Separator between items = NOT a number: the show name «فاتك إيه؟» animated creatively, ~1 s, + creative show MUSIC.
+  Made ONCE and reused every episode (saves time/tokens). The item number stays only small in the lower-third chip.
+- Show music: one theme (ElevenLabs Music via Higgsfield) cut into: intro, 1 s sting motif, ending.
