@@ -231,3 +231,10 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   torn-paper line «المصادر كلها في الوصف» + lime arrow down -> «نتقابل الجمعة الجاية» (change the day word if the show day
   changes), our SubscribePress + bell, handles ticker at the bottom, music = theme_v4a ending (from 21.04). Preview:
   design/preview/fatek_outro_v1.mp4 (waiting for Aly).
+- Ticker note (Aly): the «تابعنا» part must fill the strip's whole height, NOT look like paper -> solid lime block to the right
+  end, skewed like the strip (design/fatek_ticker_alpha_v2.mov).
+- AD SPACE (Aly 2026-11-29): (1) strip «مساحة إعلانية» = comp `fatek-adstrip` (same ticker, prop ad: lime block «AD إعلان»,
+  middle «AD SPACE | مساحة إعلانية») -> design/fatek_adstrip_alpha.mov; (2) the studio's big screen shows «مساحة إعلانية»
+  (lime box + AD_SLOT label + YOUR BRAND HERE, in the TOP part of the glass, clear of the host's head) = comp `fatek-studio`
+  (screen 'ad'; glass measured x 370-1549, y 67-532 @1920x1080) -> still assets/ai/studio_v3_ad.png, preview
+  design/preview/fatek_studio_ad.mp4. When a real sponsor comes: their logo/offer replaces the text in the same spots.

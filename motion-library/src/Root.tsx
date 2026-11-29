@@ -25,7 +25,7 @@ import {AiWorldVShort11, vshortSchema} from './aiworld/VShort11';
 import {AiWorldVShort12, vshort2Schema} from './aiworld/VShort12';
 import {AiWorldVSong11, vsongSchema} from './aiworld/VSong11';
 import {FatekSting, stingSchema} from './fatek/Sting';
-import {FatekHfSting, hfStingSchema, FatekHfIntro, hfIntroSchema, FatekIntroFlow, flowSchema, FatekTicker, tickerSchema, FatekOutro, outroSchema} from './fatek/Show';
+import {FatekHfSting, hfStingSchema, FatekHfIntro, hfIntroSchema, FatekIntroFlow, flowSchema, FatekTicker, tickerSchema, FatekOutro, outroSchema, FatekStudio, studioSchema} from './fatek/Show';
 
 // Every template: 16:9 composition `<id-with-dashes>` and, when v, 9:16 `<id>-v`.
 export const Root: React.FC = () => (
@@ -49,6 +49,10 @@ export const Root: React.FC = () => (
       durationInFrames={210} fps={30} width={1920} height={1080} />
     <Composition id="fatek-outro" component={FatekOutro} schema={outroSchema} defaultProps={outroSchema.parse({})}
       durationInFrames={270} fps={30} width={1920} height={1080} />
+    <Composition id="fatek-adstrip" component={FatekTicker} schema={tickerSchema} defaultProps={{bg: false, ad: true}}
+      durationInFrames={210} fps={30} width={1920} height={1080} />
+    <Composition id="fatek-studio" component={FatekStudio} schema={studioSchema} defaultProps={studioSchema.parse({})}
+      durationInFrames={300} fps={30} width={1920} height={1080} />
     <Composition id="fatek-hf-intro" component={FatekHfIntro} schema={hfIntroSchema} defaultProps={hfIntroSchema.parse({})}
       durationInFrames={280} fps={30} width={1920} height={1080} />
     {/* Whole edit: duration from edit.json. edit-v = 9:16 (shorts), footage reframed around Aly. */}

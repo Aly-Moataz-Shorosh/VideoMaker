@@ -151,7 +151,7 @@ export const FatekIntroFlow: React.FC<z.infer<typeof flowSchema>> = ({week, soun
 };
 
 // ---- handles ticker (shown SOMETIMES in studio shots, Aly 2026-11-29): strip wipes in at the bottom, handles drift past, wipes out ----
-export const tickerSchema = z.object({bg: z.boolean().default(false)});
+export const tickerSchema = z.object({bg: z.boolean().default(false), ad: z.boolean().default(false)});   // ad = «مساحة إعلانية» strip
 const IgIcon: React.FC<{s: number}> = ({s}) => (
   <svg width={s} height={s} viewBox="0 0 48 48">
     <defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stopColor="#fdf497" /><stop offset=".05" stopColor="#fdf497" />
@@ -160,7 +160,15 @@ const IgIcon: React.FC<{s: number}> = ({s}) => (
     <rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" strokeWidth="3.2" />
     <circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" strokeWidth="3.2" /><circle cx="32.4" cy="15.6" r="2" fill="#fff" />
   </svg>);
-export const FatekTicker: React.FC<z.infer<typeof tickerSchema>> = ({bg}) => {
+const AdLine: React.FC<{f: number}> = ({f}) => {
+  const pop = interpolate(f, [8, 16], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
+  return <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 28, transform: `scale(${pop})`, opacity: pop}}>
+    <span style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 28, color: C.lime, letterSpacing: 4}}>AD SPACE</span>
+    <span style={{width: 4, height: 40, background: C.lime}} />
+    <span style={{fontFamily: 'Safaa', fontSize: 46, color: '#fff', direction: 'rtl', lineHeight: 1}}>مساحة إعلانية</span>
+  </div>;
+};
+export const FatekTicker: React.FC<z.infer<typeof tickerSchema>> = ({bg, ad}) => {
   const f = useCurrentFrame();
   const D = 210;                                                   // 7 s
   const inP = interpolate(f, [0, 12], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
@@ -181,14 +189,16 @@ export const FatekTicker: React.FC<z.infer<typeof tickerSchema>> = ({bg}) => {
       <div style={{position: 'absolute', left: 0, top: Y, width: W, height: H, clipPath: clip}}>
         <div style={{position: 'absolute', inset: 0, background: C.blue, boxShadow: '0 10px 30px rgba(0,0,0,.45)'}} />
         <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 5, background: C.lime}} />
-        {/* torn paper tag with his channel face on the right (RTL show) */}
-        <div style={{position: 'absolute', right: 110, top: 7, width: 300, height: H - 7, background: `url(${PAPER})`, clipPath: tornPoly(77, 2, 24), display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, direction: 'rtl'}}>
-          <Img src={staticFile('projects/fatek/handles/face.png')} style={{width: 58, height: 58}} />
-          <span style={{fontFamily: 'Safaa', fontSize: 40, color: C.ink, lineHeight: 1}}>تابعنا</span>
+        {/* «تابعنا» block: fills the strip's whole height to its right end (Aly: no paper look), skewed like the strip */}
+        <div style={{position: 'absolute', right: 0, top: 0, width: 470, height: H, background: C.lime, clipPath: 'polygon(5% 0, 100% 0, 100% 100%, 0 100%)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, direction: 'rtl', paddingLeft: 20, paddingRight: 110, boxSizing: 'border-box'}}>
+          {ad ? <span style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 34, color: C.ink, border: `4px solid ${C.ink}`, padding: '2px 12px'}}>AD</span>
+            : <Img src={staticFile('projects/fatek/handles/face.png')} style={{width: 62, height: 62}} />}
+          <span style={{fontFamily: 'Safaa', fontSize: 44, color: C.ink, lineHeight: 1}}>{ad ? 'إعلان' : 'تابعنا'}</span>
         </div>
-        <div style={{position: 'absolute', left: 140 + drift, right: 470 - drift, top: 0, height: H, display: 'flex', alignItems: 'center',
+        <div style={{position: 'absolute', left: 140 + drift, right: 520 - drift, top: 0, height: H, display: 'flex', alignItems: 'center',
           justifyContent: 'space-between', direction: 'ltr'}}>
-          {items.map(([ic, t], i) => {
+          {ad ? <AdLine f={f} /> : items.map(([ic, t], i) => {
             const pop = interpolate(f, [8 + i * 5, 16 + i * 5], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
             return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12, transform: `scale(${pop})`, opacity: pop}}>
               {ic}<span style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 30, color: '#fff', letterSpacing: .5}}>{t}</span>
@@ -233,9 +243,34 @@ export const FatekOutro: React.FC<z.infer<typeof outroSchema>> = ({week, sound, 
       <Sequence from={150} durationInFrames={120} layout="none">
         <SubscribePress pressAt={18} bellAt={30} signature={false} platform="youtube" x={0.5} y={0.66} previewBg="" />
       </Sequence>
-      <Sequence from={60} durationInFrames={210} layout="none"><FatekTicker bg={false} /></Sequence>
+      <Sequence from={60} durationInFrames={210} layout="none"><FatekTicker bg={false} ad={false} /></Sequence>
       <Finish />
       {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)} />}
+    </AbsoluteFill>
+  );
+};
+
+
+// ---- studio plate + content on its big screen (glass x 370-1549, y 67-532 @1920). screen 'ad' = «مساحة إعلانية» ----
+export const studioSchema = z.object({screen: z.enum(['', 'ad']).default('ad')});
+export const FatekStudio: React.FC<z.infer<typeof studioSchema>> = ({screen}) => {
+  const f = useCurrentFrame();
+  const glow = 0.85 + 0.15 * Math.sin(f * 0.12);
+  return (
+    <AbsoluteFill style={{background: C.ink}}>
+      <style>{fatekFontCss}</style>
+      <Img src={staticFile('projects/fatek/studio_v3_final.png')} style={{width: '100%', height: '100%'}} />
+      {screen === 'ad' && <div style={{position: 'absolute', left: 370, top: 67, width: 1179, height: 465, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 30%, rgba(43,75,255,.28), transparent 70%)'}} />
+        <div style={{position: 'absolute', inset: 0, backgroundImage: 'repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px)'}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: 46, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: glow}}>
+          <div style={{border: `3px solid ${C.lime}`, padding: '14px 46px 22px', position: 'relative', boxShadow: '0 0 30px rgba(200,255,46,.25)'}}>
+            <span style={{fontFamily: 'Safaa', fontSize: 92, color: '#fff', direction: 'rtl', lineHeight: 1, textShadow: '0 0 24px rgba(120,160,255,.55)'}}>مساحة إعلانية</span>
+            <div style={{position: 'absolute', left: -3, top: -30, background: C.lime, color: C.ink, font: '700 18px Consolas, monospace', padding: '2px 8px'}}>AD_SLOT</div>
+          </div>
+          <span style={{fontFamily: 'Montserrat', fontWeight: 700, fontSize: 22, letterSpacing: 8, color: C.lime}}>YOUR BRAND HERE</span>
+        </div>
+      </div>}
     </AbsoluteFill>
   );
 };
