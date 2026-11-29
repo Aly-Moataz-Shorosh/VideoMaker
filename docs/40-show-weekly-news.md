@@ -195,3 +195,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   camera); edit on the CAMERA part of the shot (i2b 0.9-2.9, edA3, used from 0.3 at 2x). Then: he moves like a scaled picture ->
   he must be ALIVE: whole body moving, newspaper fluttering, hands moving, slight 3D roll/pitch/yaw -> two tries: video_edit with a
   motion description, and omni_reference (start = sf_cam_real2, video ref = the original piece for the camera motion).
+- Best for a LIVING character (natural whole-body motion at the right speed): Seedance omni_reference, start_image = the
+  approved integrated frame + video_references = the original 2 s piece (camera motion) + face ref; 4 s 480p draft. video_edit
+  keeps him stiff (moves like a scaled picture) and returns half speed. Intro v11 = intro_mix8.mp4 (seg 3 = omniA_alive from 0 at 1x),
+  demo preview/fatek_demo_v11.mp4.
