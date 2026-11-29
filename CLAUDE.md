@@ -461,3 +461,6 @@ Done (2026-10-06):
   `data/weekly-news/news.json` in git): DUPLICATE skipped, UPDATE = new part only + «زي ما قلنا في حلقة N» with thumb + date + QR to the
   minute. Episodes via `projects/النشرة الأسبوعية/new-episode.bat` -> `<date> epNN/`. Platforms (Aly): full 16:9 on all four + vertical
   reels only for the very big news (1-2 per episode).
+- 2026-11-29 «فاتك إيه؟» (weekly news show, docs/40): intro v13 + sting v12 APPROVED, outro + handles ticker + ad strip/studio ad screen built,
+  show day = Saturday 7 PM Cairo (his audience data). News research = `tools/news/sweep.py` (every source in sources.json) + evidence.py +
+  news.db. EP01 (15-28 Nov, 19 items) script ready: `projects/النشرة الأسبوعية/2026-11-29 ep01/script_v1.md` — production in the next chat.

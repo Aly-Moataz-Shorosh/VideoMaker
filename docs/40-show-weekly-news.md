@@ -254,3 +254,15 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   A beta/test is news if the platform itself announced it; say «لسه تجربة». Add every source Aly names to sources.json.
   Not news: small number changes (MrBeast +4M subs). Big creator video + its BTS = news (how it was made = his audience).
 - Ep01 window = 2026-11-15 -> 2026-11-28 (first episode covers two weeks, Aly). 15 candidates in news.db (episode 1).
+- EP01 STATUS (2026-11-29 night): Aly added items (WhatsApp scheduling, Instinct + terms, Instagram story edit + 90-min Features,
+  Nikocado explained, MrBeast Hunger Games + BTS features, Claude Meetings, Claude «Install as app», uth (he attended day 1,
+  highlight «UTH 2026» on his IG needs an Instagram login), «حدوتة» + «follow me on Instagram for my film opinions», Andrew Ng's
+  letters (The Batch 379/380/381), Dr. Waleed Yousef's genealogy map (Arabsera), LearnHarness (Hicham Taleb post), and his own new
+  video youtu.be/4HLjkQdDnDE last). Removed: Disney Hexed, MrBeast sub count, matmul. 19 items picked in news.db (episode 1).
+  Facebook pages he follows (Andrew Ng, ArabseraOfficial, DrWaleedAYousef, geekhicham1) = sources: useful news only, no ads,
+  no personal posts; read logged-out in the browser pane (posts readable, profile feeds show little -> also read The Batch).
+  SCRIPT = `projects/النشرة الأسبوعية/2026-11-29 ep01/script_v1.md` (hook + first-episode intro line Aly asked for: «أول
+  حلقة… آخر كام أسبوع… إن شاء الله كل سبت بالليل، تشوفها بالليل أو وانت رايح الشغل الحد الصبح»).
+  NEXT CHAT (Aly says «اعمل حلقة الأخبار الأولى»): Aly reviews script -> HeyGen twin in studio_v3 look (say the cost first,
+  shortest test first) -> boards per item in the show look -> intro v13 + sting v12 between groups + outro -> render ->
+  epNN.txt (sources from `news_db.py sources 1`) -> deliver for Monday 7 PM (exception), then every Saturday 7 PM.
