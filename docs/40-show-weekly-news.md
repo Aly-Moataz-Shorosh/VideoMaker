@@ -182,3 +182,9 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   the controller). Output 4.04 s for a 2 s input (the first 2 s follow the source timing) -> take from 0.2 s. Intro =
   `public/projects/fatek/intro_mix5.mp4`, props design/intro_props_v8.json, demo preview/fatek_demo_v8.mp4. Recipe for any new
   shot: integrated first frame (gpt_image_2_6 edit) + Seedance video_edit of the 2 s source piece with that frame as reference.
+- Review 10: character shots looked slower + pixelated; intro must look like ONE piece; sting word looked broken; intro logo still
+  had space after the ف. Found: Seedance video_edit returns the shot at HALF speed (source t = output 2t) -> play edA/edB at 2x
+  from 0.4 s (intro_mix6.mp4). Logo measured in Chrome (ink x 370-1546, ؟ 370-479): strip left 420 w 1148, box w 1282. Sting: name
+  builds in frames 3-11 (؟ fills from t .45) and holds to 25. Unified quality = finalize ALL 480p drafts at the same resolution
+  (Seedance draft_job_id): v1 f6f6eea5, v2a 290ab25f, v2b 437a6dc4 (6 s ~96 cr each), edits 998dcfd0 / e05c8b3d (~80 each),
+  sting trans 807eda6f -> ~510 cr, waiting for Aly. Demo v9 = preview/fatek_demo_v9.mp4.

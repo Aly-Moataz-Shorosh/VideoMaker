@@ -16,14 +16,14 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
   const word = interpolate(t, [.25, .6], [0, 1], {...cl, easing: Easing.out(Easing.back(2.6))});
   const echo = interpolate(t, [.3, 1], [3, 1], {...cl, easing: Easing.bezier(.2, .9, .2, 1)});
   const box = interpolate(t, [.55, .85], [0, 1], cl);
-  const q = interpolate(t, [.7, .85, 1], [0, 1.6, 1], cl);
+  const q = interpolate(t, [.45, .65, .85], [0, 1.5, 1], cl);
   const wordS: React.CSSProperties = {position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center', fontFamily: 'Safaa',
     fontSize: 215, lineHeight: 1, direction: 'rtl', whiteSpace: 'nowrap'};
   const sy = 1 - collapse * 0.985;
   return (
     <AbsoluteFill style={{transform: `scale(${scale}) scaleY(${sy})`, opacity: 1 - interpolate(collapse, [.8, 1], [0, 1], cl)}}>
       <style>{fatekFontCss}</style>
-      <div style={{position: 'absolute', left: 420, top: 268, width: 1165, height: 345, background: `url(${PAPER})`, clipPath: tornPoly(1000),
+      <div style={{position: 'absolute', left: 420, top: 268, width: 1148, height: 345, background: `url(${PAPER})`, clipPath: tornPoly(1000),
         transform: `rotate(${-2.5 - (1 - strip) * 8}deg) scale(${0.3 + strip * 0.7})`, opacity: strip > 0 ? 1 : 0, boxShadow: '0 20px 50px rgba(0,0,0,.5)'}}>
         <div style={{position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(rgba(11,16,38,.22) 1.4px, transparent 1.6px)', backgroundSize: '7px 7px', opacity: .55}} />
       </div>
@@ -33,7 +33,7 @@ export const Logo: React.FC<{t: number; collapse?: number; week?: string; scale?
         <div style={{...wordS, color: C.ink, transform: `scale(${0.6 + word * 0.4})`}}>فاتك إيه<span style={{color: C.lime, display: 'inline-block',
           transform: `scale(${q})`, textShadow: `0 0 ${25 + 20 * Math.sin(f * .9)}px rgba(200,255,46,.95)`}}>؟</span></div>
       </>}
-      {box > 0 && <div style={{position: 'absolute', left: 330 - (1 - box) * 80, top: 228 - (1 - box) * 50, width: 1300 + (1 - box) * 160,
+      {box > 0 && <div style={{position: 'absolute', left: 330 - (1 - box) * 80, top: 228 - (1 - box) * 50, width: 1282 + (1 - box) * 160,
         height: 442 + (1 - box) * 100, border: '1.5px solid rgba(200,255,46,.85)', opacity: box}}>
         <div style={{position: 'absolute', left: -4, top: -4, width: 22, height: 22, borderLeft: `4px solid ${C.lime}`, borderTop: `4px solid ${C.lime}`}} />
         <div style={{position: 'absolute', right: -4, bottom: -4, width: 22, height: 22, borderRight: `4px solid ${C.lime}`, borderBottom: `4px solid ${C.lime}`}} />
@@ -57,8 +57,8 @@ export const hfStingSchema = z.object({week: z.string().default('WEEK 01 · 2026
   musicFrom: z.number().default(20), sound: z.boolean().default(true)});
 export const FatekHfSting: React.FC<z.infer<typeof hfStingSchema>> = ({week, music, musicFrom, sound}) => {
   const f = useCurrentFrame();
-  const t = interpolate(f, [5, 15], [0, 1], cl);
-  const collapse = interpolate(f, [24, 29], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
+  const t = interpolate(f, [3, 11], [0, 1], cl);           // build fast so the whole name reads for ~0.45 s
+  const collapse = interpolate(f, [25, 30], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
   return (
     <AbsoluteFill style={{background: C.ink}}>
       <OffthreadVideo src={staticFile('projects/fatek/trans_ramp.mp4')} muted style={{width: '100%', height: '100%'}} />
