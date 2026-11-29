@@ -294,3 +294,10 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   + ep01_review_02.txt. QA (tools/recipes/fatek/qa_episode.py): black 0, freeze 0 (boards = whole card floats), voice sync 0.4 ms.
   Kept (ask before deleting): ep01_review_01.mp4 (first render, centred title, frozen boards) + ep01_review_02_raw.mp4 (before leveling).
   Fixed opening clip for every episode: brand/avatar-studio/fatek_open_line.mp4. After Aly uploads: news_db.py publish 1 --url … --starts.
+- VOICE TEXT RULES (Aly ep01 review, 2026-11-30 — every episode, any AI voice):
+  1. «نزّل / نزّلت» WITH the shadda written when someone RELEASES / uploads something (WhatsApp نزّل، Higgsfield نزّلت أداة، نزّلت فيديو);
+     plain «نزل» only when the thing itself comes out (الفيلم نزل). Without the shadda it sounds like «WhatsApp went down». Recurring mistake.
+  2. Every English word in LATIN letters (thumbnail, story, drone, models…), never Arabized spelling; drop Arabic plural endings («الـ models»).
+  3. Names as said in English: MrBeast = «beast» (long ii), not «best».
+  4. Numbers as spoken Egyptian words, checked by ear («مية» not «مياة»).
+  5. No «...» (long pauses); a question that ends a line («فاتك إيه؟») must end closed, and cut right after it (no breath / half word).
