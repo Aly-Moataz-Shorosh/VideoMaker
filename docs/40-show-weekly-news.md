@@ -242,3 +242,15 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   Fri + Sat evenings strongest): episode = SATURDAY, publish 7 PM Cairo (1 h before the peak). Not Friday (his main long video
   day; US Friday news arrives Friday night). Week window = Saturday -> Friday (yesterday). Outro line = «نتقابل السبت الجاي».
   Ep01 (made now) covers Sat 2026-11-22 -> Sat 2026-11-28; from ep02 every Saturday, window Sun -> Fri continuing ep01's end.
+- RESEARCH LESSON (Aly 2026-11-29, ep01: «شوف ايه سبب انك مش بتعرف تجيب الاخبار القوية»): plain web search missed WhatsApp
+  scheduled messages (I even called it «beta only» from old reports - the official blog had it on Nov 25), Instinct + its terms
+  backlash, Higgsfield contest status, Instagram story edit + 90-min Features, Nikocado, MrBeast Hunger Games + its BTS video,
+  Claude Meetings, uth (an event Aly attended). Causes: search returns summaries, not every source; no fixed list of his tools;
+  people's talk (controversies) is not in official blogs; my knowledge ends mid-2026 so I can't search new names.
+  FIX = step 2 of the pipeline is now: `python tools/news/sweep.py <from> <to> research/sweep.md` (opens EVERY page in
+  `tools/news/sources.json` with real Chrome, lists what is dated in the window) + the talk pages (Techmeme, HN, Verge,
+  TechCrunch, aitnews; Reddit/ProductHunt refuse bots = skipped) + YouTube big creators' channels + ALY'S OWN INSTAGRAM STORIES /
+  highlights (events he attends = an item, «علي حضر بنفسه») -> then web search only to fill gaps -> evidence.py on every item.
+  A beta/test is news if the platform itself announced it; say «لسه تجربة». Add every source Aly names to sources.json.
+  Not news: small number changes (MrBeast +4M subs). Big creator video + its BTS = news (how it was made = his audience).
+- Ep01 window = 2026-11-15 -> 2026-11-28 (first episode covers two weeks, Aly). 15 candidates in news.db (episode 1).
