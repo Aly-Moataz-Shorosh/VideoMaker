@@ -4,6 +4,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {z} from 'zod';
 import {C, fatekFontCss, tornPoly} from './Sting';
+import {SubscribePress} from '../templates/SubscribePress';
 
 const PAPER = staticFile('projects/fatek/paper.jpg');
 const GRAIN = staticFile('projects/fatek/grain.png');
@@ -195,6 +196,46 @@ export const FatekTicker: React.FC<z.infer<typeof tickerSchema>> = ({bg}) => {
           })}
         </div>
       </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---- episode OUTRO (9 s): calm vortex bg, small logo, «المصادر كلها في الوصف» -> «نتقابل الجمعة الجاية», subscribe press, handles ticker ----
+export const outroSchema = z.object({week: z.string().default('WEEK 01 · 2026'), sound: z.boolean().default(true),
+  music: z.string().default('projects/fatek/theme_v4a.mp3'), musicFrom: z.number().default(21.04)});
+const PaperLine: React.FC<{f: number; a: number; b: number; text: string; seed: number}> = ({f, a, b, text, seed}) => {
+  const inP = interpolate(f, [a, a + 9], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
+  const outP = interpolate(f, [b - 7, b], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
+  if (f < a || f > b) return null;
+  return <div style={{position: 'absolute', left: 0, right: 0, top: 430, display: 'flex', justifyContent: 'center',
+    transform: `translateX(${outP * -1400}px) rotate(${-2 + (1 - inP) * -6}deg) scale(${0.4 + 0.6 * inP})`, opacity: inP}}>
+    <div style={{background: `url(${PAPER})`, clipPath: tornPoly(seed, 2.2, 40), padding: '22px 60px 30px', boxShadow: '0 20px 50px rgba(0,0,0,.5)'}}>
+      <span style={{fontFamily: 'Safaa', fontSize: 96, color: C.ink, direction: 'rtl', whiteSpace: 'nowrap', lineHeight: 1}}>{text}</span>
+    </div>
+  </div>;
+};
+export const FatekOutro: React.FC<z.infer<typeof outroSchema>> = ({week, sound, music, musicFrom}) => {
+  const f = useCurrentFrame();
+  const logoT = interpolate(f, [0, 16], [0, 1], cl);
+  const arrow = interpolate(f, [14, 22], [0, 1], cl) * (f < 132 ? 1 : 0);
+  return (
+    <AbsoluteFill style={{background: C.ink, overflow: 'hidden'}}>
+      <style>{fatekFontCss}</style>
+      <OffthreadVideo src={staticFile('projects/fatek/hq_v1.mp4')} muted playbackRate={0.5}
+        style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(10px) brightness(.42) saturate(.9)', transform: 'scale(1.08)'}} />
+      <AbsoluteFill style={{transform: 'translateY(-330px) scale(.42)'}}><Logo t={logoT} week={week} /></AbsoluteFill>
+      <PaperLine f={f} a={6} b={134} text="المصادر كلها في الوصف" seed={311} />
+      {arrow > 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 610, textAlign: 'center', opacity: arrow,
+        transform: `translateY(${Math.sin(f * 0.35) * 10}px)`}}>
+        <svg width="70" height="70" viewBox="0 0 70 70"><path d="M35 8 V54 M14 34 L35 58 L56 34" stroke={C.lime} strokeWidth="9" fill="none"
+          strokeLinecap="round" strokeLinejoin="round" style={{filter: 'drop-shadow(0 0 10px rgba(200,255,46,.8))'}} /></svg></div>}
+      <PaperLine f={f} a={134} b={300} text="نتقابل الجمعة الجاية" seed={512} />
+      <Sequence from={150} durationInFrames={120} layout="none">
+        <SubscribePress pressAt={18} bellAt={30} signature={false} platform="youtube" x={0.5} y={0.66} previewBg="" />
+      </Sequence>
+      <Sequence from={60} durationInFrames={210} layout="none"><FatekTicker bg={false} /></Sequence>
+      <Finish />
+      {sound && <Audio src={staticFile(music)} startFrom={Math.round(musicFrom * 30)} />}
     </AbsoluteFill>
   );
 };

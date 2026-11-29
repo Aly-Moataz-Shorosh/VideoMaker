@@ -227,3 +227,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   TikTok @alyshorosh / Instagram @alyshorosh (vector icon - the .ico is 32 px) / Facebook aly.shorosh, slow drift, wipes out left.
   Alpha file: design/fatek_ticker_alpha.mov (ProRes 4444); preview on the studio: design/preview/fatek_ticker_on_studio.mp4.
   Use it SOMETIMES (Aly): ~once every 3-4 minutes in studio shots, never over a lower third.
+- OUTRO v1 (2026-11-29): comp `fatek-outro` (9 s, `FatekOutro`): calm blurred vortex (hq_v1 at 0.5x), small logo on top,
+  torn-paper line «المصادر كلها في الوصف» + lime arrow down -> «نتقابل الجمعة الجاية» (change the day word if the show day
+  changes), our SubscribePress + bell, handles ticker at the bottom, music = theme_v4a ending (from 21.04). Preview:
+  design/preview/fatek_outro_v1.mp4 (waiting for Aly).
