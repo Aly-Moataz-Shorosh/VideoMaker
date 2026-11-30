@@ -15,11 +15,17 @@ const seg = z.object({kind: z.string(), from_: z.number(), dur: z.number(), vFro
   lines: z.array(z.object({at: z.number(), text: z.string()})).optional(), head: z.number().optional(), n: z.number().optional(),
   title: z.string().optional(), src: z.string().optional(),
   facts: z.array(z.object({at: z.number(), big: z.string(), small: z.string()})).optional(),
-  shots: z.array(z.object({at: z.number(), src: z.string(), thumb: z.boolean().optional()})).optional(),
-  thumbs: z.array(z.string()).optional(), qr: z.string().optional(), logo: z.string().optional(), calm: z.boolean().optional()});
+  shots: z.array(z.object({at: z.number(), src: z.string(), thumb: z.boolean().optional(), video: z.boolean().optional(), vfrom: z.number().optional()})).optional(),
+  thumbs: z.array(z.string()).optional(), qr: z.string().optional(), logo: z.string().optional(), calm: z.boolean().optional(),
+  logos: z.array(z.object({at: z.number(), src: z.string()})).optional(),             // review_03 note 20: logo on its word
+  badges: z.array(z.object({at: z.number(), text: z.string()})).optional(),           // note 5a: «من N أيام»
+  ad: z.boolean().optional(),                                                         // note 22: ad sign on the studio screen + ad strip
+  clips: z.array(z.object({at: z.number(), src: z.string()})).optional()});          // note 1: generated hook clips
 export const episodeSchema = z.object({presenter: z.string().default('projects/fatek/ep01/presenter.mp4'),
   voice: z.string().default('projects/fatek/ep01/voice.wav'), bed: z.string().default('projects/fatek/bed_A.wav'),
-  segs: z.array(seg).default([]), total: z.number().default(300), still: z.boolean().default(false)});
+  segs: z.array(seg).default([]), total: z.number().default(300), still: z.boolean().default(false),
+  caps: z.array(z.object({from_: z.number(), to: z.number(), top: z.boolean().optional(),
+    words: z.array(z.object({t: z.number(), w: z.string()}))})).default([])});        // note 4: captions = the SCRIPT on word times
 type Seg = z.infer<typeof seg>;
 const rtl = {direction: 'rtl' as const, unicodeBidi: 'isolate' as const};
 const FACE = {x: 962, y: 372};                                        // cartoon face centre in the presenter frame (measured on the look)
@@ -47,18 +53,67 @@ const BoardBg: React.FC<{calm?: boolean}> = ({calm}) => {
 const Chip: React.FC<{n: number; s?: number}> = ({n, s = 1}) => <div style={{background: C.lime, color: C.ink, fontFamily: 'Montserrat', fontWeight: 900,
   fontSize: 44 * s, padding: `${4 * s}px ${16 * s}px`, lineHeight: 1.1, clipPath: 'polygon(6% 0, 100% 0, 94% 100%, 0 100%)'}}>{String(n).padStart(2, '0')}</div>;
 
+// logo tag (white pill so dark logos read on navy), pops on its word and stays ~3 s or until the next one
+const LogoTag: React.FC<{f: number; list?: {at: number; src: string}[]; x: number; y: number; w: number; h: number}> = ({f, list, x, y, w, h}) => {
+  const cur = (list || []).filter(l => f >= l.at && f < l.at + 100).pop();
+  if (!cur) return null;
+  const p = interpolate(f, [cur.at, cur.at + 8], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
+  const o = interpolate(f, [cur.at + 88, cur.at + 100], [1, 0], cl);
+  return <div style={{position: 'absolute', left: x, top: y, width: w, height: h, display: 'flex', alignItems: 'center', justifyContent: 'center',
+    background: '#fff', borderRadius: 18, boxShadow: '0 14px 30px rgba(0,0,0,.45), 0 0 0 4px rgba(200,255,46,.85)', opacity: p * o,
+    transform: `scale(${0.7 + 0.3 * p}) rotate(${(1 - p) * -6}deg)`}}>
+    <Img src={staticFile(cur.src)} style={{maxWidth: w - 36, maxHeight: h - 30, objectFit: 'contain'}} />
+  </div>;
+};
+const Badge: React.FC<{f: number; list?: {at: number; text: string}[]; x: number; y: number}> = ({f, list, x, y}) => {
+  const cur = (list || []).filter(b => f >= b.at && f < b.at + 150).pop();
+  if (!cur) return null;
+  const p = interpolate(f, [cur.at, cur.at + 8], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
+  const o = interpolate(f, [cur.at + 138, cur.at + 150], [1, 0], cl);
+  return <div style={{position: 'absolute', left: x, top: y, background: C.lime, color: C.ink, fontFamily: 'Safaa', fontSize: 32, lineHeight: 1.2, padding: '1px 16px 4px',
+    clipPath: 'polygon(4% 0, 100% 0, 96% 100%, 0 100%)', opacity: p * o, transform: `translateY(${(1 - p) * -20}px)`, whiteSpace: 'nowrap', ...rtl}}>{cur.text}</div>;
+};
+// «مساحة إعلانية» sign on the studio's big screen (top of the glass, clear of the cartoon's head)
+const AdScreen: React.FC<{f: number}> = ({f}) => {
+  const p = interpolate(f, [6, 18], [0, 1], cl); const glow = 0.85 + 0.15 * Math.sin(f * 0.12);
+  return <div style={{position: 'absolute', left: 380, width: 1160, top: 70, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, opacity: p * glow}}>
+    <div style={{border: `3px solid ${C.lime}`, padding: '8px 40px 14px', position: 'relative', boxShadow: '0 0 30px rgba(200,255,46,.25)', background: 'rgba(11,16,38,.35)'}}>
+      <span style={{fontFamily: 'Safaa', fontSize: 64, color: '#fff', lineHeight: 1, textShadow: '0 0 24px rgba(120,160,255,.55)', ...rtl}}>مساحة إعلانية</span>
+      <div style={{position: 'absolute', left: -3, top: -26, background: C.lime, color: C.ink, font: '700 16px Consolas, monospace', padding: '2px 8px'}}>AD_SLOT</div>
+    </div>
+    <span style={{fontFamily: 'Montserrat', fontWeight: 700, fontSize: 18, letterSpacing: 7, color: C.lime}}>YOUR BRAND HERE</span>
+  </div>;
+};
+// captions from the SCRIPT (exact words), short groups, current word lime; bottom band, or top when a strip uses the bottom
+const Captions: React.FC<{caps: {from_: number; to: number; top?: boolean; words: {t: number; w: string}[]}[]}> = ({caps}) => {
+  const f = useCurrentFrame();
+  const g = caps.find(c => f >= c.from_ && f < c.to);
+  if (!g) return null;
+  const p = interpolate(f, [g.from_, g.from_ + 4], [0, 1], cl);
+  const said = g.words.filter(x => f >= x.t).length;
+  return <div style={{position: 'absolute', left: 0, right: 0, top: g.top ? 884 : 972, display: 'flex', justifyContent: 'center', opacity: p}}>
+    <div style={{background: 'rgba(11,16,38,.78)', borderRadius: 14, padding: '6px 22px 10px', border: '1px solid rgba(200,255,46,.35)', maxWidth: 1500,
+      fontFamily: 'Cairo', fontWeight: 700, fontSize: 36, lineHeight: 1.3, color: '#fff', textAlign: 'center', whiteSpace: 'nowrap', ...rtl}}>
+      {g.words.map((w, k) => <span key={k} style={{color: k === said - 1 ? C.lime : k < said ? '#fff' : 'rgba(255,255,255,.55)'}}>{w.w}{' '}</span>)}
+    </div>
+  </div>;
+};
+
 // ---- HOOK: big readable lines in the middle (first 3 s rule), presenter circle ----
 const Hook: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presenter, still}) => {
   const f = useCurrentFrame(); const L = s.lines || [];
   const cur = L.filter(l => f >= l.at - 4).pop();
   const i = cur ? L.indexOf(cur) : -1;
   const p = cur ? interpolate(f, [cur.at - 4, cur.at + 6], [0, 1], {...cl, easing: Easing.out(Easing.back(1.6))}) : 0;
+  const clip = (s.clips || []).filter(c => f >= c.at).pop() || (s.clips || [])[0];
+  const small = !!(s.clips && s.clips.length);                         // note 1: generated clip fills the frame, title smaller at the TOP
   return <AbsoluteFill>
     <BoardBg />
-    {cur && <div style={{position: 'absolute', left: 120, right: 120, top: 330, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: `url(${PAPER})`, clipPath: tornPoly(77 + i * 31, 2.2, 40), padding: '34px 70px 44px', transform: `scale(${(0.6 + 0.4 * p) * (1 + 0.025 * Math.min(f - (cur.at - 4), 120) / 120)}) rotate(${(i % 2 ? 1.5 : -1.5) * (2 - p) + 0.4 * Math.sin(f / 20)}deg) translateY(${3 * Math.sin(f / 15)}px)`, opacity: p,
+    {clip && <Sequence from={clip.at} layout="none"><OffthreadVideo src={staticFile(clip.src)} muted style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>}
+    {cur && <div style={{position: 'absolute', left: 120, right: 120, top: small ? 60 : 330, display: 'flex', justifyContent: 'center'}}>
+      <div style={{background: `url(${PAPER})`, clipPath: tornPoly(77 + i * 31, 2.2, 40), padding: small ? '18px 46px 26px' : '34px 70px 44px', transform: `scale(${(0.6 + 0.4 * p) * (1 + 0.025 * Math.min(f - (cur.at - 4), 120) / 120)}) rotate(${(i % 2 ? 1.5 : -1.5) * (2 - p) + 0.4 * Math.sin(f / 20)}deg) translateY(${3 * Math.sin(f / 15)}px)`, opacity: p,
         boxShadow: '0 30px 60px rgba(0,0,0,.55)'}}>
-        <span style={{fontFamily: 'Safaa', fontSize: 92, color: C.ink, lineHeight: 1.25, textAlign: 'center', display: 'block', ...rtl}}>{cur.text}</span>
+        <span style={{fontFamily: 'Safaa', fontSize: small ? 58 : 92, color: C.ink, lineHeight: 1.25, textAlign: 'center', display: 'block', whiteSpace: small ? 'nowrap' : 'normal', ...rtl}}>{cur.text}</span>
       </div>
     </div>}
     <Circle src={presenter} vFrom={s.vFrom || 0} cx={1640} cy={798} r={125} still={still} />
@@ -82,7 +137,11 @@ const Studio: React.FC<{s: Seg; presenter: string; still: boolean; item?: boolea
         <div style={{background: 'rgba(11,16,38,.88)', padding: '2px 16px', fontFamily: 'Cairo', fontSize: 19, color: C.lime, ...rtl}}>المصدر: {s.src}</div>
       </div>
     </>}
-    {s.ticker && <Sequence from={90} durationInFrames={210} layout="none"><FatekTicker bg={false} ad={false} /></Sequence>}
+    {item && <LogoTag f={f} list={s.logos} x={830} y={96} w={260} h={120} />}
+    {item && <Badge f={f} list={s.badges} x={420} y={110} />}
+    {s.ad && <AdScreen f={f} />}
+    {s.ad && <Sequence from={60} durationInFrames={210} layout="none"><FatekTicker bg={false} ad /></Sequence>}
+    {s.ticker && <Sequence from={30} durationInFrames={210} layout="none"><FatekTicker bg={false} ad={false} /></Sequence>}
   </AbsoluteFill>;
 };
 
@@ -114,8 +173,10 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
       boxShadow: '0 30px 70px rgba(0,0,0,.6), 0 0 0 4px rgba(43,75,255,.6)', opacity: .35 + .65 * swap,
       // the WHOLE card floats (no zoom inside the picture = nothing cropped, Aly note 5; a still page reads as a freeze)
       transform: `translate(${(1 - swap) * -60 + 5 * Math.sin(f / 37)}px, ${4 * Math.cos(f / 51)}px) scale(${1 + 0.012 * Math.min(since, 240) / 240}) rotate(${0.25 * Math.sin(f / 63)}deg)`}}>
-      <Img src={staticFile(cur.src)} style={{width: '100%', height: '100%', objectFit: 'contain', background: cur.thumb ? C.ink : '#fff', objectPosition: 'center',
-        transform: `scale(${zoom})`, transformOrigin: cur.thumb ? '50% 50%' : '50% 45%'}} />
+      {cur.video ? <Sequence from={-Math.round((cur.vfrom || 0) * 30)} layout="none"><OffthreadVideo src={staticFile(cur.src)} muted
+          style={{width: '100%', height: '100%', objectFit: 'contain', background: C.ink}} /></Sequence>
+        : <Img src={staticFile(cur.src)} style={{width: '100%', height: '100%', objectFit: 'contain', background: cur.thumb ? C.ink : '#fff', objectPosition: 'center',
+        transform: `scale(${zoom})`, transformOrigin: cur.thumb ? '50% 50%' : '50% 45%'}} />}
       {shots.length > 1 && <div style={{position: 'absolute', left: 16, bottom: 14, display: 'flex', gap: 8}}>
         {shots.map((_, k) => <div key={k} style={{width: 34, height: 8, borderRadius: 4, background: k === ci ? C.lime : 'rgba(11,16,38,.35)'}} />)}</div>}
     </div>}
@@ -134,6 +195,8 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
     </div>
     {s.qr && f > (s.facts?.[s.facts.length - 1]?.at || 0) && <div style={{position: 'absolute', left: 1240, top: 712, background: '#fff', padding: 10, borderRadius: 10}}>
       <Img src={staticFile(s.qr)} style={{width: 120, height: 120}} /></div>}
+    {!(s.qr && f > (s.facts?.[s.facts.length - 1]?.at || 0)) && <LogoTag f={f} list={(s.logos || []).filter(l => l.at >= head)} x={1236} y={700} w={256} h={150} />}
+    <Badge f={f} list={(s.badges || []).filter(b => b.at >= head)} x={110} y={138} />
     <Circle src={presenter} vFrom={(s.vFrom || 0) + head} cx={1640} cy={798} r={125} still={still} />
   </AbsoluteFill>;
 };
@@ -143,7 +206,7 @@ const Item: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, present
   <Sequence from={s.head} layout="none"><Board s={s} presenter={presenter} still={still} /></Sequence>
 </>;
 
-export const FatekEpisode: React.FC<z.infer<typeof episodeSchema>> = ({presenter, voice, bed, segs, still}) => {
+export const FatekEpisode: React.FC<z.infer<typeof episodeSchema>> = ({presenter, voice, bed, segs, still, caps}) => {
   return <AbsoluteFill style={{background: C.ink}}>
     <style>{fatekFontCss}</style>
     {segs.map((s, i) => <Sequence key={i} from={s.from_} durationInFrames={s.dur} layout="none">
@@ -158,5 +221,6 @@ export const FatekEpisode: React.FC<z.infer<typeof episodeSchema>> = ({presenter
         {s.kind === 'item' && <Audio src={staticFile(bed)} startFrom={(i * 397) % 2400} volume={0.55} />}
       </>}
     </Sequence>)}
+    <Captions caps={caps} />
   </AbsoluteFill>;
 };

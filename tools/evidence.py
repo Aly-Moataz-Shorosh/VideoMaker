@@ -18,11 +18,54 @@ def cache_of(evfile, url):
     return os.path.join(d, hashlib.md5(url.encode()).hexdigest()[:12] + '.txt')
 
 
-def browser(p):
+def browser(p, images=False):
     b = p.chromium.launch(channel='chrome', headless=os.environ.get('EV_HEADFUL') != '1', args=['--window-position=-2400,0'])
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, locale='en-US')
-    ctx.route(re.compile(r'.*\.(png|jpe?g|gif|webp|svg)(\?.*)?$', re.I), lambda r: r.abort())
+    if not images:   # text fetch only: images blocked for speed. SHOTS for the video always load images (Aly 2026-11-30: empty grey boxes)
+        ctx.route(re.compile(r'.*\.(png|jpe?g|gif|webp|svg)(\?.*)?$', re.I), lambda r: r.abort())
     return b, ctx
+
+
+# Aly 2026-11-30: a source shot = the page as a reader sees it: cookie popup REJECTED (never accept), login walls closed,
+# images loaded, no empty boxes. clean() returns the number of broken / unloaded images still visible (must be 0).
+REJECT = re.compile(r'^\s*(reject all|reject optional|reject|decline( all)?|only (necessary|essential)|necessary only|deny|refuse( all)?|continue without accepting|رفض.*)\s*$', re.I)
+CLOSE_JS = '''() => {
+  const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  // close buttons of dialogs / login walls
+  document.querySelectorAll('[role=dialog] [aria-label*="lose" i], [aria-modal=true] [aria-label*="lose" i], [role=dialog] [aria-label="Close"], div[aria-label="Close"]').forEach(b => { try { if (vis(b)) b.click(); } catch (e) {} });
+  // hide consent / login overlays that are still there
+  const sel = '#onetrust-banner-sdk,#onetrust-consent-sdk,.onetrust-pc-dark-filter,#CybotCookiebotDialog,.fc-consent-root,[id*=cookie i][class*=banner i],[class*=cookie-banner i],[id*=consent i],[class*=consent i],[role=dialog],[aria-modal=true]';
+  document.querySelectorAll(sel).forEach(e => { const r = e.getBoundingClientRect(); if (r.width * r.height > 40000) e.style.setProperty('display', 'none', 'important'); });
+  // big fixed full-screen dimmers
+  [...document.querySelectorAll('body *')].forEach(e => { const cs = getComputedStyle(e); if ((cs.position === 'fixed') && e.getBoundingClientRect().width >= innerWidth * .9 && e.getBoundingClientRect().height >= innerHeight * .9 && parseFloat(cs.opacity || 1) > 0 && !e.querySelector('main,article')) e.style.setProperty('display', 'none', 'important'); });
+  // fixed / sticky bars at the bottom (Facebook «Log in or sign up», sticky ads)
+  [...document.querySelectorAll('body *')].forEach(e => { const cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
+    const r = e.getBoundingClientRect(); if (r.top > innerHeight * .6 && r.width > innerWidth * .4 && r.height < innerHeight * .45) e.style.setProperty('display', 'none', 'important'); });
+  document.documentElement.style.overflow = 'auto'; document.body.style.overflow = 'auto';
+}'''
+BROKEN_JS = '''() => [...document.images].filter(i => { const r = i.getBoundingClientRect();
+  return r.width > 24 && r.height > 24 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && getComputedStyle(i).visibility !== 'hidden'
+    && (!i.complete || i.naturalWidth === 0); }).length'''
+
+
+def clean(pg):
+    try: pg.wait_for_load_state('networkidle', timeout=15000)
+    except Exception: pass
+    for _ in range(2):                                    # consent first (main frame + iframes)
+        for fr in pg.frames:
+            try:
+                for b in fr.get_by_role('button').all()[:80]:
+                    t = (b.inner_text(timeout=500) or '').strip()
+                    if t and REJECT.match(t) and b.is_visible(): b.click(timeout=1500); time.sleep(.8); break
+            except Exception: pass
+    pg.keyboard.press('Escape'); time.sleep(.3)
+    pg.evaluate(CLOSE_JS)
+    h = pg.evaluate('document.body.scrollHeight')          # scroll once so lazy images load
+    for y in range(0, min(h, 9000), 700): pg.evaluate(f'window.scrollTo(0,{y})'); time.sleep(.25)
+    pg.evaluate('window.scrollTo(0,0)'); time.sleep(.5)
+    try: pg.wait_for_load_state('networkidle', timeout=10000)
+    except Exception: pass
+    pg.evaluate(CLOSE_JS)
 
 
 def load(pg, url):
@@ -77,18 +120,26 @@ def shoot(evfile, out):
     from playwright.sync_api import sync_playwright
     ev = json.load(open(evfile, encoding='utf-8')); os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:
-        b, ctx = browser(p); pg = ctx.new_page()
+        b, ctx = browser(p, images=True); pg = ctx.new_page()
         for e in ev:
             e.setdefault('shot', e['id'] + '.png')
-            try:
-                load(pg, e['url'])
-                if not pg.evaluate(HL, e['quote']):
-                    e['status'] = 'NOT FOUND'; print(e['id'], 'NOT FOUND', flush=True); continue
-                banner = f"{e['claim']} | {e['url']} | captured {time.strftime('%Y-%m-%d')}"
-                pg.evaluate("(t)=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#222;color:#fff;font:13px Arial;padding:6px 10px;direction:ltr;text-align:left';document.body.appendChild(d);}", banner)
-                pg.screenshot(path=os.path.join(out, e['shot'])); e['status'] = 'ok'; print(e['id'], 'ok', flush=True)
-            except Exception as ex:
-                e['status'] = 'ERR ' + str(ex)[:80]; print(e['id'], e['status'], flush=True); pg.close(); pg = ctx.new_page()
+            for attempt in range(3):              # pages that reload themselves (Facebook) get another try
+                try:
+                    load(pg, e['url']); clean(pg)
+                    if not pg.evaluate(HL, e['quote']):
+                        e['status'] = 'NOT FOUND'; print(e['id'], 'NOT FOUND', flush=True); break
+                    banner = f"{e['claim']} | {e['url']} | captured {time.strftime('%Y-%m-%d')}"
+                    pg.evaluate("(t)=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#222;color:#fff;font:13px Arial;padding:6px 10px;direction:ltr;text-align:left';document.body.appendChild(d);}", banner)
+                    time.sleep(1.2)
+                    for _ in range(10):                            # images in view must be loaded
+                        br = pg.evaluate(BROKEN_JS)
+                        if br == 0: break
+                        time.sleep(1)
+                    pg.evaluate(CLOSE_JS)
+                    pg.screenshot(path=os.path.join(out, e['shot'])); e['broken'] = br
+                    e['status'] = 'ok' if br == 0 else f'WARN {br} images not loaded'; print(e['id'], e['status'], flush=True); break
+                except Exception as ex:
+                    e['status'] = 'ERR ' + str(ex)[:80]; print(e['id'], e['status'], flush=True); pg.close(); pg = ctx.new_page()
         b.close()
     json.dump(ev, open(evfile, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('ok', sum(e.get('status') == 'ok' for e in ev), 'of', len(ev))

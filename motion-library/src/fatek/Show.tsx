@@ -240,6 +240,9 @@ export const FatekOutro: React.FC<z.infer<typeof outroSchema>> = ({week, sound, 
         <svg width="70" height="70" viewBox="0 0 70 70"><path d="M35 8 V54 M14 34 L35 58 L56 34" stroke={C.lime} strokeWidth="9" fill="none"
           strokeLinecap="round" strokeLinejoin="round" style={{filter: 'drop-shadow(0 0 10px rgba(200,255,46,.8))'}} /></svg></div>}
       <PaperLine f={f} a={134} b={300} text="نتقابل السبت الجاي" seed={512} />
+      {f > 146 && <div style={{position: 'absolute', left: 0, right: 0, top: 588, textAlign: 'center', opacity: interpolate(f, [146, 156], [0, 1], cl),
+        transform: `translateY(${interpolate(f, [146, 156], [14, 0], cl)}px)`}}>
+        <span style={{fontFamily: 'Safaa', fontSize: 52, color: C.lime, direction: 'rtl', textShadow: '0 0 18px rgba(200,255,46,.45)'}}>إن شاء الله</span></div>}
       <Sequence from={150} durationInFrames={120} layout="none">
         <SubscribePress pressAt={18} bellAt={30} signature={false} platform="youtube" x={0.5} y={0.66} previewBg="" />
       </Sequence>
