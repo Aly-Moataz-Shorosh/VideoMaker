@@ -308,3 +308,9 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   grey boxes; wait for network idle + scroll + every visible img loaded) and NO cookie / consent popup (click Reject All / Reject Optional /
   Decline, never Accept; else hide the overlay), login walls closed (✕ / Escape; Facebook «See more» dialog), NO random shot:
   look at every shot before it goes in the video; a page that stays walled = use another source page or a clean crop of the post.
+- EP01 review_03 (2026-11-30, Aly's 24 notes on review_02, sheet ep01/review_ep01_notes.md all ✓): `ep01/output/ep01_review_03.mp4` (7:59) + .txt + .srt.
+  New: voice v3 (rules), Higgsfield hook clips (seedance 480p draft + bytedance aigc upscale 1080p — finalize-by-draft_job_id only works for drafts made in
+  draft mode), official clips/images first (Claude videos; WhatsApp/Instagram have none on YouTube), real frames per sentence, logos/badges/QRs on their
+  words, ad sign + strip once, script captions (+ .srt), outro «إن شاء الله». Props work/make_props_ep01_v3.py + ep01_data_v3.py (copies in tools/recipes/fatek).
+  QA: black 0, freeze 0, -16.2 LUFS, sync 0.4 ms. His film = youtu.be/PJTcdeSiDUI («THE INCOMPLETE TRUTH»), Garrett reel = youtube.com/shorts/QRPskvEuXrM.
+  Kept (ask before deleting): review_01/02 + raw files.
