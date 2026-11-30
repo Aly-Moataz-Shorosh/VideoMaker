@@ -314,3 +314,6 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   words, ad sign + strip once, script captions (+ .srt), outro «إن شاء الله». Props work/make_props_ep01_v3.py + ep01_data_v3.py (copies in tools/recipes/fatek).
   QA: black 0, freeze 0, -16.2 LUFS, sync 0.4 ms. His film = youtu.be/PJTcdeSiDUI («THE INCOMPLETE TRUTH»), Garrett reel = youtube.com/shorts/QRPskvEuXrM.
   Kept (ask before deleting): review_01/02 + raw files.
+- THUMBNAIL (Aly 2026-11-30: catchy from the biggest things + a fixed show theme so people recognise the show): layout draft from comp
+  `fatek-thumb` (src/fatek/Thumb.tsx: EP chip top-left, logo top-right, torn-paper headline bottom-right, photo cards with lime borders, his cartoon
+  pointing) -> Higgsfield gpt_image_2_6 2k (refs = draft + mascot sheet, «keep Arabic text exactly») -> ep01/output/ep01_thumbnail_A/B.jpg (1280x720).

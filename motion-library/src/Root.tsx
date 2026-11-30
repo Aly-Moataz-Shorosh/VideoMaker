@@ -26,6 +26,7 @@ import {AiWorldVShort12, vshort2Schema} from './aiworld/VShort12';
 import {AiWorldVSong11, vsongSchema} from './aiworld/VSong11';
 import {FatekSting, stingSchema} from './fatek/Sting';
 import {FatekEpisode, episodeSchema} from './fatek/Episode';
+import {FatekThumb, thumbSchema} from './fatek/Thumb';
 import {FatekHfSting, hfStingSchema, FatekHfIntro, hfIntroSchema, FatekIntroFlow, flowSchema, FatekTicker, tickerSchema, FatekOutro, outroSchema, FatekStudio, studioSchema} from './fatek/Show';
 
 // Every template: 16:9 composition `<id-with-dashes>` and, when v, 9:16 `<id>-v`.
@@ -40,6 +41,7 @@ export const Root: React.FC = () => (
       ));
     })}
     {/* «فاتك إيه؟» weekly news: the 1 s name sting between items (alpha overlay) */}
+    <Composition id="fatek-thumb" component={FatekThumb} schema={thumbSchema} defaultProps={thumbSchema.parse({})} durationInFrames={1} fps={30} width={1920} height={1080} />
     <Composition id="fatek-episode" component={FatekEpisode} schema={episodeSchema} defaultProps={episodeSchema.parse({})}
       durationInFrames={300} fps={30} width={1920} height={1080}
       calculateMetadata={({props}) => ({durationInFrames: Math.max(30, props.total)})} />
