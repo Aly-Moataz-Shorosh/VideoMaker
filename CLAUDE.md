@@ -467,5 +467,5 @@ Done (2026-10-06):
 - 2026-12-04 `projects/2026-10-20 youtube motionGraphics course` (MP3 only, 9:58:44; transcript by ChatGPT in `C:\_working pc\motion-course-transcript`) ->
   my analysis `تحليل_الكورس.md`: the file mixes 2021 live session 1 (0:00-2:24:13), 2021 solo re-record of session 2 (Zoom lost his voice,
   disk full cut at 4:25), NEW 2026 recordings (from 4:27:23; old session 5:18:40-5:55:15) and old trailer clips + new voice-over (9:42-end,
-  ends mid-sentence). Plan v2 (Aly: «not bound by ChatGPT») = 5 PARTS 1:25-2:39 like his past course videos, report `تحليل_الكورس.html` (scripts tools/recipes/motioncourse), coverage 83% Adobe exam /
+  ends mid-sentence). Plan v2 (Aly: «not bound by ChatGPT») = v3 (Aly: people need LONGER videos) 3 PARTS 3:45/3:21/2:52 cut at 3:45 + 7:06, 11 courses/schools compared (Egypt/Arab/abroad), expressions question, report `تحليل_الكورس.html` (scripts tools/recipes/motioncourse), coverage 83% Adobe exam /
   80% Domestika / 5 of 5 SoM Kickstart weeks, hook ladder per part. Waiting for Aly's pick + the video.
