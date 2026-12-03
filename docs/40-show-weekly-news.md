@@ -317,3 +317,21 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
 - THUMBNAIL (Aly 2026-11-30: catchy from the biggest things + a fixed show theme so people recognise the show): layout draft from comp
   `fatek-thumb` (src/fatek/Thumb.tsx: EP chip top-left, logo top-right, torn-paper headline bottom-right, photo cards with lime borders, his cartoon
   pointing) -> Higgsfield gpt_image_2_6 2k (refs = draft + mascot sheet, «keep Arabic text exactly») -> ep01/output/ep01_thumbnail_A/B.jpg (1280x720).
+- EP01 PUBLISHED (Aly uploaded review_04 on 2026-11-30): review_04 = review_03 with 8:11–8:26 cut (Premiere frames @30 fps, 0.5 s) so the
+  intro starts right after the hook's last word (the hook audio problem). Chapters + .srt shifted. APPROVED = **style 29 weekly-news-fatek**
+  (styles/29, sample + cover). TODO when Aly gives the YouTube link: `news_db.py publish 1 --url … --starts` (chapters - 0.5 s after 0:08).
+- NEXT EPISODE CHECKLIST (Aly: «في الحلقة اللي جاية ابقى اقولك تاخد بالك منها» -> apply all of these WITHOUT being told):
+  1. Voice text rules (above): «نزّل» shadda, English words in Latin, names as in English, numbers with «و» as Egyptian words, no «...»,
+     closing questions closed + cut after the word, «إن شاء الله» in the closing line; send Aly 2 short test clips of tricky words first.
+  2. Hook = Higgsfield generated clips per line (480p draft -> upscale, or draft mode -> finalize), small title at top; the intro starts
+     RIGHT after the hook's last word (no tail / breath before the intro).
+  3. Fixed opening clip brand/avatar-studio/fatek_open_line.mp4 (no new generation). Presenter = cartoon look 7398…, one HeyGen render.
+  4. Pictures: official video of each news first (company YouTube / blog embed), else official page images; real frames on the spoken
+     second for any video story; NEVER a thumbnail as content; all pictures whole (contain, no zoom); find Aly's own links/files yourself
+     (his channel, his Higgsfield project) before asking him.
+  5. Source shots with tools/evidence.py (images loaded, cookies rejected, login walls closed, broken images = 0) and LOOK at every shot.
+  6. Logo on the word, «من N أيام» badges (count to the publish day), QR on the word for every link said, ad sign + ad strip once,
+     handles ticker once, captions from the script + .srt, outro «إن شاء الله».
+  7. check_overlap_fatek.py = 0, stills of every change, qa_episode.py (black/freeze/sync), level_episode.py -16 LUFS.
+  8. Thumbnail: fatek-thumb template (EP chip, logo, torn-paper headline, his cartoon) + Higgsfield with REAL photos of the famous people /
+     things of the week (not frames from the episode).
