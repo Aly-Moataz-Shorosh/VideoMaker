@@ -464,3 +464,8 @@ Done (2026-10-06):
 - 2026-11-29 «فاتك إيه؟» (weekly news show, docs/40): intro v13 + sting v12 APPROVED, outro + handles ticker + ad strip/studio ad screen built,
   show day = Saturday 7 PM Cairo (his audience data). News research = `tools/news/sweep.py` (every source in sources.json) + evidence.py +
   news.db. EP01 (15-28 Nov, 19 items) script ready: `projects/النشرة الأسبوعية/2026-11-29 ep01/script_v1.md` — production in the next chat.
+- 2026-12-04 `projects/2026-10-20 youtube motionGraphics course` (MP3 only, 9:58:44; transcript by ChatGPT in `C:\_working pc\motion-course-transcript`) ->
+  my analysis `تحليل_الكورس.md`: the file mixes 2021 live session 1 (0:00-2:24:13), 2021 solo re-record of session 2 (Zoom lost his voice,
+  disk full cut at 4:25), NEW 2026 recordings (from 4:27:23; old session 5:18:40-5:55:15) and old trailer clips + new voice-over (9:42-end,
+  ends mid-sentence). Plan = 13 episodes on real session borders, one hook per episode from its own moment, coverage 83% Adobe exam /
+  84% Domestika / 5 of 5 SoM Kickstart weeks. Waiting for Aly's pick + the video.
