@@ -15,7 +15,7 @@ const seg = z.object({kind: z.string(), from_: z.number(), dur: z.number(), vFro
   lines: z.array(z.object({at: z.number(), text: z.string()})).optional(), head: z.number().optional(), n: z.number().optional(),
   title: z.string().optional(), src: z.string().optional(),
   facts: z.array(z.object({at: z.number(), big: z.string(), small: z.string()})).optional(),
-  shots: z.array(z.object({at: z.number(), src: z.string(), thumb: z.boolean().optional(), video: z.boolean().optional(), vfrom: z.number().optional()})).optional(),
+  shots: z.array(z.object({at: z.number(), src: z.string(), thumb: z.boolean().optional(), video: z.boolean().optional(), vfrom: z.number().optional(), rel: z.boolean().optional()})).optional(),
   thumbs: z.array(z.string()).optional(), qr: z.string().optional(), logo: z.string().optional(), calm: z.boolean().optional(),
   logos: z.array(z.object({at: z.number(), src: z.string()})).optional(),             // review_03 note 20: logo on its word
   qrs: z.array(z.object({at: z.number(), src: z.string()})).optional(),               // QR on its word (his film / his reel / his video)
@@ -189,7 +189,8 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
       boxShadow: '0 30px 70px rgba(0,0,0,.6), 0 0 0 4px rgba(43,75,255,.6)', opacity: .35 + .65 * swap,
       // the WHOLE card floats (no zoom inside the picture = nothing cropped, Aly note 5; a still page reads as a freeze)
       transform: `translate(${(1 - swap) * -60 + 5 * Math.sin(f / 37)}px, ${4 * Math.cos(f / 51)}px) scale(${1 + 0.012 * Math.min(since, 240) / 240}) rotate(${0.25 * Math.sin(f / 63)}deg)`}}>
-      {cur.video ? <Sequence from={-Math.round((cur.vfrom || 0) * 30)} layout="none"><OffthreadVideo src={staticFile(cur.src)} muted
+      {/* rel (vclip:) = clip time vfrom ON its word; Board's own frame 0 = item frame head */}
+      {cur.video ? <Sequence from={(cur.rel ? Math.max(cur.at, head) - head : 0) - Math.round((cur.vfrom || 0) * 30)} layout="none"><OffthreadVideo src={staticFile(cur.src)} muted
           style={{width: '100%', height: '100%', objectFit: 'contain', background: C.ink}} /></Sequence>
         : <Img src={staticFile(cur.src)} style={{width: '100%', height: '100%', objectFit: 'contain', background: cur.thumb ? C.ink : '#fff', objectPosition: 'center',
         transform: `scale(${zoom})`, transformOrigin: cur.thumb ? '50% 50%' : '50% 45%'}} />}

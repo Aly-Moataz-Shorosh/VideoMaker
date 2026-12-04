@@ -40,6 +40,8 @@ def shot(sid):
     if kind == 'aly': return dict(src=pub(f'{R}/aly_inputs/{rest}', 'aly_' + rest), thumb=True)
     if kind == 'off': return dict(src=pub(f'{R}/official/{rest}', 'off_' + rest), thumb=True)
     if kind == 'file': return dict(src=pub(os.path.join(EP, rest), os.path.basename(rest)), thumb=True)
+    if kind == 'vclip':                                       # real video clip that starts at <sec> ON its word (ep02 review 1, Nosohy)
+        f, sec = rest.split('@'); return dict(src=f, thumb=True, video=True, vfrom=float(sec), rel=True)
     if kind == 'clip':
         f, sec = rest.split('@'); return dict(src=f, thumb=True, video=True, vfrom=float(sec))
     raise SystemExit('shot kind? ' + sid)

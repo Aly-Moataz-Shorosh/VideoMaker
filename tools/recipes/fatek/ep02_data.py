@@ -33,7 +33,8 @@ ITEMS = [
               ('TMS', 'TMS · 141 فيديو', 'من أبرز 7 في الألف'), ('ورأيي', 'رأي علي 💬', '2025: أرقام أكتر · 2026: AI + outliers'),
               ('الكومنس', 'قولي في الـ comments 👇', 'أكتر قناة اتفرجت عليها؟')]),
   dict(sec='S06', n=5, title='نصوحي رجع', src='YouTube · صباحو كورة · 4 ديسمبر',
-       shots=[('frame:nos_5', ''), ('frame:nos_20', 'أحمد'), ('frame:nos_266', '=دي'), ('frame:nos_528', '=دي#1'), ('frame:nos_1117', '=دي#2'),
+       shots=[('vclip:projects/fatek/ep02/nosv_a.mp4@0', ''), ('vclip:projects/fatek/ep02/nosv_a.mp4@4', 'أحمد'), ('vclip:projects/fatek/ep02/nosv_b.mp4@2', 'وهنا'),   # Aly: real VIDEO, not stills
+              ('vclip:projects/fatek/ep02/nosv_1.mp4@0', '=بس'), ('vclip:projects/fatek/ep02/nosv_2.mp4@0.5', 'معمولة'), ('vclip:projects/fatek/ep02/nosv_3.mp4@0.3', '=دي#1'), ('vclip:projects/fatek/ep02/nosv_4.mp4@0', 'عارفه'),
               ('off:thumb_aiguide.jpg', 'دليلك')],
        qrs=[('qr_aiguide.png', 'الكيو')], logos=[('ep01:youtube.png', 'نصوحي'), ('ep01:claude.svg', 'بكلود')], badges=[('امبارح', 'رجع')],
        facts=[('خمس', 'رجع بعد ~5 شهور', 'حلقة ساعتين'), ('رأيي', 'رأي علي، مش خبر 💬', 'مفيش دليل · هما ماقالوش كده'),

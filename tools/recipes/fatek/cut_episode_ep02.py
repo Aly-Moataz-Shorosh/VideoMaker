@@ -10,27 +10,29 @@ props, old, out = sys.argv[1:4]
 FPS = 30
 # 1) week date said in S01: «وأخبار الأسبوع من 29 نوفمبر لـ 4 ديسمبر.» -> keep «ده عدد 2،» + 0.25 s, then the sting (frame 860)
 # 2) S04 Buffett: «واللي كانوا بيسموه عرّاف Omaha،» -> «… أشهر مستثمر في العالم، مات يوم التلات»
-CUTS = [(741, 860), (3414, 3467)]
-PATCH = [(705, 741), (3400, 3414), (3467, 3480)]          # [a, b) frames re-rendered with the edited captions
+# review 2 (Aly «شيلها بدون ما تبوظ حاجة»): also «ده عدد 2» -> the whole S01 studio shot goes, open clip -> sting (cut ON both edges)
+# + the Nosohy item (S06) re-rendered with REAL video clips (Aly «مش مجرد صور»)
+CUTS = [(710, 860), (3414, 3467)]
+PATCH = [(3400, 3414), (3467, 3480), (5895, 6773)]        # [a, b) frames re-rendered with the edited captions / new shots
 
 P = json.load(open(props, encoding='utf-8'))
 caps = []
 for c in P['caps']:
     f = c['from_']
-    if f in (717, 807, 857, 3408):                           # blocks of the removed words
+    if f in (710, 717, 807, 857, 3408):                      # blocks of the removed words
         continue
-    if f == 710: c['to'] = 741                               # «ده عدد 2،» stays to the cut
     if f == 3363: c['to'] = 3414                             # «أشهر مستثمر في العالم،» stays to the cut
     if f == 3478:                                            # «مات يوم التلات،» shows from the join
         c['from_'] = 3467
         for w in c['words']: w['t'] = max(w['t'], 3467)
     caps.append(c)
-assert len(caps) == len(P['caps']) - 4, 'caption blocks moved: check the frame numbers'
+assert len(caps) == len(P['caps']) - 5, 'caption blocks moved: check the frame numbers'
 P['caps'] = caps
 work = 'D:/Temp/fatek_patch'; os.makedirs(work, exist_ok=True)       # ASCII path: npx runs through cmd.exe
 p2 = os.path.join(work, '_cut_props.json'); json.dump(P, open(p2, 'w', encoding='utf-8'), ensure_ascii=False)
 
 B, T = 'D:/Temp/bundle_fatek', 'D:/Temp/fatek_tmp'
+shutil.rmtree(B, ignore_errors=True)                         # a stale bundle (stopped run) makes the bundle step fail
 os.makedirs(T, exist_ok=True)
 env = dict(os.environ, TEMP=T.replace('/', '\\'), TMP=T.replace('/', '\\'))
 subprocess.run('npx remotion bundle --out-dir ' + B, shell=True, check=True, env=env, stdout=subprocess.DEVNULL)
