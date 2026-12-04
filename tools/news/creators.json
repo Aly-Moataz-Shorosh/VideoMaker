@@ -1,0 +1,27 @@
+{
+  "_note": "Channels for tools/news/creators.py. 'aly_recap' = Aly's own YouTube Recap 2026 top channels/podcasts (2026-12-04) + channels he names. Add any channel Aly mentions.",
+  "groups": {
+    "aly_recap": {
+      "Trend Media Stage - TMS": "@TrendMediaStage",
+      "Peace Cake": "@PeaceCake",
+      "AJ+ كبريت": "@AJpluskibreet",
+      "Studio 77": "@Studio77eg",
+      "Marwan Serry": "@Marwanserry",
+      "Erza3 - ارزع": "@erza3ma3serry",
+      "RWA Podcast": "@RWAPodcast",
+      "El-Podcasters": "@ElPodcasters",
+      "Saba7o Korah - نصوحي": "@Saba7oKorah"
+    },
+    "arab_big": {
+      "Amr Eldeeb": "@AmrEldeeb",
+      "Osama Elzero": "@ElzeroWebSchool"
+    },
+    "global_creators_tech": {
+      "MrBeast": "@MrBeast",
+      "Marques Brownlee": "@mkbhd",
+      "Corridor Crew": "@CorridorCrew",
+      "Linus Tech Tips": "@LinusTechTips",
+      "Two Minute Papers": "@TwoMinutePapers"
+    }
+  }
+}

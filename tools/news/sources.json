@@ -2,35 +2,80 @@
   "_note": "Weekly sweep list (Aly 2026-11-29: plain web search missed Instinct, Higgsfield contests, ...). sweep.py opens EVERY page and lists what is dated inside the week window. Add a source whenever Aly names a story we missed.",
   "official": {
     "ai_labs": [
-      "https://openai.com/news/", "https://www.anthropic.com/news", "https://blog.google/technology/ai/",
-      "https://deepmind.google/discover/blog/", "https://x.ai/news", "https://mistral.ai/news",
-      "https://ai.meta.com/blog/", "https://api-docs.deepseek.com/news/", "https://simonwillison.net/"
+      "https://openai.com/news/",
+      "https://www.anthropic.com/news",
+      "https://blog.google/technology/ai/",
+      "https://deepmind.google/discover/blog/",
+      "https://x.ai/news",
+      "https://mistral.ai/news",
+      "https://ai.meta.com/blog/",
+      "https://api-docs.deepseek.com/news/",
+      "https://simonwillison.net/"
     ],
     "creative_tools": [
-      "https://news.adobe.com/", "https://blog.adobe.com/", "https://www.blender.org/news/", "https://www.figma.com/blog/",
-      "https://www.canva.com/newsroom/news/", "https://www.blackmagicdesign.com/media", "https://support.apple.com/en-us/102825",
-      "https://www.unrealengine.com/en-US/news", "https://www.cgchannel.com/", "https://80.lv/articles", "https://www.cartoonbrew.com/"
+      "https://news.adobe.com/",
+      "https://blog.adobe.com/",
+      "https://www.blender.org/news/",
+      "https://www.figma.com/blog/",
+      "https://www.canva.com/newsroom/news/",
+      "https://www.blackmagicdesign.com/media",
+      "https://support.apple.com/en-us/102825",
+      "https://www.unrealengine.com/en-US/news",
+      "https://www.cgchannel.com/",
+      "https://80.lv/articles",
+      "https://www.cartoonbrew.com/"
     ],
     "ai_creative": [
-      "https://higgsfield.ai/creator-hub/changelog", "https://higgsfield.ai/community/contests", "https://elevenlabs.io/blog",
-      "https://www.heygen.com/blog", "https://runwayml.com/news", "https://updates.midjourney.com/", "https://lumalabs.ai/news",
-      "https://ideogram.ai/features/blog", "https://bfl.ai/blog"
+      "https://higgsfield.ai/creator-hub/changelog",
+      "https://higgsfield.ai/community/contests",
+      "https://elevenlabs.io/blog",
+      "https://www.heygen.com/blog",
+      "https://runwayml.com/news",
+      "https://updates.midjourney.com/",
+      "https://lumalabs.ai/news",
+      "https://ideogram.ai/features/blog",
+      "https://bfl.ai/blog"
     ],
     "platforms_creators": [
-      "https://blog.youtube/", "https://support.google.com/youtube/thread/18138167", "https://about.instagram.com/blog",
-      "https://newsroom.tiktok.com/en-us", "https://about.fb.com/news/", "https://blog.whatsapp.com/", "https://www.tubefilter.com/"
+      "https://blog.youtube/",
+      "https://support.google.com/youtube/thread/18138167",
+      "https://about.instagram.com/blog",
+      "https://newsroom.tiktok.com/en-us",
+      "https://about.fb.com/news/",
+      "https://blog.whatsapp.com/",
+      "https://www.tubefilter.com/"
     ],
     "tech_products": [
-      "https://nvidianews.nvidia.com/news", "https://www.apple.com/newsroom/", "https://news.samsung.com/global/latest",
-      "https://blogs.microsoft.com/", "https://blog.google/"
+      "https://nvidianews.nvidia.com/news",
+      "https://www.apple.com/newsroom/",
+      "https://news.samsung.com/global/latest",
+      "https://blogs.microsoft.com/",
+      "https://blog.google/"
+    ],
+    "cars": [
+      "https://electrek.co/",
+      "https://insideevs.com/news/",
+      "https://www.autoblog.com/news"
+    ],
+    "arab_egypt": [
+      "https://www.wamda.com/ar",
+      "https://enterprise.press/",
+      "https://www.youm7.com/Section/%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7/328/1",
+      "https://arabic.cnn.com/tech"
     ]
   },
   "talk": {
     "_note": "what people actually talk about (controversies, terms, outages) - not in official blogs",
     "pages": [
-      "https://www.techmeme.com/", "https://news.ycombinator.com/best", "https://www.theverge.com/tech", "https://techcrunch.com/latest/",
-      "https://www.reddit.com/r/technology/top/?t=week", "https://www.reddit.com/r/singularity/top/?t=week",
-      "https://www.reddit.com/r/aivideo/top/?t=week", "https://www.producthunt.com/leaderboard/weekly", "https://aitnews.com/"
+      "https://www.techmeme.com/",
+      "https://news.ycombinator.com/best",
+      "https://www.theverge.com/tech",
+      "https://techcrunch.com/latest/",
+      "https://www.reddit.com/r/technology/top/?t=week",
+      "https://www.reddit.com/r/singularity/top/?t=week",
+      "https://www.reddit.com/r/aivideo/top/?t=week",
+      "https://www.producthunt.com/leaderboard/weekly",
+      "https://aitnews.com/"
     ]
   }
 }

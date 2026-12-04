@@ -20,11 +20,19 @@ RX = [  # (regex, order) order: 'mdy' / 'dmy' / 'ymd'
     (re.compile(r'^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b(?!,?\s*20\d\d)', re.I), 'md'),  # «Nov 24» at line start, no year
 ]
 YEAR = [dt.date.today().year]
+AR_MON = {m: i + 1 for i, m in enumerate(['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'])}
+AR_MON.update({'إبريل': 4, 'ابريل': 4, 'اغسطس': 8, 'اكتوبر': 10})
+AR_RX = re.compile(r'(\d{1,2})\s+(' + '|'.join(AR_MON) + r')\s*,?\s*(20\d\d)')  # Arabic sites (2026-12-04: youm7 / CNN Arabic gave 0)
+AR_DIG = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 REL = re.compile(r'\b(\d{1,2})\s+(day|days|hour|hours)\s+ago\b', re.I)
 
 
 def dates_in(line):
     out = []
+    line = line.translate(AR_DIG)
+    for m in AR_RX.finditer(line):
+        try: out.append((m.start(), m.end(), dt.date(int(m[3]), AR_MON[m[2]], int(m[1]))))
+        except ValueError: pass
     for rx, order in RX:
         for m in rx.finditer(line):
             try:
