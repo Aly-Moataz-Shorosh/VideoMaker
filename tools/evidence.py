@@ -4,7 +4,7 @@ Usage (one evidence.json per project, list of {id, claim, url, quote, shot?}):
   python tools/evidence.py fetch <evidence.json>            -> <dir>/ev_cache/<hash>.txt  (rendered page text)
   python tools/evidence.py find  <evidence.json> <id> <regex> ...   -> matching sentences of that row's page
   python tools/evidence.py check <evidence.json>            -> is every quote verbatim on its page?
-  python tools/evidence.py shoot <evidence.json> <outdir>   -> PNG per row: quote highlighted + banner (claim | url | date)
+  python tools/evidence.py shoot <evidence.json> <outdir> [id ...]  -> PNG per row (only the ids given, if any): quote highlighted + banner (claim | url | date)
 Rendered with real Chrome (Playwright, images blocked). Never bypass a bot check: a page that refuses = use another source.
 """
 import hashlib, json, os, re, sys, time
@@ -28,6 +28,7 @@ def browser(p, images=False):
 
 # Aly 2026-11-30: a source shot = the page as a reader sees it: cookie popup REJECTED (never accept), login walls closed,
 # images loaded, no empty boxes. clean() returns the number of broken / unloaded images still visible (must be 0).
+DISMISS = re.compile(r'^\s*(no,? thanks|not now|maybe later|no thank you|cancel|skip|dismiss)\s*$', re.I)  # newsletter / sound prompts
 REJECT = re.compile(r'^\s*(reject all|reject optional|reject|decline( all)?|only (necessary|essential)|necessary only|deny|refuse( all)?|continue without accepting|رفض.*)\s*$', re.I)
 CLOSE_JS = '''() => {
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
@@ -41,11 +42,24 @@ CLOSE_JS = '''() => {
   // fixed / sticky bars at the bottom (Facebook «Log in or sign up», sticky ads)
   [...document.querySelectorAll('body *')].forEach(e => { const cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
     const r = e.getBoundingClientRect(); if (r.top > innerHeight * .6 && r.width > innerWidth * .4 && r.height < innerHeight * .45) e.style.setProperty('display', 'none', 'important'); });
+  // floating boxes in the middle of the screen: newsletter / «video will play with sound» modals, corner video players (Aly 2026-12-04 ep02:
+  // THR newsletter popup, The Star sound prompt, TheWrap corner video). Any fixed element below the top bar and big enough = hidden.
+  [...document.querySelectorAll('body *')].forEach(e => { const cs = getComputedStyle(e); if (cs.position !== 'fixed') return;
+    const r = e.getBoundingClientRect(); if (r.top > 70 && r.width * r.height > 25000 && !e.dataset.evBanner) e.style.setProperty('display', 'none', 'important'); });
+  document.querySelectorAll('video').forEach(v => { const r = v.getBoundingClientRect(); try { v.pause(); } catch (x) {}
+    if (r.width < innerWidth * .45 && (r.right > innerWidth * .7) && r.bottom > innerHeight * .55) { const f = v.closest('div') || v; f.style.setProperty('display', 'none', 'important'); } });
   document.documentElement.style.overflow = 'auto'; document.body.style.overflow = 'auto';
+  document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important'); document.body.style.setProperty('scroll-behavior', 'auto', 'important');  // smooth scroll left shots at the page top (THR, Guardian)
 }'''
 BROKEN_JS = '''() => [...document.images].filter(i => { const r = i.getBoundingClientRect();
   return r.width > 24 && r.height > 24 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && getComputedStyle(i).visibility !== 'hidden'
     && (!i.complete || i.naturalWidth === 0); }).length'''
+
+CLIP_JS = '''() => { const m = document.querySelector('mark[style*="e8590c"]'); if (!m) return null; const r = m.getBoundingClientRect();
+  if (r.top >= 40 && r.bottom <= innerHeight) return null;                       // already in view
+  const y = Math.max(0, Math.round(r.top + scrollY - innerHeight / 2)); const d = document.querySelector('[data-ev-banner]');
+  if (d) { d.style.position = 'absolute'; d.style.top = y + 'px'; }
+  return {x: 0, y: y, width: innerWidth, height: innerHeight}; }'''
 
 
 def clean(pg):
@@ -59,6 +73,11 @@ def clean(pg):
                     if t and REJECT.match(t) and b.is_visible(): b.click(timeout=1500); time.sleep(.8); break
             except Exception: pass
     pg.keyboard.press('Escape'); time.sleep(.3)
+    try:
+        for b in pg.locator('button, a, [role=button]').all()[:400]:
+            t = (b.inner_text(timeout=300) or '').strip()
+            if t and DISMISS.match(t) and b.is_visible(): b.click(timeout=1500); time.sleep(.5)
+    except Exception: pass
     pg.evaluate(CLOSE_JS)
     h = pg.evaluate('document.body.scrollHeight')          # scroll once so lazy images load
     for y in range(0, min(h, 9000), 700): pg.evaluate(f'window.scrollTo(0,{y})'); time.sleep(.25)
@@ -116,12 +135,13 @@ def check(evfile):
     print('missing:', bad)
 
 
-def shoot(evfile, out):
+def shoot(evfile, out, only=None):
     from playwright.sync_api import sync_playwright
     ev = json.load(open(evfile, encoding='utf-8')); os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:
         b, ctx = browser(p, images=True); pg = ctx.new_page()
         for e in ev:
+            if only and e['id'] not in only: continue
             e.setdefault('shot', e['id'] + '.png')
             for attempt in range(3):              # pages that reload themselves (Facebook) get another try
                 try:
@@ -129,14 +149,18 @@ def shoot(evfile, out):
                     if not pg.evaluate(HL, e['quote']):
                         e['status'] = 'NOT FOUND'; print(e['id'], 'NOT FOUND', flush=True); break
                     banner = f"{e['claim']} | {e['url']} | captured {time.strftime('%Y-%m-%d')}"
-                    pg.evaluate("(t)=>{const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#222;color:#fff;font:13px Arial;padding:6px 10px;direction:ltr;text-align:left';document.body.appendChild(d);}", banner)
+                    pg.evaluate("(t)=>{const d=document.createElement('div');d.textContent=t;d.dataset.evBanner='1';d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#222;color:#fff;font:13px Arial;padding:6px 10px;direction:ltr;text-align:left';document.body.appendChild(d);}", banner)
                     time.sleep(1.2)
                     for _ in range(10):                            # images in view must be loaded
                         br = pg.evaluate(BROKEN_JS)
                         if br == 0: break
                         time.sleep(1)
                     pg.evaluate(CLOSE_JS)
-                    pg.screenshot(path=os.path.join(out, e['shot'])); e['broken'] = br
+                    pg.evaluate("()=>{const m=document.querySelector('mark[style*=\"e8590c\"]'); if(m) m.scrollIntoView({block:'center', behavior:'instant'});}"); time.sleep(.6)
+                    clip = pg.evaluate(CLIP_JS)          # pages that refuse to scroll (THR, Guardian): crop the full page around the mark
+                    if clip: pg.screenshot(path=os.path.join(out, e['shot']), full_page=True, clip=clip)
+                    else: pg.screenshot(path=os.path.join(out, e['shot']))
+                    e['broken'] = br
                     e['status'] = 'ok' if br == 0 else f'WARN {br} images not loaded'; print(e['id'], e['status'], flush=True); break
                 except Exception as ex:
                     e['status'] = 'ERR ' + str(ex)[:80]; print(e['id'], e['status'], flush=True); pg.close(); pg = ctx.new_page()
@@ -148,4 +172,4 @@ def shoot(evfile, out):
 if __name__ == '__main__':
     cmd, f = sys.argv[1], sys.argv[2]
     {'fetch': lambda: fetch(f), 'check': lambda: check(f), 'find': lambda: find(f, sys.argv[3], sys.argv[4:]),
-     'shoot': lambda: shoot(f, sys.argv[3])}[cmd]()
+     'shoot': lambda: shoot(f, sys.argv[3], sys.argv[4:])}[cmd]()
