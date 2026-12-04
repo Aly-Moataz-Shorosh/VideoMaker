@@ -28,6 +28,36 @@ def latest(handle, n=8):
     return rows, (r.stderr.strip().splitlines() or [''])[-1]
 
 
+TRENDING = [('Egypt', 'https://kworb.net/youtube/trending/eg.html'), ('Saudi Arabia', 'https://kworb.net/youtube/trending/sa.html'),
+            ('US', 'https://kworb.net/youtube/trending/us.html')]  # YouTube removed its Trending page (2025); kworb snapshots the country lists
+
+
+MUSIC = __import__('re').compile(r'music video|official video|official audio|lyric|visualizer|كليب|توزيع|حصري|ft\.|feat\.|remix', 2)
+
+
+def trending(n=25):
+    """YouTube trending per country right now (Aly 2026-12-04: «شوف ال trending»). Run it more than once in the week: it is a snapshot."""
+    import time
+    sys.path.insert(0, os.path.join(HERE, '..'))
+    from evidence import browser
+    from playwright.sync_api import sync_playwright
+    md = ['\n## YouTube trending now (kworb snapshot, overall table = incl. non-music; songs filtered out)']
+    with sync_playwright() as p:
+        b, ctx = browser(p); pg = ctx.new_page()
+        for country, u in TRENDING:
+            try:
+                pg.goto(u, wait_until='domcontentloaded', timeout=45000); time.sleep(2)
+                rows = pg.evaluate(r"""() => [...(document.querySelector('.overall table') || document.querySelector('table')).querySelectorAll('tr')].map(tr => { const a = tr.querySelector('a[href*="youtube.com/watch"], a[href*="youtu.be/"]');
+                    return a ? [tr.innerText.replace(/\s+/g, ' ').trim(), a.href] : null; }).filter(Boolean)""")
+            except Exception as e:
+                md.append(f'- {country}: FAILED {str(e)[:100]}'); continue
+            md.append(f'\n### {country}  {u}')
+            rows = [r for r in rows if not MUSIC.search(r[0])]  # news = non-music
+            md += [f'- {t[:180]}  {h}' for t, h in rows[:n]]
+        b.close()
+    return md
+
+
 def main():
     d0, d1, out = dt.date.fromisoformat(sys.argv[1]), dt.date.fromisoformat(sys.argv[2]), sys.argv[3]
     src = json.load(open(os.path.join(HERE, 'creators.json'), encoding='utf-8'))

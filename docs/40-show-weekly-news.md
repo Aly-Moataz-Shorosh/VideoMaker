@@ -342,9 +342,10 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   games, Egypt/Arab, YouTubers -> one targeted search per such field. sweep.py: a failed page no longer breaks the next ones (fresh tab).
 - RESEARCH TOOLS v3 (2026-12-04): step 2 = sweep.py (official pages; now also cars = Electrek, arab_egypt = Youm7 tech / Wamda / Enterprise;
   Arabic dates parsed) + daily.py (each day's Techmeme / Mediagazer / HN / Wikipedia) + `python tools/news/creators.py <from> <to> research/creators.md`
-  (latest uploads of creators.json: Aly's YouTube Recap channels + big Arab/global creators; flags COMEBACK > 45 days, e.g. Nosohy 121 days).
+  (latest uploads of creators.json: Aly's YouTube Recap channels + big Arab/global creators; flags COMEBACK > 45 days, e.g. Nosohy 121 days) + YouTube TRENDING per country (Egypt / Saudi / US) from kworb.net (YouTube removed its
+  Trending page; songs filtered out). Trending is a SNAPSHOT: run creators.py mid-week too, not only on the last day (Aly 2026-12-04 «شوف ال trending»).
 - EDITORIAL (Aly ep02, 2026-12-04): a personal angle makes the news his (YouTube Recap item = HIS own recap screens, explain what Recap / Wrapped
   are first); Aly's OPINION items are said as «رأي علي، مفيش دليل، وهما ماقالوش كده» and never as fact; hard tech (post-quantum) explained
   simply; a death = say who inherits; his own new upload of the week (course trailer) = an item.
 - REELS CTA (Aly 2026-12-04): every reel cut from an episode ends with «لو عايز تشوف النشرة بتاعت الأسبوع كاملة، خش على الحلقة من الـ QR ده»
-  + THAT episode's thumbnail + name + QR to its link — a different CTA per episode (never a generic one).
+  + THAT episode's thumbnail + name + QR to its link + HOW MANY news items the episode has («فيها N خبر») — a different CTA per episode (never a generic one).
