@@ -361,3 +361,11 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   (edge-tts, own track) only if Aly agrees. Never a new HeyGen render or TTS for a reel. Anything the reel needs that the episode lacks =
   write it in the episode script BEFORE the one render (e.g. a reel-ready closing line).
 
+- EP02 PRODUCTION (2026-12-04): voice = 18 HeyGen TTS pieces + S99 reused from ep01, joined by `tools/recipes/fatek/join_voice_ep02.py`
+  (390 s) -> ONE cartoon render 3cf326a0… (~135 cr). Whisper hear-check caught «تضعّف» heard as «تضاعف» (meaning flips) -> re-voiced as
+  «تخلّي … أضعف»; names in Latin («عَرّاف Omaha»). Props `make_props_ep02.py` + `ep02_data.py`: segment `open` = the fixed opening clip with its own
+  sound; hook ends EXACTLY on the trimmed end of S00 (no 0.35 s tail -> no next-piece sound before the intro); captions asserted never over
+  intro/open/sting/outro; week DATE chip on every studio shot + open (`date`); ad strip at EPISODE level (`adStrip`, starts on the open clip,
+  210 frames) because S01 is short now; caption goes to the top only in the frames a strip is really on; anchors '=word' = exact word
+  (substring 'دي' also hit «أندية» / «عندي»); «و/ب/ل» glued to an English word gets a space in captions (bidi showed «Brad Pittg»).
+  Higgsfield: a hook prompt with a man's face ("handsome middle-aged man…") came back NSFW-flagged -> same idea seen FROM BEHIND passed.
