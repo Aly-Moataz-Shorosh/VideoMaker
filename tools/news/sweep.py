@@ -57,7 +57,11 @@ def main():
                 pg.goto(u, wait_until='domcontentloaded', timeout=45000); time.sleep(3)
                 txt = pg.evaluate('() => document.body.innerText')
             except Exception as e:
-                md.append(f'\n## [{g}] {u}\n- FAILED: {str(e)[:120]}'); print('FAIL', u); continue
+                md.append(f'\n## [{g}] {u}\n- FAILED: {str(e)[:120]}'); print('FAIL', u)
+                try: pg.close()
+                except Exception: pass
+                pg = ctx.new_page()  # a failed tab keeps a pending chrome-error navigation that breaks every next page
+                continue
             if re.search(r'verify you are human|Enable JavaScript and cookies|Access denied|captcha', txt[:3000], re.I):
                 md.append(f'\n## [{g}] {u}\n- REFUSED (bot check) -> use another source'); print('REFUSED', u); continue
             lines = [l.strip() for l in txt.split('\n') if l.strip()]
