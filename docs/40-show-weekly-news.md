@@ -355,3 +355,9 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   must be answered in the next one, even if the answer is «لسه ماتعلنش». (d) update items show the old episode's YouTube thumbnail + date + QR
   to the minute (news_db.py publish fills start seconds; ep01 = youtu.be/u7OSRvA_aMY). (e) real upload dates via yt-dlp per video, never the
   channel list's approximate dates.
+- REELS = ZERO EXTRA HEYGEN CREDITS (Aly 2026-12-04: «الريلز متستهلكش فيها اي Credit زيادة من heygen و تشوف حلول بديلة»): a reel is cut from the
+  episode's ONE presenter render (same voice + mouth, re-laid out 9:16: circle / full frame / boards); the CTA = on-screen card (episode thumb +
+  name + QR + «فيها N خبر») over music/sfx, or a line the presenter already says in the episode (e.g. «الـ link في الوصف»), or a FREE voice
+  (edge-tts, own track) only if Aly agrees. Never a new HeyGen render or TTS for a reel. Anything the reel needs that the episode lacks =
+  write it in the episode script BEFORE the one render (e.g. a reel-ready closing line).
+
