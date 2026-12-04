@@ -18,12 +18,15 @@ const seg = z.object({kind: z.string(), from_: z.number(), dur: z.number(), vFro
   shots: z.array(z.object({at: z.number(), src: z.string(), thumb: z.boolean().optional(), video: z.boolean().optional(), vfrom: z.number().optional()})).optional(),
   thumbs: z.array(z.string()).optional(), qr: z.string().optional(), logo: z.string().optional(), calm: z.boolean().optional(),
   logos: z.array(z.object({at: z.number(), src: z.string()})).optional(),             // review_03 note 20: logo on its word
+  qrs: z.array(z.object({at: z.number(), src: z.string()})).optional(),               // QR on its word (his film / his reel / his video)
   badges: z.array(z.object({at: z.number(), text: z.string()})).optional(),           // note 5a: «من N أيام»
   ad: z.boolean().optional(),                                                         // note 22: ad sign on the studio screen + ad strip
+  date: z.string().optional(), adSignOnly: z.boolean().optional(),              // ep02: ad strip runs at episode level (adStrip)
+                                                         // ep02: week date chip on studio shots («اكتب تاريخ النشرة»)
   clips: z.array(z.object({at: z.number(), src: z.string()})).optional()});          // note 1: generated hook clips
 export const episodeSchema = z.object({presenter: z.string().default('projects/fatek/ep01/presenter.mp4'),
   voice: z.string().default('projects/fatek/ep01/voice.wav'), bed: z.string().default('projects/fatek/bed_A.wav'),
-  segs: z.array(seg).default([]), total: z.number().default(300), still: z.boolean().default(false),
+  segs: z.array(seg).default([]), total: z.number().default(300), still: z.boolean().default(false), week: z.string().default('EP 01 · 2026'), adStrip: z.number().default(-1),
   caps: z.array(z.object({from_: z.number(), to: z.number(), top: z.boolean().optional(),
     words: z.array(z.object({t: z.number(), w: z.string()}))})).default([])});        // note 4: captions = the SCRIPT on word times
 type Seg = z.infer<typeof seg>;
@@ -120,6 +123,18 @@ const Hook: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, present
   </AbsoluteFill>;
 };
 
+// week date chip (top-right corner of the studio, clear of the ad sign + logo tag)
+const DateChip: React.FC<{text?: string}> = ({text}) => {
+  const f = useCurrentFrame();
+  if (!text) return null;
+  const p = interpolate(f, [2, 12], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+  return <div style={{position: 'absolute', right: 60, top: 34, display: 'flex', alignItems: 'center', gap: 10, opacity: p, transform: `translateY(${(1 - p) * -14}px)`,
+    background: 'rgba(11,16,38,.82)', borderBottom: `3px solid ${C.lime}`, padding: '4px 16px 7px', borderRadius: 6}}>
+    <span style={{fontFamily: 'Cairo', fontWeight: 700, fontSize: 24, color: '#fff', whiteSpace: 'nowrap', ...rtl}}>{text}</span>
+    <div style={{width: 10, height: 10, borderRadius: 5, background: C.lime}} />
+  </div>;
+};
+
 // ---- STUDIO: presenter full frame; on items = title on the big screen (above his head) + lower third ----
 const Studio: React.FC<{s: Seg; presenter: string; still: boolean; item?: boolean}> = ({s, presenter, still, item}) => {
   const f = useCurrentFrame();
@@ -140,7 +155,8 @@ const Studio: React.FC<{s: Seg; presenter: string; still: boolean; item?: boolea
     {item && <LogoTag f={f} list={s.logos} x={830} y={96} w={260} h={120} />}
     {item && <Badge f={f} list={s.badges} x={420} y={110} />}
     {s.ad && <AdScreen f={f} />}
-    {s.ad && <Sequence from={60} durationInFrames={210} layout="none"><FatekTicker bg={false} ad /></Sequence>}
+    <DateChip text={s.date} />
+    {s.ad && !s.adSignOnly && <Sequence from={60} durationInFrames={210} layout="none"><FatekTicker bg={false} ad /></Sequence>}
     {s.ticker && <Sequence from={30} durationInFrames={210} layout="none"><FatekTicker bg={false} ad={false} /></Sequence>}
   </AbsoluteFill>;
 };
@@ -193,9 +209,9 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
         </div>;
       })}
     </div>
-    {s.qr && f > (s.facts?.[s.facts.length - 1]?.at || 0) && <div style={{position: 'absolute', left: 1240, top: 712, background: '#fff', padding: 10, borderRadius: 10}}>
-      <Img src={staticFile(s.qr)} style={{width: 120, height: 120}} /></div>}
-    {!(s.qr && f > (s.facts?.[s.facts.length - 1]?.at || 0)) && <LogoTag f={f} list={(s.logos || []).filter(l => l.at >= head)} x={1236} y={700} w={256} h={150} />}
+    {(() => { const q = (s.qrs || []).filter(x => f >= x.at).pop(); return q && <div style={{position: 'absolute', left: 1240, top: 712, background: '#fff', padding: 10, borderRadius: 10,
+      opacity: interpolate(f, [q.at, q.at + 8], [0, 1], cl)}}><Img src={staticFile(q.src)} style={{width: 120, height: 120}} /></div>; })()}
+    {!(s.qrs || []).some(x => f >= x.at) && <LogoTag f={f} list={(s.logos || []).filter(l => l.at >= head)} x={1236} y={700} w={256} h={150} />}
     <Badge f={f} list={(s.badges || []).filter(b => b.at >= head)} x={110} y={138} />
     <Circle src={presenter} vFrom={(s.vFrom || 0) + head} cx={1640} cy={798} r={125} still={still} />
   </AbsoluteFill>;
@@ -206,21 +222,23 @@ const Item: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, present
   <Sequence from={s.head} layout="none"><Board s={s} presenter={presenter} still={still} /></Sequence>
 </>;
 
-export const FatekEpisode: React.FC<z.infer<typeof episodeSchema>> = ({presenter, voice, bed, segs, still, caps}) => {
+export const FatekEpisode: React.FC<z.infer<typeof episodeSchema>> = ({presenter, voice, bed, segs, still, caps, week, adStrip}) => {
   return <AbsoluteFill style={{background: C.ink}}>
     <style>{fatekFontCss}</style>
     {segs.map((s, i) => <Sequence key={i} from={s.from_} durationInFrames={s.dur} layout="none">
       {s.kind === 'hook' && <Hook s={s} presenter={presenter} still={still} />}
       {s.kind === 'intro' && <OffthreadVideo src={staticFile('projects/fatek/ep01/intro_v13.mp4')} style={{width: '100%', height: '100%'}} />}
+      {s.kind === 'open' && <AbsoluteFill><OffthreadVideo src={staticFile('projects/fatek/open_line.mp4')} style={{width: '100%', height: '100%'}} /><DateChip text={s.date} /></AbsoluteFill>}
       {s.kind === 'sting' && <OffthreadVideo src={staticFile('projects/fatek/ep01/sting_v12.mp4')} style={{width: '100%', height: '100%'}} />}
       {s.kind === 'studio' && <Studio s={s} presenter={presenter} still={still} />}
       {s.kind === 'item' && <Item s={s} presenter={presenter} still={still} />}
-      {s.kind === 'outro' && <FatekOutro week="EP 01 · 2026" sound music="projects/fatek/theme_v4a.mp3" musicFrom={21.04} />}
+      {s.kind === 'outro' && <FatekOutro week={week} sound music="projects/fatek/theme_v4a.mp3" musicFrom={21.04} />}
       {['hook', 'studio', 'item'].includes(s.kind) && <>
         <Audio src={staticFile(voice)} startFrom={s.vFrom || 0} />
         {s.kind === 'item' && <Audio src={staticFile(bed)} startFrom={(i * 397) % 2400} volume={0.55} />}
       </>}
     </Sequence>)}
+    {adStrip >= 0 && <Sequence from={adStrip} durationInFrames={210} layout="none"><FatekTicker bg={false} ad /></Sequence>}
     <Captions caps={caps} />
   </AbsoluteFill>;
 };

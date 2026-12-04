@@ -31,7 +31,7 @@ for s in P['segs']:
     tl = tw(s['title'], 58) + 120 + (70 if s.get('logo') else 0)
     boxes = {'title': (1824 - tl, 66, 1824, 136), 'source': (1824 - tw(s['src'], 22, .5), 140, 1824, 172),
              'page': (100, 186, 1176, 914), 'facts': (1230, 196, 1824, 656), 'circle': (1515, 673, 1765, 923)}
-    if s.get('qr'): boxes['qr'] = (1240, 712, 1400, 872)
+    if s.get('qrs'): boxes['qr'] = (1240, 712, 1400, 872)          # logos hide once a QR shows (same slot)
     elif s.get('logos'): boxes['logo'] = (1236, 700, 1492, 850)
     if s.get('badges'): boxes['badge'] = (110, 138, 110 + max(tw(bd['text'], 32) for bd in s['badges']) + 50, 182)   # one badge at a time
     boxes['captions'] = (210, 972, 1710, 1030)
