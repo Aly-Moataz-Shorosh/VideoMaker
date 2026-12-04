@@ -20,7 +20,7 @@ T=[("0:00","concepts","تاريخ الجرافيك وخريطة مجالاته")
 ("6:09","shapes","Auto Trace والمورف"),("6:25","shapes","Groups و Fill/Stroke و Gradient"),("6:42","shapes","Repeater و Path Operations"),
 ("6:49","breakdown","تفكيك شغلك: الأشكال"),("7:06","masks","Track Mattes"),("7:17","masks","Masks"),("7:25","breakdown","تفكيك شغلك: هاري بوتر 2013 وغيره"),
 ("7:40","audio","الصوت والـ Waveform"),("7:43:30","audio","السرعة و Time Remapping"),("7:48","character","Puppet و Rig و DUIK و RubberHose"),
-("8:04","character","قوانين الأنيميشن والريفرنس والـ AI"),("8:17:30","vfx","الكروما Keylight"),("8:21","vfx","Roto Brush و Mocha"),("8:29","vfx","الرسم على الفيديو Paint"),
+("8:04","character","قوانين الأنيميشن والريفرنس والـ AI"),("8:17:30","vfx","الكروما Keylight"),("8:21","vfx","Roto Brush (و Mocha اتذكر بس)"),("8:29","vfx","الرسم على الفيديو Paint"),
 ("8:33","3d","طبقات 3D وكاميرا وإضاءة"),("8:48","3d","برامج وبلاجنز الـ 3D"),("9:00","export","Precompose و Media Encoder"),
 ("9:04","character","Lip Sync بالـ Expressions"),("9:22","finish","Blending Modes"),("9:27","finish","Layer Styles"),("9:32","finish","خطوات صناعة فيديو موشن + شغل الطلبة"),
 ("9:38","finish","البلاجنز"),("9:42","vfx","Content-Aware Fill"),("9:45","vfx","Tracking و 3D Camera Tracker"),("9:56","vfx","Stabilizer")]

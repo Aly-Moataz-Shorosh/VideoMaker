@@ -6,13 +6,13 @@ import json, subprocess, sys
 import numpy as np
 P = sys.argv[1]  # project folder
 A = P + '/assets/ai/elevenlabs/'
-V1, V2 = A + 'claude_opinion_v1.mp3', A + 'claude_opinion_v2_lines.mp3'
-PIECES = [(V1, 0.0, 16.1, 0.1), (V2, 0.0, 6.25, 0.15), (V1, 23.8, 37.3, 0.25), (V2, 6.30, 13.0, 0.25), (V1, 37.55, 83.15, 0.1), (V2, 13.05, 18.85, 0.0)]
+V1, V2, V3 = A + 'claude_opinion_v1.mp3', A + 'claude_opinion_v2_lines.mp3', A + 'claude_opinion_v3_stats.mp3'  # v3: stats line without Mocha/DUIK
+PIECES = [(V1, 0.0, 16.1, 0.1), (V2, 0.0, 6.25, 0.15), (V1, 23.8, 37.3, 0.25), (V3, 0.0, 7.30, 0.25), (V1, 37.55, 83.15, 0.1), (V2, 13.05, 18.85, 0.0)]
 TAIL = 5.7
 def load(f):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', '48000', '-f', 's16le', '-'], capture_output=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
-SR = 48000; src = {V1: load(V1), V2: load(V2)}
+SR = 48000; src = {V1: load(V1), V2: load(V2), V3: load(V3)}
 out, starts = [], []
 for f, a, b, gap in PIECES:
     x = src[f][int(a * SR):int(b * SR)].copy(); n = int(0.01 * SR)
@@ -20,7 +20,7 @@ for f, a, b, gap in PIECES:
     starts.append(sum(len(o) for o in out) / SR); out += [x, np.zeros(int(gap * SR), np.float32)]
 voice = np.concatenate(out + [np.zeros(int(TAIL * SR), np.float32)])
 dur = round(len(voice) / SR, 2)
-pub = 'motion-library/public/projects/claudeop/voice_v2.wav'
+pub = 'motion-library/public/projects/claudeop/voice_v3.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', pub], input=voice.astype(np.float32).tobytes())
 s = starts  # new start of each piece
 end_voice = s[5] + (18.85 - 13.05)
@@ -34,8 +34,34 @@ e = np.array([np.sqrt(np.mean(voice[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-
 e = np.clip((20 * np.log10(e) + 45) / 30, 0, 1); e = np.convolve(e, [0.25, 0.5, 0.25], 'same')
 # virtual beats of the new boards = 200 + (new time - start of the stats board) etc.
 v2w = lambda w, piece, base, b0: base + (s[piece] + (w - PIECES[piece][1])) - b0
-props = {'duration': dur, 'voice': 'projects/claudeop/voice_v2.wav', 'warp': [[round(v, 3) for v in r] for r in WARP], 'env': [round(float(x), 2) for x in e],
-         'stats': {k: round(v2w(w, 3, 200, s[2] + 13.5), 2) for k, w in {'n56': 6.86, 'ps': 9.66, 'ai': 10.50, 'mocha': 11.38, 'duik': 12.18}.items()},
+props = {'duration': dur, 'voice': 'projects/claudeop/voice_v3.wav', 'warp': [[round(v, 3) for v in r] for r in WARP], 'env': [round(float(x), 2) for x in e],
+         'stats': {k: round(v2w(w, 3, 200, s[2] + 13.5), 2) for k, w in {'n56': 0.38, 'f16': 2.06, 'ae': 4.52, 'ps': 5.58, 'ai': 6.48}.items()},
          'topics': {k: round(v2w(w, 5, 300, s[5] + 1.6), 2) for k, w in {'kol': 14.94, 'video': 16.32, 'watch': 17.10, 'need': 18.12}.items()}}
-json.dump(props, open(P + '/work/claude_teaser/props_v2.json', 'w'))
+AREA = {'anim': 'الحركة والجراف', 'assets': 'تجهيز فوتوشوب واليستريتور', 'text': 'الكتابة', 'shapes': 'Shape Layers', 'character': 'الشخصيات والـ Lip Sync',
+        'concepts': 'المصطلحات والتصميم', 'ui': 'واجهة البرنامج', 'vfx': 'كروما وروتو وتراكينج', 'breakdown': 'تفكيك شغل حقيقي', '3d': 'الـ 3D', 'practice': 'تاسكات ومراجعة',
+        'finish': 'التشطيب والبلاجنز', 'masks': 'Masks + Mattes', 'export': 'الرندر والتصدير', 'effects': 'الإفكتات الجاهزة', 'audio': 'الصوت والسرعة'}
+D = json.load(open(P + '/work/claude_teaser/stats.json', encoding='utf-8'))
+items = sorted(((v, k) for k, v in D['area'].items()), reverse=True)
+def squarify(items, x, y, w, h):  # classic squarified treemap
+    out = []; items = list(items)
+    while items:
+        tot = sum(v for v, _ in items); short = min(w, h); row = []; best = 1e9
+        for it in items:
+            r = row + [it]; s_ = sum(v for v, _ in r) / tot * w * h; side = s_ / short
+            worst = max(max(side / (v / tot * w * h / side), (v / tot * w * h / side) / side) for v, _ in r)
+            if worst > best: break
+            best = worst; row = r
+        s_ = sum(v for v, _ in row) / tot * w * h; side = s_ / short; off = 0
+        for v, k in row:
+            L = v / tot * w * h / side
+            out.append([x + off, y, side, L, k, v] if w < h else [x, y + off, side, L, k, v]) if False else None
+            if w >= h: out.append([x, y + off, side, L, k, v])
+            else: out.append([x + off, y, L, side, k, v])
+            off += L
+        if w >= h: x += side; w -= side
+        else: y += side; h -= side
+        items = items[len(row):]
+    return out
+props['fields'] = [[round(a, 1), round(b, 1), round(c, 1), round(d, 1), k, AREA[k], round(v)] for a, b, c, d, k, v in squarify(items, 0, 0, 1090, 300)]
+json.dump(props, open(P + '/work/claude_teaser/props_v3.json', 'w'))
 print('dur', dur, 'starts', [round(x, 2) for x in s], props['stats'], props['topics'], 'stamp(new) for old 83.75 ~', round(s[4] + 45.6 + (83.75 - 83.15) * (s[5] + 1.6 - s[4] - 45.6) / 1.45, 2))
