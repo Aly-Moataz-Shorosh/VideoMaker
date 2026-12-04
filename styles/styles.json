@@ -271,6 +271,16 @@
    "recipe": "docs/40-show-weekly-news.md",
    "scripts": "tools/recipes/fatek/ (make_props_ep01_v3.py, ep01_data_v3.py, check_overlap_fatek.py, qa_episode.py, level_episode.py, render_episode.sh, whisper_check.py) + tools/evidence.py",
    "sample": "styles/29 weekly-news-fatek/sample.mp4"
+  },
+  "30": {
+   "folder": "30 claude-opinion",
+   "name": "Claude's opinion: talking Claude spark character LEFT (mouth = voice RMS, happy/surprised faces), one data board per sentence RIGHT (counters, coverage rings, topic matrix, named treemap of fields, tool logos, topic-videos list), ElevenLabs voice (Sattar) with only changed lines re-voiced + spliced in silences (warp), 56-topic montage = one explaining motion per topic + label + strip of the video it lives in + its English name in a FREE TTS voice (edge-tts, own track), end = his face + handles",
+   "approved": "2026-12-04 v3 («خلاص تمام») after v1 6 notes + v2 4 notes + 6 asks",
+   "input": "a course/video analysis (stats.json, topic split, coverage numbers) + one ElevenLabs take",
+   "build": "comp claude-opinion (src/claude/ClaudeOpinion.tsx + Topics56.tsx)",
+   "recipe": "CLAUDE.md 2026-12-04 lines + projects/2026-10-20 youtube motionGraphics course/review_claude_teaser_v1_notes.md",
+   "scripts": "tools/recipes/motioncourse/ (claude_teaser_props.py, topic_split.py, topics56.py, topic_voice.py)",
+   "sample": "styles/30 claude-opinion/sample.mp4"
   }
  },
  "_always": "Every style: his ORIGINAL voice (only per-sentence gain to one level, no cleanup), edges fitted on the waveform, sfx, CTA clip + comment card at the end of shorts, <video>.txt beside every output, sfx + voice stems. Word script only on request. Shorts: ASK one short (whole goal of the video) or several (suggestions, he picks) first; no short ever reaches 3:00."

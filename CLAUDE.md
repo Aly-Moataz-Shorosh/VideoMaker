@@ -483,4 +483,9 @@ Done (2026-10-06):
   Split v2 = 25 videos with exact cut seconds + first words (topic_split.py -> `تقسيم_الموضوعات.md`); 56 topics = one sentence + one motion each
   (topics56.py -> `الـ56_موضوع.md`, 2,944 chars ≈ credits, ElevenLabs has 398 left -> waiting for Aly); comparison with Motion Camp Plus
   (Aly: well known in Egypt, strong graduates; evidence research/shots/mc_*.png) + 4 Udemy Arabic courses + Russian centre (weak source) in
-  `مقارنة_الكورسات_المصرية.md`. Udemy blocks Playwright shots (bot check) -> screenshots by hand. Teaser v3 render on hold.
+  `مقارنة_الكورسات_المصرية.md`. Udemy blocks Playwright shots (bot check) -> screenshots by hand.
+  Teaser v3 `output/claude_opinion_teaser_v3.mp4` (3:08) APPROVED («خلاص تمام», 2026-12-04) -> **style 30 claude-opinion**: one sentence (54 credits)
+  then the 56 topics ONE BY ONE (Topics56.tsx: motion per topic + label + 25-video strip, 1.45 s each), each topic's ENGLISH NAME said by a
+  FREE voice-generation library (Aly: «مكتبة لتوليد الاصوات مجانية… بديل لـ eleven labs», NOT recordings of people) = edge-tts Ava on its own
+  track (`topic_voice.py`; «3D» read as French -> «Three D»; Whisper hear-check every name). Labels: no Arabic -> LTR, «/» inside Latin runs.
+  Sheet `review_claude_teaser_v1_notes.md` 16/16 ✓; v1/v2 in output/archive_v1; `claude_opinion_teaser_v3_raw.mp4` (before loudnorm) kept (ask).
