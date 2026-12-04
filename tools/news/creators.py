@@ -5,8 +5,9 @@ and flags a COMEBACK when the previous upload was more than COMEBACK_DAYS before
   python tools/news/creators.py <from YYYY-MM-DD> <to YYYY-MM-DD> <out.md>
 
 creators.json: Aly's own YouTube Recap channels first (his audience = his taste), then big Egyptian/Arab and global creators.
-Add a channel whenever Aly names one. Upload dates come from yt-dlp's approximate dates (good to ~1 day); check the real
-date on the video page before it goes in the script.
+Add a channel whenever Aly names one. Upload dates come from yt-dlp's APPROXIMATE dates: fine for the newest uploads, but older
+ones can be WEEKS off (Nosohy's previous upload showed 2026-08-05, real 2026-07-08 -> the gap said 121 days, real 149).
+Before a gap or date goes in the script, read the real date: yt-dlp --print upload_date <video url>.
 """
 import datetime as dt, json, os, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8')

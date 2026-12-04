@@ -349,3 +349,9 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   simply; a death = say who inherits; his own new upload of the week (course trailer) = an item.
 - REELS CTA (Aly 2026-12-04): every reel cut from an episode ends with «لو عايز تشوف النشرة بتاعت الأسبوع كاملة، خش على الحلقة من الـ QR ده»
   + THAT episode's thumbnail + name + QR to its link + HOW MANY news items the episode has («فيها N خبر») — a different CTA per episode (never a generic one).
+- EP02 LESSONS (2026-12-04): (a) Aly's opinion inside an item gets its own sentence «ورأيي أنا: …» + a «رأي علي» card on that sentence
+  (Recap: he liked last year's Recap more = more numbers; this year feels AI-made and pulled by outliers). (b) count the signers of a joint
+  statement on the page itself (the PQC statement = 9 companies incl. Meta, not 8). (c) a promise made in an episode («هنقولكم مين كسب»)
+  must be answered in the next one, even if the answer is «لسه ماتعلنش». (d) update items show the old episode's YouTube thumbnail + date + QR
+  to the minute (news_db.py publish fills start seconds; ep01 = youtu.be/u7OSRvA_aMY). (e) real upload dates via yt-dlp per video, never the
+  channel list's approximate dates.
