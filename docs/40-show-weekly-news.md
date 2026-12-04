@@ -335,3 +335,8 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   7. check_overlap_fatek.py = 0, stills of every change, qa_episode.py (black/freeze/sync), level_episode.py -16 LUFS.
   8. Thumbnail: fatek-thumb template (EP chip, logo, torn-paper headline, his cartoon) + Higgsfield with REAL photos of the famous people /
      things of the week (not frames from the episode).
+- RESEARCH LESSON 2 (Aly 2026-12-04, ep02: «واضح ان في حاجات بتفوتك»; the US Chinese-car ban vote was missed): sweep.py reads every page as it
+  is TODAY, and Techmeme / Verge / HN only hold ~24 h, so Mon-Tue stories had scrolled off (Buffett's death, YouTube Oscars rights, Fincher's AI
+  doubles, Pantone 2027 were all missed). FIX = step 2b: `python tools/news/daily.py <from> <to> research/daily.md` = each DAY of the window as
+  Techmeme + Mediagazer + HN front + Wikipedia Current events showed it (pointer lists only, never sources). Techmeme does not cover cars,
+  games, Egypt/Arab, YouTubers -> one targeted search per such field. sweep.py: a failed page no longer breaks the next ones (fresh tab).
