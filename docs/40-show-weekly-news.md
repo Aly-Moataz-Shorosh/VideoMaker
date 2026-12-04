@@ -337,6 +337,8 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
      things of the week (not frames from the episode).
   9. WEEK DATE (Aly 2026-12-04, «دي قاعدة مهمة»): the episode's week dates are WRITTEN only (date chip, description, thumbnail),
      NEVER SAID by the presenter. No «أخبار الأسبوع من … لـ …» in the voice script. (Dates of single news inside items stay.)
+     Same for the EPISODE NUMBER (Aly 2026-12-05, «متقولش ده عدد كام بعد كدا»): never said («ده عدد اتنين» = no); it is written only
+     (EP chip, date chip, thumbnail, titles). S01 opens straight with the first line / «خلينا نبسطها»-style lead into the news.
 - RESEARCH LESSON 2 (Aly 2026-12-04, ep02: «واضح ان في حاجات بتفوتك»; the US Chinese-car ban vote was missed): sweep.py reads every page as it
   is TODAY, and Techmeme / Verge / HN only hold ~24 h, so Mon-Tue stories had scrolled off (Buffett's death, YouTube Oscars rights, Fincher's AI
   doubles, Pantone 2027 were all missed). FIX = step 2b: `python tools/news/daily.py <from> <to> research/daily.md` = each DAY of the window as
