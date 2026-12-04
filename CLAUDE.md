@@ -475,3 +475,7 @@ Done (2026-10-06):
   18x12 topic matrix, bee->flower, Graph Editor linear vs ease, prep-files 7 of 11, minutes per topic, layer explode, 2026 = 46%, honest gaps, 3 parts).
   Voice = ElevenLabs Sattar (Y65Dz2XsznJl6gZHkXPi) eleven_v4, 1166 credits (Flash = SAME price in the connector); account had 1,898 left (resets 28 Dec).
   Props `tools/recipes/motioncourse/claude_teaser_props.py`; word times = tools/transcribe.py on the voice. Correction: Aly's course = 14 full + 4 partial of 18 (score 16).
+  Review v1 (6 notes, `review_claude_teaser_v1_notes.md`): not «the longest Arabic course» (free YouTube courses), old parts = 2019 + 2021, stamp «برشّحلك»,
+  more numbers (stats board 56 topics / 16 fields / tools), topic-by-topic split = 22 videos (`تقسيم_الموضوعات.md`, tools/recipes/motioncourse/topic_split.py)
+  -> v2 `output/claude_opinion_teaser_v2.mp4` (100.5 s): only 3 lines re-voiced (243 credits) and spliced in silences; props `warp` maps video time to board
+  time (v1 voice time, 200+/300+ = new boards). Arabic text with English: «و» between English words -> «+», every Latin run isolated (mx()).

@@ -14,6 +14,10 @@ export const claudeOpinionSchema = z.object({
   env: z.array(z.number()).default([]),
   voice: z.string().default('projects/claudeop/voice.mp3'),
   music: z.string().default('projects/claudeop/music.mp3'),
+  // v2: [new0, new1, old0, old1] -> board time (v1 voice time; 200+ = stats board, 300+ = topic-videos board)
+  warp: z.array(z.array(z.number())).default([]),
+  stats: z.record(z.string(), z.number()).default({}),
+  topics: z.record(z.string(), z.number()).default({}),
 });
 type Props = z.infer<typeof claudeOpinionSchema>;
 
@@ -24,13 +28,14 @@ const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ap = (t: number, a: number, d = 0.45) => interpolate(t, [a, a + d], [0, 1], {...cl, easing: ease});
 const vis = (t: number, a: number, b: number) => Math.min(ap(t, a, 0.4), 1 - ap(t, b - 0.35, 0.35));
 const en = (s: string) => <span style={{fontFamily: EN, direction: 'ltr', unicodeBidi: 'isolate'}}>{s}</span>;
+const mx = (s: string) => s.split(/([A-Za-z0-9][A-Za-z0-9 .&+\-]*[A-Za-z0-9]|[A-Za-z0-9])/).map((p, i) => (i % 2 ? <React.Fragment key={i}>{en(p)}</React.Fragment> : p));
 const ar = (size: number, color = K.ink, weight = 800): React.CSSProperties => ({fontFamily: AR, fontSize: size, color, fontWeight: weight, direction: 'rtl', lineHeight: 1.25});
 const BX = 700, BR = 1810; // board zone (x); character zone = x 110..640
 
 // Scene windows (seconds, from the voice's word times).
 const SC = {hook: [0, 8.55], progs: [8.55, 16.2], len: [16.2, 23.9], cov: [23.9, 31.35], mat: [31.35, 37.2], zero: [37.2, 45.55],
   graph: [45.55, 50.6], prep: [50.6, 56.9], areas: [56.9, 61.4], real: [61.4, 66.95], y26: [66.95, 72.45], honest: [72.45, 78.35],
-  rec: [78.35, 86.4], end: [86.4, 92]} as const;
+  rec: [78.35, 84.6], end: [86.4, 92], stats: [200, 207.2], vids: [300, 304.4]} as const;
 
 // ---------------- Claude character ----------------
 const RAYS = [40, 30, 44, 34, 42, 28, 38, 46, 32, 40, 30, 36];
@@ -93,7 +98,7 @@ const hmsS = (s: number) => `${Math.floor(s / 3600)}:${String(Math.floor((s % 36
 const PROG = ['علي شُرُش', 'Almentor AE', 'Almentor Motion', 'AUC', 'Domestika', 'SoM Kickstart', 'SoM Bootcamp', 'SoM Expression', 'Ben Marriott', 'UCSD', 'FIT', 'VFS'];
 const PLACE = ['مصر · ببلاش', 'عربي', 'عربي', 'مصر · حضوري', 'إسبانيا', 'أمريكا', 'أمريكا', 'أمريكا', 'أستراليا', 'أمريكا', 'أمريكا', 'كندا'];
 const TOP = ['المصطلحات وقواعد التصميم', 'الواجهة والـ Composition', 'الكي فريمز', 'الـ Easing والـ Graph Editor', 'تجهيز فوتوشوب واليستريتور', 'الكتابة والـ Text Animators',
-  'Shape Layers', 'Masks و Track Mattes', 'Parenting و Null', 'الصوت والسرعة', 'تحريك الشخصيات', 'Keying و Roto', 'Tracking و Stabilize', '3D كاميرا وإضاءة',
+  'Shape Layers', 'Masks + Track Mattes', 'Parenting + Null', 'الصوت والسرعة', 'تحريك الشخصيات', 'Keying + Roto', 'Tracking + Stabilize', '3D كاميرا وإضاءة',
   'Expressions', 'التصدير', 'قوانين الأنيميشن الـ 12', 'الفكرة والستوري بورد'];
 const M = [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1], [0, 2, 2, 1, 0, 2, 2, 1, 2, 2, 1, 2, 2, 2, 1, 2, 0, 0], [1, 2, 2, 1, 1, 1, 2, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0, 2],
   [0, 2, 0, 0, 2, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 2, 0, 0], [2, 2, 2, 0, 2, 2, 2, 2, 0, 0, 0, 2, 2, 2, 2, 0, 0, 0], [0, 2, 2, 2, 2, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -103,10 +108,15 @@ const HRS: [string, number, boolean][] = [['علي شُرُش', 9.98, true], ['S
   ['Domestika', 14.03, false], ['Ben Marriott', 10, false], ['Coursera', 5, false], ['Almentor AE', 2.53, true], ['Almentor Motion', 2.4, true]];
 const AREAS: [string, number, string][] = [['الحركة والجراف', 88, 'anim'], ['تجهيز فوتوشوب واليستريتور', 75, 'assets'], ['الكتابة', 66, 'text'], ['Shape Layers', 54, 'shapes'],
   ['الشخصيات والـ Lip Sync', 48, 'character'], ['المصطلحات والتصميم', 46, 'concepts'], ['واجهة البرنامج', 36, 'ui'], ['كروما وروتو وتراكينج', 32, 'vfx'],
-  ['تفكيك شغل حقيقي', 32, 'breakdown'], ['الـ 3D', 27, '3d'], ['التشطيب والبلاجنز', 20, 'finish'], ['Masks و Mattes', 19, 'masks']];
+  ['تفكيك شغل حقيقي', 32, 'breakdown'], ['الـ 3D', 27, '3d'], ['التشطيب والبلاجنز', 20, 'finish'], ['Masks + Mattes', 19, 'masks']];
 const LIT: Record<string, number> = {text: 57.72, character: 58.32, vfx: 59.22, '3d': 60.68};
-const SRC: [number, number, boolean, string][] = [[0, 8653, false, '2021 لايف'], [8653, 16043, false, '2021'], [16043, 19120, true, '2026'], [19120, 21315, false, 'قديم'],
+const SRC: [number, number, boolean, string][] = [[0, 8653, false, 'قديم'], [8653, 16043, false, 'قديم'], [16043, 19120, true, '2026'], [19120, 21315, false, 'قديم'],
   [21315, 34920, true, '2026'], [34920, 35925, false, 'قديم']];
+
+const VIDS: [string, number][] = [["يعني إيه جرافيك وموشن جرافيك", 26], ["المصطلحات: الريزوليوشن والـ Aspect والفريم ريت", 16], ["واجهة After Effects وأول Composition", 36], ["أول أنيميشن: النحلة والكي فريمز", 42], ["الرندر والتصدير", 29], ["فوتوشوب للموشن", 51], ["اليستريتور للموشن", 24], ["الكي فريمز والـ Graph Editor", 42], ["الكتابة والعربي في After Effects", 32], ["تحريك الكتابة: Text Animators", 45], ["Parenting + Null Object", 11], ["Shape Layers: الـ Pen والمورف", 30], ["Shape Layers متقدم + تفكيك شغل حقيقي", 41], ["Track Mattes + Masks", 19], ["تفكيك شغل حقيقي: هاري بوتر 2013", 15], ["الصوت والسرعة: Time Remapping", 8], ["تحريك الشخصيات: DUIK + RubberHose", 30], ["الكروما والروتو والرسم على الفيديو", 16], ["الـ 3D في After Effects", 31], ["Lip Sync بالـ Expressions", 18], ["التشطيب: Blending + Layer Styles + بلاجنز", 20], ["Content-Aware + Tracking + Stabilizer", 17]];
+const ROWS: [number, string][] = [[0, "concepts"], [840, "concepts"], [1200, "concepts"], [1380, "concepts"], [1560, "concepts"], [2550, "ui"], [3120, "ui"], [3480, "ui"], [3780, "ui"], [4200, "ui"], [4740, "anim"], [6360, "anim"], [7260, "export"], [7620, "export"], [8040, "practice"], [9000, "assets"], [9780, "assets"], [12047, "assets"], [13500, "concepts"], [13740, "anim"], [14520, "anim"], [15600, "anim"], [15840, "practice"], [16043, "text"], [17400, "effects"], [17940, "text"], [18540, "text"], [19122, "practice"], [19200, "text"], [20640, "anim"], [21315, "shapes"], [22140, "shapes"], [23100, "shapes"], [24120, "shapes"], [24540, "breakdown"], [25560, "masks"], [26220, "masks"], [26700, "breakdown"], [27600, "audio"], [27810, "audio"], [28080, "character"], [29040, "character"], [29850, "vfx"], [30060, "vfx"], [30540, "vfx"], [30780, "3d"], [31680, "3d"], [32400, "export"], [32640, "character"], [33720, "finish"], [34020, "finish"], [34320, "finish"], [34680, "finish"], [34920, "vfx"], [35100, "vfx"], [35760, "vfx"]];
+const ACOL: Record<string, string> = {concepts: '#5c9dff', ui: '#8899aa', anim: '#7c5cff', export: '#c0392b', practice: '#b8a98c', assets: '#2bb3a3', text: '#ff8a3d',
+  effects: '#f08c00', shapes: '#e8b400', breakdown: '#b06cd9', masks: '#4c6ef5', audio: '#12b886', character: '#ff5c8a', vfx: '#29a35a', '3d': '#00a3cc', finish: '#d97a5c'};
 
 // ---------------- scenes ----------------
 const Hook: React.FC<{t: number}> = ({t}) => {
@@ -238,7 +248,7 @@ const Mat: React.FC<{t: number}> = ({t}) => {
         return (
           <React.Fragment key={i}>
             <div style={{position: 'absolute', left: lx + 10, top: top + i * rh, width: 320, height: rh, textAlign: 'right', ...ar(19, K.ink, 700), lineHeight: `${rh}px`, whiteSpace: 'nowrap',
-              background: glow > 0 ? (v0 === 2 ? `rgba(46,158,106,${0.16 * glow})` : `rgba(224,155,0,${0.25 * glow})`) : 'transparent', borderRadius: 6, paddingRight: 6}}>{tp}</div>
+              background: glow > 0 ? (v0 === 2 ? `rgba(46,158,106,${0.16 * glow})` : `rgba(224,155,0,${0.25 * glow})`) : 'transparent', borderRadius: 6, paddingRight: 6}}>{mx(tp)}</div>
             {PROG.map((_, j) => {
               const v = M[j][i]; const a = ap(t, 31.7 + j * 0.11 + i * 0.012, 0.25);
               return <div key={j} style={{position: 'absolute', left: colX(j) + 6, top: top + i * rh + 3, width: cw - 12, height: rh - 6, borderRadius: 5, opacity: a,
@@ -298,7 +308,7 @@ const Zero: React.FC<{t: number}> = ({t}) => {
           {fly > 0 ? [5, 4, 3, 2, 1].map((k) => { const q = pt(Math.max(0, fly - k * 0.035)); return <Bee key={k} x={q.x} y={q.y} r={q.r} o={0.1 * (6 - k) / 2} />; }) : null}
           <Bee x={b.x} y={b.y} r={b.r} />
         </svg>
-        <div style={{position: 'absolute', left: 24, bottom: 16, ...ar(22, '#9a9aa6', 700)}}>في الكورس: الساعة {en('1:55')}</div>
+        <div style={{position: 'absolute', left: 24, bottom: 16, ...ar(22, '#9a9aa6', 700)}}>في الكورس: من الساعة {en('1:19')}</div>
       </div>
     </Board>
   );
@@ -376,7 +386,7 @@ const Areas: React.FC<{t: number}> = ({t}) => {
         const y = 240 + i * 52;
         return (
           <React.Fragment key={k}>
-            <div style={{position: 'absolute', right: 1920 - BR, top: y, width: 370, textAlign: 'right', ...ar(24, lit > 0.5 ? K.clayD : K.ink, lit > 0.5 ? 900 : 700), whiteSpace: 'nowrap'}}>{n}</div>
+            <div style={{position: 'absolute', right: 1920 - BR, top: y, width: 370, textAlign: 'right', ...ar(24, lit > 0.5 ? K.clayD : K.ink, lit > 0.5 ? 900 : 700), whiteSpace: 'nowrap'}}>{mx(n)}</div>
             <div style={{position: 'absolute', left: x0 - (m / 88) * W * g, top: y + 6, width: (m / 88) * W * g, height: 28, borderRadius: 8,
               background: lit > 0 ? `rgb(${Math.round(195 + (217 - 195) * lit)},${Math.round(187 + (119 - 187) * lit)},${Math.round(174 + (87 - 174) * lit)})` : K.grey,
               transform: `scaleY(${1 + 0.25 * lit})`}} />
@@ -440,7 +450,8 @@ const Y26: React.FC<{t: number}> = ({t}) => {
         </svg>
         <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: EN, fontWeight: 800, fontSize: 64, color: K.ink}}>{Math.round(46 * g)}%</div>
       </div>
-      <div style={{position: 'absolute', right: 1920 - BR + 330, top: 520, ...ar(34, K.ink, 900), opacity: ap(t, 68.6)}}>متسجل جديد سنة {en('2026')}</div>
+      <div style={{position: 'absolute', right: 1920 - BR + 330, top: 470, ...ar(34, K.ink, 900), opacity: ap(t, 68.6)}}>متسجل جديد سنة {en('2026')}</div>
+      <div style={{position: 'absolute', right: 1920 - BR + 330, top: 530, ...ar(26, K.dim, 700), opacity: ap(t, 68.6)}}>والقديم تسجيلات {en('2019')} و {en('2021')}</div>
       <div style={{position: 'absolute', right: 1920 - BR + 330, top: 610, opacity: ap(t, 71.5), transform: `scale(${0.7 + 0.3 * ap(t, 71.5, 0.3)})`, transformOrigin: 'right center'}}>
         <Pill size={30}><Img src={staticFile(P + 'chatgpt.png')} style={{width: 40, height: 40}} />{en('AI')} جوه الشغل · الساعة {en('6:28')}</Pill></div>
     </Board>
@@ -464,11 +475,11 @@ const Honest: React.FC<{t: number}> = ({t}) => {
         </div>
         <div style={{flex: 1, background: K.card, borderRadius: 24, padding: 30, opacity: ap(t, 76.4), boxShadow: '0 10px 28px rgba(80,60,30,0.10)'}}>
           <div style={{display: 'flex', gap: 24, direction: 'ltr', marginBottom: 24}}>
-            <div>{wave(w1, '#B9C3D3')}<div style={{fontFamily: EN, fontWeight: 800, fontSize: 22, color: K.dim, textAlign: 'center'}}>2021</div></div>
+            <div>{wave(w1, '#B9C3D3')}<div style={{fontFamily: EN, fontWeight: 800, fontSize: 22, color: K.dim, textAlign: 'center'}}>2019 · 2021</div></div>
             <div>{wave(w2, K.clay)}<div style={{fontFamily: EN, fontWeight: 800, fontSize: 22, color: K.clayD, textAlign: 'center'}}>2026</div></div>
           </div>
           <div style={{...ar(32, K.ink, 900)}}>أجزاء قديمة صوتها مختلف</div>
-          <div style={{...ar(26, K.dim, 800), marginTop: 8}}>تسجيلات {en('2021')} جنب تسجيلات {en('2026')}</div>
+          <div style={{...ar(26, K.dim, 800), marginTop: 8}}>تسجيلات {en('2019')} و {en('2021')} جنب {en('2026')}</div>
         </div>
       </div>
     </Board>
@@ -476,27 +487,73 @@ const Honest: React.FC<{t: number}> = ({t}) => {
 };
 
 const Rec: React.FC<{t: number}> = ({t}) => {
-  const st = ap(t, 83.3, 0.25);
-  const parts = [['1', 'ابدأ صح', '3:45'], ['2', 'حرّك صح', '3:21'], ['3', 'اخفي وركّب', '2:52']] as const;
+  const st = ap(t, 83.75, 0.25);
   return (
     <Board t={t} w={SC.rec}>
       <div style={{position: 'absolute', right: 1920 - BR, top: 170, display: 'flex', gap: 18, direction: 'rtl'}}>
         {([['مبتدئ', 79.3], ['بالمصري', 81.4], ['ببلاش', 82.5]] as const).map(([n, a]) => (
           <div key={n} style={{opacity: ap(t, a), transform: `scale(${0.6 + 0.4 * ap(t, a, 0.3)})`}}><Pill bg={K.ok} c="#fff" size={36}>✓ {n}</Pill></div>))}
       </div>
-      <div style={{position: 'absolute', left: BX + 210, top: 300, width: 640, height: 220, borderRadius: 30, border: `10px solid ${K.clay}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
-        opacity: st, transform: `rotate(-6deg) scale(${2.2 - 1.2 * st})`, ...ar(100, K.clay, 900)}}>بترشّحه</div>
-      <div style={{position: 'absolute', left: BX + 60, right: 1920 - BR, top: 640, display: 'flex', gap: 16, direction: 'rtl', opacity: ap(t, 84.6)}}>
-        {parts.map(([n, name, d], i) => {
-          const on = i === 0; const p = on ? 1 + 0.04 * Math.sin(t * 6) : 1;
-          return <div key={n} style={{flex: [3.75, 3.35, 2.87][i], height: 140, borderRadius: 22, background: on ? K.aly : K.card, color: on ? '#fff' : K.dim, transform: `scale(${p})`,
-            display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: on ? '0 14px 34px rgba(107,78,255,0.35)' : 'none'}}>
-            <div style={{fontFamily: AR, fontWeight: 900, fontSize: 32}}>الجزء {en(n)}: {name}</div>
-            <div style={{fontFamily: EN, fontWeight: 800, fontSize: 24}}>{d}</div>
+      <div style={{position: 'absolute', left: BX + 210, width: 640, height: 220, borderRadius: 30, border: `10px solid ${K.clay}`, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        opacity: st, transform: `rotate(-6deg) scale(${2.2 - 1.2 * st})`, ...ar(100, K.clay, 900), top: 380}}>برشّحلك</div>
+    </Board>
+  );
+};
+
+// v2 (Aly: «زود معلومات وأرقام»): the course in numbers, on «ستة وخمسين موضوع ... فوتوشوب واليستريتور و Mocha و DUIK»
+const Stats: React.FC<{t: number; b: Record<string, number>}> = ({t, b}) => {
+  const n = b.n56 ?? 200.8; const END = 35925;
+  const tools: [string, number, React.ReactNode][] = [
+    ['ps', b.ps ?? 203.6, <Img src={staticFile(P + 'photoshop.svg')} style={{width: 84, height: 84}} />],
+    ['ai', b.ai ?? 204.4, <div style={{width: 84, height: 84, borderRadius: 18, background: '#330000', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: EN, fontWeight: 800, fontSize: 42, color: '#FF9A00'}}>Ai</div>],
+    ['mocha', b.mocha ?? 205.3, <Pill size={34} style={{height: 84, boxSizing: 'border-box'}}>{en('Mocha')}</Pill>],
+    ['duik', b.duik ?? 206.1, <Pill size={34} style={{height: 84, boxSizing: 'border-box'}}>{en('DUIK')}</Pill>]];
+  return (
+    <Board t={t} w={SC.stats}>
+      <Title t={t} a={200.1}>الكورس بالأرقام</Title>
+      <div style={{position: 'absolute', right: 1920 - BR, top: 240, display: 'flex', gap: 26, direction: 'rtl', alignItems: 'flex-end'}}>
+        {([[String(count(t, n - 0.2, 0.9, 56)), 'موضوع', n - 0.3, K.clay], ['16', 'مجال', n + 0.4, K.ink], ['11', 'دقيقة متوسط الموضوع', n + 0.7, K.ink]] as const).map(([v, l, a, c]) => (
+          <div key={l} style={{background: K.card, borderRadius: 22, padding: '14px 30px', opacity: ap(t, a), boxShadow: '0 8px 22px rgba(80,60,30,0.10)', textAlign: 'center'}}>
+            <div style={{fontFamily: EN, fontWeight: 800, fontSize: 84, color: c, lineHeight: 1.05}}>{v}</div>
+            <div style={{...ar(24, K.dim, 800)}}>{l}</div>
+          </div>))}
+      </div>
+      {/* the 56 topics on the course timeline, coloured by field */}
+      <div style={{position: 'absolute', left: BX + 20, right: 1920 - BR, top: 470, height: 64, display: 'flex', flexDirection: 'row-reverse', borderRadius: 14, overflow: 'hidden'}}>
+        {ROWS.map(([s0, ar0], i) => { const e0 = i + 1 < ROWS.length ? ROWS[i + 1][0] : END; return (
+          <div key={i} style={{width: `${((e0 - s0) / END) * 100}%`, height: '100%', background: ACOL[ar0], borderLeft: `2px solid ${K.bg}`, opacity: ap(t, n - 0.4 + i * 0.018, 0.2)}} />); })}
+      </div>
+      <div style={{position: 'absolute', left: BX + 20, right: 1920 - BR, top: 542, display: 'flex', justifyContent: 'space-between', fontFamily: EN, fontWeight: 800, fontSize: 20, color: K.dim, direction: 'ltr', opacity: ap(t, n)}}>
+        <span>9:58:44</span><span>0:00</span></div>
+      <div style={{position: 'absolute', right: 1920 - BR, top: 640, ...ar(30, K.ink, 900), opacity: ap(t, (b.ps ?? 203.6) - 0.8)}}>بيستخدم معاك:</div>
+      <div style={{position: 'absolute', right: 1920 - BR, top: 700, display: 'flex', gap: 22, direction: 'rtl', alignItems: 'center'}}>
+        {tools.map(([k, a, el]) => <div key={k} style={{opacity: ap(t, a, 0.3), transform: `scale(${0.6 + 0.4 * ap(t, a, 0.3)})`}}>{el}</div>)}
+      </div>
+      <Src>تقسيم الموضوعات والمجالات من تحليل Claude للـ {en('transcript')} · كل لون = مجال</Src>
+    </Board>
+  );
+};
+
+// v2 (Aly: «يتقطعوا موضوع موضوع»): «وكل موضوع فيه هيبقى فيديو لوحده، فتتفرج على اللي انت محتاجه» -> the 22 topic videos
+const Vids: React.FC<{t: number; b: Record<string, number>}> = ({t, b}) => {
+  const pick = 7; const need = b.need ?? 303.5;
+  return (
+    <Board t={t} w={SC.vids}>
+      <div style={{position: 'absolute', right: 1920 - BR, top: 150, display: 'flex', gap: 18, alignItems: 'center', direction: 'rtl', opacity: ap(t, 300.0)}}>
+        <span style={{...ar(44, K.ink, 900)}}>كل موضوع = فيديو</span>
+        <Pill bg={K.aly} c="#fff" size={28}>{en('22')} فيديو · متوسط {en('27')} دقيقة</Pill>
+      </div>
+      <div style={{position: 'absolute', left: BX, right: 1920 - BR, top: 236, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 9, direction: 'rtl'}}>
+        {VIDS.map(([n, m], i) => {
+          const a = ap(t, (b.kol ?? 300.3) + i * 0.045, 0.3); const on = i === pick ? ap(t, need, 0.35) : 0;
+          return <div key={i} style={{height: 62, borderRadius: 14, background: on > 0 ? K.aly : K.card, color: on > 0.5 ? '#fff' : K.ink, opacity: a * (1 - 0.35 * ap(t, need, 0.35) * (i === pick ? 0 : 1)),
+            transform: `scale(${0.85 + 0.15 * a + 0.06 * on})`, display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px', boxShadow: on > 0 ? '0 12px 30px rgba(107,78,255,0.35)' : '0 4px 12px rgba(80,60,30,0.08)'}}>
+            <span style={{fontFamily: EN, fontWeight: 800, fontSize: 22, color: on > 0.5 ? '#fff' : K.clay, minWidth: 30, textAlign: 'center'}}>{i + 1}</span>
+            <span style={{...ar(18, on > 0.5 ? '#fff' : K.ink, 800), flex: 1, lineHeight: 1.15}}>{mx(n)}</span>
+            <span style={{fontFamily: AR, fontWeight: 700, fontSize: 16, color: on > 0.5 ? '#fff' : K.dim, whiteSpace: 'nowrap', direction: 'rtl'}}>{m} د</span>
           </div>;
         })}
       </div>
-      <div style={{position: 'absolute', right: 1920 - BR + 40, top: 800, opacity: ap(t, 85.2), ...ar(30, K.aly, 900)}}>↑ ابدأ من هنا</div>
     </Board>
   );
 };
@@ -527,26 +584,33 @@ const SFX: [number, string, number][] = [
   [16.3, 'whoosh_2', 0.3], [21.3, 'pop_2', 0.4], [24.0, 'whoosh_3', 0.3], [27.2, 'ding', 0.3], [30.2, 'ding', 0.3], [31.4, 'whoosh_1', 0.3], [33.7, 'pop_3', 0.35], [35.0, 'pop_1', 0.35],
   [37.3, 'whoosh_2', 0.3], [41.0, 'pop_2', 0.3], [43.8, 'swish', 0.4], [45.6, 'whoosh_3', 0.3], [50.7, 'whoosh_1', 0.3], [54.7, 'buzz_wrong', 0.18], [57.0, 'whoosh_2', 0.3],
   [61.4, 'whoosh_3', 0.3], [63.7, 'swoop_up', 0.35], [67.0, 'whoosh_1', 0.3], [71.5, 'pop_3', 0.35], [72.5, 'whoosh_2', 0.3], [78.4, 'whoosh_3', 0.3], [79.3, 'pop_1', 0.3],
-  [81.4, 'pop_2', 0.3], [82.5, 'pop_3', 0.3], [83.3, 'stamp', 0.5], [86.4, 'whoosh_1', 0.3]];
+  [81.4, 'pop_2', 0.3], [82.5, 'pop_3', 0.3], [83.75, 'stamp', 0.5], [86.4, 'whoosh_1', 0.3],
+  [200.05, 'whoosh_2', 0.3], [200.8, 'pop_1', 0.3], [203.6, 'pop_2', 0.3], [204.45, 'pop_3', 0.3], [205.33, 'pop_1', 0.3], [206.13, 'pop_2', 0.3],
+  [300.05, 'whoosh_3', 0.3], [303.47, 'click', 0.45]];
+// board time -> video time (inverse of the warp)
+const toNew = (warp: number[][], s: number) => { for (const [n0, n1, o0, o1] of warp) if (s >= o0 && s < o1) return n0 + ((s - o0) * (n1 - n0)) / (o1 - o0); return warp.length ? -1 : s; };
 
-export const ClaudeOpinion: React.FC<Props> = ({duration, env, voice, music}) => {
-  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps;
+export const ClaudeOpinion: React.FC<Props> = ({duration, env, voice, music, warp, stats, topics}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const tv = f / fps;
+  const seg = warp.find(([n0, n1]) => tv >= n0 && tv < n1);
+  const t = seg ? seg[2] + ((tv - seg[0]) * (seg[3] - seg[2])) / (seg[1] - seg[0]) : warp.length ? 86.4 + tv - warp[warp.length - 1][0] : tv; // board time
   const a = env[f] ?? 0;
-  const happy = (t > 37.3 && t < 38.9) || (t > 83.3 && t < 86.4) || t > 87;
+  const happy = (t > 37.3 && t < 38.9) || (t > 83.75 && t < 86.4) || (t > 87 && t < 150) || t > 303.4;
   return (
     <AbsoluteFill style={{background: `radial-gradient(circle at 22% 55%, #FBF6EC 0%, ${K.bg} 45%, ${K.bg2} 100%)`}}>
       <style>{fontCss}</style>
       <Audio src={staticFile(voice)} />
       <Audio src={staticFile(music)} volume={(fr) => 0.07 * interpolate(fr / fps, [0, 1, duration - 3, duration], [0, 1, 1, 0], cl)} />
-      {SFX.map(([s, n, v], i) => <Sequence key={i} from={Math.round(s * fps)} durationInFrames={Math.round(2.5 * fps)}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>)}
+      {SFX.map(([s, n, v], i) => toNew(warp, s) < 0 ? null : <Sequence key={i} from={Math.round(toNew(warp, s) * fps)} durationInFrames={Math.round(2.5 * fps)}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>)}
       {/* header */}
-      <div style={{position: 'absolute', left: 110, top: 112, display: 'flex', alignItems: 'center', gap: 12, opacity: 1 - ap(t, SC.end[0])}}>
+      <div style={{position: 'absolute', left: 110, top: 112, display: 'flex', alignItems: 'center', gap: 12, opacity: t >= SC.end[0] && t < 150 ? 1 - ap(t, SC.end[0]) : 1}}>
         <span style={{fontFamily: EN, fontWeight: 800, fontSize: 26, color: K.clayD}}>Claude</span>
         <span style={{...ar(24, K.dim, 700)}}>بيقول رأيه</span>
       </div>
       <Claude t={t} a={a} happy={happy} x={380} y={560} s={1.05} />
       <Hook t={t} /><Progs t={t} /><Len t={t} /><Cov t={t} /><Mat t={t} /><Zero t={t} /><Graph t={t} /><Prep t={t} /><Areas t={t} />
-      <Real t={t} /><Y26 t={t} /><Honest t={t} /><Rec t={t} /><End t={t} />
+      <Real t={t} /><Y26 t={t} /><Honest t={t} /><Rec t={t} />
+      <Stats t={t} b={stats} /><Vids t={t} b={topics} />{t < 150 ? <End t={t} /> : null}
     </AbsoluteFill>
   );
 };
