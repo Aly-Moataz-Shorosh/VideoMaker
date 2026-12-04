@@ -371,3 +371,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   210 frames) because S01 is short now; caption goes to the top only in the frames a strip is really on; anchors '=word' = exact word
   (substring 'دي' also hit «أندية» / «عندي»); «و/ب/ل» glued to an English word gets a space in captions (bidi showed «Brad Pittg»).
   Higgsfield: a hook prompt with a man's face ("handsome middle-aged man…") came back NSFW-flagged -> same idea seen FROM BEHIND passed.
+- EP02 REVIEW 1 (2026-12-05): Aly asked only to remove two spoken phrases (the week date in S01, «عرّاف Omaha») and «متعيدش ريندر الفيديو كله».
+  `tools/recipes/fatek/cut_episode_ep02.py` = cut [a,b) frames from the delivered video + audio on silence (cut 1 ends ON the sting -> no
+  visual jump), re-render ONLY the frames next to each cut with edited caption blocks (captions lead the voice ~0.2 s, so the removed words
+  would flash), concat. 172 frames removed, 63 frames rendered. Shift the .srt and the chapters in the .txt by the same map.
