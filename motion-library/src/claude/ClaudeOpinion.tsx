@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentF
 import {z} from 'zod';
 import {fontCss} from '../blocks/theme';
 import {AR, EN, ease} from '../film/kit';
+import {Topics56} from './Topics56';
 
 // "Claude's opinion" teaser for Aly's motion graphics course (2026-12-04).
 // A talking Claude character (the spark with a face, mouth = voice envelope) on the LEFT, one data board per sentence on
@@ -20,6 +21,13 @@ export const claudeOpinionSchema = z.object({
   topics: z.record(z.string(), z.number()).default({}),
   // v3 (Aly: «اكتب عنوان كل موضوع على كل لون»): treemap of the 16 fields [x, y, w, h, key, name, minutes] in a 1090x300 box
   fields: z.array(z.tuple([z.number(), z.number(), z.number(), z.number(), z.string(), z.string(), z.number()])).default([]),
+  // v3 (Aly: الـ 56 موضوع + «جملة واحدة»): montage of the 56 topics in board time 400+ (Topics56.tsx); loud = video seconds of music-only
+  mont: z.object({t0: z.number(), start: z.number(), per: z.number(), w56: z.number(), w25: z.number(), items: z.array(z.tuple([z.string(), z.number()])),
+    vids: z.array(z.tuple([z.number(), z.string()]))}).optional(),
+  loud: z.array(z.number()).default([]),
+  vlist: z.array(z.tuple([z.string(), z.number()])).default([]),
+  // v3b: free HUMAN voice (Wikimedia Commons pronunciations), one English word per topic, own track (not in the mouth env)
+  words: z.string().optional(),
 });
 type Props = z.infer<typeof claudeOpinionSchema>;
 
@@ -539,22 +547,23 @@ const Stats: React.FC<{t: number; b: Record<string, number>; fields: [number, nu
 };
 
 // v2 (Aly: «يتقطعوا موضوع موضوع»): «وكل موضوع فيه هيبقى فيديو لوحده، فتتفرج على اللي انت محتاجه» -> the 22 topic videos
-const Vids: React.FC<{t: number; b: Record<string, number>}> = ({t, b}) => {
-  const pick = 7; const need = b.need ?? 303.5;
+const Vids: React.FC<{t: number; b: Record<string, number>; vl: [string, number][]}> = ({t, b, vl}) => {
+  const L = vl.length ? vl : VIDS; const pick = vl.length ? 9 : 7; const need = b.need ?? 303.5;
+  const avg = Math.round(L.reduce((x, [, m]) => x + m, 0) / L.length); const rh = L.length > 22 ? 56 : 62;
   return (
     <Board t={t} w={SC.vids}>
       <div style={{position: 'absolute', right: 1920 - BR, top: 150, display: 'flex', gap: 18, alignItems: 'center', direction: 'rtl', opacity: ap(t, 300.0)}}>
         <span style={{...ar(44, K.ink, 900)}}>كل موضوع = فيديو</span>
-        <Pill bg={K.aly} c="#fff" size={28}>{en('22')} فيديو · متوسط {en('27')} دقيقة</Pill>
+        <Pill bg={K.aly} c="#fff" size={28}>{en(String(L.length))} فيديو · متوسط {en(String(avg))} دقيقة</Pill>
       </div>
       <div style={{position: 'absolute', left: BX, right: 1920 - BR, top: 236, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 9, direction: 'rtl'}}>
-        {VIDS.map(([n, m], i) => {
+        {L.map(([n, m], i) => {
           const a = ap(t, (b.kol ?? 300.3) + i * 0.045, 0.3); const on = i === pick ? ap(t, need, 0.35) : 0;
-          return <div key={i} style={{height: 62, borderRadius: 14, background: on > 0 ? K.aly : K.card, color: on > 0.5 ? '#fff' : K.ink, opacity: a * (1 - 0.35 * ap(t, need, 0.35) * (i === pick ? 0 : 1)),
+          return <div key={i} style={{height: rh, borderRadius: 14, background: on > 0 ? K.aly : K.card, color: on > 0.5 ? '#fff' : K.ink, opacity: a * (1 - 0.35 * ap(t, need, 0.35) * (i === pick ? 0 : 1)),
             transform: `scale(${0.85 + 0.15 * a + 0.06 * on})`, display: 'flex', alignItems: 'center', gap: 10, padding: '0 12px', boxShadow: on > 0 ? '0 12px 30px rgba(107,78,255,0.35)' : '0 4px 12px rgba(80,60,30,0.08)'}}>
             <span style={{fontFamily: EN, fontWeight: 800, fontSize: 22, color: on > 0.5 ? '#fff' : K.clay, minWidth: 30, textAlign: 'center'}}>{i + 1}</span>
             <span style={{...ar(18, on > 0.5 ? '#fff' : K.ink, 800), flex: 1, lineHeight: 1.15}}>{mx(n)}</span>
-            <span style={{fontFamily: AR, fontWeight: 700, fontSize: 16, color: on > 0.5 ? '#fff' : K.dim, whiteSpace: 'nowrap', direction: 'rtl'}}>{m} د</span>
+            <span style={{fontFamily: AR, fontWeight: 700, fontSize: 16, color: on > 0.5 ? '#fff' : K.dim, whiteSpace: 'nowrap', direction: 'rtl'}}>{Math.round(m)} د</span>
           </div>;
         })}
       </div>
@@ -594,17 +603,19 @@ const SFX: [number, string, number][] = [
 // board time -> video time (inverse of the warp)
 const toNew = (warp: number[][], s: number) => { for (const [n0, n1, o0, o1] of warp) if (s >= o0 && s < o1) return n0 + ((s - o0) * (n1 - n0)) / (o1 - o0); return warp.length ? -1 : s; };
 
-export const ClaudeOpinion: React.FC<Props> = ({duration, env, voice, music, warp, stats, topics, fields}) => {
+export const ClaudeOpinion: React.FC<Props> = ({duration, env, voice, music, warp, stats, topics, fields, mont, loud, vlist, words}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const tv = f / fps;
   const seg = warp.find(([n0, n1]) => tv >= n0 && tv < n1);
   const t = seg ? seg[2] + ((tv - seg[0]) * (seg[3] - seg[2])) / (seg[1] - seg[0]) : warp.length ? 86.4 + tv - warp[warp.length - 1][0] : tv; // board time
   const a = env[f] ?? 0;
-  const happy = (t > 37.3 && t < 38.9) || (t > 83.75 && t < 86.4) || (t > 87 && t < 150) || t > 303.4;
+  const happy = (t > 37.3 && t < 38.9) || (t > 83.75 && t < 86.4) || (t > 87 && t < 150) || (t > 303.4 && t < 399) || t > 404.4;
   return (
     <AbsoluteFill style={{background: `radial-gradient(circle at 22% 55%, #FBF6EC 0%, ${K.bg} 45%, ${K.bg2} 100%)`}}>
       <style>{fontCss}</style>
       <Audio src={staticFile(voice)} />
-      <Audio src={staticFile(music)} volume={(fr) => 0.07 * interpolate(fr / fps, [0, 1, duration - 3, duration], [0, 1, 1, 0], cl)} />
+      {words ? <Audio src={staticFile(words)} volume={0.9} /> : null}
+      <Audio src={staticFile(music)} volume={(fr) => (0.07 + (loud.length ? (words ? 0.05 : 0.1) * interpolate(fr / fps, [loud[0], loud[0] + 1.2, loud[1] - 1.2, loud[1]], [0, 1, 1, 0], cl) : 0)) * interpolate(fr / fps, [0, 1, duration - 3, duration], [0, 1, 1, 0], cl)} />
+      {mont ? mont.items.map((_, k) => { const s0 = toNew(warp, mont.start + k * mont.per + 0.03); return s0 < 0 ? null : <Sequence key={'m' + k} from={Math.round(s0 * fps)} durationInFrames={Math.round(1.2 * fps)}><Audio src={staticFile('sfx/tick.wav')} volume={words ? 0.08 : 0.14} /></Sequence>; }) : null}
       {SFX.map(([s, n, v], i) => toNew(warp, s) < 0 ? null : <Sequence key={i} from={Math.round(toNew(warp, s) * fps)} durationInFrames={Math.round(2.5 * fps)}><Audio src={staticFile(`sfx/${n}.wav`)} volume={v} /></Sequence>)}
       {/* header */}
       <div style={{position: 'absolute', left: 110, top: 112, display: 'flex', alignItems: 'center', gap: 12, opacity: t >= SC.end[0] && t < 150 ? 1 - ap(t, SC.end[0]) : 1}}>
@@ -614,7 +625,7 @@ export const ClaudeOpinion: React.FC<Props> = ({duration, env, voice, music, war
       <Claude t={t} a={a} happy={happy} x={380} y={560} s={1.05} />
       <Hook t={t} /><Progs t={t} /><Len t={t} /><Cov t={t} /><Mat t={t} /><Zero t={t} /><Graph t={t} /><Prep t={t} /><Areas t={t} />
       <Real t={t} /><Y26 t={t} /><Honest t={t} /><Rec t={t} />
-      <Stats t={t} b={stats} fields={fields} /><Vids t={t} b={topics} />{t < 150 ? <End t={t} /> : null}
+      <Stats t={t} b={stats} fields={fields} /><Vids t={t} b={topics} vl={vlist} />{mont ? <Topics56 t={t} m={mont} /> : null}{t < 150 ? <End t={t} /> : null}
     </AbsoluteFill>
   );
 };
