@@ -51,7 +51,7 @@ const Body: React.FC<{p: P}> = ({p}) => {
   const f = useCurrentFrame();
   const cur = p.shots.filter(x => f >= x.at).pop() || p.shots[0];
   const since = cur ? f - cur.at : 0;
-  const swap = interpolate(since, [0, 9], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+  const swap = cur && cur.at === 0 ? 1 : interpolate(since, [0, 9], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});   // frame 0 = full picture
   const facts = p.facts.filter(x => f >= x.at).slice(-2);
   const titleP = 1;                                                    // first frame = full picture + title (reach: visual first frame)
   const q = p.qrs.filter(x => f >= x.at).pop();
