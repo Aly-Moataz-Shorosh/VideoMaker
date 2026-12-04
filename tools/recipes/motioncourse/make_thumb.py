@@ -48,7 +48,8 @@ else:        # VIDEO n
 <div class="plg">{''.join(f'<img class="lg" src="{LOGO(k)}">' for k in prog)}</div>"""
     after = f'<div class="lab" style="left:{min(max(ph - 75, 10), 1120)}px">فيديو {n} من {N}</div>'
 if l1 == '-':   # v4 (Aly 2026-12-04 «خليه هو اللي يعملها»): Higgsfield writes ALL the text + logos in the art; we only add the series strip
-    body, after = '', ''
+    body = ''   # v5 (Aly «حط رقم الحلقة هنا بدل ما تكتبها فوق»): the episode number sits IN the current keyframe on the strip
+    after = (f'<div class="numk" style="left:{dx(n) - 44:.1f}px"><span>{n}</span></div>' if n else '')
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Cairo;src:url('{FONT}');font-weight:200 1000}}
 @font-face{{font-family:Mont;src:url('{MONT}');font-weight:100 900}}
@@ -80,6 +81,9 @@ html,body{{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Cairo}
 .ph{{position:absolute;left:{ph - 2}px;top:{644 if n else 600}px;width:4px;height:{76 if n else 120}px;background:#2d8ceb;box-shadow:0 0 10px #2d8ceb}}
 .ph:before{{content:'';position:absolute;left:-11px;top:-4px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:18px solid #2d8ceb}}
 .lab{{position:absolute;top:612px;width:150px;white-space:nowrap;text-align:center;direction:rtl;font-weight:900;font-size:22px;color:#fff;-webkit-text-stroke:4px #0a0624;paint-order:stroke fill}}
+.numk{{position:absolute;top:638px;width:88px;height:88px}}
+.numk:before{{content:'';position:absolute;inset:16px;transform:rotate(45deg);background:#ffd23f;border:5px solid #fff;box-shadow:0 0 22px #ffd23f,0 0 46px rgba(255,210,63,.7)}}
+.numk span{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Mont;font-weight:900;font-size:30px;color:#12051f}}
 .num{{position:absolute;top:480px;width:120px;height:120px}}
 .num:before{{content:'';position:absolute;inset:18px;transform:rotate(45deg);background:#ffd23f;border:6px solid #fff;box-shadow:0 0 34px rgba(255,210,63,.9)}}
 .num span{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Mont;font-weight:900;font-size:46px;color:#12051f}}
