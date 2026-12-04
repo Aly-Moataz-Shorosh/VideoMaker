@@ -469,3 +469,9 @@ Done (2026-10-06):
   disk full cut at 4:25), NEW 2026 recordings (from 4:27:23; old session 5:18:40-5:55:15) and old trailer clips + new voice-over (9:42-end,
   ends mid-sentence). Plan v2 (Aly: «not bound by ChatGPT») = v3 (Aly: people need LONGER videos) 3 PARTS 3:45/3:21/2:52 cut at 3:45 + 7:06, 11 courses/schools compared (Egypt/Arab/abroad), expressions question, report `تحليل_الكورس.html` (scripts tools/recipes/motioncourse), coverage 83% Adobe exam /
   80% Domestika / 5 of 5 SoM Kickstart weeks, hook ladder per part. Waiting for Aly's pick + the video.
+  2026-12-04 Aly: «فيديو فيه claude character بيتكلم + صوت eleven labs + رأيك + مقارنة أدق بجرافات» → TEASER (standalone, after his announcement video;
+  a ~24 s cut of it goes inside the announcement) `output/claude_opinion_teaser_v1.mp4` (92 s, 16:9) + .txt. Comp `claude-opinion` (src/claude/ClaudeOpinion.tsx):
+  Claude spark WITH A FACE on the left (mouth = voice RMS per frame), one data board per sentence on the right (hours bars, Adobe 83% / Domestika 80% rings,
+  18x12 topic matrix, bee->flower, Graph Editor linear vs ease, prep-files 7 of 11, minutes per topic, layer explode, 2026 = 46%, honest gaps, 3 parts).
+  Voice = ElevenLabs Sattar (Y65Dz2XsznJl6gZHkXPi) eleven_v4, 1166 credits (Flash = SAME price in the connector); account had 1,898 left (resets 28 Dec).
+  Props `tools/recipes/motioncourse/claude_teaser_props.py`; word times = tools/transcribe.py on the voice. Correction: Aly's course = 14 full + 4 partial of 18 (score 16).

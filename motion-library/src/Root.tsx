@@ -26,6 +26,7 @@ import {AiWorldVShort12, vshort2Schema} from './aiworld/VShort12';
 import {AiWorldVSong11, vsongSchema} from './aiworld/VSong11';
 import {FatekSting, stingSchema} from './fatek/Sting';
 import {FatekEpisode, episodeSchema} from './fatek/Episode';
+import {ClaudeOpinion, claudeOpinionSchema} from './claude/ClaudeOpinion';
 import {FatekThumb, thumbSchema} from './fatek/Thumb';
 import {FatekHfSting, hfStingSchema, FatekHfIntro, hfIntroSchema, FatekIntroFlow, flowSchema, FatekTicker, tickerSchema, FatekOutro, outroSchema, FatekStudio, studioSchema} from './fatek/Show';
 
@@ -81,6 +82,10 @@ export const Root: React.FC = () => (
       calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(props.duration * props.fps)), fps: props.fps})} />
     {/* New Stage 19 lecture shorts (2026-10-18). Props from projects/<code>/work/scripts/make_short.py */}
     {/* Garrett Warren talk @ UTH Festival 2026 (2026-11-22). Props from projects/<code>/work/scripts/make_props.py */}
+    {/* Claude's opinion teaser for the motion graphics course (2026-12-04). Props: tools/recipes/motioncourse/claude_teaser_props.py */}
+    <Composition id="claude-opinion" component={ClaudeOpinion} schema={claudeOpinionSchema} defaultProps={claudeOpinionSchema.parse({})}
+      fps={30} width={1920} height={1080} durationInFrames={90}
+      calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(props.duration * 30))})} />
     <Composition id="uth-reel" component={UthReel} schema={uthReelSchema} defaultProps={uthReelSchema.parse({})}
       fps={30} width={1080} height={1920} durationInFrames={90}
       calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(props.duration * 30))})} />
