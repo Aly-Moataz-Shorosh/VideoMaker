@@ -6,7 +6,7 @@ ONE template for the trailer + all 25 videos:
   trailer (n = 0): stacked title «كورس / الموشن / جرافيك» + logos + «10 ساعات · ببلاش», and «الإعلان» chalked on the clapperboard slate.
   video n: big topic title + benefit line, big number diamond, the series timeline with the playhead on n.
 HTML -> headless Chrome screenshot -> 1280x720 JPG.
-Usage: python -X utf8 make_thumb.py <art.png> <out.jpg> <n> "<title>" "<line 2>" [slate x,y,w,h for the trailer] [lesson programs: after-effects,photoshop,...]"""
+Usage: python -X utf8 make_thumb.py <art.png> <out.jpg> <n> "<title>" (title "-" = strip only, text already in the art) "<line 2>" [slate x,y,w,h for the trailer] [lesson programs: after-effects,photoshop,...]"""
 import pathlib, re, subprocess, sys
 VM = pathlib.Path(__file__).resolve().parents[3]
 CHROME = VM / "motion-library/node_modules/.remotion/chrome-headless-shell/win64/chrome-headless-shell-win64/chrome-headless-shell.exe"
@@ -47,6 +47,8 @@ else:        # VIDEO n
   <div class="e1" style="font-size:{fs1}px">{mx(l1)}</div></div>
 <div class="plg">{''.join(f'<img class="lg" src="{LOGO(k)}">' for k in prog)}</div>"""
     after = f'<div class="lab" style="left:{min(max(ph - 75, 10), 1120)}px">فيديو {n} من {N}</div>'
+if l1 == '-':   # v4 (Aly 2026-12-04 «خليه هو اللي يعملها»): Higgsfield writes ALL the text + logos in the art; we only add the series strip
+    body, after = '', ''
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Cairo;src:url('{FONT}');font-weight:200 1000}}
 @font-face{{font-family:Mont;src:url('{MONT}');font-weight:100 900}}
