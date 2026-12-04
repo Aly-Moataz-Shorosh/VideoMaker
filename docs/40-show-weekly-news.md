@@ -335,6 +335,8 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   7. check_overlap_fatek.py = 0, stills of every change, qa_episode.py (black/freeze/sync), level_episode.py -16 LUFS.
   8. Thumbnail: fatek-thumb template (EP chip, logo, torn-paper headline, his cartoon) + Higgsfield with REAL photos of the famous people /
      things of the week (not frames from the episode).
+  9. WEEK DATE (Aly 2026-12-04, «دي قاعدة مهمة»): the episode's week dates are WRITTEN only (date chip, description, thumbnail),
+     NEVER SAID by the presenter. No «أخبار الأسبوع من … لـ …» in the voice script. (Dates of single news inside items stay.)
 - RESEARCH LESSON 2 (Aly 2026-12-04, ep02: «واضح ان في حاجات بتفوتك»; the US Chinese-car ban vote was missed): sweep.py reads every page as it
   is TODAY, and Techmeme / Verge / HN only hold ~24 h, so Mon-Tue stories had scrolled off (Buffett's death, YouTube Oscars rights, Fincher's AI
   doubles, Pantone 2027 were all missed). FIX = step 2b: `python tools/news/daily.py <from> <to> research/daily.md` = each DAY of the window as
