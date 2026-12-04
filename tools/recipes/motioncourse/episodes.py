@@ -59,7 +59,7 @@ EP = {
      'المصطلحات اللي هتقابلك في كل مشروع: Compositing، والريزوليوشن يعني إيه، والـ Aspect Ratio، والطبقات، والفريم ريت وليه الفيديو بيبقى 24 أو 30 فريم في الثانية.',
      'إنت بتصدّر فيديوهاتك كام فريم في الثانية؟ 24 ولا 30 ولا 60؟ وليه؟',
      '#موشن_جرافيك #افتر_افكتس #AfterEffects #MotionGraphics #كورس_مجاني #FrameRate'),
- 3: ('أول مرة تفتح البرنامج؟', 'واجهة After Effects', [AE],
+ 3: ('أول مرة تفتح After Effects؟', 'واجهة البرنامج', [AE],
      'a clean glowing After Effects-like workspace built from three glass panels (a project panel on the left, a big composition viewer '
      'in the middle, a timeline with coloured layer bars at the bottom), each panel lit with its own soft colour; the cute cartoon bee '
      'stands on the viewer pointing at the panels like a tour guide',
@@ -88,7 +88,7 @@ EP = {
      'خلصت الفيديو وعايز تسيفه؟ الرندر في After Effects، وليه مش بيطلع MP4 على طول، وإزاي تحوّل أي صيغة بسطر واحد في FFmpeg، وبعدها أول تاسك والمراجعة عليه لايف.',
      'إنت بتصدّر من After Effects إزاي؟ Render Queue ولا Media Encoder ولا FFmpeg؟',
      '#موشن_جرافيك #افتر_افكتس #AfterEffects #MotionGraphics #كورس_مجاني #FFmpeg'),
- 6: ('ليه الصورة بتبوظ لما تكبرها؟', 'Raster + Vector', [PS, AI],
+ 6: ('ليه الصورة بتبوظ؟', 'Raster + Vector', [PS, AI],
      'the same round golden logo shown twice side by side and both scaling up: the left one breaking into big blocky pixels (raster), '
      'the right one staying perfectly smooth and sharp with vector anchor points and handles on its edge (vector); the cute cartoon bee '
      'holds a big magnifying glass between them',
@@ -107,7 +107,7 @@ EP = {
      'إزاي تجهّز صورتك في فوتوشوب علشان تتحرك في After Effects: تقطّع الصورة طبقات، وتكمّل اللي ورا العناصر، وتسمّي وتنظّم الطبقات، وتدخّل الملف للبرنامج صح.',
      'إنت شغال فوتوشوب من زمان ولا لسه بادئ؟ وإيه أكتر أداة بتستخدمها؟',
      '#موشن_جرافيك #افتر_افكتس #AfterEffects #فوتوشوب #Photoshop #كورس_مجاني'),
- 8: ('غيّر اللون مرة يتغير في الاتنين', 'اليستريتور للموشن', [AI, AE],
+ 8: ('غيّر اللون مرة واحدة', 'اليستريتور للموشن', [AI, AE],
      'a cute flat vector sheep drawn on an Illustrator-like art board on the left, a glowing golden arrow to an After Effects-like viewer '
      'on the right showing the same sheep; the sheep turns red in both at the same time; the cute cartoon bee holds a colour swatch',
      ['اليستريتور للموشن جرافيك: جهّز رسمك لـ After Effects | كورس الموشن جرافيك 8',
@@ -182,7 +182,7 @@ EP = {
       'الشيب ليرز متقدم: الـ Groups، والحشو والحدود والتدرج وترتيبهم، والـ Repeater اللي بيطلّع نقش كامل من شكل واحد، والـ Path Operations، وبعدها بفتح شغل حقيقي ليا وأوريك اتعمل إزاي.',
       'عايزني أفكك أنهي نوع شغل في فيديو جاي؟',
       '#موشن_جرافيك #افتر_افكتس #AfterEffects #ShapeLayers #كورس_مجاني #MotionDesign'),
- 17: ('اظهر اللي انت عايزه بس', 'Track Mattes + Masks', [AE],
+ 17: ('اظهر اللي انت عايزه بس', 'Masks + Mattes', [AE],
       'big bold letters with a colourful moving landscape visible only inside the letters (a track matte), and next to it a round mask '
       'cutting a glowing circle out of a picture with a dotted mask path; the cute cartoon bee peeks through the circle',
       ['Track Mattes و Masks في After Effects | كورس الموشن جرافيك 17',
@@ -254,7 +254,7 @@ EP = {
       'التشطيب: الـ Blending Modes وطريقة دمج الصورة اللي فوق مع اللي تحت، والـ Layer Styles زي فوتوشوب بالظبط، وخطوات صناعة فيديو موشن من الفكرة للتسليم، وشغل الطلبة، والبلاجنز اللي بتوفر وقت.',
       'إيه أكتر Blending Mode بتستخدمه؟ Screen ولا Add ولا Overlay؟',
       '#موشن_جرافيك #افتر_افكتس #AfterEffects #BlendingModes #كورس_مجاني #MotionGraphics'),
- 25: ('امسح أي حاجة من الفيديو', 'Tracking + Stabilizer', [AE],
+ 25: ('امسح أي حاجة من الفيديو', 'Tracking', [AE],
       'a video frame of a street with a glowing tracking crosshair and small tracking points on a moving sign, a golden label sticking to '
       'the sign, and on the other side an object dissolving into sparkles while the background fills in (content-aware fill); the cute '
       'cartoon bee holds a steady camera gimbal',
