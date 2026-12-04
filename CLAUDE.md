@@ -479,3 +479,8 @@ Done (2026-10-06):
   more numbers (stats board 56 topics / 16 fields / tools), topic-by-topic split = 22 videos (`تقسيم_الموضوعات.md`, tools/recipes/motioncourse/topic_split.py)
   -> v2 `output/claude_opinion_teaser_v2.mp4` (100.5 s): only 3 lines re-voiced (243 credits) and spliced in silences; props `warp` maps video time to board
   time (v1 voice time, 200+/300+ = new boards). Arabic text with English: «و» between English words -> «+», every Latin run isolated (mx()).
+  2026-12-04 (v2 notes 7-10 + new asks): Mocha only mentioned / DUIK shown not used -> tools AE+PS+Ai; ONE long video only (no announcement cut).
+  Split v2 = 25 videos with exact cut seconds + first words (topic_split.py -> `تقسيم_الموضوعات.md`); 56 topics = one sentence + one motion each
+  (topics56.py -> `الـ56_موضوع.md`, 2,944 chars ≈ credits, ElevenLabs has 398 left -> waiting for Aly); comparison with Motion Camp Plus
+  (Aly: well known in Egypt, strong graduates; evidence research/shots/mc_*.png) + 4 Udemy Arabic courses + Russian centre (weak source) in
+  `مقارنة_الكورسات_المصرية.md`. Udemy blocks Playwright shots (bot check) -> screenshots by hand. Teaser v3 render on hold.
