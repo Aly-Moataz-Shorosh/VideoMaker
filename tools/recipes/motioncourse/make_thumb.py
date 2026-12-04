@@ -34,9 +34,10 @@ ph = dx(n) if n else X0 - 30
 num = f'<div class="num"><span>{n:02d}</span></div>' if n else ''   # trailer: the «الإعلان» badge sits beside the pill (bottom-left = the path's first keyframe)
 lab = (f'<div class="lab" style="left:{min(max(ph - 70, 10), 1130)}px">فيديو {n} من {N}</div>' if n else
        '')
-lat = sum(c.isascii() and c.isalpha() for c in l1)   # Latin letters are ~1.5x wider than Arabic ones in Cairo Black
-w1 = len(l1) + 0.6 * lat
-fs1 = 104 if w1 <= 12 else 84 if w1 <= 17 else 68 if w1 <= 22 else 58
+BOXW = 545   # text block width (34 .. 585), measured on renders: Cairo Black ~0.64 em per Arabic char, ~0.45 per Latin char/space
+est = lambda t, ar, la: sum(la if c.isascii() else ar for c in t)
+fs1 = int(min(100, BOXW / est(l1, 0.64, 0.45)))
+fs2 = int(min(48, BOXW / max(est(l2, 0.52, 0.40), 1)))
 html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Cairo;src:url('{FONT}');font-weight:200 1000}}
 @font-face{{font-family:Mont;src:url('{MONT}');font-weight:100 900}}
@@ -45,11 +46,11 @@ html,body{{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Cairo}
 .t{{position:absolute;right:{1280 - 585}px;left:34px;top:22px;text-align:right;direction:rtl}}
 .pill{{display:inline-flex;align-items:center;gap:10px;background:#ffd23f;color:#120a3a;font-weight:900;font-size:27px;padding:2px 18px 4px;border-radius:40px}}
 .pill i{{width:14px;height:14px;background:#120a3a;transform:rotate(45deg);display:inline-block}}
-.l1{{font-weight:1000;font-size:{fs1}px;line-height:1.08;color:#ffd23f;margin-top:6px;
+.l1{{font-weight:1000;font-size:{fs1}px;line-height:1.08;color:#ffd23f;margin-top:4px;white-space:nowrap;
   -webkit-text-stroke:7px #0a0624;paint-order:stroke fill;text-shadow:0 8px 0 #0a0624,0 12px 30px rgba(0,0,0,.7)}}
-.l2{{font-weight:900;font-size:58px;line-height:1.1;color:#fff;-webkit-text-stroke:6px #0a0624;paint-order:stroke fill;text-shadow:0 6px 0 #0a0624}}
+.l2{{font-weight:900;font-size:{fs2}px;line-height:1.15;color:#fff;white-space:nowrap;-webkit-text-stroke:6px #0a0624;paint-order:stroke fill;text-shadow:0 6px 0 #0a0624}}
 .en{{direction:rtl;unicode-bidi:isolate;white-space:nowrap;display:inline-block}}
-.strip{{position:absolute;left:0;right:0;top:648px;height:72px;background:linear-gradient(180deg,rgba(10,6,36,.0),rgba(10,6,36,.92) 30%)}}
+.strip{{position:absolute;left:0;right:0;top:590px;height:130px;background:linear-gradient(180deg,rgba(10,6,36,0),rgba(10,6,36,.97) 42%)}}
 .rail{{position:absolute;left:{X0}px;width:{X1 - X0}px;top:681px;height:3px;background:rgba(153,153,255,.45)}}
 .tk{{position:absolute;top:651px;width:2px;background:rgba(153,153,255,.5)}}
 .dm{{position:absolute;transform:rotate(45deg);border:3px solid #ffd23f;background:#0a0624;box-sizing:border-box}}
@@ -61,9 +62,10 @@ html,body{{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Cairo}
 .num{{position:absolute;left:{min(max(dx(n) - 48, 8), 1176) if n else 0}px;top:520px;width:96px;height:96px}}
 .num:before{{content:'';position:absolute;inset:14px;transform:rotate(45deg);background:#ffd23f;border:5px solid #fff;box-shadow:0 0 30px rgba(255,210,63,.8)}}
 .num span{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Mont;font-weight:900;font-size:34px;color:#120a3a}}
-.tr{{display:inline-block;margin-right:10px;background:#2d8ceb;color:#fff;font-weight:1000;font-size:27px;padding:2px 16px 4px;border-radius:40px;border:3px solid #fff;vertical-align:middle}}
+.tr{{display:inline-flex;align-items:center;gap:12px;background:#e8283c;color:#fff;font-weight:1000;font-size:40px;padding:0 22px 6px;border-radius:14px;border:4px solid #fff;box-shadow:0 6px 0 #0a0624,0 0 30px rgba(232,40,60,.6)}}
+.tr b{{font-size:26px;padding-top:6px}}
 </style></head><body><img class="art" src="{art.as_uri()}">
-<div class="t"><div class="pill"><i></i>كورس الموشن جرافيك · مجاني</div>{'' if n else '<span class="tr">الإعلان</span>'}<div class="l1">{mx(l1)}</div>{f'<div class="l2">{mx(l2)}</div>' if l2 else ''}</div>
+<div class="t">{'<div class="pill"><i></i>كورس الموشن جرافيك · مجاني</div>' if n else '<div class="tr"><b>▶</b>إعلان الكورس</div>'}<div class="l1">{mx(l1)}</div>{f'<div class="l2">{mx(l2)}</div>' if l2 else ''}</div>
 <div class="strip"></div>{ticks}<div class="rail"></div>{dias}<div class="ph"></div>{lab}{num}
 </body></html>"""
 tmp = out.with_suffix('.html'); tmp.write_text(html, encoding='utf-8')
