@@ -468,3 +468,10 @@ Comp `ai-world-vsong` (src/aiworld/VSong11.tsx), props `song_vreel_props.py`, re
   (an empty frame between two windows = «flicker أسود»).
 - Over a full-frame twin, take his words from the VOICE stem — the mix leaks kids/sfx into the pauses.
 - A «library of logos» on screen = real tool logos with their site under each, never his own signature/sheet.
+
+## Weekly news REEL = style 31 weekly-news-reel («فاتك إيه؟» ep02, 2026-12-05, docs/40 «EP02 REELS») — APPROVED ("thanks save knowledge and style")
+- Only the very big items (1-2 per episode), AFTER the episode is uploaded (the QR needs its link). Zero extra HeyGen credits: cut from the episode's ONE render.
+- Comp `fatek-reel`: title + source top, the item's board from frame 0, fact cards on their word, cartoon circle + named logo, script captions from the first word.
+- His ASIDE on a word («اكتب في ورقة تظهر على جنب … و غمزة») = `notes[]` side paper note (big line + small line + emoji 😉) on the word, the presenter never says it.
+- Opinions about a named creator: praise first, AI use counts FOR them; the critique = a soft side note with a wink.
+- Inside the long episode, change only what he names without a full render: cut phrases (`cut_episode_ep02.py`) or add a spoken line in one item (`replace_item_ep02.py`).

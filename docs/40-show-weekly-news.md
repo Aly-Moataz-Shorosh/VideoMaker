@@ -386,3 +386,13 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   `tools/recipes/fatek/replace_item_ep02.py` renders ONLY that item with sound, matches its loudness to the leveled episode on the unchanged
   frames and swaps it in. Chapters after the item + srt move by the insert. Reels wait until the episode link exists (Aly).
   Thumbnail tip from the same review: the famous person of a story (real frame) + the tool logo + «?» = curiosity («ايه علاقتهم ببعض»).
+- EP02 REELS (2026-12-05, APPROVED = **style 31 weekly-news-reel**, Aly «thanks save knowledge and style»): 2 reels after the upload
+  (youtu.be/0cpk5annqXw): Nosohy (43.7 s) + Pantone colour of the year (14.5 s). Comp `fatek-reel` (src/fatek/Reel.tsx). Steps:
+  `python tools/recipes/fatek/make_reel_ep02.py <episode props> <item n> <out props> <qr png in public>` (first picture from frame 0, the item's
+  first words captioned from frame 0, a caption starting in the item's last 0.5 s = next item -> dropped; end card = `projects/fatek/epNN/epNN_thumb.jpg`
+  + «فاتك إيه؟ · الحلقة N» + «فيها N خبر» + QR) -> add `notes` by hand when Aly wants an aside: `{at, to, big, small, emoji}` = side paper note
+  (tilted paper + lime tape, big Safaa line nowrap, small Cairo line, wobbling emoji top-left) shown INSTEAD of the fact cards on the word he
+  says (ep02: «حلوة» -> «YouTubers», «بس الألوان محتاجة تتظبط 😉 / تبعد شوية عن ألوان Claude المشهورة، وتقرب من ألوان البرنامج الجديد») ->
+  render -> level -16 LUFS -> CRF 23 -> .txt (titles / description with the source link + hashtags / pinned question). Then
+  `python tools/news/news_db.py publish N --url <link> --thumb <thumb> --starts starts.json` ({item_id: start second in the PUBLISHED episode}).
+  Kind-to-creators rule for opinions about named creators: praise first, AI use counts FOR them, the critique = a side note with 😉.

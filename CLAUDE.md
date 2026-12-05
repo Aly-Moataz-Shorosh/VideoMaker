@@ -489,3 +489,8 @@ Done (2026-10-06):
   FREE voice-generation library (Aly: «مكتبة لتوليد الاصوات مجانية… بديل لـ eleven labs», NOT recordings of people) = edge-tts Ava on its own
   track (`topic_voice.py`; «3D» read as French -> «Three D»; Whisper hear-check every name). Labels: no Arabic -> LTR, «/» inside Latin runs.
   Sheet `review_claude_teaser_v1_notes.md` 16/16 ✓; v1/v2 in output/archive_v1; `claude_opinion_teaser_v3_raw.mp4` (before loudnorm) kept (ask).
+- 2026-12-05 «فاتك إيه؟» EP02 published (youtu.be/0cpk5annqXw, `projects/النشرة الأسبوعية/2026-12-04 ep02/output/ep02_review_04.mp4`): review 1 = two spoken
+  phrases cut WITHOUT a full render (`tools/recipes/fatek/cut_episode_ep02.py`), review 2 = a NEW spoken line inside the Nosohy item (HeyGen TTS + ~4-credit
+  render of only that line, spliced at a 0.2 s multiple, `replace_item_ep02.py` renders only that item) + thumbnail v2 (Nosohy + Claude logo «?»).
+  2 reels `output/reels/` (Nosohy with a side paper note 😉, colour of the year) APPROVED -> **style 31 weekly-news-reel** (comp `fatek-reel`, notes[]).
+  Recipe docs/40 «EP02 REVIEW 1/2» + «EP02 REELS». news.db: ep02 published with item start seconds. Old episode versions + D:/Temp/nos_dl kept (ask).

@@ -265,7 +265,7 @@
   "29": {
    "folder": "29 weekly-news-fatek",
    "name": "Weekly news show «فاتك إيه؟»: his CARTOON presenter at the studio desk (HeyGen), generated hook clips, intro v13 + fixed opening line, per item studio head (bottom-right title) + board (marked source page / official clips & images / real frames, fact cards on their word, logo on the word, «من N أيام» badge, QR on the word, cartoon circle), sting between items, script captions, ad once, outro with «إن شاء الله»; thumbnail template + Higgsfield finish",
-   "approved": "2026-11-30 ep01 uploaded (review_04, after 24 + 6 notes)",
+   "approved": "2026-11-30 ep01 uploaded (review_04, after 24 + 6 notes); ep02 2026-12-05 (review_04: cut phrases without a full render, a new spoken line inside one item via replace_item_ep02.py)",
    "input": "news.db episode + script (docs/40 pipeline)",
    "build": "comp fatek-episode (src/fatek/Episode.tsx), fatek-thumb (Thumb.tsx)",
    "recipe": "docs/40-show-weekly-news.md",
@@ -281,6 +281,16 @@
    "recipe": "CLAUDE.md 2026-12-04 lines + projects/2026-10-20 youtube motionGraphics course/review_claude_teaser_v1_notes.md",
    "scripts": "tools/recipes/motioncourse/ (claude_teaser_props.py, topic_split.py, topics56.py, topic_voice.py)",
    "sample": "styles/30 claude-opinion/sample.mp4"
+  },
+  "31": {
+   "folder": "31 weekly-news-reel",
+   "name": "Vertical reel of ONE big «فاتك إيه؟» news item: title + source line on top, the item's board (source page / real video / pictures) from frame 0, fact cards on their word OR a side paper note (Aly's aside, big line + small line + wobbling emoji, lime tape) on the word he says, his cartoon in a circle + the named logo, script captions from the first word (no next-item caption), end card = episode thumbnail + «فاتك إيه؟ · الحلقة N» + «فيها N خبر» + QR to the episode",
+   "approved": "2026-12-05 ep02 reels (Nosohy + colour of the year), Aly «thanks save knowledge and style»",
+   "input": "the episode props + its ONE presenter render (zero extra HeyGen credits) + the published episode link",
+   "build": "comp fatek-reel (src/fatek/Reel.tsx, 1080x1920; props notes[] for side notes)",
+   "recipe": "docs/40-show-weekly-news.md (REELS CTA, REELS = ZERO EXTRA HEYGEN CREDITS, EP02 REELS)",
+   "scripts": "tools/recipes/fatek/make_reel_ep02.py <episode props> <item n> <out props> <qr png>; then add notes[] by hand; render + level -16 LUFS + CRF 23",
+   "sample": "styles/31 weekly-news-reel/sample.mp4 (reel_nosohy)"
   }
  },
  "_always": "Every style: his ORIGINAL voice (only per-sentence gain to one level, no cleanup), edges fitted on the waveform, sfx, CTA clip + comment card at the end of shorts, <video>.txt beside every output, sfx + voice stems. Word script only on request. Shorts: ASK one short (whole goal of the video) or several (suggestions, he picks) first; no short ever reaches 3:00."
