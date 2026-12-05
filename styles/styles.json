@@ -291,6 +291,16 @@
    "recipe": "docs/40-show-weekly-news.md (REELS CTA, REELS = ZERO EXTRA HEYGEN CREDITS, EP02 REELS)",
    "scripts": "tools/recipes/fatek/make_reel_ep02.py <episode props> <item n> <out props> <qr png>; then add notes[] by hand; render + level -16 LUFS + CRF 23",
    "sample": "styles/31 weekly-news-reel/sample.mp4 (reel_nosohy)"
+  },
+  "32": {
+   "folder": "32 keyframe-studio",
+   "name": "Course shorts from his After Effects course: navy + neon, gold 3D title (Safaa), the recording inside an artistic course window (neon frame, Ae title bar + timecode, paper card + sketch outline behind, bezier handles, dotted motion path), a cream ARTBOARD explainer per short opened by a diamond iris (sketch line then colour), bee riding the mini timeline, keyword pills, 4-word captions, 25-diamond strip, footer handles, end = episode thumbnail + QR",
+   "approved": "DRAFT 2026-12-05 (made while Aly was out; waiting for his review)",
+   "input": "the published course episodes + the full MP3 transcript + a shorts plan",
+   "build": "comp mc-short (src/mcshort/, 1080x1920)",
+   "recipe": "docs/41-recipe-keyframe-studio-shorts.md",
+   "scripts": "tools/recipes/motioncourse/shorts/ (make_mc.py -> mcpub.sh + bundle -> render_mc.py -> make_mc_txt.py)",
+   "sample": "styles/32 keyframe-studio/sample.mp4 (short 21 keyframe types)"
   }
  },
  "_always": "Every style: his ORIGINAL voice (only per-sentence gain to one level, no cleanup), edges fitted on the waveform, sfx, CTA clip + comment card at the end of shorts, <video>.txt beside every output, sfx + voice stems. Word script only on request. Shorts: ASK one short (whole goal of the video) or several (suggestions, he picks) first; no short ever reaches 3:00."

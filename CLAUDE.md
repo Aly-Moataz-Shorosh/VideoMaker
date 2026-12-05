@@ -490,6 +490,13 @@ Done (2026-10-06):
   track (`topic_voice.py`; «3D» read as French -> «Three D»; Whisper hear-check every name). Labels: no Arabic -> LTR, «/» inside Latin runs.
   Sheet `review_claude_teaser_v1_notes.md` 16/16 ✓; v1/v2 in output/archive_v1; `claude_opinion_teaser_v3_raw.mp4` (before loudnorm) kept (ask).
 - 2026-12-04/05 motion course THUMBNAILS + txt for all 25 videos (`output/episodes/video_NN.jpg/.txt`, template = video 10 v7 left1: his selfie LEFT calm, Higgsfield draws text + logos + 25-diamond strip, NO frame around him; drafts `ep_drafts.py`, txt `make_ep_txt.py`, timestamps HTML `توقيتات_الفيديوهات.html`). CLOSING video (6:54, groups + Behance + quick 3D/tracking demo) -> `video_26_closing.jpg/.txt`: strip = 25 done diamonds + big ✓ keyframe (`closing_draft.py`); Aly: «مكس بين الاتنين» = his smile from version a + right side of b, done LOCALLY with `mix_thumbs.py` (no credits). Notes `review_thumb_notes.md` (28 rows ✓), job ids `assets/ai/higgsfield/thumb/jobs.md`. Done («thanks»).
+- 2026-12-05 motion course -> 56 SHORTS (Aly: all of the plan incl. the 4 he unticked 02/05/06/12, «عايز ابداع… مش عايز Overlap… فيديو الكورس في frame فني»,
+  made while he was out) in NEW style 32 keyframe-studio (DRAFT, waiting for his review): comp `mc-short` (src/mcshort/: kit = band + gold Safaa title, course
+  window with neon frame / Ae bar + episode timecode / paper card + sketch outline / bezier handles / motion path, diamond-iris ARTBOARD with one drawn
+  explainer per short in scenes1-3.tsx, bee on the mini timeline, pills, captions, 25-diamond strip, footer, end = thumbnail + QR). Pipeline
+  tools/recipes/motioncourse/shorts (ep_offsets -> mc_plan -> make_mc -> mcpub.sh + bundle out/mcbundle -> render_mc -> make_mc_txt), recipe docs/41.
+  Output `projects/2026-10-20 youtube motionGraphics course/output/shorts/NN_slug.mp4` + .txt. Clips in public/projects/mcshorts (move to the project's
+  motion_public when the job closes).
 - 2026-12-05 «فاتك إيه؟» EP02 published (youtu.be/0cpk5annqXw, `projects/النشرة الأسبوعية/2026-12-04 ep02/output/ep02_review_04.mp4`): review 1 = two spoken
   phrases cut WITHOUT a full render (`tools/recipes/fatek/cut_episode_ep02.py`), review 2 = a NEW spoken line inside the Nosohy item (HeyGen TTS + ~4-credit
   render of only that line, spliced at a 0.2 s multiple, `replace_item_ep02.py` renders only that item) + thumbnail v2 (Nosohy + Claude logo «?»).
