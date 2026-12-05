@@ -377,3 +377,12 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   `tools/recipes/fatek/cut_episode_ep02.py` = cut [a,b) frames from the delivered video + audio on silence (cut 1 ends ON the sting -> no
   visual jump), re-render ONLY the frames next to each cut with edited caption blocks (captions lead the voice ~0.2 s, so the removed words
   would flash), concat. 172 frames removed, 63 frames rendered. Shift the .srt and the chapters in the .txt by the same map.
+- EP02 REVIEW 2 (2026-12-05) ADD a spoken line inside one item (Aly: in Nosohy's item say «if they really use Claude, that counts FOR them:
+  the biggest YouTubers use it, so you should learn it too» — said kindly, «علشان انا عايزه يتفرج و يحب الفيديو»; never sound like we attack AI use).
+  Steps: HeyGen TTS of the new sentence (same voice, speed 1.12) -> pad to whole frames -> HeyGen cartoon render of ONLY that audio (~4 credits)
+  -> splice into the item's voice piece (S06.wav) AND presenter.mp4 at the same second, chosen in a silence and a multiple of 0.2 s (presenter
+  = 25 fps, comp = 30 fps), insert length also a multiple of 0.2 s (pad the clip's last frame) -> words_check (shift + Whisper words of the
+  insert; a word whose END is after the cut belongs AFTER the insert) + tts_sections text -> join_voice + make_props -> 
+  `tools/recipes/fatek/replace_item_ep02.py` renders ONLY that item with sound, matches its loudness to the leveled episode on the unchanged
+  frames and swaps it in. Chapters after the item + srt move by the insert. Reels wait until the episode link exists (Aly).
+  Thumbnail tip from the same review: the famous person of a story (real frame) + the tool logo + «?» = curiosity («ايه علاقتهم ببعض»).
