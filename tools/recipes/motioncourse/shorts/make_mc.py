@@ -274,6 +274,8 @@ def build(pid, redo_words=False):
                  words=words, pills=pills, sfx=sfx, end=dict(at=round(total, 2), d=ENDD, thumb=thumb, qr=f'projects/mcshorts/{pid}/qr.png', url=L[v]),
                  duration=round(total + ENDD, 2))
     json.dump(props, open(WORK / f'props_{pid}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    from make_rewind_sfx import make as rewind_sfx
+    rewind_sfx(pid)                       # tape rewind sound for the ◀◀ (review 1)
     print(pid, f'{props["duration"]:.1f}s', len(pieces), 'pieces', 'hook' if hook else 'no-hook', len(pills), 'pills')
 
 

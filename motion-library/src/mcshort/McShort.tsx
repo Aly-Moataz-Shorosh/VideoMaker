@@ -17,6 +17,7 @@ export const mcShortSchema = z.object({
   end: z.object({at: z.number(), d: z.number(), thumb: z.string(), qr: z.string(), url: z.string()}).nullable().default(null),
   duration: z.number().default(10),
   handles: z.string().default('projects/mcshorts/handles'),
+  hookLook: z.enum(['bw', 'duo', 'vhs', 'flash']).default('vhs'),
 });
 type Props = z.infer<typeof mcShortSchema>;
 
@@ -42,7 +43,10 @@ export const McShort: React.FC<Props> = (p) => {
   const marks = p.pills.map((q) => q.t);
   // hook = a sentence from later: the WHOLE screen black & white, then ◀◀ and the colour comes back with the start
   const H = p.hookD;
+  // review 1b («الابيض و اسود مش اللذ حاجة»): the hook look switches back at the middle of the ◀◀ (dark streaks cover the cut)
   const grey = H > 0 ? 1 - lin(t, H - 0.35, H + 0.1) : 0;
+  const inHook = H > 0 && t < H + 0.02;            // the tape look stays through the ◀◀, colour snaps back with the start
+  const look = p.hookLook;
   const lerp = (a: number, b: number) => a + (b - a) * m;
   const cH = lerp(L.cH, L.cH2);
   const bx = lerp(0, L.miniX), by = lerp(0, L.miniY), bw = lerp(L.winW, L.miniW), bh = lerp(L.cH, L.miniH);
@@ -50,7 +54,8 @@ export const McShort: React.FC<Props> = (p) => {
   return (
     <AbsoluteFill style={{background: K.bg}}>
       <style>{mcFontCss(staticFile)}</style>
-      <AbsoluteFill style={{filter: grey > 0.001 ? `grayscale(${grey})` : undefined}}>
+      {inHook ? <HookDefs f={f} burst={glitchBurst(f, fps, H)} /> : null}
+      <AbsoluteFill style={{filter: look === 'bw' ? (grey > 0.001 ? `grayscale(${grey})` : undefined) : inHook ? HOOK_FILTER[look] : undefined}}>
       <McBg />
       <Band ep={p.ep} title={p.title} hook={p.hook} hookD={Math.max(p.hookD, p.hookShow)} />
       <WindowFrame label={label} cH={cH} glow={m > 0.5 ? K.gold : inEnd ? K.mag : K.neon}>
@@ -81,8 +86,86 @@ export const McShort: React.FC<Props> = (p) => {
       <Strip ep={p.ep} />
       <Footer dir={p.handles} />
       </AbsoluteFill>
+      {inHook && look !== 'bw' ? <HookOverlay look={look} t={t} /> : null}
       {p.voice.map((v, i) => <Sequence key={'v' + i} from={Math.round(v.at * fps)} durationInFrames={Math.round(v.d * fps) + 2} layout="none"><Audio src={staticFile(v.file)} /></Sequence>)}
       {p.sfx.map((s, i) => <Sequence key={'s' + i} from={Math.max(0, Math.round(s.t * fps))} layout="none"><Audio src={staticFile(s.file)} volume={s.vol} /></Sequence>)}
     </AbsoluteFill>
   );
+};
+
+// ---------- hook looks (the whole frame says «this is a preview from later») ----------
+const HOOK_FILTER: Record<string, string> = {
+  duo: 'url(#mcDuo)',                                          // brand duotone: deep violet shadows -> gold highlights
+  vhs: 'url(#mcVhs) contrast(1.08)',                          // navy -> magenta -> cyan, like a tape playing fast
+  flash: 'saturate(0.35) sepia(0.45) contrast(1.15) brightness(0.92)', // film flash-forward: warm, washed
+};
+// Aly picked look 3 («3 حلو يبان انه جليتش»): neon duotone + GLITCH = rows torn left/right (stepped noise displacement) + RGB split,
+// strong bursts at the start, before the ◀◀ and now and then.
+const rnd = (n: number) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+export const glitchBurst = (f: number, fps: number, H: number) => {
+  const t = f / fps;
+  if (f < 8 || (t > H - 0.6 && t < H + 0.05)) return 1;
+  return rnd(Math.floor(f / 2)) < 0.14 ? 0.7 : 0;
+};
+const HookDefs: React.FC<{f: number; burst: number}> = ({f, burst}) => {
+  const seed = Math.floor(f / 2) + 1;
+  const sc = 8 + 70 * burst, ca = 3 + 9 * burst, fy = 0.006 + 0.02 * rnd(seed * 3.1);
+  return (
+  <svg width={0} height={0} style={{position: 'absolute'}}>
+    <defs>
+      <filter id="mcDuo" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="matrix" values="0.30 0.59 0.11 0 0  0.30 0.59 0.11 0 0  0.30 0.59 0.11 0 0  0 0 0 1 0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.07 0.42 1.00 1.00" />
+          <feFuncG type="table" tableValues="0.04 0.14 0.72 0.97" />
+          <feFuncB type="table" tableValues="0.20 0.55 0.24 0.80" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="mcVhs" colorInterpolationFilters="sRGB" x="-5%" y="0%" width="110%" height="100%">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0.30 0.59 0.11 0 0  0.30 0.59 0.11 0 0  0.30 0.59 0.11 0 0  0 0 0 1 0" result="lum" />
+        <feComponentTransfer in="lum" result="duo">
+          <feFuncR type="table" tableValues="0.05 0.85 0.45 0.92" />
+          <feFuncG type="table" tableValues="0.04 0.12 0.92 1.00" />
+          <feFuncB type="table" tableValues="0.22 0.62 1.00 1.00" />
+        </feComponentTransfer>
+        <feTurbulence type="fractalNoise" baseFrequency={`0.00001 ${fy}`} numOctaves={1} seed={seed} result="noise" />
+        <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  0 0 0 0 0.5  0 0 0 0 0  0 0 0 0 1" result="map0" />
+        <feComponentTransfer in="map0" result="map">
+          <feFuncR type="discrete" tableValues="0.5 0.5 0.5 0.15 0.5 0.5 0.85 0.5 0.5 0.3 0.5 0.5" />
+        </feComponentTransfer>
+        <feDisplacementMap in="duo" in2="map" scale={sc} xChannelSelector="R" yChannelSelector="G" result="disp" />
+        <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rr" />
+        <feOffset in="rr" dx={ca} dy={0} result="ro" />
+        <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+        <feOffset in="gb" dx={-ca * 0.5} dy={0} result="go" />
+        <feComposite in="ro" in2="go" operator="arithmetic" k1={0} k2={1} k3={1} k4={0} />
+      </filter>
+    </defs>
+  </svg>);
+};
+const HookOverlay: React.FC<{look: string; t: number}> = ({look, t}) => {
+  // the label is the Arabic tag beside the small screen («لقطة من قدّام في الفيديو») — no English stamps (overlap law)
+  const f = Math.round(t * 30), seed = Math.floor(f / 2);
+  const burst = rnd(seed) < 0.14 || f < 8;
+  if (look === 'vhs') return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      {burst ? Array.from({length: 4}, (_, i) => (
+        <div key={i} style={{position: 'absolute', left: -40 + 80 * rnd(seed + i * 7), top: 120 + 1650 * rnd(seed * 5 + i), width: 1160, height: 3 + 10 * rnd(seed + i),
+          background: i % 2 ? 'rgba(255,60,200,0.55)' : 'rgba(110,250,255,0.55)', mixBlendMode: 'screen'}} />)) : null}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1868, height: 22, opacity: 0.55,
+        background: `repeating-linear-gradient(90deg, rgba(255,255,255,0.8) 0px, transparent ${2 + 4 * rnd(seed)}px, transparent ${7 + 9 * rnd(seed + 1)}px)`}} />
+      <AbsoluteFill style={{background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, transparent 2px, transparent 5px)'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: ((t * 520) % 2100) - 120, height: 70, background: 'linear-gradient(180deg, transparent, rgba(255,255,255,0.10), transparent)'}} />
+    </AbsoluteFill>);
+  if (look === 'flash') return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,0.65) 100%)'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 26, background: '#000'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 26, background: '#000'}} />
+    </AbsoluteFill>);
+  // duo
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(20,8,50,0.55) 100%)'}} />
+    </AbsoluteFill>);
 };
