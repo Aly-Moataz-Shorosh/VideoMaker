@@ -20,6 +20,8 @@ export const reelSchema = z.object({
   shots: z.array(z.object({at: z.number(), src: z.string(), video: z.boolean().optional(), vfrom: z.number().optional()})).default([]),
   facts: z.array(z.object({at: z.number(), big: z.string(), small: z.string()})).default([]),
   logos: z.array(at).default([]), qrs: z.array(at).default([]),
+  // side NOTE = a taped paper with Aly's aside on a word (ep02 Nosohy reel: «بس الألوان محتاجة تتظبط 😉»); it takes the fact-card zone while on
+  notes: z.array(z.object({at: z.number(), to: z.number(), big: z.string(), small: z.string().default(''), emoji: z.string().default('')})).default([]),
   caps: z.array(z.object({from_: z.number(), to: z.number(), words: z.array(z.object({t: z.number(), w: z.string()}))})).default([]),
   end: z.object({thumb: z.string(), qr: z.string(), name: z.string(), count: z.string(), line: z.string(), dur: z.number()}).default(
     {thumb: '', qr: '', name: '', count: '', line: '', dur: 150}),
@@ -52,7 +54,8 @@ const Body: React.FC<{p: P}> = ({p}) => {
   const cur = p.shots.filter(x => f >= x.at).pop() || p.shots[0];
   const since = cur ? f - cur.at : 0;
   const swap = cur && cur.at === 0 ? 1 : interpolate(since, [0, 9], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});   // frame 0 = full picture
-  const facts = p.facts.filter(x => f >= x.at).slice(-2);
+  const note = p.notes.find(x => f >= x.at && f < x.to);
+  const facts = note ? [] : p.facts.filter(x => f >= x.at).slice(-2);
   const titleP = 1;                                                    // first frame = full picture + title (reach: visual first frame)
   const q = p.qrs.filter(x => f >= x.at).pop();
   const lg = !q ? p.logos.filter(l => f >= l.at && f < l.at + 100).pop() : undefined;
@@ -86,6 +89,19 @@ const Body: React.FC<{p: P}> = ({p}) => {
         </div>;
       })}
     </div>
+    {note && (() => { const a = interpolate(f, [note.at, note.at + 10], [0, 1], {...cl, easing: Easing.out(Easing.back(1.7))});
+      const o = interpolate(f, [note.to - 8, note.to], [1, 0], cl);
+      return <div style={{position: 'absolute', left: 80, right: 80, top: 952, opacity: a * o,
+        transform: `translateX(${(1 - a) * 160}px) rotate(${-2.2 + (1 - a) * 6}deg)`}}>
+        <div style={{position: 'absolute', left: '50%', top: -22, width: 190, height: 46, marginLeft: -95, background: 'rgba(200,255,46,.75)',
+          transform: 'rotate(3deg)', boxShadow: '0 4px 10px rgba(0,0,0,.25)', zIndex: 2}} />
+        {note.emoji && <div style={{position: 'absolute', left: 14, top: -26, fontSize: 80, zIndex: 3, transform: `rotate(${-10 + 8 * Math.sin(f / 9)}deg) scale(${a})`}}>{note.emoji}</div>}
+        <div style={{background: `url(${PAPER})`, clipPath: tornPoly(note.at % 97 + 7, 1.4, 30), padding: '24px 36px 22px', textAlign: 'right',
+          boxShadow: '0 24px 50px rgba(0,0,0,.5)', ...rtl}}>
+          <div style={{fontFamily: 'Safaa', fontSize: 50, color: C.ink, lineHeight: 1.15, paddingLeft: 84, whiteSpace: 'nowrap'}}>{note.big}</div>
+          {note.small && <div style={{fontFamily: 'Cairo', fontWeight: 700, fontSize: 30, color: '#33406b', marginTop: 6, lineHeight: 1.3}}>{note.small}</div>}
+        </div>
+      </div>; })()}
     {/* talking circle + logo / QR beside it */}
     <Circle src={p.presenter} vFrom={p.vFrom} cx={250} cy={1390} r={170} still={p.still} />
     {lg && (() => { const a = interpolate(f, [lg.at, lg.at + 8], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});

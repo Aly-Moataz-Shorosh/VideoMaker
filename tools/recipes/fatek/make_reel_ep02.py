@@ -16,7 +16,11 @@ for k, s in enumerate(it['shots']):
     if s.get('video'): x.update(video=True, vfrom=s.get('vfrom', 0))
     shots.append(x)
 caps = [dict(from_=c['from_'] - a, to=min(c['to'], a + d) - a, words=[dict(t=w['t'] - a, w=w['w']) for w in c['words']])
-        for c in P['caps'] if a <= c['from_'] < a + d]
+        for c in P['caps'] if a <= c['from_'] < a + d - 15]          # a caption starting in the last 0.5 s belongs to the next item
+lead = [c for c in P['caps'] if a - 60 <= c['from_'] < a]                 # the item's first words: the episode maps them onto the sting (1 frame),
+if lead and caps:                                                            # but the reel starts on them -> show that block from frame 0
+    c = lead[-1]; e = caps[0]['from_']; n = len(c['words'])
+    caps.insert(0, dict(from_=0, to=e, words=[dict(t=round(k * e / max(1, n)), w=w['w']) for k, w in enumerate(c['words'])]))
 ep = os.path.basename(os.path.dirname(P['presenter']))                     # e.g. ep02
 thumb_pub = f'projects/fatek/{ep}/{ep}_thumb.jpg'
 R = dict(presenter=P['presenter'], voice=P['voice'], bed='projects/fatek/bed_A.wav', vFrom=it['vFrom'], dur=d,
