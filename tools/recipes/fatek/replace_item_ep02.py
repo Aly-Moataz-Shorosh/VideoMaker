@@ -33,7 +33,7 @@ print('loudness match on', same, 'frames: gain', round(20 * np.log10(gain), 2), 
 fc = [f'[0:v]trim=end_frame={oa},setpts=PTS-STARTPTS[v0]', '[1:v]setpts=PTS-STARTPTS[v1]',
       f'[0:v]trim=start_frame={ob},setpts=PTS-STARTPTS[v2]', '[v0][v1][v2]concat=n=3:v=1:a=0[v]',
       f'[0:a]atrim=0:{oa / FPS},asetpts=PTS-STARTPTS,afade=t=out:st={oa / FPS - 0.01:.4f}:d=0.01[a0]',
-      f'[1:a]aresample={SR},volume={gain:.5f},atrim=0:{(nb - na) / FPS},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,'
+      f'[1:a]aresample=192000,volume={gain:.5f},alimiter=limit=0.85:level=disabled:attack=1:release=50,aresample={SR},atrim=0:{(nb - na) / FPS},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,'
       f'afade=t=out:st={(nb - na) / FPS - 0.01:.4f}:d=0.01[a1]',
       f'[0:a]atrim={ob / FPS},asetpts=PTS-STARTPTS,afade=t=in:d=0.01[a2]', '[a0][a1][a2]concat=n=3:v=0:a=1[a]']
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', old, '-i', patch, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]',
