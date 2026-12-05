@@ -7,7 +7,7 @@ import {SCENES} from './scenes';
 // Motion-course shorts, style 32 'keyframe-studio' (Aly 2026-12-05). Props: tools/recipes/motioncourse/shorts/make_mc.py
 export const mcShortSchema = z.object({
   id: z.string().default('11'), ep: z.number().default(5), typ: z.string().default('A'),
-  title: z.string().default('Keyframe'), hook: z.string().default(''), hookD: z.number().default(0),
+  title: z.string().default('Keyframe'), hook: z.string().default(''), hookD: z.number().default(0), hookShow: z.number().default(0),
   voice: z.array(z.object({file: z.string(), at: z.number(), d: z.number()})).default([]),
   shots: z.array(z.object({file: z.string(), at: z.number(), d: z.number(), src: z.number(), keys: z.array(z.object({t: z.number(), sx: z.number(), sy: z.number(), sw: z.number()}))})).default([]),
   scenes: z.array(z.object({t: z.number(), d: z.number(), phase: z.number(), scene: z.string().optional()})).default([]),
@@ -39,7 +39,7 @@ export const McShort: React.FC<Props> = (p) => {
     <AbsoluteFill style={{background: K.bg}}>
       <style>{mcFontCss(staticFile)}</style>
       <McBg />
-      <Band ep={p.ep} title={p.title} hook={p.hook} hookD={p.hookD} />
+      <Band ep={p.ep} title={p.title} hook={p.hook} hookD={Math.max(p.hookD, p.hookShow)} />
       <WindowFrame label={label} glow={sc && iris > 0.5 ? K.gold : inEnd ? K.mag : K.neon}>
         {/* the course recording: one Sequence per piece (muted; the voice plays below) */}
         {p.shots.map((s, i) => (

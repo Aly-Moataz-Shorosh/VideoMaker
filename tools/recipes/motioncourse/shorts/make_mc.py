@@ -178,10 +178,10 @@ def build(pid, redo_words=False):
     for s in allS:
         acc_s = s['a']
         d = s['b'] - s['a']
-        if 2.2 <= d <= 6.5:
+        if 2.0 <= d <= 7.5:
             sc = sum(s['t'].count(k) for k in kw) * 3 + s['n'] / d
             cum = sum(min(b, s['a']) - a for a, b in pieces if a < s['a'])
-            if cum >= mid * 0.6 and (best is None or sc > best[0]): best = (sc, s)
+            if cum >= mid * 0.45 and (best is None or sc > best[0]): best = (sc, s)
     if best: hook = (valley(best[1]['a'], best[1]['a'] - 0.3, best[1]['a'] - 0.02), valley(best[1]['b'], best[1]['b'] + 0.05, best[1]['b'] + 0.4))
     voice, shots, t = [], [], 0.0
     seq = ([('hook', hook)] if hook else []) + [('p%d' % i, p) for i, p in enumerate(pieces)]
@@ -198,8 +198,9 @@ def build(pid, redo_words=False):
     body0 = (voice[1]['at'] if hook else 0.0)
     total = t - GAP + 0.3
     # captions: transcribe the voice exactly as it plays
-    wfile = WORK / f'words_{pid}.json'
-    if redo_words or not wfile.exists():
+    wfile, sfile = WORK / f'words_{pid}.json', WORK / f'words_{pid}.sig'
+    sig = json.dumps([[v['file'], v['at']] for v in voice])
+    if redo_words or not wfile.exists() or not sfile.exists() or sfile.read_text() != sig:
         wav = WORK / f'voice_{pid}.wav'
         inputs, flt = [], []
         for i, vv in enumerate(voice):
@@ -209,12 +210,14 @@ def build(pid, redo_words=False):
         run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(flt), '-map', '[o]', '-ac', '1', str(wav)])
         words = transcribe(wav, title)
         json.dump(words, open(wfile, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        sfile.write_text(sig)
     words = json.load(open(wfile, encoding='utf-8'))
     pills = kw_pills(words, body0 + 0.5)
     # explainer scene windows: hook (result first) + one or two inserts in the body, never in the last 6 s
     bodyd = total - body0
-    scenes = [dict(t=0.0, d=round(body0, 2), phase=9)] if hook else []
-    s1 = body0 + max(3.0, bodyd * 0.18)
+    # no hook sentence -> visual hook: the scene's result + the hook text over the first 3 s of the body
+    scenes = [dict(t=0.0, d=round(body0, 2) if hook else 3.0, phase=9)]
+    s1 = body0 + max(3.0 if hook else 9.0, bodyd * 0.18)
     scenes.append(dict(t=round(s1, 2), d=7.0, phase=1))
     if bodyd > 48:
         s2 = body0 + bodyd * 0.62
@@ -230,7 +233,7 @@ def build(pid, redo_words=False):
     sfx += [dict(t=p['t'], file='sfx/ding.wav', vol=0.12) for p in pills]
     if hook: sfx += [dict(t=round(body0 - 0.42, 2), file='sfx/swoop_down.wav', vol=0.3), dict(t=0.15, file='sfx/pop_2.wav', vol=0.25)]
     sfx.append(dict(t=round(total, 2), file='sfx/magic.wav', vol=0.2))
-    props = dict(id=pid, ep=v, typ=typ, title=title, hook=HOOK.get(pid, ''), hookD=round(body0, 2), voice=voice, shots=shots, scenes=scenes,
+    props = dict(id=pid, ep=v, typ=typ, title=title, hook=HOOK.get(pid, ''), hookD=round(body0, 2), hookShow=round(body0, 2) if hook else 3.0, voice=voice, shots=shots, scenes=scenes,
                  words=words, pills=pills, sfx=sfx, end=dict(at=round(total, 2), d=ENDD, thumb=thumb, qr=f'projects/mcshorts/{pid}/qr.png', url=L[v]),
                  duration=round(total + ENDD, 2))
     json.dump(props, open(WORK / f'props_{pid}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

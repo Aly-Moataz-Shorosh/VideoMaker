@@ -1,0 +1,41 @@
+# 41 — Recipe: motion-course shorts, style 32 «keyframe-studio» (2026-12-05)
+
+Job: `projects/2026-10-20 youtube motionGraphics course` → 56 vertical shorts from his 25-episode After Effects course + the closing video
+(plan = `خطة_الشورتس.md`, page `خطة_الشورتس.html`). Aly unticked 02/05/06/12 but asked for ALL of them in the new style «عايز اشوفهم».
+
+## Aly's brief
+- Style from his course THUMBNAILS + everything we learned in the earlier styles + his art-direction refs (Behance Tabbbb, GiriBardo,
+  Sendlane, EQUIPT 3D, Bartrr, Keyframe sketches, Italian coffee-maker explainer, YouTube GNEZZbOwfgY). «عايزك تبدع».
+- NO overlap. The course recording goes in an ARTISTIC wide frame with nice things around it, never edge to edge.
+
+## The look (composition `mc-short`, `motion-library/src/mcshort/`)
+- `kit.tsx`: navy-violet bg + faint comp grid + 2 neon glows + grain; band = Ae tile + «كورس الموشن جرافيك» + episode pill, then the
+  GOLD 3D title (Safaa, gradient + stacked shadow, 1 or 2 lines measured to fit); during the hook the band shows the hook sentence.
+- Course window (x 40, y 370, 1000 wide, content 1000×780): neon glow frame, title bar with 3 dots (magenta/gold/cyan) +
+  `Ae · EP NN · timecode of the episode`, violet paper card rotated behind, dashed sketch outline, gold bezier handles on the corners,
+  dotted motion path with a travelling gold keyframe. Smart zoom = crop keys from where the screen changes (make_mc zoom_keys) + slow push.
+- Explainer = cream ARTBOARD inside the same window, opened by a DIAMOND IRIS (gold edge); the bar says `Artboard · <name>`.
+  One drawn idea per short (`scenes1-3.tsx`, toolkit `sk.tsx`): sketch line first, colour after, bold flat shapes, magenta/gold/cyan
+  balls like the thumbnails. Phase 9 = the hook (result state), 1/2 = inserts (7 s / 6.5 s) while his voice keeps going.
+- Mini timeline under the window: playhead ridden by the BEE, a gold keyframe for every keyword pill; pill (magenta→violet) one at a time;
+  captions max 4 words, current word gold, Latin runs isolated; 25-diamond strip with the episode lit; footer face + handles.
+- Hook (a sentence from later in the short) → rewind swoop → body. End card in the window = episode thumbnail + QR + «الحلقة N كاملة».
+- Zones never share pixels: band 64–330, window 352–1232, timeline 1222–1290, pill 1300–1384, captions 1400–1540, strip 1578–1650,
+  footer 1684–1764 (checked on still sheets of all 56 scenes, `out/scenesA/B/C.jpg`).
+
+## Pipeline (`tools/recipes/motioncourse/shorts/`)
+1. `ep_offsets.py` → `work/shorts/ep_offsets.json` (MP3 second = episode second + OFF, cross-correlation).
+2. `mc_plan.py` = PLAN (range in MP3 seconds, type, topic words), PIECES (hand fixes: no propaganda clip in 01, no English promo
+   audio in 48/49/53), HOOK texts, KWMAP (keyword → English pill).
+3. `make_mc.py [ids] --words` → clips cut from the PUBLISHED episode (picture + sound in one file = in sync), filler/student
+   confirmation lines dropped, edges in the quiet valley, hook, zoom keys, Whisper captions on the assembled voice, pills, scene windows,
+   QR, `work/shorts/props_NN.json`. Closing (56): `closing_words.py` + `work/shorts/closing_pieces.json` (closing video seconds).
+4. `sh mcpub.sh <ids>` (slim public of hardlinks) → `npx remotion bundle --public-dir out/mcpub --out-dir out/mcbundle`.
+5. `render_mc.py` → D:/Temp/mc_raw → two-pass loudnorm −16 LUFS + CRF 23 → `output/shorts/NN_slug.mp4`.
+6. `make_mc_txt.py` → `.txt` beside each (العناوين / الوصف with one hashtag line / الكومنت المثبت, no YouTube link).
+
+## Gotchas
+- Arabic on an SVG `textPath` breaks letters → English on paths only. Mixed Arabic+English in one SVG `<text>` can flip → keep SVG
+  labels one language each (HTML captions/band use `bi()`).
+- An SVG filter chain that starts from `SourceAlpha` turns the shape black — draw glow/shadow as separate blurred copies.
+- The first frame is the cover: band + window are fully visible at frame 0 (no fade-in).
