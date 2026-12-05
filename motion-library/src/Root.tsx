@@ -6,6 +6,7 @@ import {Edit, editSchema} from './Edit';
 import {FilmShort, filmShortSchema} from './film/FilmShort';
 import {Course, courseSchema} from './course/Course';
 import {CourseShort, courseShortSchema} from './course/Short';
+import {McShort, mcShortSchema} from './mcshort/McShort';
 import {StageShort, stageShortSchema} from './stage/StageShort';
 import {UthReel, uthReelSchema} from './uth/UthReel';
 import {MeetShort, meetShortSchema} from './enta/MeetShort';
@@ -84,6 +85,10 @@ export const Root: React.FC = () => (
     <Composition id="course-short" component={CourseShort} schema={courseShortSchema} defaultProps={courseShortSchema.parse({})}
       fps={30} width={1080} height={1920} durationInFrames={90}
       calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(props.duration * props.fps)), fps: props.fps})} />
+    {/* Motion-course shorts, style 32 keyframe-studio (2026-12-05). Props: tools/recipes/motioncourse/shorts/make_mc.py */}
+    <Composition id="mc-short" component={McShort} schema={mcShortSchema} defaultProps={mcShortSchema.parse({})}
+      fps={30} width={1080} height={1920} durationInFrames={90}
+      calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(props.duration * 30))})} />
     {/* New Stage 19 lecture shorts (2026-10-18). Props from projects/<code>/work/scripts/make_short.py */}
     {/* Garrett Warren talk @ UTH Festival 2026 (2026-11-22). Props from projects/<code>/work/scripts/make_props.py */}
     {/* Claude's opinion teaser for the motion graphics course (2026-12-04). Props: tools/recipes/motioncourse/claude_teaser_props.py */}

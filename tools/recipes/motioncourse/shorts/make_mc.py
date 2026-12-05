@@ -1,0 +1,250 @@
+"""Motion-course shorts (style 32 'keyframe-studio', Aly 2026-12-05) -> public clips + props_NN.json for composition `mc-short`.
+python -X utf8 make_mc.py 11 21 ...     (no ids = all)     add --words to (re)transcribe the captions
+
+Per short: voice pieces (hand list in mc_plan.PIECES, else the best automatic window without filler lines), edges in the
+quiet valley next to the words, cut from the PUBLISHED episode file (picture + sound in one file = always in sync; offset of
+every piece measured by cross-correlation against the full MP3), smart zoom keys from where the screen changes, a hook
+sentence from later in the short played first, keyword pills, explainer scene windows, end card = episode thumbnail + QR."""
+import json, re, subprocess, sys, pathlib
+import numpy as np
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
+from mc_plan import PLAN, PIECES, HOOK, KWMAP
+from pick_windows import sentences, score, FILL
+
+ROOT = pathlib.Path(r'E:/root/output/_claude/Aly Shorosh - Content Creator/automations/video-maker')
+P = ROOT / 'projects/2026-10-20 youtube motionGraphics course'
+EPDIR = pathlib.Path(r'F:/_root/output/_claude/Aly Shorosh - Content Creator/automations/video-maker/projects/2026-10-20 youtube motionGraphics course/output/الحلقات_مضغوطة')
+MP3 = P / 'input/2021-04-16 13-35-28.mp3'
+CLOSING = P / 'output/episodes/2026-12-05 16-09-15.mp4'
+PUB = ROOT / 'motion-library/public/projects/mcshorts'
+WORK = P / 'work/shorts'
+OFF = {int(k): v for k, v in json.load(open(WORK / 'ep_offsets.json')).items()}
+FPS, GAP, HOOKGAP, ENDD = 30, 0.14, 0.45, 5.0
+WIN_AR = 1000 / 780          # content box of the course window
+
+
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True)
+    if r.returncode: raise RuntimeError(r.stderr.decode('utf-8', 'ignore')[-800:])
+    return r.stdout
+
+
+def pcm(f, ss, d, sr=8000):
+    return np.frombuffer(run(['ffmpeg', '-v', 'error', '-ss', f'{max(0, ss):.3f}', '-t', f'{d:.3f}', '-i', str(f), '-ac', '1', '-ar', str(sr), '-f', 's16le', '-']), np.int16).astype(np.float32)
+
+
+def links():
+    out = {}
+    txt = (EPDIR / 'uploaded videos.txt').read_text(encoding='utf-8')
+    for blk in re.split(r'\n-{3,}\s*\n', txt):
+        L = [x.strip() for x in blk.strip().splitlines() if x.strip()]
+        if len(L) >= 2: out[26 if L[0].lower().startswith('closing') else int(L[0])] = L[1]
+    return out
+
+
+def db_curve(a, b):
+    """10-ms dB curve of the MP3 between a and b (seconds)."""
+    x = pcm(MP3, a, b - a, 16000) / 32768
+    n = len(x) // 160
+    return 20 * np.log10(np.sqrt((x[: n * 160].reshape(n, 160) ** 2).mean(1)) + 1e-9)
+
+
+def valley(t, lo, hi):
+    """quietest 10-ms point between lo and hi (seconds) -> cut point."""
+    d = db_curve(lo, hi)
+    if not len(d): return t
+    return lo + int(np.argmin(np.convolve(d, np.ones(5) / 5, 'same'))) / 100
+
+
+FW = set('اه آه ام ماشي طيب تمام حلو يعني ايوه ايوة اوكي لا او صح كده بالظبط بالضبط الكلام حلو؟ تمام؟ صح؟ كده؟ ماشي؟ اه؟'.split())
+
+
+def filler(t):
+    ws = [w.strip('.?!؟،,') for w in t.split()]
+    return len(ws) <= 5 and all(w in FW or w == '' for w in ws)
+
+
+def pick(pid, ep, rng, kw):
+    if pid in PIECES: base = PIECES[pid]
+    else:
+        S = sentences(*rng); best = None
+        for i in range(len(S)):
+            for j in range(i, len(S)):
+                d = S[j]['b'] - S[i]['a']
+                if d > 85: break
+                if d >= 40:
+                    sc = score(S[i:j + 1], kw)
+                    if best is None or sc > best[0]: best = (sc, i, j)
+        base = [(S[best[1]]['a'], S[best[2]]['b'])]
+    # inside each base range: whole sentences, filler-only lines dropped, close sentences kept together
+    out = []
+    for a, b in base:
+        S = [s for s in sentences(a - 0.3, b + 0.3) if not filler(s['t'])]
+        cur = None
+        for s in S:
+            if cur and s['a'] - cur[1] < 1.2: cur[1] = s['b']
+            else:
+                if cur: out.append(cur)
+                cur = [s['a'], s['b']]
+        if cur: out.append(cur)
+    # edges in the quiet valley just outside the words
+    fin = []
+    for a, b in out:
+        a2 = valley(a, a - 0.35, a - 0.02); b2 = valley(b, b + 0.05, b + 0.45)
+        if b2 - a2 > 0.8: fin.append((round(a2, 3), round(b2, 3)))
+    return fin
+
+
+def ep_time(v, t):
+    """MP3 second -> second in the episode file, re-measured locally (episodes may carry small edits)."""
+    if v == 26: return t
+    g = t - OFF[v]
+    a = pcm(EPDIR / 'uploaded' / f'{v}.mp4', g, 6); b = pcm(MP3, t - 3, 12)
+    if a.std() < 50: return g
+    n = len(a) + len(b)
+    c = np.fft.irfft(np.fft.rfft(b, 2 * n) * np.conj(np.fft.rfft(a, 2 * n)))[: len(b)]
+    lag = np.argmax(c) / 8000 - 3          # episode window starts at mp3 (t + lag)
+    return round(g - lag, 3) if abs(lag) < 2.5 else g
+
+
+def cut(v, ea, eb, out):
+    src = CLOSING if v == 26 else EPDIR / 'uploaded' / f'{v}.mp4'
+    if out.exists(): return
+    run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ea:.3f}', '-i', str(src), '-t', f'{eb - ea:.3f}', '-vf', 'scale=1920:1080,fps=30',
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', str(out)])
+
+
+def zoom_keys(f, d):
+    """where the screen changes -> crop boxes (source px, box aspect = the window). One key every 2 s, eased in the comp."""
+    raw = run(['ffmpeg', '-v', 'error', '-i', str(f), '-vf', 'fps=4,scale=192:108,format=gray', '-f', 'rawvideo', '-'])
+    fr = np.frombuffer(raw, np.uint8).reshape(-1, 108, 192).astype(np.float32)
+    keys, prev = [], (960.0, 540.0, 1385.0)
+    for k in range(0, max(1, int(d // 2) + 1)):
+        seg = fr[k * 8: k * 8 + 9]
+        if len(seg) < 2: break
+        diff = np.abs(np.diff(seg, axis=0)).sum(0)
+        diff[diff < 16] = 0
+        tot = diff.sum()
+        if tot < 160: cx, cy, sw = prev[0], prev[1], min(1385.0, prev[2] * 1.08)
+        else:
+            ys, xs = np.mgrid[0:108, 0:192]
+            cx = float((diff * xs).sum() / tot) * 10; cy = float((diff * ys).sum() / tot) * 10
+            sx = float(np.sqrt((diff * (xs * 10 - cx) ** 2).sum() / tot)); sy = float(np.sqrt((diff * (ys * 10 - cy) ** 2).sum() / tot))
+            sw = float(np.clip(max(sx * 4.2, sy * 4.2 * WIN_AR), 820, 1385))
+        sw = 0.55 * sw + 0.45 * prev[2]; cx = 0.6 * cx + 0.4 * prev[0]; cy = 0.6 * cy + 0.4 * prev[1]
+        sh = sw / WIN_AR
+        x0 = float(np.clip(cx - sw / 2, 0, 1920 - sw)); y0 = float(np.clip(cy - sh / 2, 0, 1080 - sh))
+        keys.append(dict(t=round(k * 2.0, 2), sx=round(x0), sy=round(y0), sw=round(sw)))
+        prev = (cx, cy, sw)
+    return keys
+
+
+def kw_pills(words, body0):
+    out, last = [], -9
+    for w in words:
+        if w['start'] < body0: continue
+        for pat, term in KWMAP:
+            if re.search(pat, w['w'], re.I):
+                if w['start'] - last >= 2.6 and (not out or out[-1]['text'] != term):
+                    out.append(dict(t=round(w['start'], 2), text=term)); last = w['start']
+                break
+    return out[:7]
+
+
+def transcribe(wav, txt_hint):
+    from faster_whisper import WhisperModel
+    global _M
+    if '_M' not in globals(): _M = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8')
+    aud = np.frombuffer(run(['ffmpeg', '-v', 'error', '-i', str(wav), '-ac', '1', '-ar', '16000', '-f', 's16le', '-']), np.int16).astype(np.float32) / 32768
+    segs, _ = _M.transcribe(aud, language='ar', word_timestamps=True, vad_filter=False, beam_size=5,
+                            initial_prompt='شرح After Effects باللهجة المصرية. ' + txt_hint)
+    return [dict(w=w.word.strip(), start=round(w.start, 2), end=round(w.end, 2)) for s in segs for w in s.words if w.word.strip()]
+
+
+def build(pid, redo_words=False):
+    row = next(r for r in PLAN if r[0] == pid)
+    _, v, title, rng, typ, kw = row
+    od = PUB / pid; od.mkdir(parents=True, exist_ok=True)
+    if v == 26:
+        pieces = json.load(open(WORK / 'closing_pieces.json'))
+    else:
+        pieces = pick(pid, v, rng, kw)
+    # hook = the most "topic-dense" 2.2-6 s sentence in the second half of the short
+    hook = None
+    allS = [s for a, b in pieces for s in sentences(a, b)] if v != 26 else []
+    mid = sum(b - a for a, b in pieces) / 2
+    acc, best = 0, None
+    for s in allS:
+        acc_s = s['a']
+        d = s['b'] - s['a']
+        if 2.2 <= d <= 6.5:
+            sc = sum(s['t'].count(k) for k in kw) * 3 + s['n'] / d
+            cum = sum(min(b, s['a']) - a for a, b in pieces if a < s['a'])
+            if cum >= mid * 0.6 and (best is None or sc > best[0]): best = (sc, s)
+    if best: hook = (valley(best[1]['a'], best[1]['a'] - 0.3, best[1]['a'] - 0.02), valley(best[1]['b'], best[1]['b'] + 0.05, best[1]['b'] + 0.4))
+    voice, shots, t = [], [], 0.0
+    seq = ([('hook', hook)] if hook else []) + [('p%d' % i, p) for i, p in enumerate(pieces)]
+    for name, (a, b) in seq:
+        ea = ep_time(v, a) if v != 26 else a; eb = ea + (b - a)
+        name = f'{name}_{int(round(ea * 10))}'
+        f = od / f'{name}.mp4'
+        cut(v, ea, eb, f)
+        d = round(b - a, 3)
+        rel = f'projects/mcshorts/{pid}/{name}.mp4'
+        voice.append(dict(file=rel, at=round(t, 3), d=d))
+        shots.append(dict(file=rel, at=round(t, 3), d=d, src=round(ea, 2), keys=zoom_keys(f, d)))
+        t += d + (HOOKGAP if name.startswith('hook') else GAP)
+    body0 = (voice[1]['at'] if hook else 0.0)
+    total = t - GAP + 0.3
+    # captions: transcribe the voice exactly as it plays
+    wfile = WORK / f'words_{pid}.json'
+    if redo_words or not wfile.exists():
+        wav = WORK / f'voice_{pid}.wav'
+        inputs, flt = [], []
+        for i, vv in enumerate(voice):
+            inputs += ['-i', str(PUB.parent.parent / vv['file'])]
+            flt.append(f'[{i}:a]aresample=16000,adelay={int(vv["at"] * 1000)}|{int(vv["at"] * 1000)},apad=whole_dur={total:.2f}[a{i}]')
+        flt.append(''.join(f'[a{i}]' for i in range(len(voice))) + f'amix=inputs={len(voice)}:normalize=0,atrim=0:{total:.2f}[o]')
+        run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(flt), '-map', '[o]', '-ac', '1', str(wav)])
+        words = transcribe(wav, title)
+        json.dump(words, open(wfile, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    words = json.load(open(wfile, encoding='utf-8'))
+    pills = kw_pills(words, body0 + 0.5)
+    # explainer scene windows: hook (result first) + one or two inserts in the body, never in the last 6 s
+    bodyd = total - body0
+    scenes = [dict(t=0.0, d=round(body0, 2), phase=9)] if hook else []
+    s1 = body0 + max(3.0, bodyd * 0.18)
+    scenes.append(dict(t=round(s1, 2), d=7.0, phase=1))
+    if bodyd > 48:
+        s2 = body0 + bodyd * 0.62
+        if s2 + 6.5 < total - 6 and s2 > s1 + 14: scenes.append(dict(t=round(s2, 2), d=6.5, phase=2))
+    L = links()
+    qr = od / 'qr.png'
+    if not qr.exists():
+        import qrcode
+        q = qrcode.QRCode(border=1, box_size=12); q.add_data(L[v]); q.make(fit=True); q.make_image(fill_color='#140f33', back_color='white').save(qr)
+    thumb = f'projects/mcshorts/thumbs/video_{v:02d}.jpg'
+    sfx = [dict(t=round(s['t'], 2), file='sfx/whoosh_2.wav', vol=0.22) for s in scenes if s['t'] > 0]
+    sfx += [dict(t=round(s['t'] + s['d'], 2), file='sfx/whoosh_1.wav', vol=0.18) for s in scenes if s['t'] > 0]
+    sfx += [dict(t=p['t'], file='sfx/ding.wav', vol=0.12) for p in pills]
+    if hook: sfx += [dict(t=round(body0 - 0.42, 2), file='sfx/swoop_down.wav', vol=0.3), dict(t=0.15, file='sfx/pop_2.wav', vol=0.25)]
+    sfx.append(dict(t=round(total, 2), file='sfx/magic.wav', vol=0.2))
+    props = dict(id=pid, ep=v, typ=typ, title=title, hook=HOOK.get(pid, ''), hookD=round(body0, 2), voice=voice, shots=shots, scenes=scenes,
+                 words=words, pills=pills, sfx=sfx, end=dict(at=round(total, 2), d=ENDD, thumb=thumb, qr=f'projects/mcshorts/{pid}/qr.png', url=L[v]),
+                 duration=round(total + ENDD, 2))
+    json.dump(props, open(WORK / f'props_{pid}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print(pid, f'{props["duration"]:.1f}s', len(pieces), 'pieces', 'hook' if hook else 'no-hook', len(pills), 'pills')
+
+
+if __name__ == '__main__':
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    ids = args or [r[0] for r in PLAN]
+    (PUB / 'thumbs').mkdir(parents=True, exist_ok=True)
+    for v in range(1, 27):
+        src = P / 'output/episodes' / ('uploaded/video_%02d.jpg' % v if v <= 25 else 'video_26_closing.jpg')
+        dst = PUB / 'thumbs' / f'video_{v:02d}.jpg'
+        if not dst.exists(): run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-vf', 'scale=1280:-2', '-q:v', '3', str(dst)])
+    for pid in ids:
+        try: build(pid, '--words' in sys.argv)
+        except Exception as e: print(pid, 'FAILED', e)
