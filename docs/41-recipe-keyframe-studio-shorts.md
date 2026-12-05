@@ -39,3 +39,13 @@ Job: `projects/2026-10-20 youtube motionGraphics course` → 56 vertical shorts 
   labels one language each (HTML captions/band use `bi()`).
 - An SVG filter chain that starts from `SourceAlpha` turns the shape black — draw glow/shadow as separate blurred copies.
 - The first frame is the cover: band + window are fully visible at frame 0 (no fade-in).
+
+## Review 1 (Aly 2026-12-06) — sheet `review_shorts_v1_notes.md` in the project
+- «ال hook مش مفهوم انه hook» → the WHOLE frame is grayscale during the hook (McShort root filter), ◀◀ rewind, colour back with the start.
+  Every short has a SPOKEN hook: when the transcript sentences are too long, `hook_from_words()` cuts a 2.2–6.5 s phrase between two
+  pauses (≥ 0.28 s) from the Whisper words of the no-hook layout, in the last 60 %, most keywords (cached `work/shorts/hookw_NN.json`).
+- «خلي دايما الشاشة … في فريم عرض … متختفيش خالص» → SPLIT layout while an explainer is open: timeline + pill row fade (0.12 s), the window
+  grows to content 936 (`L.cH2`), the course screen shrinks to a 16:9 frame 448×252 top-left (`L.mini*`, ShotView takes any box), the
+  artboard opens under it scaled 0.854 (`L.artY/artS`). Never hide the course screen again.
+- «متوهاني» → `SplitInfo` beside the small screen says where you are: «لقطة من قدّام في الفيديو» (gold, hook) or «◀ شاشة الكورس», episode
+  timecode, the keyword pill, «▼ Artboard · name».

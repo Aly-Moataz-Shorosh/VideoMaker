@@ -7,6 +7,8 @@ ML = ROOT / 'motion-library'
 P = ROOT / 'projects/2026-10-20 youtube motionGraphics course'
 WORK, OUT = P / 'work/shorts', P / 'output/shorts'
 RAW = pathlib.Path('D:/Temp/mc_raw'); TMP = pathlib.Path('D:/Temp/mc_tmp')
+# review rounds write to a NEW folder (old versions are kept): --v2 -> output/shorts/v2 + D:/Temp/mc_raw/v2
+if '--v2' in sys.argv: OUT, RAW = OUT / 'v2', RAW / 'v2'
 # file names (scene names of src/mcshort/scenes*.tsx)
 SLUG = {'01': 'history', '02': 'animation-types', '03': 'graphic-plus-motion', '04': 'design-rules', '05': 'resolution', '06': 'frame-rate',
         '07': 'ae-interface', '08': 'new-composition', '09': 'timeline-layers', '10': 'anchor-point', '11': 'keyframes', '12': 'info-panel',

@@ -138,6 +138,10 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
    them; Claude pictures from claude.ai / the app (no CLI, no private chat titles); a group of items enters one by one but LEAVES together;
    the song never repeats a shot (generate the missing lines), his logo (face top-right, name bottom-left) + subscribe on the last line;
    show the total cost of the video as an invoice. Never mix Arabic + English + numbers in one rtl line (write «10 دولار»).
+23. (Motion-course shorts review 1, 2026-12-06, style 32) A HOOK must READ as a hook: the WHOLE frame black & white during the
+   hook (+ a tag «لقطة من قدّام في الفيديو»), ◀◀ rewind, colour comes back with the start; every short gets a SPOKEN hook (cut a phrase
+   between pauses from the words if the sentences are long). The SOURCE SCREEN never disappears behind an explainer: shrink it to a 16:9
+   frame on the side and put the explainer next to / under it. Say where the viewer is (screen / explainer labels) — else «متوهاني».
 
 ## ONLINE interview (style 14, enta cs ep01 2026-10-20, docs/22 'حاسبات ep01') — cadre switching + background "حلوة جدا جدا"
 - Google Meet/Zoom screen recording: hide the meeting UI, tiles on a calm dark bg, NO decorative frame ("دوشة"), switch cadres

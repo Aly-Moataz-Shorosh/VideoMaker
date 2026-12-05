@@ -162,6 +162,42 @@ def transcribe(wav, txt_hint):
     return [dict(w=w.word.strip(), start=round(w.start, 2), end=round(w.end, 2)) for s in segs for w in s.words if w.word.strip()]
 
 
+def hook_from_words(pid, pieces, kw, v=0):
+    """Review 1 (Aly 2026-12-06): every short gets a SPOKEN hook. The transcript sentences are too long in some shorts, so cut a
+    2.2-6.5 s phrase between two pauses (>= 0.28 s) out of the Whisper words of the no-hook layout, in the second half, most keywords."""
+    cache = WORK / f'hookw_{pid}.json'          # computed once from the NO-hook layout (the words file changes after)
+    if cache.exists():
+        c = json.load(open(cache, encoding='utf-8')); return tuple(c) if c else None
+    wf = WORK / f'words_{pid}.json'
+    if not wf.exists(): return None
+    words = json.load(open(wf, encoding='utf-8'))
+    lay, t = [], 0.0                      # no-hook layout: piece i plays at t_i
+    for a, b in pieces: lay.append((t, a, b)); t += (b - a) + GAP
+    total = t
+    def piece_of(x):
+        return next(((t0, a, b) for t0, a, b in lay if t0 <= x <= t0 + (b - a)), None)
+    best = None
+    for i in range(len(words)):
+        if i and words[i]['start'] - words[i - 1]['end'] < 0.28: continue
+        for j in range(i, len(words)):
+            d = words[j]['end'] - words[i]['start']
+            if d > 6.5: break
+            if d < 2.2: continue
+            if j + 1 < len(words) and words[j + 1]['start'] - words[j]['end'] < 0.28: continue
+            s0, s1 = words[i]['start'], words[j]['end']
+            pc = piece_of(s0)
+            if not pc or s1 > pc[0] + (pc[2] - pc[1]) or s0 < total * 0.4: continue
+            txt = ' '.join(w['w'] for w in words[i:j + 1])
+            sc = sum(txt.count(k) for k in kw) * 3 + (j + 1 - i) / d + (1 if d >= 3 else 0)
+            if best is None or sc > best[0]: best = (sc, pc[1] + s0 - pc[0], pc[1] + s1 - pc[0], txt)
+    if not best:
+        json.dump(None, open(cache, 'w')); return None
+    print(pid, 'hook from words:', best[3])
+    a, b = best[1], best[2]
+    h = (a - 0.12, b + 0.15) if v == 26 else (valley(a, a - 0.25, a - 0.02), valley(b, b + 0.05, b + 0.3))
+    json.dump(h, open(cache, 'w')); return h
+
+
 def build(pid, redo_words=False):
     row = next(r for r in PLAN if r[0] == pid)
     _, v, title, rng, typ, kw = row
@@ -183,6 +219,7 @@ def build(pid, redo_words=False):
             cum = sum(min(b, s['a']) - a for a, b in pieces if a < s['a'])
             if cum >= mid * 0.45 and (best is None or sc > best[0]): best = (sc, s)
     if best: hook = (valley(best[1]['a'], best[1]['a'] - 0.3, best[1]['a'] - 0.02), valley(best[1]['b'], best[1]['b'] + 0.05, best[1]['b'] + 0.4))
+    if not hook: hook = hook_from_words(pid, pieces, kw, v)
     voice, shots, t = [], [], 0.0
     seq = ([('hook', hook)] if hook else []) + [('p%d' % i, p) for i, p in enumerate(pieces)]
     for name, (a, b) in seq:

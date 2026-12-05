@@ -26,7 +26,10 @@ export const spr = (f: number, fps: number, at: number, st = 160, dm = 14) => sp
 export const L = {
   bandTop: 64, titleTop: 150, titleH: 180,
   winX: 40, winY: 370, winW: 1000, barH: 46, cH: 780,             // content box 1000 x 780 at y 416
-  tlY: 1268, pillY: 1300, capY: 1400, capH: 140, stripY: 1578, footY: 1684,
+  cH2: 936,                                                        // SPLIT (review 1): window grows over the timeline + pill rows (hidden first)
+  miniX: 10, miniY: 8, miniW: 448, miniH: 252,                     // course screen in split = 16:9 wide frame, top-left
+  artY: 270, artS: 666 / 780,                                      // artboard under it, scaled
+  tlY: 1280, pillY: 1300, capY: 1400, capH: 140, stripY: 1578, footY: 1684,
 };
 export const CY = L.winY + L.barH; // content top
 
@@ -127,15 +130,17 @@ const cropAt = (keys: Key[], t: number) => {
   const k = b === a ? 0 : Easing.inOut(Easing.cubic)(clamp((t - a.t) / span));
   return {sx: a.sx + (b.sx - a.sx) * k, sy: a.sy + (b.sy - a.sy) * k, sw: a.sw + (b.sw - a.sw) * k};
 };
-export const ShotView: React.FC<{s: Shot}> = ({s}) => {
+export const ShotView: React.FC<{s: Shot; bw?: number; bh?: number}> = ({s, bw = L.winW, bh = L.cH}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
+  const ar = bw / bh;
   const c = cropAt(s.keys, t);
-  const sw = c.sw * (1 - 0.025 * clamp(t / Math.max(1, s.d))); // slow push-in inside each piece
-  const sh = sw / AR_C;
-  const sx = clamp(c.sx + (c.sw - sw) / 2, 0, SRCW - sw), sy = clamp(c.sy + (c.sw - sw) / AR_C / 2, 0, SRCH - sh);
-  const k = L.winW / sw;
+  let sw = c.sw * (1 - 0.025 * clamp(t / Math.max(1, s.d))); // slow push-in inside each piece
+  sw = Math.min(sw, SRCW, SRCH * ar);                           // a wider box keeps the crop inside the frame
+  const sh = sw / ar;
+  const sx = clamp(c.sx + (c.sw - sw) / 2, 0, SRCW - sw), sy = clamp(c.sy + (c.sw / AR_C - sh) / 2, 0, SRCH - sh);
+  const k = bw / sw;
   return <OffthreadVideo muted src={staticFile(s.file)} style={{position: 'absolute', left: -sx * k, top: -sy * k, width: SRCW * k, height: SRCH * k}} />;
 };
 export const tc = (sec: number) => {
@@ -145,11 +150,11 @@ export const tc = (sec: number) => {
 };
 
 // title bar + neon frame + decorations around (paper card, sketch outline, bezier handles, motion path with a travelling keyframe)
-export const WindowFrame: React.FC<{label: string; children: React.ReactNode; glow?: string}> = ({label, children, glow = K.neon}) => {
+export const WindowFrame: React.FC<{label: string; children: React.ReactNode; glow?: string; cH?: number}> = ({label, children, glow = K.neon, cH = L.cH}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const p = 1;
-  const X = L.winX, Y = L.winY, W = L.winW, H = L.barH + L.cH;
+  const X = L.winX, Y = L.winY, W = L.winW, H = L.barH + cH;
   // dotted motion path around the window (16 px outside) + a gold keyframe travelling on it
   const o = 18, px0 = X - o, py0 = Y - o, pw = W + 2 * o, ph = H + 2 * o, per = 2 * (pw + ph);
   const u = ((f * 5.5) % per + per) % per;
@@ -185,7 +190,7 @@ export const WindowFrame: React.FC<{label: string; children: React.ReactNode; gl
           <div style={{flex: 1, textAlign: 'center', fontFamily: EN, fontWeight: 700, fontSize: 22, color: K.soft, letterSpacing: 1, whiteSpace: 'nowrap', overflow: 'hidden', direction: 'ltr'}}>{label}</div>
           <div style={{width: 64}} />
         </div>
-        <div style={{position: 'absolute', left: 0, top: L.barH, width: W, height: L.cH, overflow: 'hidden'}}>{children}</div>
+        <div style={{position: 'absolute', left: 0, top: L.barH, width: W, height: cH, overflow: 'hidden'}}>{children}</div>
       </div>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none'}}>
         {handle(X, Y, 1, 1, 0)}{handle(X + W, Y, 1, -1, 1)}{handle(X, Y + H, 1, -1, 2)}{handle(X + W, Y + H, 1, 1, 3)}
@@ -239,14 +244,15 @@ export const Rewind: React.FC<{p: number}> = ({p}) => {
 };
 
 // ---------- mini timeline under the window: playhead ridden by the bee, a keyframe diamond for every keyword ----------
-export const MiniTimeline: React.FC<{dur: number; marks: number[]}> = ({dur, marks}) => {
+export const MiniTimeline: React.FC<{dur: number; marks: number[]; o?: number}> = ({dur, marks, o = 1}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps, x0 = 110, x1 = 970, y = L.tlY;
   const X = (s: number) => x0 + (x1 - x0) * clamp(s / dur);
   const ph = X(t);
+  if (o <= 0.001) return null;
   return (
-    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, overflow: 'visible', opacity: o}}>
       <line x1={x0} y1={y} x2={x1} y2={y} stroke="#ffffff33" strokeWidth={6} strokeLinecap="round" />
       <line x1={x0} y1={y} x2={ph} y2={y} stroke={K.neon} strokeWidth={6} strokeLinecap="round" />
       {Array.from({length: 44}, (_, i) => <line key={i} x1={x0 + i * 20} y1={y + 10} x2={x0 + i * 20} y2={y + (i % 5 ? 16 : 22)} stroke="#ffffff40" strokeWidth={2} />)}
@@ -256,21 +262,23 @@ export const MiniTimeline: React.FC<{dur: number; marks: number[]}> = ({dur, mar
           <rect x={-9} y={-9} width={18} height={18} fill={on ? K.gold : K.bg} stroke={on ? '#FFF2B8' : '#ffffff66'} strokeWidth={2.5} /></g>;
       })}
       <line x1={ph} y1={y - 16} x2={ph} y2={y + 18} stroke={K.mag} strokeWidth={3} />
-      <g transform={`translate(${ph - 26} ${y - 66 + 3 * Math.sin(f / 4)})`}><foreignObject width={60} height={60}><Bee s={54} flap={f} /></foreignObject></g>
+      <g transform={`translate(${ph - 26} ${y - 56 + 2 * Math.sin(f / 4)})`}><foreignObject width={60} height={60}><Bee s={54} flap={f} /></foreignObject></g>
     </svg>
   );
 };
 
 // ---------- keyword pill (one at a time, its English term + a keyframe diamond) ----------
-export const Pills: React.FC<{pills: {t: number; text: string}[]; until: number}> = ({pills, until}) => {
+export const activePill = (pills: {t: number; text: string}[], t: number, until: number) =>
+  pills.findIndex((p, j) => t >= p.t && t < Math.min(p.t + 2.4, pills[j + 1]?.t ?? 1e9, until));
+export const Pills: React.FC<{pills: {t: number; text: string}[]; until: number; o?: number}> = ({pills, until, o: oo = 1}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
-  const i = pills.findIndex((p, j) => t >= p.t && t < Math.min(p.t + 2.4, pills[j + 1]?.t ?? 1e9, until));
-  if (i < 0) return null;
+  const i = activePill(pills, t, until);
+  if (i < 0 || oo <= 0.001) return null;
   const p = pills[i], q = spr(f, fps, p.t * fps, 220, 13), o = 1 - lin(t, Math.min(p.t + 2.4, until) - 0.25, Math.min(p.t + 2.4, until));
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: L.pillY, height: 84, display: 'flex', justifyContent: 'center', alignItems: 'center', opacity: o}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: L.pillY, height: 84, display: 'flex', justifyContent: 'center', alignItems: 'center', opacity: o * oo}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 16, padding: '10px 30px 10px 22px', borderRadius: 50, direction: 'ltr',
         background: `linear-gradient(90deg, ${K.mag}, ${K.violet})`, boxShadow: `0 0 30px ${K.mag}77`, transform: `scale(${0.6 + 0.4 * q})`}}>
         <svg width={34} height={34} viewBox="0 0 34 34"><rect x={7} y={7} width={20} height={20} transform="rotate(45 17 17)" fill={K.gold} stroke="#FFF2B8" strokeWidth={2.5} /></svg>
@@ -383,4 +391,33 @@ export const EndCard: React.FC<{thumb: string; qr: string; ep: number}> = ({thum
 export const Clip: React.FC<{at: number; d: number; children: React.ReactNode}> = ({at, d, children}) => {
   const {fps} = useVideoConfig();
   return <Sequence from={Math.round(at * fps)} durationInFrames={Math.max(1, Math.round(d * fps))} layout="none">{children}</Sequence>;
+};
+
+// ---------- SPLIT info (review 1, «حاسس الفيديوهات متوهاني»): beside the small course screen, says where you are ----------
+export const SplitInfo: React.FC<{o: number; hook: boolean; ep: number; tcText: string; name: string; pill: string | null}> = ({o, hook, ep, tcText, name, pill}) => {
+  if (o <= 0.001) return null;
+  const left = L.miniX + L.miniW + 18, w = L.winW - left - 12;
+  const arrowL = <svg width={30} height={30} viewBox="0 0 30 30"><path d="M 26 4 L 4 15 L 26 26 Z" fill={hook ? '#1A1238' : K.neon} /></svg>;
+  return (
+    <div style={{position: 'absolute', left, top: L.miniY, width: w, height: L.miniH, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center',
+      gap: 14, opacity: o}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 10, direction: 'ltr', padding: '6px 20px 6px 14px', borderRadius: 40,
+        background: hook ? K.gold : 'transparent', border: `3px solid ${hook ? K.gold : K.neon}`}}>
+        {arrowL}
+        <span style={{fontFamily: AR, fontWeight: 900, fontSize: 32, color: hook ? '#1A1238' : '#fff', direction: 'rtl', whiteSpace: 'nowrap'}}>
+          {hook ? 'لقطة من قدّام في الفيديو' : 'شاشة الكورس'}</span>
+      </div>
+      <div style={{fontFamily: EN, fontWeight: 700, fontSize: 26, color: K.soft, direction: 'ltr', whiteSpace: 'nowrap'}}>{`EP ${ep > 25 ? 'END' : String(ep).padStart(2, '0')}  ·  ${tcText}`}</div>
+      {pill ? (
+        <div style={{display: 'flex', alignItems: 'center', gap: 10, padding: '6px 22px 6px 16px', borderRadius: 40, direction: 'ltr',
+          background: `linear-gradient(90deg, ${K.mag}, ${K.violet})`, boxShadow: `0 0 20px ${K.mag}66`}}>
+          <svg width={24} height={24} viewBox="0 0 34 34"><rect x={7} y={7} width={20} height={20} transform="rotate(45 17 17)" fill={K.gold} stroke="#FFF2B8" strokeWidth={2.5} /></svg>
+          <span style={{fontFamily: EN, fontWeight: 800, fontSize: 30, color: '#fff', whiteSpace: 'nowrap'}}>{pill}</span>
+        </div>) : (
+        <div style={{display: 'flex', alignItems: 'center', gap: 10, direction: 'ltr'}}>
+          <svg width={24} height={24} viewBox="0 0 30 30"><path d="M 4 6 L 26 6 L 15 26 Z" fill={K.gold} /></svg>
+          <span style={{fontFamily: EN, fontWeight: 800, fontSize: 26, color: K.gold, whiteSpace: 'nowrap'}}>{`Artboard · ${name}`}</span>
+        </div>)}
+    </div>
+  );
 };
