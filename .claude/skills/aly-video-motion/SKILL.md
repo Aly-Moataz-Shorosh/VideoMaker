@@ -281,6 +281,7 @@ looks) from `brand/avatar-studio/kit.json`; how-to in docs/37 (batch method, cir
 long AI-made video (twin explains, separators with kids, one board per sentence, real-word logos, measured overlap check, partial render).
 Thumbnail he asked me to MAKE: his real twin frame cut out (tools/matte.py --png) + HTML -> headless Chrome screenshot (Arabic shaping,
 SVG logos), big Arabic text high, logos on an oval clear of the text and of his body, 2 versions = the first 2 titles.
+Thumbnail MIX (Aly 2026-12-05 «مكس بين الاتنين: عجبني دي و الابتسامة»): when he likes parts of two generated versions, combine them LOCALLY (tools/recipes/motioncourse/mix_thumbs.py, no credits): him from one, the rest from the other (same draft = same places), shift him so nothing touches the panel, the seam holds his WHOLE arm (else a ghost arm), leftovers beside him = smooth blurred-background fill (not cv2.inpaint = blotches), zoom on the seam.
 
 **aiFullVideoCost v10 review (2026-11-24) — repeat / never again:**
 - An example must be EXPLAINED before its result: the idea (why it matters) -> the steps (folder, prompt, code, open libraries, output files)
