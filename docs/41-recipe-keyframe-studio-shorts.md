@@ -21,7 +21,7 @@ Job: `projects/2026-10-20 youtube motionGraphics course` → 56 vertical shorts 
   captions max 4 words, current word gold, Latin runs isolated; 25-diamond strip with the episode lit; footer face + handles.
 - Hook (a sentence from later in the short) → rewind swoop → body. End card in the window = episode thumbnail + QR + «الحلقة N كاملة».
 - Zones never share pixels: band 64–330, window 352–1232, timeline 1222–1290, pill 1300–1384, captions 1400–1540, strip 1578–1650,
-  footer 1684–1764 (checked on still sheets of all 56 scenes, `out/scenesA/B/C.jpg`).
+  footer 1684–1764 (checked on still sheets of all 56 scenes; rebuild them with stills to re-check).
 
 ## Pipeline (`tools/recipes/motioncourse/shorts/`)
 1. `ep_offsets.py` → `work/shorts/ep_offsets.json` (MP3 second = episode second + OFF, cross-correlation).
