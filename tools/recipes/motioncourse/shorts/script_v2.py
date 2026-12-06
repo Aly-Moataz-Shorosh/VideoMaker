@@ -80,6 +80,7 @@ NOTES['16'] = 'B18/B19: 16 + 17 merged; cut «مش موضوعنا Smart Object»
 PIECES2['18'] = [S('تعالوا بقا نجرب شكل نعمل دايرة', 'وحركتها', 12500), (12535.2, 12545.6), (12547.8, 12582.6),
                  S('طب تنجمع صور الفيكتور منين', 'للسكول', 12605), (12660.2, 12672.3), S('بصوا هو الموضوع ايه', 'دي العين وهكزا', 12711),
                  S('فالموضوع كل ايدي احنا هنخفي', 'ونحرك ديل وحدها', 12755)]
+TITLE2['18'] = 'كل حتة في الفيكتور تتحرك لوحدها'   # C6: the video has no Artboards, it is sub-layers
 NOTES['18'] = 'cut «مش عايزكوا تعرفوا اكتر» + the garbled EPS lines; added Freepik + a downloaded vector split into its sub-layers'
 
 # 19 — B20 (not a copy of 15): in After Effects a raster pixelates -> the vector sheep pixelates too! -> the Continuously Rasterize star -> sharp
@@ -239,12 +240,16 @@ NOTES['45'] = 'added the colour example (pink / blue gone too) after the green r
 
 # 46 — B11: ROTOSCOPING first (explainer at the start: the outline drawn on every frame) -> what it is used for: colour fixes frame by frame in
 #      his own colouring work (media company) -> draw ON the video with the Brush tool, frame after frame (Ctrl + arrow)
-PIECES2['46'] = [S('هل هو بيستخدم فقط عشان', 'تعمل كاله الكوريكشن', 30385), S('الحاجات دي انا عملتها بروتوسكوب', 'فريم فريم', 30416),
-                 (30439.0, 30446.4), (30447.4, 30484.8), (30486.3, 30519.0), S('بما أننا ذكرنا الروتسكوبينج', 'وقدر أحركها', 30544),
-                 (30557.7, 30560.1), S('خلينا مسلا أول رسمة', 'هرسم مثلا دورية', 30565), S('ثم سوف تدوس كنترول سهم يمين', 'برسمة تانية', 30572)]
+# C10-C12 (review 3): the Brush-tool drawing at the end is OUT; the start = short 57 from its 0:37 (double click -> Roto Brush -> Alt removes
+#      -> it follows the next frames -> back in the comp, his text BEHIND him); then «is it only for cutting out?» -> his colour work frame by frame
+PIECES2['46'] = [(30141.9, 30162.1), (30168.4, 30192.4), S('خلينا بقى نرجع للكمبزيشن', 'اول سانيتين بس', 30240),
+                 S('وانا عايز التيكست دي تظهر', 'بتكلم والتيكست وراي', 30270),
+                 S('هل هو بيستخدم فقط عشان', 'تعمل كاله الكوريكشن', 30385), S('الحاجات دي انا عملتها بروتوسكوب', 'فريم فريم', 30416),
+                 (30439.0, 30446.4), (30447.4, 30484.8), (30486.3, 30519.0)]
 TITLE2['46'] = 'الروتوسكوب: فريم فريم'
-PILLS2['46'] = [(30418, 'Rotoscoping'), (30545, 'Brush Tool'), (30572, 'Ctrl + →  next frame')]
-NOTES['46'] = 'B11: opens on the rotoscoping explainer (frame by frame) + his own colouring work; the Roto Brush part moved to its own short 57'
+PILLS2['46'] = [(30144.5, 'Roto Brush Tool'), (30148, 'Alt = remove'), (30186, 'Next frames'), (30418, 'Rotoscoping')]
+SCENE_MP3 = {'46': 30385.5}   # the frame-by-frame explainer opens where the rotoscoping talk starts (not over the Roto Brush work)
+NOTES['46'] = 'C10-C12: short 57 from 0:37 first (Roto Brush to the cut-out result), then rotoscoping + his colour work; Brush-tool part cut'
 
 # 57 — B12 NEW: Roto Brush Tool: double click the clip -> Roto Brush (green) -> paint on the hyena = selected -> Alt = remove -> it follows the
 #      next frames (fix a bad frame) -> back in the comp: cut out -> his own text BEHIND him (the montage trick)
@@ -286,12 +291,19 @@ NOTES['52'] = ('self-contained: the 5 steps said whole, his 2019 process video p
 
 # 53 — B26: numbered plugin list on the artboard, the one he talks about lit
 PIECES2['53'] = [(34684.4, 34692.0), (34698.9, 34707.5), (34715.1, 34725.7), (34742.5, 34746.7), (34770.3, 34773.4),
-                 (34804.7, 34808.9), (34823.0, 34834.5), (34834.8, 34840.2)]
+                 (34804.7, 34808.9), (34823.0, 34834.5), (34834.8, 34840.2),
+                 R(34844.55, 34847.92), (34851.2, 34857.6, 'mute'), R(34868.33, 34870.5)]   # C13: + Animation Composer: his line, its presets
+#   on screen (the English promo MUTED: Content ID), «بيوفر لك وقت رهيب»
+MUTE2 = {'53': [(34851.2, 34857.6)]}
+# CAPFIX2: misheard caption words -> the right word ('' = drop): 42 hook «بس دلوقتي السماعة متسنترة ...»
+CAPFIX2 = {'58': [('دلتة', 'دلوقتي'), ('متسنطرة', 'متسنترة'), ('تحطوف', '')]}
+# LISTEND2: MP3 second where a whole-short list ends, so the screen is big for what follows (C13: the Animation Composer demo)
+LISTEND2 = {'53': 34844.55}
 LIST2['53'] = [(34701.6, 'DUIK'), (34702.9, 'RubberHose'), (34703.7, "Joysticks 'n Sliders"), (34706.2, 'Newton'),
-               (34835.3, 'Element 3D'), (34837.6, 'Animation Composer')]
+               (34835.3, 'Element 3D'), (34837.6, 'Animation Composer', 'إفكتات وعناوين وانتقالات جاهزة.. تسحبها وخلاص')]
 TITLE2['53'] = '6 بلاجنز لافتر افكتس'
 NOTES['53'] = ('B26: list 1-6 from the first second, each lit when he names it, ✓ after; no Red Giant promo audio (Content ID), '
-               'no "مش فاكرها" Real Lens Flares part')
+               'no "مش فاكرها" Real Lens Flares part; C13: + Animation Composer (his line, the presets muted, «بيوفر وقت»)')
 
 # 54 — B13: Content-Aware Fill the RIGHT way (mask keyframed on the stone + mask mode Subtract) to the final result
 PIECES2['54'] = [(34961.0, 34971.9), (34973.2, 34978.5), (34982.3, 34985.1), (35025.4, 35029.9), (35030.2, 35031.5),
@@ -319,3 +331,25 @@ PILLS2['30'] = [(19447, 'Animate'), (19480, 'Position → Animator 1'), (19598.2
                 (19652, 'Offset 100 → 0'), (19747.6, 'Add › Property › Fill Color'), (19816, 'Based On: Words')]
 NOTES['30'] = ('B5/B6: one recording only: Animate -> Position animator -> Range Selector Offset keyframes -> letters fall in (played) -> '
                'add Fill Color (green) -> played -> Based On Words -> played (end)')
+
+
+# 58 — C14 NEW (review 3): STABILIZE: an earbuds ad, the bud must stay in the middle of every shot -> track it (a lost track = fix it by hand,
+#      the shaky camera confused it) -> Stabilize moves the whole video -> empty edges -> Warp Stabilizer fills them -> Apply = the bud centred
+#      but the video slides -> the easy fix = scale the video up -> the bud stays dead centre (end)
+PIECES2['58'] = [(35750.9, 35761.0), (35766.9, 35774.4), (35778.3, 35811.0), (35811.9, 35835.6), (35853.0, 35870.4), (35906.2, 35924.0)]
+PILLS2['58'] = [(35773.5, 'Track Motion'), (35806.9, 'Stabilize Motion'), (35830.0, 'Warp Stabilizer'), (35854.7, 'Apply'), (35912.6, 'Scale')]
+TITLE2['58'] = 'ثبّت حاجة في نص الكادر'
+NOTES['58'] = 'C14: new short from ep 25 (stabilizer), hook = the result «السماعة متسنترة بالظبط», ends on the centred bud'
+
+# ---------- review 3 (Aly 2026-12-06, sheet review_shorts_v2_notes.md C1-C14) ----------
+# HOOK2: hand hooks (several ranges allowed) — 29 (C8) = the typed result «اتمسحت.. شرش ظهرت»; 36 (C9) = ep 16 31:58 his «START COURSE'19»
+#        video made with repeaters + 32:08 «ده shape layer… ريبيت تاني» + 32:23 «كلها shape layers»; 58 (C14) = the centred bud
+HOOK2 = {'29': [(19063.86, 19066.45)], '36': [(24986.3, 25007.95), (25011.45, 25012.85)], '58': [(35920.55, 35923.95)]}
+# ZMODE: 'cursor' = the box follows the mouse + halo + click rings (C2 03, C4 04, C5 11, and the new 58); 'still' = nothing moves (C7 12)
+ZMODE = {'09': 'cursor', '10': 'cursor', '19': 'cursor', '58': 'cursor', '20': 'still'}
+# KEEP2: a source region (x0, y0, x1, y1) the mouse box must always include (C5 11 = the viewport stays visible)
+KEEP2 = {'19': (470, 125, 1520, 690)}
+# FOCUS2: windows in SHORT seconds with a fixed box (sx, sy, sw) + gold boxes / an anchor ring (C3: «اتصغّرت» -> the Anchor Point + Position
+#         rows and the point itself on the layer; C5: 1:19 the click on the star switch with the viewer still in the box)
+FOCUS2 = {'10': [dict(a=4.0, b=18.6, key=(105, 0, 1385), boxes=[(112, 809, 300, 34)], ring=(530, 122, 1495, 662))],
+          '19': [dict(a=77.2, b=84.0, key=(150, 0, 1385), boxes=[(281, 842, 30, 20)])]}

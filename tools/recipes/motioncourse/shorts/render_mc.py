@@ -11,8 +11,9 @@ RAW = pathlib.Path('D:/Temp/mc_raw'); TMP = pathlib.Path('D:/Temp/mc_tmp')
 if '--v2' in sys.argv: OUT, RAW = OUT / 'v2', RAW / 'v2'
 # Aly 2026-12-06: «اعمل افضل فيديوهات بس مش كله و حطهملي في فولدر خاص» -> the BEST shorts only, renumbered 01.. in course order
 # review 2 (2026-12-06, B1-B29): 01 + 56 out, 42 shorts in course order (57 = Roto Brush, sits after 46)
+# review 3 (2026-12-06, C12/C14): 57 out (its Roto Brush part is now the start of 46), NEW 58 stabilizer after 55 -> still 42
 BEST = ['07', '08', '09', '10', '11', '13', '14', '15', '16', '18', '19', '20', '21', '22', '23', '24', '25', '27', '28', '29', '30', '31',
-        '32', '33', '34', '35', '36', '38', '39', '42', '43', '44', '45', '46', '57', '47', '48', '49', '52', '53', '54', '55']
+        '32', '33', '34', '35', '36', '38', '39', '42', '43', '44', '45', '46', '47', '48', '49', '52', '53', '54', '55', '58']
 BEST_DIR = 'أفضل الشورتس'
 if '--best' in sys.argv: OUT, RAW = OUT / BEST_DIR, RAW / 'best'
 def final_name(pid):
@@ -21,13 +22,13 @@ def final_name(pid):
 # file names (scene names of src/mcshort/scenes*.tsx)
 SLUG = {'01': 'history', '02': 'animation-types', '03': 'graphic-plus-motion', '04': 'design-rules', '05': 'resolution', '06': 'frame-rate',
         '07': 'ae-interface', '08': 'new-composition', '09': 'timeline-layers', '10': 'anchor-point', '11': 'keyframes', '12': 'info-panel',
-        '13': 'auto-orient', '14': 'render', '15': 'raster-vs-vector', '16': 'layers', '17': 'psd-to-ae', '18': 'artboards', '19': 'vector-zoom',
+        '13': 'auto-orient', '14': 'render', '15': 'raster-vs-vector', '16': 'layers', '17': 'psd-to-ae', '18': 'vector-sublayers', '19': 'vector-zoom',
         '20': 'mood-board', '21': 'keyframe-types', '22': 'speed-graph', '23': 'value-graph', '24': 'motion-blur', '25': 'arabic-text',
         '26': 'effects-presets', '27': 'text-on-path', '28': 'source-text', '29': 'typewriter', '30': 'text-animator', '31': 'wave',
         '32': 'parenting-null', '33': 'pen-tool', '34': 'morph', '35': 'fill-stroke', '36': 'repeater', '37': 'breakdown', '38': 'track-matte',
         '39': 'masks', '40': 'harry-potter', '41': 'time-remap', '42': 'puppet-pin', '43': 'duik-rubberhose', '44': 'reference', '45': 'chroma-key',
         '46': 'rotoscoping', '47': '3d-layers', '48': '3d-plugins', '49': 'lip-sync', '50': 'blending-modes', '51': 'layer-styles', '52': 'workflow',
-        '53': 'plugins', '54': 'content-aware-fill', '55': 'tracking', '56': 'course-closing', '57': 'roto-brush'}
+        '53': 'plugins', '54': 'content-aware-fill', '55': 'tracking', '56': 'course-closing', '57': 'roto-brush', '58': 'stabilize'}
 
 
 def run(cmd, **kw):

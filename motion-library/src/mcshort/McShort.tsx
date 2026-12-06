@@ -8,10 +8,14 @@ import {SCENES} from './scenes';
 export const mcShortSchema = z.object({
   id: z.string().default('11'), ep: z.number().default(5), typ: z.string().default('A'),
   title: z.string().default('Keyframe'), hook: z.string().default(''), hookD: z.number().default(0), hookShow: z.number().default(0),
-  voice: z.array(z.object({file: z.string(), at: z.number(), d: z.number()})).default([]),
-  shots: z.array(z.object({file: z.string(), at: z.number(), d: z.number(), src: z.number(), keys: z.array(z.object({t: z.number(), sx: z.number(), sy: z.number(), sw: z.number()}))})).default([]),
+  voice: z.array(z.object({file: z.string(), at: z.number(), d: z.number(), vol: z.number().optional()})).default([]),   // vol 0 = picture only (C13)
+  shots: z.array(z.object({file: z.string(), at: z.number(), d: z.number(), src: z.number(), keys: z.array(z.object({t: z.number(), sx: z.number(), sy: z.number(), sw: z.number()})),
+    push: z.number().optional(), fit: z.boolean().optional(), cur: z.array(z.array(z.number())).optional(),
+    clicks: z.array(z.object({t: z.number(), x: z.number(), y: z.number()})).optional(),
+    boxes: z.array(z.object({t: z.number(), d: z.number(), x: z.number(), y: z.number(), w: z.number(), h: z.number()})).optional(),
+    rings: z.array(z.array(z.number())).optional()})).default([]),
   scenes: z.array(z.object({t: z.number(), d: z.number(), phase: z.number(), scene: z.string().optional(),
-    items: z.array(z.object({t: z.number(), text: z.string()})).optional()})).default([]),   // items = a numbered list (B26, 53)
+    items: z.array(z.object({t: z.number(), text: z.string(), sub: z.string().optional()})).optional()})).default([]),   // items = a numbered list (B26, 53)
   words: z.array(z.object({w: z.string(), start: z.number(), end: z.number()})).default([]),
   pills: z.array(z.object({t: z.number(), text: z.string()})).default([]),
   sfx: z.array(z.object({t: z.number(), file: z.string(), vol: z.number().default(0.2)})).default([]),
@@ -88,7 +92,7 @@ export const McShort: React.FC<Props> = (p) => {
       <Footer dir={p.handles} />
       </AbsoluteFill>
       {inHook && look !== 'bw' && look !== 'plain' ? <HookOverlay look={look} t={t} /> : null}
-      {p.voice.map((v, i) => <Sequence key={'v' + i} from={Math.round(v.at * fps)} durationInFrames={Math.round(v.d * fps) + 2} layout="none"><Audio src={staticFile(v.file)} /></Sequence>)}
+      {p.voice.map((v, i) => <Sequence key={'v' + i} from={Math.round(v.at * fps)} durationInFrames={Math.round(v.d * fps) + 2} layout="none"><Audio src={staticFile(v.file)} volume={v.vol ?? 1} /></Sequence>)}
       {p.sfx.map((s, i) => <Sequence key={'s' + i} from={Math.max(0, Math.round(s.t * fps))} layout="none"><Audio src={staticFile(s.file)} volume={s.vol} /></Sequence>)}
     </AbsoluteFill>
   );

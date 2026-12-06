@@ -77,7 +77,7 @@ export const Band: React.FC<{ep: number; title: string; hook: string; hookD: num
   const p = inHook || hookD <= 0 ? 1 : spr(f, fps, sw, 170, 15);   // no hook = the title is the cover from frame 0
   const len = [...txt].length;
   const two = len > 17;
-  const size = Math.min(two ? 78 : 96, Math.floor((two ? 1820 : 940) / (Math.max(6, len) * 0.56)));
+  const size = two ? Math.min(78, Math.floor(1820 / (Math.max(6, len) * 0.56))) : Math.min(96, Math.floor(1000 / (Math.max(6, len) * 0.78)));   // one line: the gold font is ~0.75 em per letter (11 «فيكتور بيفضل حاد» overflowed)
   const top = 1;
   return (
     <>
@@ -119,7 +119,12 @@ export const Bee: React.FC<{s?: number; flap?: number}> = ({s = 64, flap = 0}) =
 
 // ---------- the course window: decorations around + crop of the recording (smart zoom keys) ----------
 type Key = {t: number; sx: number; sy: number; sw: number};
-export type Shot = {file: string; at: number; d: number; src: number; keys: Key[]};
+type Mark = {t: number; d: number; x: number; y: number; w: number; h: number};
+// review 3 (Aly 2026-12-06): optional extras per shot, all in SOURCE px (1920x1080). push = slow push-in (0 = none, C4/C7: no random motion);
+// fit = the whole 16:9 frame, no crop (still); cur = the tracked mouse [t,x,y] -> soft gold halo so the eye follows it (C2);
+// clicks = a ring where he clicks (C5); boxes = gold boxes on what he names (C3); rings = a crosshair that follows a point (anchor point)
+export type Shot = {file: string; at: number; d: number; src: number; keys: Key[]; push?: number; fit?: boolean; cur?: number[][];
+  clicks?: {t: number; x: number; y: number}[]; boxes?: Mark[]; rings?: number[][]};
 const SRCW = 1920, SRCH = 1080, AR_C = L.winW / L.cH;
 const cropAt = (keys: Key[], t: number) => {
   if (!keys.length) return {sx: 0, sy: 0, sw: SRCW * 0.72};
@@ -130,18 +135,55 @@ const cropAt = (keys: Key[], t: number) => {
   const k = b === a ? 0 : Easing.inOut(Easing.cubic)(clamp((t - a.t) / span));
   return {sx: a.sx + (b.sx - a.sx) * k, sy: a.sy + (b.sy - a.sy) * k, sw: a.sw + (b.sw - a.sw) * k};
 };
+const trackAt = (tr: number[][], t: number) => {      // linear between samples, null before the track starts
+  if (!tr.length || t < tr[0][0] - 0.05) return null;
+  let i = 0;
+  while (i + 1 < tr.length && tr[i + 1][0] <= t) i++;
+  const a = tr[i], b = tr[Math.min(i + 1, tr.length - 1)];
+  if (b === a || b[0] - a[0] > 0.35) return t - a[0] > 0.45 ? null : {x: a[1], y: a[2]};   // lost mouse = no halo
+  const k = clamp((t - a[0]) / Math.max(0.01, b[0] - a[0]));
+  return {x: a[1] + (b[1] - a[1]) * k, y: a[2] + (b[2] - a[2]) * k};
+};
 export const ShotView: React.FC<{s: Shot; bw?: number; bh?: number}> = ({s, bw = L.winW, bh = L.cH}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
   const ar = bw / bh;
-  const c = cropAt(s.keys, t);
-  let sw = c.sw * (1 - 0.025 * clamp(t / Math.max(1, s.d))); // slow push-in inside each piece
-  sw = Math.min(sw, SRCW, SRCH * ar);                           // a wider box keeps the crop inside the frame
-  const sh = sw / ar;
-  const sx = clamp(c.sx + (c.sw - sw) / 2, 0, SRCW - sw), sy = clamp(c.sy + (c.sw / AR_C - sh) / 2, 0, SRCH - sh);
-  const k = bw / sw;
-  return <OffthreadVideo muted src={staticFile(s.file)} style={{position: 'absolute', left: -sx * k, top: -sy * k, width: SRCW * k, height: SRCH * k}} />;
+  let sx: number, sy: number, k: number;
+  if (s.fit) {                                                   // C7: the whole frame, centred, nothing moves
+    k = Math.min(bw / SRCW, bh / SRCH);
+    sx = -(bw / k - SRCW) / 2; sy = -(bh / k - SRCH) / 2;
+  } else {
+    const c = cropAt(s.keys, t);
+    let sw = c.sw * (1 - (s.push ?? 0.025) * clamp(t / Math.max(1, s.d))); // slow push-in inside each piece
+    sw = Math.min(sw, SRCW, SRCH * ar);                           // a wider box keeps the crop inside the frame
+    const sh = sw / ar;
+    sx = clamp(c.sx + (c.sw - sw) / 2, 0, SRCW - sw); sy = clamp(c.sy + (c.sw / AR_C - sh) / 2, 0, SRCH - sh);
+    k = bw / sw;
+  }
+  const X = (x: number) => (x - sx) * k, Y = (y: number) => (y - sy) * k;
+  const m = s.cur ? trackAt(s.cur, t) : null;
+  const rg = s.rings ? trackAt(s.rings, t) : null;
+  const hr = 34 * Math.max(0.7, k);                              // halo radius on screen
+  return <>
+    <OffthreadVideo muted src={staticFile(s.file)} style={{position: 'absolute', left: -sx * k, top: -sy * k, width: SRCW * k, height: SRCH * k}} />
+    {(s.boxes ?? []).filter((b) => t >= b.t && t < b.t + b.d).map((b, i) => {
+      const o = Math.min(clamp((t - b.t) / 0.3), clamp((b.t + b.d - t) / 0.3));
+      return <div key={'b' + i} style={{position: 'absolute', left: X(b.x) - 6, top: Y(b.y) - 6, width: b.w * k + 12, height: b.h * k + 12, borderRadius: 10,
+        border: `4px solid ${K.gold}`, boxShadow: `0 0 18px ${K.gold}aa`, opacity: o}} />;
+    })}
+    {rg ? <svg width={bw} height={bh} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      <circle cx={X(rg.x)} cy={Y(rg.y)} r={24} fill="none" stroke={K.gold} strokeWidth={4} />
+      <path d={`M ${X(rg.x) - 38} ${Y(rg.y)} H ${X(rg.x) + 38} M ${X(rg.x)} ${Y(rg.y) - 38} V ${Y(rg.y) + 38}`} stroke={K.gold} strokeWidth={3} />
+    </svg> : null}
+    {m ? <div style={{position: 'absolute', left: X(m.x) - hr, top: Y(m.y) - hr, width: 2 * hr, height: 2 * hr, borderRadius: '50%',
+      background: `radial-gradient(circle, ${K.gold}55 0%, ${K.gold}22 55%, transparent 72%)`, border: `2px solid ${K.gold}99`}} /> : null}
+    {(s.clicks ?? []).filter((c) => t >= c.t && t < c.t + 0.7).map((c, i) => {
+      const p = clamp((t - c.t) / 0.7);
+      return <div key={'c' + i} style={{position: 'absolute', left: X(c.x) - 14 - 40 * p, top: Y(c.y) - 14 - 40 * p, width: 28 + 80 * p, height: 28 + 80 * p,
+        borderRadius: '50%', border: `${5 - 3 * p}px solid ${K.gold}`, opacity: 1 - p}} />;
+    })}
+  </>;
 };
 export const tc = (sec: number) => {
   const s = Math.max(0, sec), fr = Math.floor((s % 1) * 30);
@@ -314,7 +356,7 @@ export const McCaptions: React.FC<{words: W[]; hide: (t: number) => boolean}> = 
   const q = spr(f, fps, line[0].start * fps, 240, 16);
   const one = (w: W, k: number) => {
     const on = t >= w.start && t <= w.end + 0.05;
-    return <span key={k} style={{color: on ? K.gold : '#fff', display: 'inline-block', transform: `scale(${on ? 1.06 : 1})`, margin: '0 0.14em',
+    return <span key={k} style={{color: on ? K.gold : '#fff', display: 'inline-block', transform: `scale(${on ? 1.06 : 1})`, margin: lat(w.w) ? '0 0.24em' : '0 0.14em',   // English words had almost no space between them
       fontFamily: lat(w.w) ? EN : AR, fontWeight: lat(w.w) ? 800 : 900}}>{w.w.replace(/[.،,]$/, '')}</span>;
   };
   return (

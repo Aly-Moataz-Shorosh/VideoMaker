@@ -23,8 +23,10 @@ OFF = {int(k): v for k, v in json.load(open(WORK / 'ep_offsets.json')).items()}
 FPS, GAP, HOOKGAP, ENDD = 30, 0.14, 0.45, 5.0
 WIN_AR = 1000 / 780          # content box of the course window
 NOHOOK = True                # Aly 2026-12-06: «شغل ال video بدون hook احسن» -> no hook, no rewind, no result-first scene
-HOOK_ON = {'28', '32', '36'}  # ...except these: he liked the plain v1 hooks of 28 + 32, and asked for one in the repeater (B9, range in HOOKR)
+HOOK_ON = {'28', '32', '36', '29', '58'}  # ...except these: he liked the plain v1 hooks of 28 + 32, the repeater (B9/C9); review 3: 29 (C8) + 58 (C14) = the RESULT first
 HOOKR = {'28': (18253.0, 18259.6), '32': (21045.3, 21048.3), '36': (24826.56, 24852.58)}   # pid -> (a, b) MP3 s of a hand hook (28/32 = the v1 hooks he liked, B21/B22)
+HOOK_NOART = {'29', '36', '58'}  # review 3: the hook is the real screen result (no artboard over it)
+NO_SCENE = {'09', '58'}        # C1: no explainer over a recording where he is doing something on screen
 SCENE_KEY = {'46': '46r'}      # B11: 46 opens on «how rotoscoping is done» (frame by frame); 57 = the Roto Brush drawing
 SCENE_T = {'46': 0.6}         # explainer start (s after the body start) when it must come first
 NO_SECOND = True             # B5/B8: no second explainer drawing over a recording that already shows it
@@ -89,7 +91,7 @@ def pick(pid, ep, rng, kw):
     out, raw = [], set()
     for pc in base:
         a, b = pc[0], pc[1]
-        if len(pc) > 2 and pc[2] == 'raw':        # B14: a result that plays in silence (or a quiet click path) is kept whole
+        if len(pc) > 2 and pc[2] in ('raw', 'mute'):        # B14: a result that plays in silence (or a quiet click path) is kept whole
             out.append([a, b]); raw.add(len(out) - 1); continue
         S = [s for s in sentences(a - 0.3, b + 0.3) if not filler(s['t'])]
         cur = None
@@ -151,6 +153,48 @@ def zoom_keys(f, d):
         keys.append(dict(t=round(k * 2.0, 2), sx=round(x0), sy=round(y0), sw=round(sw)))
         prev = (cx, cy, sw)
     return keys
+
+
+def shot_view(pid, f, d):
+    """review 3: how the course screen moves in this shot. 'cursor' (C2/C4/C5) = the box follows the mouse (cursor_zoom.py) + a halo on
+    the mouse + a ring on every click, no push-in; 'still' (C7) = one fixed box for the whole shot, nothing moves; else the old smart zoom."""
+    from script_v2 import ZMODE, KEEP2
+    mode = ZMODE.get(pid)
+    if mode == 'still':
+        return dict(keys=[dict(t=0.0, sx=round((1920 - 1385) / 2), sy=0, sw=1385)], push=0)
+    if mode == 'cursor':
+        import cursor_zoom as cz
+        tr = cz.track(f)
+        ks = cz.keys(f, d, tr, KEEP2.get(pid))
+        cur = [[p[0], p[1], p[2]] for p in tr if p[3] > 0 and p[0] <= d + 0.2]   # only where the arrow was really seen
+        return dict(keys=ks, push=0, cur=cur[::2] if len(cur) > 1 else cur, clicks=cz.clicks(f, tr))
+    return dict(keys=zoom_keys(f, d))
+
+
+def apply_focus(pid, shots):
+    """C3/C5: hand windows in SHORT seconds -> a fixed box (+ gold boxes / an anchor ring) that overrides the mouse keys inside them."""
+    from script_v2 import FOCUS2
+    import cursor_zoom as cz
+    for fo in FOCUS2.get(pid, []):
+        a, b = fo['a'], fo['b']
+        for s in shots:
+            s0, s1 = s['at'], s['at'] + s['d']
+            if s1 <= a or s0 >= b: continue
+            la, lb = max(0, a - s0), min(s['d'], b - s0)        # window in shot-local seconds
+            if 'key' in fo:
+                sx, sy, sw = fo['key']
+                fk = dict(sx=sx, sy=sy, sw=sw)
+                ks = [k for k in s['keys'] if k['t'] < la - 1.2 or k['t'] > lb + 0.65]   # keep times in order after the 0.6 s glide out
+                before = [k for k in ks if k['t'] < la]; after = [k for k in ks if k['t'] > lb]
+                prev = before[-1] if before else (s['keys'][0] if s['keys'] else dict(t=0, **fk))
+                mid = ([dict(t=round(max(0, la - 0.6), 2), sx=prev['sx'], sy=prev['sy'], sw=prev['sw'])] if la > 0.6 else []) +                       [dict(t=round(la, 2), **fk), dict(t=round(lb, 2), **fk)]
+                s['keys'] = before + mid + ([dict(t=round(lb + 0.6, 2), sx=after[0]['sx'], sy=after[0]['sy'], sw=after[0]['sw'])] + after if after else [])
+            for bx in fo.get('boxes', []):
+                s.setdefault('boxes', []).append(dict(t=round(la, 2), d=round(lb - la, 2), x=bx[0], y=bx[1], w=bx[2], h=bx[3]))
+            if fo.get('ring'):
+                s['rings'] = cz.bright_center(PUB.parent.parent / s['file'], la, lb, fo['ring'])
+            for c in fo.get('clicks', []):
+                if s0 <= c[0] < s1: s.setdefault('clicks', []).append(dict(t=round(c[0] - s0, 2), x=c[1], y=c[2]))
 
 
 def kw_pills(words, body0):
@@ -235,10 +279,16 @@ def build(pid, redo_words=False):
             if cum >= mid * 0.45 and (best is None or sc > best[0]): best = (sc, s)
     if best: hook = (valley(best[1]['a'], best[1]['a'] - 0.3, best[1]['a'] - 0.02), valley(best[1]['b'], best[1]['b'] + 0.05, best[1]['b'] + 0.4))
     if pid in HOOKR: hook = HOOKR[pid]
+    from script_v2 import HOOK2
+    if pid in HOOK2: hook = HOOK2[pid]
     if not hook and not NOHOOK: hook = hook_from_words(pid, pieces, kw, v)
     if NOHOOK and pid not in HOOK_ON: hook = None
     voice, shots, t = [], [], 0.0
-    seq = ([('hook', hook)] if hook else []) + [('p%d' % i, p) for i, p in enumerate(pieces)]
+    hooks = ([hook] if hook and not isinstance(hook[0], (list, tuple)) else list(hook or []))   # C9: a hook can be several ranges
+    nh = len(hooks)
+    from script_v2 import MUTE2, ZMODE, FOCUS2
+    muted = {i for i, (a, b) in enumerate(pieces) if any(m0 - 0.05 <= a and b <= m1 + 0.05 for m0, m1 in MUTE2.get(pid, []))}
+    seq = [('hook%s' % ('' if i == 0 else i), h) for i, h in enumerate(hooks)] + [('p%d' % i, p) for i, p in enumerate(pieces)]
     for name, (a, b) in seq:
         ea = ep_time(v, a) if v != 26 else a; eb = ea + (b - a)
         name = f'{name}_{int(round(ea * 10))}'
@@ -247,28 +297,49 @@ def build(pid, redo_words=False):
         d = round(b - a, 3)
         rel = f'projects/mcshorts/{pid}/{name}.mp4'
         voice.append(dict(file=rel, at=round(t, 3), d=d))
-        shots.append(dict(file=rel, at=round(t, 3), d=d, src=round(ea, 2), keys=zoom_keys(f, d)))
-        t += d + (HOOKGAP if name.startswith('hook') else GAP)
-    body0 = (voice[1]['at'] if hook else 0.0)
+        if name.startswith('p') and int(name[1:].split('_')[0]) in muted: voice[-1]['vol'] = 0
+        shots.append(dict(file=rel, at=round(t, 3), d=d, src=round(ea, 2), **shot_view(pid, f, d)))
+        last_hook = name.startswith('hook') and len([x for x in voice if '/hook' in x['file']]) == nh
+        t += d + (HOOKGAP if last_hook else GAP)
+    body0 = (voice[nh]['at'] if nh else 0.0)
+    apply_focus(pid, shots)
+    hook = bool(nh)
     total = t - GAP + 0.3
     # captions: transcribe the voice exactly as it plays
     wfile, sfile = WORK / f'words_{pid}.json', WORK / f'words_{pid}.sig'
     sig = json.dumps([[v['file'], v['at']] for v in voice])
     if redo_words or not wfile.exists() or not sfile.exists() or sfile.read_text() != sig:
-        wav = WORK / f'voice_{pid}.wav'
-        inputs, flt = [], []
-        for i, vv in enumerate(voice):
-            inputs += ['-i', str(PUB.parent.parent / vv['file'])]
-            flt.append(f'[{i}:a]aresample=16000,adelay={int(vv["at"] * 1000)}|{int(vv["at"] * 1000)},apad=whole_dur={total:.2f}[a{i}]')
-        flt.append(''.join(f'[a{i}]' for i in range(len(voice))) + f'amix=inputs={len(voice)}:normalize=0,atrim=0:{total:.2f}[o]')
-        run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(flt), '-map', '[o]', '-ac', '1', str(wav)])
-        words = transcribe(wav, title)
+        def mixwav(wav, idx, t0, t1):
+            inputs, flt = [], []
+            for n, i in enumerate(idx):
+                vv = voice[i]
+                inputs += ['-i', str(PUB.parent.parent / vv['file'])]
+                mv = ',volume=0' if vv.get('vol', 1) == 0 else ''        # C13: a picture-only piece (muted promo) adds no words
+                dl = int((vv['at'] - t0) * 1000)
+                flt.append(f'[{n}:a]aresample=16000{mv},adelay={dl}|{dl},apad=whole_dur={t1 - t0:.2f}[a{n}]')
+            flt.append(''.join(f'[a{n}]' for n in range(len(idx))) + f'amix=inputs={len(idx)}:normalize=0,atrim=0:{t1 - t0:.2f}[o]')
+            run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', ';'.join(flt), '-map', '[o]', '-ac', '1', str(wav)])
+            return wav
+        def tx(wav, idx, t0, t1):
+            return [dict(w=w['w'], start=round(w['start'] + t0, 2), end=round(w['end'] + t0, 2)) for w in transcribe(mixwav(wav, idx, t0, t1), title)]
+        if nh:   # review 3: hook + body in ONE pass made Whisper hallucinate («نحن نقوم بتقديمه» over reel 20) -> the hook alone, then the
+            # body alone starting at its own 0 s (exactly the audio of the approved no-hook version)
+            words = [w for w in tx(WORK / f'voice_{pid}_hook.wav', range(nh), 0.0, body0) if w['start'] < body0 - 0.05]
+            words += tx(WORK / f'voice_{pid}.wav', range(nh, len(voice)), body0, total)
+        else:
+            words = tx(WORK / f'voice_{pid}.wav', range(len(voice)), 0.0, total)
         json.dump(words, open(wfile, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         sfile.write_text(sig)
     words = json.load(open(wfile, encoding='utf-8'))
+    words = [w for w in words if not (w['start'] < body0 and w['w'].strip('.،') == 'موسيقى')]
+    from script_v2 import CAPFIX2                 # hand fixes of misheard caption words ('' = drop a word nobody can read for sure)
+    for bad, good in CAPFIX2.get(pid, []):
+        for w in words:
+            if w['w'].strip('.،') == bad: w['w'] = good
+    words = [w for w in words if w['w']]   # Whisper's [music] tag in a hook, not a word
     pills = kw_pills(words, body0 + 0.5)
     if pid in PILLS2:                          # hand pills on an MP3 second -> short time through the voice pieces
-        pv = voice[1:] if hook else voice
+        pv = voice[nh:]
         pills = []
         for t, text in PILLS2[pid]:
             for (a, b), vv in zip(pieces, pv):
@@ -277,21 +348,29 @@ def build(pid, redo_words=False):
     # explainer scene windows: hook (result first) + one or two inserts in the body, never in the last 6 s
     bodyd = total - body0
     # no hook sentence -> visual hook: the scene's result + the hook text over the first 3 s of the body
-    scenes = [dict(t=0.0, d=round(body0, 2), phase=9)] if hook else []
+    scenes = [dict(t=0.0, d=round(body0, 2), phase=9)] if hook and pid not in HOOK_NOART else []
     s1 = body0 + SCENE_T.get(pid, max(3.0 if hook else 9.0, bodyd * 0.18))
-    scenes.append(dict(t=round(s1, 2), d=7.0, phase=1, **({'scene': SCENE_KEY[pid]} if pid in SCENE_KEY else {})))
+    from script_v2 import SCENE_MP3
+    if pid in SCENE_MP3:                      # C12: the explainer opens on an MP3 second (through the voice pieces)
+        s1 = next(vv['at'] + max(0, SCENE_MP3[pid] - a) for (a, b), vv in zip(pieces, voice[nh:]) if a - 0.5 <= SCENE_MP3[pid] <= b)
+    if pid not in NO_SCENE: scenes.append(dict(t=round(s1, 2), d=7.0, phase=1, **({'scene': SCENE_KEY[pid]} if pid in SCENE_KEY else {})))
     if bodyd > 48 and not NO_SECOND:
         s2 = body0 + bodyd * 0.62
         if s2 + 6.5 < total - 6 and s2 > s1 + 14: scenes.append(dict(t=round(s2, 2), d=6.5, phase=2))
     from script_v2 import LIST2
     if pid in LIST2:                           # B26: a numbered list on the artboard the WHOLE short, the item he talks about lit
-        pv = voice[1:] if hook else voice
+        pv = voice[nh:]
         items = []
-        for tt, text in LIST2[pid]:
+        for it in LIST2[pid]:
+            tt, text = it[0], it[1]
             at = next((vv['at'] + max(0, tt - a) for (a, b), vv in zip(pieces, pv) if a - 0.5 <= tt <= b), None)
             if at is None: print(pid, 'list item outside the pieces:', tt, text); continue
-            items.append(dict(t=round(at - body0, 2), text=text))
-        scenes = [dict(t=round(body0, 2), d=round(total - body0, 2), phase=1, scene=pid + 'L', items=items)]
+            items.append(dict(t=round(at - body0, 2), text=text, **({'sub': it[2]} if len(it) > 2 else {})))
+        from script_v2 import LISTEND2
+        lend = total
+        if pid in LISTEND2:                    # C13: the list ends here -> the course screen goes big for the demo he shows
+            lend = next(vv['at'] + max(0, LISTEND2[pid] - a) for (a, b), vv in zip(pieces, pv) if a - 0.5 <= LISTEND2[pid] <= b)
+        scenes = [dict(t=round(body0, 2), d=round(lend - body0, 2), phase=1, scene=pid + 'L', items=items)]
         pills = []
     L = links()
     qr = od / 'qr.png'

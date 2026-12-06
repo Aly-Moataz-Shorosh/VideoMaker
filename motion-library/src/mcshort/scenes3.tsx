@@ -222,9 +222,10 @@ const S46R: React.FC<{t: number; v: number}> = ({t}) => {
 
 // 53 (B26, Aly 2026-12-06): the NUMBERED list of every plugin in the short, shown from the start; the one he talks about now is lit
 //    (gold card + bigger), the ones already shown get a check. items = [{t: scene seconds, text}] from make_mc (LIST2)
-const S53L: React.FC<{t: number; v: number; d: number; items?: {t: number; text: string}[]}> = ({t, items = []}) => {
+const S53L: React.FC<{t: number; v: number; d: number; items?: {t: number; text: string; sub?: string}[]}> = ({t, items = []}) => {
   const n = items.length, cur = items.reduce((a, it, i) => (t >= it.t ? i : a), -1);
-  const h = Math.min(104, 600 / Math.max(1, n)), y0 = 360 - (h * n) / 2 + 10;
+  const sub = items.some((it) => it.sub);     // room for the explaining line inside the card (it sat on the card's edge)
+  const h = Math.min(104, (sub ? 540 : 600) / Math.max(1, n)), y0 = (sub ? 335 : 360) - (h * n) / 2 + 10;
   return (
     <Stage>
       <text x={500} y={y0 - 30} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill={K.violet} opacity={pr(t, 0.1, 0.4)}>{`${n} PLUGINS`}</text>
@@ -238,6 +239,8 @@ const S53L: React.FC<{t: number; v: number; d: number; items?: {t: number; text:
           <text x={260} y={y + h / 2 + 12} textAnchor="start" fontFamily="Montserrat" fontWeight={900} fontSize={on ? 38 : 34} fill={INK}>{it.text}</text>
         </g>;
       })}
+      {/* C13 (review 3): the lit item can carry one line that explains it, under the list */}
+      {cur >= 0 && items[cur].sub ? <Ar x={500} y={y0 + n * h + 48} s={34} t={t} a={items[cur].t + 0.4} c={K.violet}>{items[cur].sub!}</Ar> : null}
     </Stage>
   );
 };
