@@ -187,6 +187,61 @@ const S46: React.FC<{t: number; v: number}> = ({t}) => {
   );
 };
 
+// 46 (B11, Aly 2026-12-06) rotoscoping = the same outline drawn again on EVERY frame: a film strip of 4 frames, the figure moves, the
+//    magenta outline is traced frame after frame, then the cut-out figure lifts off the strip
+const S46R: React.FC<{t: number; v: number}> = ({t}) => {
+  const lift = pr(t, 4.4, 0.8);
+  return (
+    <Stage>
+      <rect x={60} y={150} width={880} height={250} rx={14} fill={INK} />
+      {Array.from({length: 18}, (_, i) => <g key={i}><rect x={78 + i * 48} y={162} width={22} height={16} rx={3} fill="#FFFFFF" opacity={0.85} />
+        <rect x={78 + i * 48} y={372} width={22} height={16} rx={3} fill="#FFFFFF" opacity={0.85} /></g>)}
+      {[0, 1, 2, 3].map((i) => {
+        const x0 = 80 + i * 215, fx = x0 + 70 + i * 22, k = pr(t, 0.5 + i * 0.8, 0.7);
+        const r = 2 * Math.PI * 62 * k;
+        return <g key={i}>
+          <rect x={x0} y={190} width={195} height={170} rx={8} fill="#BFE6FF" />
+          <rect x={x0} y={318} width={195} height={42} fill="#8FD18F" />
+          <g transform={`translate(${fx} 290)`} opacity={1 - lift * 0.8}>
+            <circle cx={0} cy={-52} r={20} fill="#FFCF9E" stroke={INK} strokeWidth={3} />
+            <path d={`M -26 50 Q -26 -26 0 -30 Q 26 -26 26 50 Z`} fill={K.cyan} stroke={INK} strokeWidth={3} />
+            <ellipse cx={0} cy={-6} rx={44} ry={70} fill="none" stroke={K.mag} strokeWidth={6} strokeDasharray={`${r} 999`} strokeLinecap="round" />
+          </g>
+          <text x={x0 + 97} y={384} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={20} fill="#FFFFFF" opacity={pr(t, 0.3, 0.4)}>{`F${i + 1}`}</text>
+        </g>;
+      })}
+      <g transform={`translate(${720 + 60 * lift} ${300 - 140 * lift}) scale(${1 + 0.5 * lift})`} opacity={lift}>
+        <circle cx={0} cy={-52} r={20} fill="#FFCF9E" stroke={INK} strokeWidth={3} />
+        <path d="M -26 50 Q -26 -26 0 -30 Q 26 -26 26 50 Z" fill={K.cyan} stroke={INK} strokeWidth={3} />
+      </g>
+      <En x={500} y={520} s={40} t={t} a={0.4} c={K.violet}>Rotoscoping</En>
+      <Ar x={500} y={600} s={34} t={t} a={2.0}>تحدد الحاجة على كل فريم.. فريم فريم</Ar>
+    </Stage>
+  );
+};
+
+// 53 (B26, Aly 2026-12-06): the NUMBERED list of every plugin in the short, shown from the start; the one he talks about now is lit
+//    (gold card + bigger), the ones already shown get a check. items = [{t: scene seconds, text}] from make_mc (LIST2)
+const S53L: React.FC<{t: number; v: number; d: number; items?: {t: number; text: string}[]}> = ({t, items = []}) => {
+  const n = items.length, cur = items.reduce((a, it, i) => (t >= it.t ? i : a), -1);
+  const h = Math.min(104, 600 / Math.max(1, n)), y0 = 360 - (h * n) / 2 + 10;
+  return (
+    <Stage>
+      <text x={500} y={y0 - 30} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill={K.violet} opacity={pr(t, 0.1, 0.4)}>{`${n} PLUGINS`}</text>
+      {items.map((it, i) => {
+        const on = i === cur, done = i < cur, a = pr(t, 0.2 + i * 0.12, 0.4), s = on ? 1.06 : 1;
+        const y = y0 + i * h;
+        return <g key={i} opacity={a} transform={`translate(500 ${y + h / 2}) scale(${s}) translate(-500 ${-(y + h / 2)})`}>
+          <rect x={150} y={y + 8} width={700} height={h - 16} rx={18} fill={on ? K.gold : '#FFFFFF'} stroke={INK} strokeWidth={on ? 5 : 3} opacity={on || done ? 1 : 0.8} />
+          <circle cx={205} cy={y + h / 2} r={(h - 30) / 2} fill={on ? INK : done ? K.green : K.violet} />
+          <text x={205} y={y + h / 2 + 12} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill="#FFFFFF">{done ? '✓' : String(i + 1)}</text>
+          <text x={260} y={y + h / 2 + 12} textAnchor="start" fontFamily="Montserrat" fontWeight={900} fontSize={on ? 38 : 34} fill={INK}>{it.text}</text>
+        </g>;
+      })}
+    </Stage>
+  );
+};
+
 // 47 3D layers: three cards in depth, the camera dollies, far card blurs (DOF), a spotlight cone
 const S47: React.FC<{t: number; v: number}> = ({t}) => {
   const cam = Math.sin(t * 0.9);
@@ -384,8 +439,8 @@ const S56: React.FC<{t: number; v: number}> = ({t}) => {
 
 export const scenes3: Record<string, Scene> = {
   '39': {name: 'Masks', C: S39}, '40': {name: 'Compositing', C: S40}, '41': {name: 'Time Remap', C: S41}, '42': {name: 'Puppet Pin', C: S42},
-  '43': {name: 'Rigging', C: S43}, '44': {name: 'Reference', C: S44}, '45': {name: 'Chroma Key', C: S45}, '46': {name: 'Roto Brush', C: S46},
+  '43': {name: 'Rigging', C: S43}, '44': {name: 'Reference', C: S44}, '45': {name: 'Chroma Key', C: S45}, '46': {name: 'Roto Brush', C: S46}, '46r': {name: 'Rotoscoping', C: S46R}, '57': {name: 'Roto Brush', C: S46},
   '47': {name: '3D Layers', C: S47}, '48': {name: '3D Plugins', C: S48}, '49': {name: 'Lip Sync', C: S49}, '50': {name: 'Blending Modes', C: S50},
-  '51': {name: 'Layer Styles', C: S51}, '52': {name: 'Workflow', C: S52}, '53': {name: 'Plugins', C: S53}, '54': {name: 'Content-Aware Fill', C: S54},
+  '51': {name: 'Layer Styles', C: S51}, '52': {name: 'Workflow', C: S52}, '53': {name: 'Plugins', C: S53}, '53L': {name: 'Plugins', C: S53L}, '54': {name: 'Content-Aware Fill', C: S54},
   '55': {name: 'Tracking', C: S55}, '56': {name: 'Course Map', C: S56},
 };

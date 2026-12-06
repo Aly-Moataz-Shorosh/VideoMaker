@@ -1,15 +1,17 @@
 """<short>.txt beside every motion-course short (Aly's format, read by reels-publisher bulk.py): «العناوين:» (3 titles), «الوصف» with ONE
 line of real #hashtags inside it, «الكومنت المثبت:». No YouTube link, no posting order (rules 2026-10-21 / 2026-10-30).
 python -X utf8 make_mc_txt.py"""
-import json, pathlib, sys
+import json, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 from mc_plan import PLAN, HOOK
 from episodes import EP
 from render_mc import SLUG, WORK, OUT, BEST, final_name
+from script_v2 import TITLE2
 
 for pid, v, title, rng, typ, kw in PLAN:
     if '--best' in sys.argv and pid not in BEST: continue
+    title = TITLE2.get(pid, title)
     pf = WORK / f'props_{pid}.json'
     if not pf.exists(): continue
     p = json.load(open(pf, encoding='utf-8'))
@@ -24,7 +26,7 @@ for pid, v, title, rng, typ, kw in PLAN:
         more = 'فيديو الختام كامل على القناة، امسح الكود اللي في آخر الفيديو.'
         pin = 'لو خلصت الكورس: اعمل مشروع تخرج وارفعه على Behance وابعتهولنا في الجروب 👈\nوقولي في كومنت: خلصت الكورس ولا لسه؟'
     tags = ['#موشن_جرافيك', '#AfterEffects', '#افتر_افكتس', '#MotionGraphics', '#تعلم_موشن_جرافيك']
-    tags += ['#' + t.replace(' ', '').replace('&', 'and').replace('-', '') for t in terms[:2]]
+    tags += ['#' + re.sub(r'\W', '', t.replace('&', 'and')) for t in terms[:2] if len(re.sub(r'\W', '', t)) > 2 and not re.sub(r'\W', '', t).isdigit()]
     tags.append('#shorts')
     titles = [f'{title} | كورس الموشن جرافيك', f'{title} — After Effects بالعربي', HOOK.get(pid, title)]
     txt = ('العناوين:\n' + '\n'.join(titles) + '\n\nالوصف:\n' + f'{HOOK.get(pid, title)}\n{ep_line}\n{more}\n\n' + ' '.join(dict.fromkeys(tags)) +

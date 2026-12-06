@@ -24,7 +24,9 @@ FPS, GAP, HOOKGAP, ENDD = 30, 0.14, 0.45, 5.0
 WIN_AR = 1000 / 780          # content box of the course window
 NOHOOK = True                # Aly 2026-12-06: «شغل ال video بدون hook احسن» -> no hook, no rewind, no result-first scene
 HOOK_ON = {'28', '32', '36'}  # ...except these: he liked the plain v1 hooks of 28 + 32, and asked for one in the repeater (B9, range in HOOKR)
-HOOKR = {}                   # pid -> (a, b) MP3 seconds of a hand-picked hook sentence
+HOOKR = {'28': (18253.0, 18259.6), '32': (21045.3, 21048.3), '36': (24826.56, 24852.58)}   # pid -> (a, b) MP3 s of a hand hook (28/32 = the v1 hooks he liked, B21/B22)
+SCENE_KEY = {'46': '46r'}      # B11: 46 opens on «how rotoscoping is done» (frame by frame); 57 = the Roto Brush drawing
+SCENE_T = {'46': 0.6}         # explainer start (s after the body start) when it must come first
 NO_SECOND = True             # B5/B8: no second explainer drawing over a recording that already shows it
 
 
@@ -84,8 +86,11 @@ def pick(pid, ep, rng, kw):
                     if best is None or sc > best[0]: best = (sc, i, j)
         base = [(S[best[1]]['a'], S[best[2]]['b'])]
     # inside each base range: whole sentences, filler-only lines dropped, close sentences kept together
-    out = []
-    for a, b in base:
+    out, raw = [], set()
+    for pc in base:
+        a, b = pc[0], pc[1]
+        if len(pc) > 2 and pc[2] == 'raw':        # B14: a result that plays in silence (or a quiet click path) is kept whole
+            out.append([a, b]); raw.add(len(out) - 1); continue
         S = [s for s in sentences(a - 0.3, b + 0.3) if not filler(s['t'])]
         cur = None
         for s in S:
@@ -96,7 +101,8 @@ def pick(pid, ep, rng, kw):
         if cur: out.append(cur)
     # edges in the quiet valley just outside the words
     fin = []
-    for a, b in out:
+    for i, (a, b) in enumerate(out):
+        if i in raw: fin.append((round(a, 3), round(b, 3))); continue
         a2 = valley(a, a - 0.35, a - 0.02); b2 = valley(b, b + 0.05, b + 0.45)
         if b2 - a2 > 0.8: fin.append((round(a2, 3), round(b2, 3)))
     return fin
@@ -208,6 +214,8 @@ def hook_from_words(pid, pieces, kw, v=0):
 def build(pid, redo_words=False):
     row = next(r for r in PLAN if r[0] == pid)
     _, v, title, rng, typ, kw = row
+    from script_v2 import TITLE2, PILLS2
+    title = TITLE2.get(pid, title)
     od = PUB / pid; od.mkdir(parents=True, exist_ok=True)
     if v == 26:
         pieces = json.load(open(WORK / 'closing_pieces.json'))
@@ -259,15 +267,32 @@ def build(pid, redo_words=False):
         sfile.write_text(sig)
     words = json.load(open(wfile, encoding='utf-8'))
     pills = kw_pills(words, body0 + 0.5)
+    if pid in PILLS2:                          # hand pills on an MP3 second -> short time through the voice pieces
+        pv = voice[1:] if hook else voice
+        pills = []
+        for t, text in PILLS2[pid]:
+            for (a, b), vv in zip(pieces, pv):
+                if a - 0.5 <= t <= b: pills.append(dict(t=round(vv['at'] + max(0, t - a), 2), text=text)); break
+            else: print(pid, 'pill outside the pieces:', t, text)
     # explainer scene windows: hook (result first) + one or two inserts in the body, never in the last 6 s
     bodyd = total - body0
     # no hook sentence -> visual hook: the scene's result + the hook text over the first 3 s of the body
     scenes = [dict(t=0.0, d=round(body0, 2), phase=9)] if hook else []
-    s1 = body0 + max(3.0 if hook else 9.0, bodyd * 0.18)
-    scenes.append(dict(t=round(s1, 2), d=7.0, phase=1))
+    s1 = body0 + SCENE_T.get(pid, max(3.0 if hook else 9.0, bodyd * 0.18))
+    scenes.append(dict(t=round(s1, 2), d=7.0, phase=1, **({'scene': SCENE_KEY[pid]} if pid in SCENE_KEY else {})))
     if bodyd > 48 and not NO_SECOND:
         s2 = body0 + bodyd * 0.62
         if s2 + 6.5 < total - 6 and s2 > s1 + 14: scenes.append(dict(t=round(s2, 2), d=6.5, phase=2))
+    from script_v2 import LIST2
+    if pid in LIST2:                           # B26: a numbered list on the artboard the WHOLE short, the item he talks about lit
+        pv = voice[1:] if hook else voice
+        items = []
+        for tt, text in LIST2[pid]:
+            at = next((vv['at'] + max(0, tt - a) for (a, b), vv in zip(pieces, pv) if a - 0.5 <= tt <= b), None)
+            if at is None: print(pid, 'list item outside the pieces:', tt, text); continue
+            items.append(dict(t=round(at - body0, 2), text=text))
+        scenes = [dict(t=round(body0, 2), d=round(total - body0, 2), phase=1, scene=pid + 'L', items=items)]
+        pills = []
     L = links()
     qr = od / 'qr.png'
     if not qr.exists():

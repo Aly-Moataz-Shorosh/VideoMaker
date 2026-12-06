@@ -10,7 +10,9 @@ RAW = pathlib.Path('D:/Temp/mc_raw'); TMP = pathlib.Path('D:/Temp/mc_tmp')
 # review rounds write to a NEW folder (old versions are kept): --v2 -> output/shorts/v2 + D:/Temp/mc_raw/v2
 if '--v2' in sys.argv: OUT, RAW = OUT / 'v2', RAW / 'v2'
 # Aly 2026-12-06: «اعمل افضل فيديوهات بس مش كله و حطهملي في فولدر خاص» -> the BEST shorts only, renumbered 01.. in course order
-BEST = ['01', '10', '13', '15', '21', '22', '30', '34', '36', '38', '45', '46', '47', '54', '55', '56']
+# review 2 (2026-12-06, B1-B29): 01 + 56 out, 42 shorts in course order (57 = Roto Brush, sits after 46)
+BEST = ['07', '08', '09', '10', '11', '13', '14', '15', '16', '18', '19', '20', '21', '22', '23', '24', '25', '27', '28', '29', '30', '31',
+        '32', '33', '34', '35', '36', '38', '39', '42', '43', '44', '45', '46', '57', '47', '48', '49', '52', '53', '54', '55']
 BEST_DIR = 'أفضل الشورتس'
 if '--best' in sys.argv: OUT, RAW = OUT / BEST_DIR, RAW / 'best'
 def final_name(pid):
@@ -24,8 +26,8 @@ SLUG = {'01': 'history', '02': 'animation-types', '03': 'graphic-plus-motion', '
         '26': 'effects-presets', '27': 'text-on-path', '28': 'source-text', '29': 'typewriter', '30': 'text-animator', '31': 'wave',
         '32': 'parenting-null', '33': 'pen-tool', '34': 'morph', '35': 'fill-stroke', '36': 'repeater', '37': 'breakdown', '38': 'track-matte',
         '39': 'masks', '40': 'harry-potter', '41': 'time-remap', '42': 'puppet-pin', '43': 'duik-rubberhose', '44': 'reference', '45': 'chroma-key',
-        '46': 'roto-brush', '47': '3d-layers', '48': '3d-plugins', '49': 'lip-sync', '50': 'blending-modes', '51': 'layer-styles', '52': 'workflow',
-        '53': 'plugins', '54': 'content-aware-fill', '55': 'tracking', '56': 'course-closing'}
+        '46': 'rotoscoping', '47': '3d-layers', '48': '3d-plugins', '49': 'lip-sync', '50': 'blending-modes', '51': 'layer-styles', '52': 'workflow',
+        '53': 'plugins', '54': 'content-aware-fill', '55': 'tracking', '56': 'course-closing', '57': 'roto-brush'}
 
 
 def run(cmd, **kw):

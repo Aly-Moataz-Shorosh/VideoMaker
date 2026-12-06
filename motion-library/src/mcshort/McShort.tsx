@@ -10,7 +10,8 @@ export const mcShortSchema = z.object({
   title: z.string().default('Keyframe'), hook: z.string().default(''), hookD: z.number().default(0), hookShow: z.number().default(0),
   voice: z.array(z.object({file: z.string(), at: z.number(), d: z.number()})).default([]),
   shots: z.array(z.object({file: z.string(), at: z.number(), d: z.number(), src: z.number(), keys: z.array(z.object({t: z.number(), sx: z.number(), sy: z.number(), sw: z.number()}))})).default([]),
-  scenes: z.array(z.object({t: z.number(), d: z.number(), phase: z.number(), scene: z.string().optional()})).default([]),
+  scenes: z.array(z.object({t: z.number(), d: z.number(), phase: z.number(), scene: z.string().optional(),
+    items: z.array(z.object({t: z.number(), text: z.string()})).optional()})).default([]),   // items = a numbered list (B26, 53)
   words: z.array(z.object({w: z.string(), start: z.number(), end: z.number()})).default([]),
   pills: z.array(z.object({t: z.number(), text: z.string()})).default([]),
   sfx: z.array(z.object({t: z.number(), file: z.string(), vol: z.number().default(0.2)})).default([]),
@@ -73,7 +74,7 @@ export const McShort: React.FC<Props> = (p) => {
             transformOrigin: '0 0', borderRadius: 20, overflow: 'hidden'}}>
             <Iris p={iris}>
               <Artboard name={S.name}>
-                <S.C t={(t - sc.t) + (sc.phase === 9 ? 3.4 : 0)} v={sc.phase === 2 ? 1 : 0} d={sc.d} />
+                <S.C t={(t - sc.t) + (sc.phase === 9 ? 3.4 : 0)} v={sc.phase === 2 ? 1 : 0} d={sc.d} items={sc.items} />
               </Artboard>
             </Iris>
           </div>) : null}

@@ -56,3 +56,21 @@ Job: `projects/2026-10-20 youtube motionGraphics course` → 56 vertical shorts 
 - «اعمل افضل فيديوهات بس مش كله و حطهملي في فولدر خاص» → `render_mc.py --best` / `make_mc_txt.py --best`: 16 best (type A, highest motion %,
   clear before/after, one idea anyone gets, + the closing C) renumbered 01–16 in course order in `output/shorts/أفضل الشورتس/`.
 - RULE (Aly 2026-12-06): every short with an example ends on its final result — check the last seconds of every short before rendering.
+
+## Review 2 (Aly 2026-12-06, notes B1–B29) — 42 self-contained shorts
+- «كل فيديو قائم بذاته مفيد بذاته … شيل المش مفيد و حط المفيد» → the automatic sentence picker is NOT enough for the best folder: every
+  short gets a HAND script in `script_v2.py` (`PIECES2[id]` = MP3-second ranges, cut on whole words with `S(first, last, near)`; Whisper
+  spelling must match exactly, print `_WN` to see it). `R(a, b)` = a 'raw' piece kept whole (a result playing in silence, a quiet click
+  path) — pick() would drop it. `TITLE2` (band title + txt), `PILLS2` (pills on HIS second), `NOTES` (what the script does), `LIST2`.
+  `show.py a b` prints the transcript sentences of a range.
+- Hooks: none, except the plain spoken hooks Aly liked: 28 + 32 (v1 hooks, recomputed) and 36 Repeater («انا كنت في 180 درجة…», ep16)
+  — `make_mc.HOOKR`.
+- Never a second explainer (`NO_SECOND`); the zoom never goes to his webcam corner (`zoom_keys` masks it) — on his drawing instead.
+- Every example plays to its RESULT (B14 rule): 13 bee turning on the path, 22 last graph applied, 30 word-by-word result, 38 + Luma Matte,
+  49 the ad where the mouth moves with the sound, 54 Content-Aware done right (keyframed mask + Subtract) to the empty stone spot,
+  55 the picture on ANOTHER building at the end.
+- 46 starts with a quick ROTOSCOPING explainer (`scene '46r'`, film strip traced frame by frame, `SCENE_KEY/SCENE_T`), Roto Brush = own short 57.
+- 16 + 17 merged (Photoshop layers → After Effects → moving).
+- 53 = numbered list `scene '53L'` the WHOLE short: «N PLUGINS», the one he names lit gold, done ones ✓ (`LIST2` times on his words).
+- Promo audio of third-party plugins (Animation Composer, Red Giant) is never used (Content ID).
+- Old best folder → `output/shorts/archive/أفضل الشورتس_v1_16` (kept). New BEST in `render_mc.py` (42, course order, 57 after 46).

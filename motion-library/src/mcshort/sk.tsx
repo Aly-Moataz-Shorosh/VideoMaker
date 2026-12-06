@@ -3,7 +3,7 @@ import {AR, clamp, EN, K, SF} from './kit';
 
 // Scene toolkit: every explainer is drawn on a 1000 x 720 artboard. Sketch line first, then the colour pops in (Keyframe-sketches
 // reference), bold flat shapes on cream paper (Tabbbb / GiriBardo), one idea per insert (coffee explainer).
-export type SceneP = {t: number; v: number; d: number};
+export type SceneP = {t: number; v: number; d: number; items?: {t: number; text: string}[]};
 export type Scene = {name: string; C: React.FC<SceneP>};
 export const easeIO = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 export const pr = (t: number, a: number, d = 0.6) => easeIO(clamp((t - a) / d));
