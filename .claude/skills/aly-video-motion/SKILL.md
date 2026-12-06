@@ -144,6 +144,10 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
    frame on the side and put the explainer next to / under it. Say where the viewer is (screen / explainer labels) — else «متوهاني».
    Then: B&W «مش اللذ حاجة», neon glitch «مش مريح» → his final call for COURSE shorts: NO hook at all, start from the beginning
    (title as the cover from frame 0). Don't push hook looks / glitch on him again; ask before adding a hook to course-type shorts.
+24. RULE (Aly 2026-12-06, «make it a rule»): every short with an EXAMPLE plays the example to its END and finishes on its FINAL RESULT
+   (the real result in his recording: the bee turning right on the path, the object gone from the video, the Luma Matte working).
+   A short may get longer for this (still < 3:00). Same review: one example = one recording (don't jump to another recording
+   mid-example); zoom on what he DRAWS/does, not on his webcam face; no second explainer drawing over a recording that already shows it.
 
 ## ONLINE interview (style 14, enta cs ep01 2026-10-20, docs/22 'حاسبات ep01') — cadre switching + background "حلوة جدا جدا"
 - Google Meet/Zoom screen recording: hide the meeting UI, tiles on a calm dark bg, NO decorative frame ("دوشة"), switch cadres

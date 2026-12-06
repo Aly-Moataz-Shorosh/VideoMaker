@@ -55,3 +55,4 @@ Job: `projects/2026-10-20 youtube motionGraphics course` → 56 vertical shorts 
   starts from its own beginning, gold title visible from frame 0, first explainer ≥ 8 s. The hook-look code stays (prop `hookLook`) unused.
 - «اعمل افضل فيديوهات بس مش كله و حطهملي في فولدر خاص» → `render_mc.py --best` / `make_mc_txt.py --best`: 16 best (type A, highest motion %,
   clear before/after, one idea anyone gets, + the closing C) renumbered 01–16 in course order in `output/shorts/أفضل الشورتس/`.
+- RULE (Aly 2026-12-06): every short with an example ends on its final result — check the last seconds of every short before rendering.
