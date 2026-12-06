@@ -502,6 +502,11 @@ Done (2026-10-06):
   sentences, every example to its result), 01 + 56 out (archive/أفضل الشورتس_v1_16), 16+17 merged, 46 = rotoscoping + 57 = Roto Brush alone, 53 = numbered
   plugin list with highlight (scene 53L), plain hooks only 28/32/36 -> `output/shorts/أفضل الشورتس/` 01–42 + .txt (course order). Sheet 28/29 ✓;
   B7 (square→circle = Morph ep15, also in Repeater?) asked. Waiting for review.
+  Review 3 (2026-12-06/07, C1–C14, sheet `review_shorts_v2_notes.md`, «متجيش جمب اي ريل مقولتلكش»): zoom FOLLOWS THE MOUSE (`cursor_zoom.py`:
+  OpenCV arrow tracking + hold-style boxes + click rings + gold halo; ZMODE cursor/still, FOCUS2 hand windows, KEEP2 viewport always in), no
+  explainer over screen action (03), 12 still screen, 10 new title, 20/27 new hooks (HOOK2 list), 34 = Roto Brush application first + rotoscope
+  talk (old 35 archived), 39 Animation Composer demo big (LISTEND2), NEW 42_stabilize (id 58). Old 36–42 renumbered 35–41 (content untouched).
+  Captions: hook + body transcribed apart (one pass hallucinated). Old versions in output/shorts/archive/أفضل الشورتس_v2_قبل_مراجعة3/.
   Clips in public/projects/mcshorts (move to the project's motion_public when the job closes). Raw renders D:/Temp/mc_raw (ask before deleting).
 - 2026-12-05 «فاتك إيه؟» EP02 published (youtu.be/0cpk5annqXw, `projects/النشرة الأسبوعية/2026-12-04 ep02/output/ep02_review_04.mp4`): review 1 = two spoken
   phrases cut WITHOUT a full render (`tools/recipes/fatek/cut_episode_ep02.py`), review 2 = a NEW spoken line inside the Nosohy item (HeyGen TTS + ~4-credit
