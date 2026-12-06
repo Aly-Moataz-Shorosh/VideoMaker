@@ -17,7 +17,7 @@ export const mcShortSchema = z.object({
   end: z.object({at: z.number(), d: z.number(), thumb: z.string(), qr: z.string(), url: z.string()}).nullable().default(null),
   duration: z.number().default(10),
   handles: z.string().default('projects/mcshorts/handles'),
-  hookLook: z.enum(['bw', 'duo', 'vhs', 'flash']).default('vhs'),
+  hookLook: z.enum(['plain', 'bw', 'duo', 'vhs', 'flash']).default('plain'),   // plain = v1 (Aly liked 28/32), no filter
 });
 type Props = z.infer<typeof mcShortSchema>;
 
@@ -54,8 +54,8 @@ export const McShort: React.FC<Props> = (p) => {
   return (
     <AbsoluteFill style={{background: K.bg}}>
       <style>{mcFontCss(staticFile)}</style>
-      {inHook ? <HookDefs f={f} burst={glitchBurst(f, fps, H)} /> : null}
-      <AbsoluteFill style={{filter: look === 'bw' ? (grey > 0.001 ? `grayscale(${grey})` : undefined) : inHook ? HOOK_FILTER[look] : undefined}}>
+      {inHook && look !== 'plain' ? <HookDefs f={f} burst={glitchBurst(f, fps, H)} /> : null}
+      <AbsoluteFill style={{filter: look === 'plain' ? undefined : look === 'bw' ? (grey > 0.001 ? `grayscale(${grey})` : undefined) : inHook ? HOOK_FILTER[look] : undefined}}>
       <McBg />
       <Band ep={p.ep} title={p.title} hook={p.hook} hookD={Math.max(p.hookD, p.hookShow)} />
       <WindowFrame label={label} cH={cH} glow={m > 0.5 ? K.gold : inEnd ? K.mag : K.neon}>
@@ -86,7 +86,7 @@ export const McShort: React.FC<Props> = (p) => {
       <Strip ep={p.ep} />
       <Footer dir={p.handles} />
       </AbsoluteFill>
-      {inHook && look !== 'bw' ? <HookOverlay look={look} t={t} /> : null}
+      {inHook && look !== 'bw' && look !== 'plain' ? <HookOverlay look={look} t={t} /> : null}
       {p.voice.map((v, i) => <Sequence key={'v' + i} from={Math.round(v.at * fps)} durationInFrames={Math.round(v.d * fps) + 2} layout="none"><Audio src={staticFile(v.file)} /></Sequence>)}
       {p.sfx.map((s, i) => <Sequence key={'s' + i} from={Math.max(0, Math.round(s.t * fps))} layout="none"><Audio src={staticFile(s.file)} volume={s.vol} /></Sequence>)}
     </AbsoluteFill>

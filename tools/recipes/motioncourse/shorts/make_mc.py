@@ -23,6 +23,9 @@ OFF = {int(k): v for k, v in json.load(open(WORK / 'ep_offsets.json')).items()}
 FPS, GAP, HOOKGAP, ENDD = 30, 0.14, 0.45, 5.0
 WIN_AR = 1000 / 780          # content box of the course window
 NOHOOK = True                # Aly 2026-12-06: «شغل ال video بدون hook احسن» -> no hook, no rewind, no result-first scene
+HOOK_ON = {'28', '32', '36'}  # ...except these: he liked the plain v1 hooks of 28 + 32, and asked for one in the repeater (B9, range in HOOKR)
+HOOKR = {}                   # pid -> (a, b) MP3 seconds of a hand-picked hook sentence
+NO_SECOND = True             # B5/B8: no second explainer drawing over a recording that already shows it
 
 
 def run(cmd):
@@ -67,7 +70,9 @@ def filler(t):
 
 
 def pick(pid, ep, rng, kw):
-    if pid in PIECES: base = PIECES[pid]
+    from script_v2 import PIECES2
+    if pid in PIECES2: base = PIECES2[pid]
+    elif pid in PIECES: base = PIECES[pid]
     else:
         S = sentences(*rng); best = None
         for i in range(len(S)):
@@ -126,6 +131,7 @@ def zoom_keys(f, d):
         if len(seg) < 2: break
         diff = np.abs(np.diff(seg, axis=0)).sum(0)
         diff[diff < 16] = 0
+        diff[62:, 148:] = 0          # B3: his round webcam (bottom-right) never drives the zoom — the drawing / UI does
         tot = diff.sum()
         if tot < 160: cx, cy, sw = prev[0], prev[1], min(1385.0, prev[2] * 1.08)
         else:
@@ -220,8 +226,9 @@ def build(pid, redo_words=False):
             cum = sum(min(b, s['a']) - a for a, b in pieces if a < s['a'])
             if cum >= mid * 0.45 and (best is None or sc > best[0]): best = (sc, s)
     if best: hook = (valley(best[1]['a'], best[1]['a'] - 0.3, best[1]['a'] - 0.02), valley(best[1]['b'], best[1]['b'] + 0.05, best[1]['b'] + 0.4))
+    if pid in HOOKR: hook = HOOKR[pid]
     if not hook and not NOHOOK: hook = hook_from_words(pid, pieces, kw, v)
-    if NOHOOK: hook = None
+    if NOHOOK and pid not in HOOK_ON: hook = None
     voice, shots, t = [], [], 0.0
     seq = ([('hook', hook)] if hook else []) + [('p%d' % i, p) for i, p in enumerate(pieces)]
     for name, (a, b) in seq:
@@ -255,10 +262,10 @@ def build(pid, redo_words=False):
     # explainer scene windows: hook (result first) + one or two inserts in the body, never in the last 6 s
     bodyd = total - body0
     # no hook sentence -> visual hook: the scene's result + the hook text over the first 3 s of the body
-    scenes = [] if NOHOOK else [dict(t=0.0, d=round(body0, 2) if hook else 3.0, phase=9)]
+    scenes = [dict(t=0.0, d=round(body0, 2), phase=9)] if hook else []
     s1 = body0 + max(3.0 if hook else 9.0, bodyd * 0.18)
     scenes.append(dict(t=round(s1, 2), d=7.0, phase=1))
-    if bodyd > 48:
+    if bodyd > 48 and not NO_SECOND:
         s2 = body0 + bodyd * 0.62
         if s2 + 6.5 < total - 6 and s2 > s1 + 14: scenes.append(dict(t=round(s2, 2), d=6.5, phase=2))
     L = links()
@@ -272,12 +279,10 @@ def build(pid, redo_words=False):
     sfx += [dict(t=p['t'], file='sfx/ding.wav', vol=0.12) for p in pills]
     if hook: sfx += [dict(t=round(body0 - 0.42, 2), file='sfx/swoop_down.wav', vol=0.3), dict(t=0.15, file='sfx/pop_2.wav', vol=0.25)]
     sfx.append(dict(t=round(total, 2), file='sfx/magic.wav', vol=0.2))
-    props = dict(id=pid, ep=v, typ=typ, title=title, hook=HOOK.get(pid, ''), hookD=round(body0, 2), hookShow=0 if NOHOOK else (round(body0, 2) if hook else 3.0), voice=voice, shots=shots, scenes=scenes,
+    props = dict(id=pid, ep=v, typ=typ, title=title, hook=HOOK.get(pid, ''), hookD=round(body0, 2), hookShow=round(body0, 2) if hook else 0, hookLook='plain', voice=voice, shots=shots, scenes=scenes,
                  words=words, pills=pills, sfx=sfx, end=dict(at=round(total, 2), d=ENDD, thumb=thumb, qr=f'projects/mcshorts/{pid}/qr.png', url=L[v]),
                  duration=round(total + ENDD, 2))
     json.dump(props, open(WORK / f'props_{pid}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    from make_rewind_sfx import make as rewind_sfx
-    rewind_sfx(pid)                       # tape rewind sound for the ◀◀ (review 1)
     print(pid, f'{props["duration"]:.1f}s', len(pieces), 'pieces', 'hook' if hook else 'no-hook', len(pills), 'pills')
 
 
