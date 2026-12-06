@@ -6,9 +6,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 from mc_plan import PLAN, HOOK
 from episodes import EP
-from render_mc import SLUG, WORK, OUT
+from render_mc import SLUG, WORK, OUT, BEST, final_name
 
 for pid, v, title, rng, typ, kw in PLAN:
+    if '--best' in sys.argv and pid not in BEST: continue
     pf = WORK / f'props_{pid}.json'
     if not pf.exists(): continue
     p = json.load(open(pf, encoding='utf-8'))
@@ -28,7 +29,7 @@ for pid, v, title, rng, typ, kw in PLAN:
     titles = [f'{title} | كورس الموشن جرافيك', f'{title} — After Effects بالعربي', HOOK.get(pid, title)]
     txt = ('العناوين:\n' + '\n'.join(titles) + '\n\nالوصف:\n' + f'{HOOK.get(pid, title)}\n{ep_line}\n{more}\n\n' + ' '.join(dict.fromkeys(tags)) +
            '\n\nالكومنت المثبت:\n' + pin + '\n')
-    out = OUT / f'{pid}_{SLUG[pid]}.txt'
+    out = OUT / f'{final_name(pid)}.txt'
     OUT.mkdir(parents=True, exist_ok=True)
     out.write_text(txt, encoding='utf-8')
     print(out.name)

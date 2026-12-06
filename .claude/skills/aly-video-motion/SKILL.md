@@ -142,6 +142,8 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
    hook (+ a tag «لقطة من قدّام في الفيديو»), ◀◀ rewind, colour comes back with the start; every short gets a SPOKEN hook (cut a phrase
    between pauses from the words if the sentences are long). The SOURCE SCREEN never disappears behind an explainer: shrink it to a 16:9
    frame on the side and put the explainer next to / under it. Say where the viewer is (screen / explainer labels) — else «متوهاني».
+   Then: B&W «مش اللذ حاجة», neon glitch «مش مريح» → his final call for COURSE shorts: NO hook at all, start from the beginning
+   (title as the cover from frame 0). Don't push hook looks / glitch on him again; ask before adding a hook to course-type shorts.
 
 ## ONLINE interview (style 14, enta cs ep01 2026-10-20, docs/22 'حاسبات ep01') — cadre switching + background "حلوة جدا جدا"
 - Google Meet/Zoom screen recording: hide the meeting UI, tiles on a calm dark bg, NO decorative frame ("دوشة"), switch cadres

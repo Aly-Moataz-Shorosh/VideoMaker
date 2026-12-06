@@ -9,6 +9,13 @@ WORK, OUT = P / 'work/shorts', P / 'output/shorts'
 RAW = pathlib.Path('D:/Temp/mc_raw'); TMP = pathlib.Path('D:/Temp/mc_tmp')
 # review rounds write to a NEW folder (old versions are kept): --v2 -> output/shorts/v2 + D:/Temp/mc_raw/v2
 if '--v2' in sys.argv: OUT, RAW = OUT / 'v2', RAW / 'v2'
+# Aly 2026-12-06: «اعمل افضل فيديوهات بس مش كله و حطهملي في فولدر خاص» -> the BEST shorts only, renumbered 01.. in course order
+BEST = ['01', '10', '13', '15', '21', '22', '30', '34', '36', '38', '45', '46', '47', '54', '55', '56']
+BEST_DIR = 'أفضل الشورتس'
+if '--best' in sys.argv: OUT, RAW = OUT / BEST_DIR, RAW / 'best'
+def final_name(pid):
+    n = f'{BEST.index(pid) + 1:02d}' if '--best' in sys.argv else pid
+    return f'{n}_{SLUG[pid]}'
 # file names (scene names of src/mcshort/scenes*.tsx)
 SLUG = {'01': 'history', '02': 'animation-types', '03': 'graphic-plus-motion', '04': 'design-rules', '05': 'resolution', '06': 'frame-rate',
         '07': 'ae-interface', '08': 'new-composition', '09': 'timeline-layers', '10': 'anchor-point', '11': 'keyframes', '12': 'info-panel',
@@ -28,7 +35,7 @@ def run(cmd, **kw):
 
 
 def render(pid, force=False):
-    final = OUT / f'{pid}_{SLUG[pid]}.mp4'
+    final = OUT / f'{final_name(pid)}.mp4'
     if final.exists() and not force: print(pid, 'exists'); return
     RAW.mkdir(parents=True, exist_ok=True); TMP.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     raw = RAW / f'{pid}.mp4'
@@ -47,7 +54,7 @@ def render(pid, force=False):
 
 
 if __name__ == '__main__':
-    ids = [a for a in sys.argv[1:] if not a.startswith('--')] or sorted(SLUG)
+    ids = [a for a in sys.argv[1:] if not a.startswith('--')] or (BEST if '--best' in sys.argv else sorted(SLUG))
     for pid in ids:
         try: render(pid, '--force' in sys.argv)
         except Exception as e: print(pid, 'FAILED', str(e)[-600:], flush=True)

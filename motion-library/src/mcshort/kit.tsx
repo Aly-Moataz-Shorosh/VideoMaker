@@ -74,7 +74,7 @@ export const Band: React.FC<{ep: number; title: string; hook: string; hookD: num
   const inHook = hook && f < hookD * fps;
   const txt = inHook ? hook : title;
   const sw = inHook ? 0 : Math.round(hookD * fps);
-  const p = inHook ? 1 : spr(f, fps, sw, 170, 15);
+  const p = inHook || hookD <= 0 ? 1 : spr(f, fps, sw, 170, 15);   // no hook = the title is the cover from frame 0
   const len = [...txt].length;
   const two = len > 17;
   const size = Math.min(two ? 78 : 96, Math.floor((two ? 1820 : 940) / (Math.max(6, len) * 0.56)));

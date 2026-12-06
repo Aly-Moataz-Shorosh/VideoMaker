@@ -49,3 +49,9 @@ Job: `projects/2026-10-20 youtube motionGraphics course` → 56 vertical shorts 
   artboard opens under it scaled 0.854 (`L.artY/artS`). Never hide the course screen again.
 - «متوهاني» → `SplitInfo` beside the small screen says where you are: «لقطة من قدّام في الفيديو» (gold, hook) or «◀ شاشة الكورس», episode
   timecode, the keyword pill, «▼ Artboard · name».
+- Hook rounds (same day): B&W → «مش اللذ حاجة» → 3 looks (violet/gold duotone, neon VHS, faded film) → he picked the neon VHS + glitch + tape
+  rewind sfx (`make_rewind_sfx.py`, hand hooks `pick_hooks.py`) → «الجليتش شكله مش مريح. خلاص شغل ال video بدون hook احسن».
+  FINAL: NO hook in these course shorts (`make_mc.NOHOOK = True`, `nohook.py` strips existing props without re-transcribing). The short
+  starts from its own beginning, gold title visible from frame 0, first explainer ≥ 8 s. The hook-look code stays (prop `hookLook`) unused.
+- «اعمل افضل فيديوهات بس مش كله و حطهملي في فولدر خاص» → `render_mc.py --best` / `make_mc_txt.py --best`: 16 best (type A, highest motion %,
+  clear before/after, one idea anyone gets, + the closing C) renumbered 01–16 in course order in `output/shorts/أفضل الشورتس/`.
