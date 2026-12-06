@@ -26,7 +26,8 @@ for pid, v, title, rng, typ, kw in PLAN:
         more = 'فيديو الختام كامل على القناة، امسح الكود اللي في آخر الفيديو.'
         pin = 'لو خلصت الكورس: اعمل مشروع تخرج وارفعه على Behance وابعتهولنا في الجروب 👈\nوقولي في كومنت: خلصت الكورس ولا لسه؟'
     tags = ['#موشن_جرافيك', '#AfterEffects', '#افتر_افكتس', '#MotionGraphics', '#تعلم_موشن_جرافيك']
-    tags += ['#' + re.sub(r'\W', '', t.replace('&', 'and')) for t in terms[:2] if len(re.sub(r'\W', '', t)) > 2 and not re.sub(r'\W', '', t).isdigit()]
+    clean = [re.sub(r'\W', '', re.sub(r'\s\d+$', '', re.split(r'[›→]', t)[-1].strip()).replace('&', 'and')) for t in terms[:2]]   # last word of a menu path, no numbers
+    tags += ['#' + c for c in clean if 3 <= len(c) <= 16 and re.match(r'[A-Za-z]', c) and not c.startswith('Alt')]
     tags.append('#shorts')
     titles = [f'{title} | كورس الموشن جرافيك', f'{title} — After Effects بالعربي', HOOK.get(pid, title)]
     txt = ('العناوين:\n' + '\n'.join(titles) + '\n\nالوصف:\n' + f'{HOOK.get(pid, title)}\n{ep_line}\n{more}\n\n' + ' '.join(dict.fromkeys(tags)) +

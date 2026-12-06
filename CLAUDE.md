@@ -498,7 +498,11 @@ Done (2026-10-06):
   Output `projects/2026-10-20 youtube motionGraphics course/output/shorts/NN_slug.mp4` + .txt: ALL 56 rendered (30–94 s, 72 min, −16 LUFS)
   Review 1 (2026-12-06, sheet `review_shorts_v1_notes.md`): course screen NEVER hidden (split: 16:9 frame top-left + artboard under it),
   hook B&W -> neon glitch -> «بدون hook احسن» = NO hook (make_mc NOHOOK, nohook.py); only the BEST 16 -> `output/shorts/أفضل الشورتس/` 01–16 (render_mc.py --best). Waiting for review.
-  Clips in public/projects/mcshorts (move to the project's motion_public when the job closes). Raw renders D:/Temp/mc_raw (2 GB, ask before deleting).
+  Review 2 (2026-12-06, B1–B29, «نفذ… كل فيديو قائم بذاته»): HAND scripts per short (`script_v2.py` PIECES2/TITLE2/PILLS2/LIST2, cut on whole
+  sentences, every example to its result), 01 + 56 out (archive/أفضل الشورتس_v1_16), 16+17 merged, 46 = rotoscoping + 57 = Roto Brush alone, 53 = numbered
+  plugin list with highlight (scene 53L), plain hooks only 28/32/36 -> `output/shorts/أفضل الشورتس/` 01–42 + .txt (course order). Sheet 28/29 ✓;
+  B7 (square→circle = Morph ep15, also in Repeater?) asked. Waiting for review.
+  Clips in public/projects/mcshorts (move to the project's motion_public when the job closes). Raw renders D:/Temp/mc_raw (ask before deleting).
 - 2026-12-05 «فاتك إيه؟» EP02 published (youtu.be/0cpk5annqXw, `projects/النشرة الأسبوعية/2026-12-04 ep02/output/ep02_review_04.mp4`): review 1 = two spoken
   phrases cut WITHOUT a full render (`tools/recipes/fatek/cut_episode_ep02.py`), review 2 = a NEW spoken line inside the Nosohy item (HeyGen TTS + ~4-credit
   render of only that line, spliced at a 0.2 s multiple, `replace_item_ep02.py` renders only that item) + thumbnail v2 (Nosohy + Claude logo «?»).
