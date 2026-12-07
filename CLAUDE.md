@@ -34,6 +34,8 @@ Full context: `docs/01-about-aly.md`.
    files `brand/avatar-studio/` (kit.json).
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
+6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `knowledge/ramadan-computer/README.md`
+   (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`).
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
 6c. Vertical SHORTS from an AI long video with his talking twin (mind maps, circle/full-frame twin, CTA sync, face + name lessons): `docs/39-recipe-ai-shorts-v3.md`.
 7. Only if needed: `docs/02-current-workflow.md`, `docs/04-pipeline-plan.md`, `docs/08-token-rules.md`,
@@ -514,3 +516,10 @@ Done (2026-10-06):
   render of only that line, spliced at a 0.2 s multiple, `replace_item_ep02.py` renders only that item) + thumbnail v2 (Nosohy + Claude logo «?»).
   2 reels `output/reels/` (Nosohy with a side paper note 😉, colour of the year) APPROVED -> **style 31 weekly-news-reel** (comp `fatek-reel`, notes[]).
   Recipe docs/40 «EP02 REVIEW 1/2» + «EP02 REELS». news.db: ep02 published with item start seconds. Old episode versions + D:/Temp/nos_dl kept (ask).
+- 2026-12-07 NEW Ramadan 2027 series «كومبيوتر من الصفر» (30 eps: electricity → transistor → gates → 8-bit breadboard computer (Ben Eater SAP design)
+  → assembly → Python → neuron → CNN reads handwritten digits). Hidden curriculum = black boxes + prerequisites, word meaning, convince first,
+  right questions, draw it. Work order (Aly): understand all → deep dive + film ONE box at a time → split into 30 episodes LAST.
+  Knowledge folder `knowledge/ramadan-computer/` (git): plan v1, parts list (Egypt shops: Makers Electronics, Ampere), build CATALOG
+  `catalog/Computer_From_Scratch_Catalog_v1.pdf` (42 A4 pages, simple English + «بالمصري» boxes, mascot Bit, auto page refs «Box N ✓ p.X»,
+  `python build.py` = Playwright/Edge, prints overflowing pages -> must be []). Aly wants it sellable (kids + adults build challenge):
+  v2 needs real builds photographed, full Module Sheets for boxes 13–20, sourced word origins/dates. Waiting for his review.
