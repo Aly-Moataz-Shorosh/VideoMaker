@@ -74,3 +74,23 @@ Job: `projects/2026-10-20 youtube motionGraphics course` → 56 vertical shorts 
 - 53 = numbered list `scene '53L'` the WHOLE short: «N PLUGINS», the one he names lit gold, done ones ✓ (`LIST2` times on his words).
 - Promo audio of third-party plugins (Animation Composer, Red Giant) is never used (Content ID).
 - Old best folder → `output/shorts/archive/أفضل الشورتس_v1_16` (kept). New BEST in `render_mc.py` (42, course order, 57 after 46).
+
+## Review 3 (Aly 2026-12-06/07, notes C1–C14) — APPROVED («thanks and save knowledge and style») = style 32
+Sheet `review_shorts_v2_notes.md` in the project (14/14 ✓). Only the reels he named were touched (03 04 10 11 12 20 27 34 39 + new 42).
+- **Mouse-driven zoom** (`cursor_zoom.py`, OpenCV): arrow template `cursor_arrow.png` matched at 4 scales, static UI icons rejected
+  (pixels unchanged vs the clip median), webcam corner ignored; `track()` cached in `work/shorts/cursor/`. `keys()` = HOLD style: CLOSE
+  box 1040 px when the work is small, WIDE 1385 (full height) otherwise; glide 0.6 s only when the mouse ROI (+ the area it changes)
+  leaves the box; level change ≥ 2 s apart. `clicks()` = still cursor then a local change → ring. Kit `ShotView`: halo + click rings +
+  gold `boxes` + anchor `rings` (source px).
+- `script_v2.py` knobs: `ZMODE` ('cursor' / 'still'), `FOCUS2` (fixed box + gold boxes + anchor ring in SHORT seconds), `KEEP2`
+  (region always inside the box, e.g. the viewport), `NO_SCENE` (no explainer over screen action), `HOOK2` (list of MP3 ranges = hook made
+  of several pieces), `HOOK_NOART` (hook without the artboard result), `MUTE2` (picture-only promo piece), `LISTEND2` (list scene ends →
+  the screen goes big for the demo), `CAPFIX2` (misheard caption words).
+- Captions: hook and body are transcribed SEPARATELY, the body from its own 0 s (one pass over hook + body made Whisper hallucinate
+  «نحن نقوم بتقديمه»). English caption words get wider gaps.
+- Band: one-line titles sized by 0.78 em per letter (the gold font is wide; «فيكتور بيفضل حاد» overflowed).
+- New reel 42_stabilize (id 58, ep 25 9:55:48): hook = the result (earbud steady, camera shaking), Track Motion → Stabilize → Warp
+  Stabilizer → Apply → Scale, ends on the result.
+- Old 35 (Roto Brush) archived; its application (0:37→end) opens 34. Old 36–42 renumbered 35–41 unchanged. Previous files in
+  `output/shorts/archive/أفضل الشورتس_v2_قبل_مراجعة3/`.
+

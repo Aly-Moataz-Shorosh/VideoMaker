@@ -148,6 +148,11 @@ question with the list. A newly approved look = a new numbered folder (sample.mp
    (the real result in his recording: the bee turning right on the path, the object gone from the video, the Luma Matte working).
    A short may get longer for this (still < 3:00). Same review: one example = one recording (don't jump to another recording
    mid-example); zoom on what he DRAWS/does, not on his webcam face; no second explainer drawing over a recording that already shows it.
+25. (Motion-course shorts review 3, 2026-12-06, style 32 APPROVED) SCREEN ZOOM FOLLOWS THE MOUSE: «ال zoom ملوش علاقة بحركة ال cursor…
+   عايزها ليها معنى». Track the arrow (`tools/recipes/motioncourse/shorts/cursor_zoom.py`), the box holds still while the mouse works
+   inside it and glides only when it leaves; ring on every click, soft gold halo on the mouse; the main panel (viewport) always stays in
+   the box (KEEP2). No drawn explainer while he is DOING something on screen. When he names a value («اتصغّرت») show THAT field with a gold
+   box (FOCUS2). Pictures to look at (mood board) = NO zoom at all. Hooks = his RESULT played plain (no B&W/glitch) only where he asks.
 
 ## ONLINE interview (style 14, enta cs ep01 2026-10-20, docs/22 'حاسبات ep01') — cadre switching + background "حلوة جدا جدا"
 - Google Meet/Zoom screen recording: hide the meeting UI, tiles on a calm dark bg, NO decorative frame ("دوشة"), switch cadres

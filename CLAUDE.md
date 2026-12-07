@@ -507,6 +507,7 @@ Done (2026-10-06):
   explainer over screen action (03), 12 still screen, 10 new title, 20/27 new hooks (HOOK2 list), 34 = Roto Brush application first + rotoscope
   talk (old 35 archived), 39 Animation Composer demo big (LISTEND2), NEW 42_stabilize (id 58). Old 36–42 renumbered 35–41 (content untouched).
   Captions: hook + body transcribed apart (one pass hallucinated). Old versions in output/shorts/archive/أفضل الشورتس_v2_قبل_مراجعة3/.
+  APPROVED («thanks and save knowledge and style», 2026-12-07) -> **style 32 keyframe-studio** (styles/32, sample = reel 20, recipe docs/41 «Review 3»).
   Clips in public/projects/mcshorts (move to the project's motion_public when the job closes). Raw renders D:/Temp/mc_raw (ask before deleting).
 - 2026-12-05 «فاتك إيه؟» EP02 published (youtu.be/0cpk5annqXw, `projects/النشرة الأسبوعية/2026-12-04 ep02/output/ep02_review_04.mp4`): review 1 = two spoken
   phrases cut WITHOUT a full render (`tools/recipes/fatek/cut_episode_ep02.py`), review 2 = a NEW spoken line inside the Nosohy item (HeyGen TTS + ~4-credit
