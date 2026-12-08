@@ -424,7 +424,7 @@ export const L25: React.FC<SP> = ({t, L}) => {
 export const L26: React.FC<SP> = ({t, L, sim}) => {
   const steps: [number, number][] = sim?.steps ?? [[0, 1]];
   const pts: [number, number][] = sim?.pts ?? [];
-  const k = t < L[1] ? 0 : Math.min(steps.length - 1, Math.floor((t - L[1] - 0.3) / 0.42));
+  const k = t < L[1] ? 0 : Math.max(0, Math.min(steps.length - 1, Math.floor((t - L[1] - 0.3) / 0.42)));
   const w = steps[k][0];
   const X = (x: number) => 120 + x * 130, Y = (y: number) => 540 - y * 42;
   const emax = steps[0][1];

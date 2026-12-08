@@ -523,3 +523,5 @@ Done (2026-10-06):
   `catalog/Computer_From_Scratch_Catalog_v1.pdf` (42 A4 pages, simple English + «بالمصري» boxes, mascot Bit, auto page refs «Box N ✓ p.X»,
   `python build.py` = Playwright/Edge, prints overflowing pages -> must be []). Aly wants it sellable (kids + adults build challenge):
   v2 needs real builds photographed, full Module Sheets for boxes 13–20, sourced word origins/dates. Waiting for his review.
+  2026-12-08 plan v2 (29 eps + recap, staged buying, PDFs only for Aly) + EXPLAINER VIDEO instead of the PDF: comp `cfs-explainer` (src/cfs/, EN edge-tts voice +
+  AR subtitles, 32 scenes with real sims; props = knowledge/video/build_voice.py) -> knowledge/video/output/computer_from_scratch_explainer_v1.mp4 (9:37). Waiting for review.
