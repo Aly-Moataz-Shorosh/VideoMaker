@@ -34,7 +34,7 @@ Full context: `docs/01-about-aly.md`.
    files `brand/avatar-studio/` (kit.json).
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
-6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `knowledge/ramadan-computer/README.md`
+6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
    (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`).
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
 6c. Vertical SHORTS from an AI long video with his talking twin (mind maps, circle/full-frame twin, CTA sync, face + name lessons): `docs/39-recipe-ai-shorts-v3.md`.
@@ -519,7 +519,7 @@ Done (2026-10-06):
 - 2026-12-07 NEW Ramadan 2027 series «كومبيوتر من الصفر» (30 eps: electricity → transistor → gates → 8-bit breadboard computer (Ben Eater SAP design)
   → assembly → Python → neuron → CNN reads handwritten digits). Hidden curriculum = black boxes + prerequisites, word meaning, convince first,
   right questions, draw it. Work order (Aly): understand all → deep dive + film ONE box at a time → split into 30 episodes LAST.
-  Knowledge folder `knowledge/ramadan-computer/` (git): plan v1, parts list (Egypt shops: Makers Electronics, Ampere), build CATALOG
+  Knowledge folder `projects/2026-12-07 youtube ramadanComputer/knowledge/` (moved out of git 2026-12-08, Aly: temporary project): plan v1, parts list (Egypt shops: Makers Electronics, Ampere), build CATALOG
   `catalog/Computer_From_Scratch_Catalog_v1.pdf` (42 A4 pages, simple English + «بالمصري» boxes, mascot Bit, auto page refs «Box N ✓ p.X»,
   `python build.py` = Playwright/Edge, prints overflowing pages -> must be []). Aly wants it sellable (kids + adults build challenge):
   v2 needs real builds photographed, full Module Sheets for boxes 13–20, sourced word origins/dates. Waiting for his review.
