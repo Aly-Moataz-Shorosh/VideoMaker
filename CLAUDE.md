@@ -35,7 +35,7 @@ Full context: `docs/01-about-aly.md`.
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
-   (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`).
+   (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`; explainer VIDEO = `docs/42-recipe-cfs-explainer.md`).
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
 6c. Vertical SHORTS from an AI long video with his talking twin (mind maps, circle/full-frame twin, CTA sync, face + name lessons): `docs/39-recipe-ai-shorts-v3.md`.
 7. Only if needed: `docs/02-current-workflow.md`, `docs/04-pipeline-plan.md`, `docs/08-token-rules.md`,
@@ -524,4 +524,4 @@ Done (2026-10-06):
   `python build.py` = Playwright/Edge, prints overflowing pages -> must be []). Aly wants it sellable (kids + adults build challenge):
   v2 needs real builds photographed, full Module Sheets for boxes 13–20, sourced word origins/dates. Waiting for his review.
   2026-12-08 plan v2 (29 eps + recap, staged buying, PDFs only for Aly) + EXPLAINER VIDEO instead of the PDF: comp `cfs-explainer` (src/cfs/, EN edge-tts voice +
-  AR subtitles, 32 scenes with real sims; props = knowledge/video/build_voice.py) -> knowledge/video/output/computer_from_scratch_explainer_v1.mp4 (9:37). Waiting for review.
+  AR subtitles, 32 scenes with real sims; props = knowledge/video/build_voice.py) -> knowledge/video/output/computer_from_scratch_explainer_v1.mp4 (9:37). Recipe docs/42-recipe-cfs-explainer.md. Waiting for review.
