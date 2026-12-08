@@ -29,6 +29,7 @@ import {FatekSting, stingSchema} from './fatek/Sting';
 import {FatekEpisode, episodeSchema} from './fatek/Episode';
 import {FatekReel, reelSchema} from './fatek/Reel';
 import {ClaudeOpinion, claudeOpinionSchema} from './claude/ClaudeOpinion';
+import {CfsExplainer, cfsSchema} from './cfs/Explainer';
 import {FatekThumb, thumbSchema} from './fatek/Thumb';
 import {FatekHfSting, hfStingSchema, FatekHfIntro, hfIntroSchema, FatekIntroFlow, flowSchema, FatekTicker, tickerSchema, FatekOutro, outroSchema, FatekStudio, studioSchema} from './fatek/Show';
 
@@ -93,6 +94,10 @@ export const Root: React.FC = () => (
     {/* Garrett Warren talk @ UTH Festival 2026 (2026-11-22). Props from projects/<code>/work/scripts/make_props.py */}
     {/* Claude's opinion teaser for the motion graphics course (2026-12-04). Props: tools/recipes/motioncourse/claude_teaser_props.py */}
     <Composition id="claude-opinion" component={ClaudeOpinion} schema={claudeOpinionSchema} defaultProps={claudeOpinionSchema.parse({})}
+      fps={30} width={1920} height={1080} durationInFrames={90}
+      calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(props.duration * 30))})} />
+    {/* «Computer From Scratch» whole-series explainer (Ramadan 2027, 2026-12-08). Props: projects/2026-12-07 youtube ramadanComputer/knowledge/video/build_voice.py */}
+    <Composition id="cfs-explainer" component={CfsExplainer} schema={cfsSchema} defaultProps={cfsSchema.parse({})}
       fps={30} width={1920} height={1080} durationInFrames={90}
       calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(props.duration * 30))})} />
     <Composition id="uth-reel" component={UthReel} schema={uthReelSchema} defaultProps={uthReelSchema.parse({})}
