@@ -29,3 +29,10 @@
 2. خرايط أسلاك كاملة (Module Sheets) للصناديق 13–20.
 3. توثيق كل معلومة تاريخية وكل أصل كلمة.
 4. المصمم (علي) يراجع الشكل.
+
+## فيديوهات ومشاريع ناس عملت نفس الكومبيوتر (اتجمعت 8 ديسمبر 2026)
+- **المرجع الأساسي:** Ben Eater, "Building an 8-bit breadboard computer" (حوالي 13 ساعة حسب Class Central): https://www.youtube.com/playlist?list=PLowKtXNTBypGqImE405J2565dvjafglHU — الموقع: https://eater.net/8bit/
+- Mazen Gomaa: نسخة SAP-1 بشيبس CMOS + keypad (Hackaday Prize 2023) — https://hackaday.io/project/190760-8bit-educational-computer — أول تشغيل (Short): https://youtube.com/shorts/Q26CBJogH9g — البلد مش مكتوبة.
+- HusseinElsherbini: كومبيوتر 8-bit بشيبس TTL مبني على SAP-1 — https://github.com/husseinelsherbini/8-bit-computer — فيديو العرض: http://www.youtube.com/watch?v=BxdbXgI8FFA — البلد مش مكتوبة.
+- Adel Ebrahim (LinkedIn مصر) بيذكر تصميم SAP-1: https://eg.linkedin.com/in/adel-ebrahim — مش واضح إذا اتبنى بجد.
+- لحد دلوقتي ملقتش شرح عربي للسلسلة على يوتيوب (بحث سريع بس، مش نهائي).
