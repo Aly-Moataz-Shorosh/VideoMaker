@@ -64,7 +64,9 @@ When we understand it, we <b>close the box</b>, buy it ready-made, and use it to
  '<div class="legrow">🔤 <b>The word</b>: what the name really means</div>'
  '<div class="legrow">❓ <b>Ask the right question</b>: Why? What does it mean?</div>'
  '<div class="legrow">🇪🇬 <b>بالمصري</b>: the hard idea, in Egyptian Arabic</div>'
- '<div class="legrow">🛒 <b>Close the box</b>: buy it ready and move on</div></div>')}
+ '<div class="legrow">🛒 <b>Close the box</b>: buy it ready and move on</div>'
+ '<div class="legrow">♻ <b>Take it apart</b>: the parts go back in your box. <b>“♻ Box 1”</b> beside a part = you already have it from Box 1</div>'
+ '<div class="legrow">📌 <b>It stays</b>: this one is part of the final computer</div></div>')}
 {tip("When a page uses a box from before, it tells you its page: <b>“Box 5 · p.14”</b>. Lost? Go back to that page. Missing pieces are the #1 reason people get confused.")}
 {masri("الفكرة كلها: أي حاجة معقدة (حتى طيارة) هي صناديق جوه صناديق. افهم الصندوق مرة واحدة، وبعدين اقفله واستخدمه من غير ما تفكر في اللي جواه. ولو حاجة مش داخلة دماغك، غالبا في صندوق قبلها انت مش فاهمه: ارجع له.")}
 """
@@ -91,7 +93,8 @@ def tower_map():
 def toolbox():
     return f"""
 <h2 class="ftitle">Your toolbox &amp; 4 safety rules</h2>
-{parts([("board","Breadboard","1+"),("supply","5V power supply","1"),("meter","Multimeter","1"),("wire","Solid wire (22 AWG)","1 roll"),("led","LEDs","20+"),("res","Resistors","20+"),("btn","Push buttons","6"),("laptop","A computer (for Part E–F)","1")])}
+{parts([("board","The computer kit (shopping list, at the end)","1"),("supply","5V power supply","1"),("meter","Multimeter","1"),("tr","NPN transistors","3"),("relay","5V relays","2"),("diode","Diode 1N4007","2"),("laptop","A computer (for Part E–F)","1")], track=False)}
+{box("plain", "♻ One parts box for everything", "You do <b>not</b> buy separate parts for the experiments. Boxes 1–11 <b>borrow</b> parts from the computer kit on <b>one</b> breadboard. When a box is done, take it apart and put the parts back. The first thing you keep is the clock (Box 12): it becomes part of the computer.")}
 <div class="rules">
  <div class="rule"><b>1</b> Only <b>5 volts</b>. Never the wall socket. Never.</div>
  <div class="rule"><b>2</b> Power <b>off</b> while you move wires.</div>
@@ -99,7 +102,7 @@ def toolbox():
  <div class="rule"><b>4</b> Kids: build with a grown-up the first time.</div>
 </div>
 {tip("Use wire colours with a meaning and keep them: <b style='color:#d33'>red</b> = +5V, <b style='color:#33d'>blue/black</b> = ground (0V). Future you will say thank you.", "happy")}
-{masri("اشتري الأول قطع الجزء A بس (بريد بورد، LEDs، مقاومات، زراير، بطارية). دي أرخص حاجة وبيها تبدأ تجرب النهارده. القايمة الكاملة في آخر الكتالوج.")}
+{masri("مش محتاج تشتري قطع للتجارب لوحدها: كل تجربة بتستلف من شنطة الكومبيوتر، ولما تخلص تفكها وترجّع القطع. الزيادات بس: ملتيميتر، 5 فولت، ريليهين، دايودين، وكام ترانزستور. القايمة الكاملة في آخر الكتالوج.")}
 """
 
 # =====================================================================
@@ -268,7 +271,7 @@ def b4():
 <p class="lead">Metal lets current pass (a <b>conductor</b>). Plastic blocks it (an <b>insulator</b>). <b>Silicon</b>, made from sand, is in the middle: a <b>semi</b>-conductor.
 Add a pinch of other atoms (<b>doping</b>) and we can control it. Join two types and we get a <b>diode</b>: a one-way door.</p>
 {two(fig(doping_fig(), "N-type has extra electrons (−). P-type has “holes” (+)."), fig(valve_fig()), "1fr 1.15fr")}
-{parts([("diode","Diode 1N4148",1),("led","LED",1),("res","Resistor 470Ω",1)])}
+{parts([("diode","Diode 1N4007 (the one from Box 3)",1),("led","LED",1),("res","Resistor 470Ω",1)])}
 {two(convince("You already built one! An <b>LED</b> is a Light-Emitting <b>Diode</b>. Remember Box 1: turned the wrong way, it stayed dark. Now put a normal diode in the LED circuit: one way the light works, the other way it does not."),
  questions(what="Semi-conductor = “half” conductor.", why="Why does a computer need one-way parts? To control where current may go, like traffic signs."))}
 {two(word("Semiconductor", "<i>semi</i> = half. Half conductor, half insulator.", "شبه موصل: مش موصل ومش عازل. وده اللي بيخليه نتحكم فيه."),
@@ -313,7 +316,7 @@ def b5():
 <p class="lead">A transistor is a relay with <b>no moving parts</b>. A tiny current into the <b>base</b> (B) opens a big path from <b>collector</b> (C) to <b>emitter</b> (E).
 No click, super small, and it can switch <b>billions</b> of times a second.</p>
 {two(fig(tap_fig()), word("Transistor", "<b>Trans</b>fer + Res<b>istor</b>: a resistor that changes when you push the base.", "مقاومة بتتغير: من غير زقة = مقفولة، بزقة صغيرة = مفتوحة."), "1.2fr 1fr")}
-{parts([("tr","NPN transistor (2N2222 / BC547)",2),("res","10kΩ + 470Ω + 1kΩ",3),("led","LED",1),("btn","Button",1)])}
+{parts([("tr","NPN transistor (2N2222 / BC547)",1),("res","10kΩ + 470Ω + 1kΩ",3),("led","LED",1),("btn","Button",1)])}
 {steps([(sch_transistor(), "<b>Switch:</b> +5V → 470Ω → LED → transistor C. Transistor E → ground. Button → 10k → base. Press: light on!"),
         (sch_not(), "<b>NOT gate:</b> move the output up to the collector, with a 1k pull-up. Input 1 → output 0. Input 0 → output 1. Our first gate!")])}
 {two(convince("Touch the base wire with your wet finger (still only 5V, safe). The light turns on a little: your skin lets a tiny current in. Tiny in → big out."),
@@ -355,7 +358,8 @@ def b6():
 A gate looks at its inputs (0/1) and answers with one output by a fixed rule.</p>
 {two(fig(sch_nand(), "NAND: two transistors in a line. Output is 0 only when A AND B are 1.") + truth(["A","B","NAND"],[[0,0,1],[0,1,1],[1,0,1],[1,1,0]]),
      fig(sch_nor(), "NOR: two transistors side by side. Output is 1 only when nobody is 1.") + truth(["A","B","NOR"],[[0,0,1],[0,1,0],[1,0,0],[1,1,0]]))}
-{parts([("tr","NPN transistors",6),("res","1kΩ + 10kΩ",8),("btn","Buttons",2),("led","LED",1)])}
+{parts([("tr","NPN transistors",2),("res","1kΩ + 10kΩ",3),("btn","Buttons",2),("led","LED",1)])}
+{tip("Only <b>2 transistors</b> at a time: build NAND, test it, take it apart, then build NOR with the <b>same</b> parts.", "think")}
 """, f"""
 {fig(gate_table(), "The gate family. From now on we draw gates with these shapes, not with transistors.")}
 {two(convince("<b>NAND alone can build everything</b>. NAND with both inputs joined = NOT. NAND then NOT = AND. Try it on the breadboard!"),

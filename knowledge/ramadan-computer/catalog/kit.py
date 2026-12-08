@@ -46,6 +46,26 @@ BOXES = {
 
 PAGE_OF = {}  # filled by build.py: box id -> first page number
 
+# what happens to the parts after each box (one parts box for everything)
+APART = "♻ take it apart after: the parts go back in the box"
+KEEP = "📌 it stays: part of the computer"
+REUSE = {"B0": "📖 nothing to build yet", "B7": "✏️ paper and pencil only",
+         "B12": "📌 keep it: it becomes the computer's clock",
+         "B25": "💻 your laptop + 📌 our computer"}
+for _b in ("B1", "B2", "B3", "B4", "B5", "B6", "B8", "B9", "B10", "B11"):
+    REUSE[_b] = APART
+for _b in ("B13", "B14", "B15", "B16", "B17", "B18", "B19", "B20"):
+    REUSE[_b] = KEEP
+for _b in ("B21", "B22", "B23", "B24", "B26", "B27", "B28", "B29"):
+    REUSE.setdefault(_b, "💻 on your laptop")
+
+SEEN = {}     # part key -> box number where it was first used
+CUR = [None]  # box being rendered (set by build.py)
+
+
+def reset_seen():
+    SEEN.clear()
+
 
 def cat_of(bid):
     return CATS[BOXES[bid][2]]
@@ -74,11 +94,18 @@ def blackbox_card(bid):
     return f'<div class="bbcard">{svg(600, 80, s)}</div>'
 
 
-def parts(items):
-    """items: (icon, label, qty)"""
-    cells = "".join(
-        f'<div class="part"><div class="pic">{ICONS[i]()}</div><div class="pl">{lab}</div><div class="qty">×{q}</div></div>'
-        for i, lab, q in items)
+def parts(items, track=True):
+    """items: (icon, label, qty). A part used in an earlier box gets a ♻ badge: take it from the box."""
+    cells, again = "", False
+    for i, lab, q in items:
+        key = lab.split(" ")[0] if i in ("chip", "555", "eeprom") else i
+        badge = ""
+        if track and CUR[0]:
+            if key in SEEN:
+                badge, again = f'<span class="re">♻ Box {SEEN[key]}</span>', True
+            else:
+                SEEN[key] = BOXES[CUR[0]][0]
+        cells += f'<div class="part"><div class="pic">{ICONS[i]()}</div><div class="pl">{lab}</div><div class="qty">×{q}{badge}</div></div>'
     return f'<div class="parts"><div class="ph">YOU NEED</div><div class="plist">{cells}</div></div>'
 
 

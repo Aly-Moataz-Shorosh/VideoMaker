@@ -69,6 +69,9 @@ h3 { font-size: 13pt }
 .part .pic { grid-row: span 2; width: 11mm }
 .part .pic svg { width: 11mm; height: 11mm }
 .part .pl { font-size: 8.4pt; line-height: 1.15 }
+.part .re { font: 800 7pt 'Nunito'; color: #14A660; white-space: nowrap; margin-left: 1.5mm; vertical-align: middle }
+.renote { flex-basis: 100%; font: 700 7.5pt 'Nunito'; color: #14A660 }
+.hdr .now .after { margin-left: 3mm; padding: .3mm 2mm; border-radius: 3mm; background: #fff; border: 1.2px solid var(--c); color: #334; font-weight: 700; font-size: 8pt }
 .part .qty { font: 800 11pt 'Baloo 2'; color: #F26B1D; line-height: 1 }
 .steps { display: grid; gap: 3mm }
 .steps.c1 { grid-template-columns: 1fr } .steps.c2 { grid-template-columns: 1fr 1fr } .steps.c4 { grid-template-columns: 1fr 1fr }
@@ -136,7 +139,9 @@ FONTS = '<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;8
 def assign_pages():
     """two passes: count how many sheets each entry makes, then number them."""
     FLAT.clear()
+    reset_seen()
     for p in PAGES:
+        CUR[0] = p["box"]
         body = p["make"]()
         bodies = body if isinstance(body, list) else [body]
         for k in range(len(bodies)):
@@ -160,7 +165,7 @@ def header(bid):
         f'<i class="{"on" if k == me else ("done" if k < me else "")}" style="--sc:{CATS[BOXES[b][2]][1]}"></i>'
         for k, b in enumerate(order))
     return (f'<div class="hdr"><div class="num">{n}</div><div class="part">PART {c} · {cn.upper()}</div>'
-            f'<div class="name">{name}</div><div class="now">Now we are building: <b>{name}</b> — step {me+1} of 30</div>'
+            f'<div class="name">{name}</div><div class="now">Now we are building: <b>{name}</b> <span class="after">{REUSE.get(bid, "")}</span></div>'
             f'<div class="strip">{cells}</div><div class="stripcap">YOU ARE HERE</div></div>')
 
 
@@ -183,9 +188,11 @@ def footer(p):
 def render_html():
     out = []
     cache = {}
+    reset_seen()
     for p in FLAT:
         key = id(p["make"])
         if key not in cache:
+            CUR[0] = p["box"]
             b = p["make"]()
             cache[key] = b if isinstance(b, list) else [b]
         body = cache[key][p["sub"]]

@@ -477,12 +477,14 @@ def shopping():
             ["Capacitors 0.01µF / 0.1µF / 1µF", "6 / 16 / 1"], ["555 timer", 4], ["74LS00 / 02 / 04 / 08 / 32", "2 / 1 / 5 / 3 / 1"], ["74LS86 / 107 / 138 / 139", "2 / 1 / 1 / 1"],
             ["74LS157 / 161 / 173", "4 / 2 / 8"], ["74189 (RAM) / 74LS245 / 74LS273 / 74LS283", "2 / 6 / 1 / 2"], ["28C16 EEPROM", 3],
             ["Toggle switch / tact switch / DIP-8 / DIP-4", "3 / 3 / 1 / 1"], ["LEDs red / yellow / green / blue", "44 / 8 / 12 / 21"], ["7-segment, common cathode", 4]]
-    extra = [["Multimeter + 5V supply", "1 + 1"], ["NPN transistors (2N2222 / BC547)", 15], ["5V relays + 1N4007 diodes", "3 + 5"], ["1N4148 diodes", 10], ["Extra 74LS00/02/04/08/32/86 for experiments", "2 each"], ["Arduino Nano + 2× 74HC595 (EEPROM programmer)", "1 + 2"]]
+    extra = [["Multimeter", 1], ["5V supply (USB breadboard module or 5V charger)", 1], ["NPN transistors (2N2222 / BC547)", "3"], ["5V relays + 1N4007 diodes", "2 + 2"],
+             ["Arduino Nano + 2× 74HC595 + 1 small breadboard (EEPROM programmer)", "1 + 2 + 1"], ["Spares that burn easily: LEDs, 74LS08", "3 + 1"]]
     return f"""
 <h2 class="ftitle">Shopping list</h2>
-{two('<div class="lh">THE COMPUTER</div>' + truth(["part", "qty"], rows), '<div class="lh">LEARNING EXPERIMENTS + TOOLS</div>' + truth(["part", "qty"], extra) +
+{two('<div class="lh">THE COMPUTER</div>' + truth(["part", "qty"], rows), '<div class="lh">SMALL EXTRAS (not in the kit)</div>' + truth(["part", "qty"], extra) +
+ box("plain", "♻ The experiments borrow from the kit", "Boxes 1–11 take parts from the computer list, on one breadboard, then go back in the box. Box 12's clock is the first piece you keep.") +
  box("plain", "Where the list comes from", "The computer list follows Ben Eater's 8-bit breadboard computer (eater.net/8bit/parts), read on 7 Dec 2026. His page says the whole build costs roughly $250–300 depending on shipping.") +
- tip("Buy Part A first: it is cheap and you can start today.", "happy"), "1.2fr 1fr")}
+ tip("Order the kit early: some chips (74LS173, 28C16) are hard to find.", "think"), "1.2fr 1fr")}
 """
 
 
