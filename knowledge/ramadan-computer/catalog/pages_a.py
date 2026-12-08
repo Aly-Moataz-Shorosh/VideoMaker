@@ -218,7 +218,7 @@ def relay_fig():
     s += poly([(110, 60), (110, 150)], INK, 4) + poly([(110, 60), (220, 40)], "#666", 6)
     s += text(165, 30, "iron arm", 12, weight=700) + circ(224, 40, 6, "#f2c14e")
     s += circ(230, 72, 7, "#f2c14e") + text(270, 76, "contact", 12, anchor="start", weight=700)
-    s += arrow(160, 60, 160, 88, "#e23b3b", 3) + text(150, 112, "pulls down → click!", 12, "#e23b3b", "end", 700)
+    s += arrow(160, 60, 160, 88, "#e23b3b", 3) + text(172, 112, "pulls down → click!", 12, "#e23b3b", "start", 700)
     return svg(360, 200, s)
 
 
