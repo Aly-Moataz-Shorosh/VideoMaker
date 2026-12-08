@@ -72,8 +72,14 @@ offer not validated. Fix first = reach: strong-hook shorts, common mistakes, myt
 At 10 videos/week that is 6 A / 3 B / 1 C; at 5/week ≈ 3 A / 2 B / (1 C every other week).
 
 **What A / B / C mean for Aly** (he sells attention, his courses, his freelance craft):
-- A (reach): shorts that need zero context — Egyptian identity and history surprises («مصر»), AI before/after shock, myths, mistakes,
-  rankings/tier lists, «هتصدقني لو قلتلك…», trend reels (style 19), event moments (style 26), cinema remixes.
+- A (reach): shorts that need zero context — Egyptian identity and history surprises («مصر»), old Cairo coloured, prices of the past,
+  rankings/tier lists of things EVERYONE knows (club logos, kits, film posters), street questions, relatable skits, «هتصدقني لو قلتلك…»,
+  trend reels (style 19), event moments (style 26), cinema remixes.
+  **Aly's test (2026-12-08):** «would someone with ZERO interest in design / tech / AI / video watch it to the end?» The payoff is an
+  EMOTION (awe, nostalgia, laugh, argument in the comments), never «I learned a skill». Mistakes, «ليه كده؟» explainers, phone-video tips,
+  real-or-AI quizzes about tools, computer-from-scratch teasers = B (he judged a whole list of those as middle of funnel; only the
+  «Cairo 100 years ago, coloured» idea passed as A). A topic from his niche becomes A only through a broad lens: people's reactions,
+  a skit, a fight-worthy ranking, Egyptian identity.
 - B (trust): tutorials and course shorts, explainers (هو ايه), behind-the-scenes («الـ AI مش ساحر»: how a video was really made,
   versions, costs), tests (اختبرتلك), انت بتشتغل ايه episodes, long YouTube videos in general.
 - C (action): the CTA layer — «the full course / full video» with thumbnail + QR, Instagram keyword → DM resource, his Photopea course,
