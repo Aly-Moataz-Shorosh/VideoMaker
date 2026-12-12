@@ -210,9 +210,6 @@
    "clipFrom": 145,
    "label": "الفيديو: YouTube · Dynamic Thumbnails",
    "sub": "",
-   "vo": "projects/fatek/ep03/vo/vo_thumbs.wav",
-   "voAt": 15,
-   "voDur": 73,
    "caps": [
     {
      "from_": 15,
@@ -252,7 +249,10 @@
       }
      ]
     }
-   ]
+   ],
+   "vo": "projects/fatek/ep03/vo/vo_thumbs.wav",
+   "voAt": 15,
+   "voDur": 73
   }
  ],
  "end": {

@@ -331,9 +331,6 @@
    "clipFrom": 108,
    "label": "الفيديو: OpenAI · Introducing GPT-6.3 Astra",
    "sub": "",
-   "vo": "projects/fatek/ep03/vo/vo_astra.wav",
-   "voAt": 15,
-   "voDur": 112,
    "caps": [
     {
      "from_": 15,
@@ -389,7 +386,10 @@
       }
      ]
     }
-   ]
+   ],
+   "vo": "projects/fatek/ep03/vo/vo_astra.wav",
+   "voAt": 15,
+   "voDur": 112
   }
  ],
  "end": {

@@ -138,7 +138,7 @@ const Body: React.FC<{p: P}> = ({p}) => {
 // ---- HOLD: the product's own video with its sound (+ the presenter's voice-over line, product ducked under it) ----
 const Hold: React.FC<{p: P; h: H}> = ({p, h}) => {
   const f = useCurrentFrame(); const d = h.dur;
-  const g = h.caps.find(c => f >= c.from_ && f < c.to);
+  const g = (h.caps || []).find(c => f >= c.from_ && f < c.to);
   const said = g ? g.words.filter(x => f >= x.t).length : 0;
   return <AbsoluteFill>
     <Bg />

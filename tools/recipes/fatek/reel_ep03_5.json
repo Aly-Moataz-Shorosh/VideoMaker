@@ -359,9 +359,6 @@
    "clipFrom": 56.5,
    "label": "الفيديو: Google DeepMind · Nano Banana 3",
    "sub": "",
-   "vo": "projects/fatek/ep03/vo/vo_nb3.wav",
-   "voAt": 15,
-   "voDur": 93,
    "caps": [
     {
      "from_": 15,
@@ -413,7 +410,10 @@
       }
      ]
     }
-   ]
+   ],
+   "vo": "projects/fatek/ep03/vo/vo_nb3.wav",
+   "voAt": 15,
+   "voDur": 93
   },
   {
    "dur": 150,
@@ -421,9 +421,6 @@
    "clipFrom": 49,
    "label": "الفيديو: Canva · Cora",
    "sub": "",
-   "vo": "projects/fatek/ep03/vo/vo_cora.wav",
-   "voAt": 15,
-   "voDur": 99,
    "caps": [
     {
      "from_": 15,
@@ -471,7 +468,10 @@
       }
      ]
     }
-   ]
+   ],
+   "vo": "projects/fatek/ep03/vo/vo_cora.wav",
+   "voAt": 15,
+   "voDur": 99
   }
  ],
  "end": {

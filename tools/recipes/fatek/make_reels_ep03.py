@@ -46,7 +46,7 @@ def item_reel(n):
     holds = []
     for s in segs[k + 1:]:
         if s['kind'] != 'hold': break
-        h = dict(dur=s['dur'], src=s['clipSrc'], clipFrom=s.get('clipFrom', 0), label=s.get('label', ''), sub=s.get('sub', ''))
+        h = dict(dur=s['dur'], src=s['clipSrc'], clipFrom=s.get('clipFrom', 0), label=s.get('label', ''), sub=s.get('sub', ''), caps=[])
         if s.get('vo'):
             key = os.path.basename(s['vo'])[:-4]
             ws = spread(VO_TEXT[key], VOW[key], s['voAt'])
