@@ -5,7 +5,7 @@
   {
    "kind": "hook",
    "from_": 0,
-   "dur": 170,
+   "dur": 176,
    "vFrom": 0,
    "lines": [
     {
@@ -31,34 +31,34 @@
   },
   {
    "kind": "intro",
-   "from_": 170,
+   "from_": 176,
    "dur": 280
   },
   {
    "kind": "open",
-   "from_": 450,
+   "from_": 456,
    "dur": 152,
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
    "kind": "studio",
-   "from_": 602,
+   "from_": 608,
    "dur": 54,
-   "vFrom": 170,
+   "vFrom": 176,
    "ad": true,
    "adSignOnly": true,
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
    "kind": "sting",
-   "from_": 656,
+   "from_": 662,
    "dur": 35
   },
   {
    "kind": "item",
-   "from_": 691,
+   "from_": 697,
    "dur": 561,
-   "vFrom": 222,
+   "vFrom": 227,
    "head": 78,
    "n": 1,
    "title": "GPT-6.3 Astra",
@@ -92,22 +92,39 @@
    ],
    "shots": [
     {
-     "src": "projects/fatek/ep03/page_astra2.png",
-     "thumb": false,
+     "src": "projects/fatek/ep03/vid/astra_intro.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 5.5,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: OpenAI",
      "at": 78
     },
     {
-     "src": "projects/fatek/ep03/hook_astra.mp4",
+     "src": "projects/fatek/ep03/vid/astra_made.mp4",
      "thumb": true,
      "video": true,
-     "vfrom": 0.0,
+     "vfrom": 15.0,
      "rel": true,
+     "full": true,
+     "label": "الفيديو: OpenAI · Astra بيتفرج على عزف بيانو وبيصححه",
      "at": 156
+    },
+    {
+     "src": "projects/fatek/ep03/vid/astra_made.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 60.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: OpenAI",
+     "at": 289
     },
     {
      "src": "projects/fatek/ep03/page_astra2.png",
      "thumb": false,
-     "at": 284
+     "at": 391
     }
    ],
    "logos": [
@@ -131,15 +148,26 @@
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
+   "kind": "hold",
+   "from_": 1258,
+   "dur": 180,
+   "clipSrc": "projects/fatek/ep03/vid/astra_intro.mp4",
+   "clipFrom": 108,
+   "label": "الفيديو: OpenAI · Introducing GPT-6.3 Astra",
+   "vo": "projects/fatek/ep03/vo/vo_astra.wav",
+   "voAt": 15,
+   "voDur": 112
+  },
+  {
    "kind": "sting",
-   "from_": 1252,
+   "from_": 1438,
    "dur": 35
   },
   {
    "kind": "item",
-   "from_": 1287,
+   "from_": 1473,
    "dur": 495,
-   "vFrom": 782,
+   "vFrom": 787,
    "head": 78,
    "n": 2,
    "title": "YouTube والأغاني المعمولة بالـ AI",
@@ -168,9 +196,31 @@
    ],
    "shots": [
     {
+     "src": "projects/fatek/ep03/vid/ytmusic_fox32.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 36.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: FOX 32 Chicago",
+     "inset": true,
+     "at": 78
+    },
+    {
      "src": "projects/fatek/ep03/page_ytmusic.png",
      "thumb": false,
-     "at": 78
+     "at": 104
+    },
+    {
+     "src": "projects/fatek/ep03/vid/ytmusic_fox32.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 71.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: FOX 32 Chicago",
+     "inset": true,
+     "at": 199
     },
     {
      "src": "projects/fatek/ep03/page_ytmusic2.png",
@@ -196,17 +246,17 @@
   },
   {
    "kind": "sting",
-   "from_": 1782,
+   "from_": 1968,
    "dur": 35
   },
   {
    "kind": "item",
-   "from_": 1817,
-   "dur": 850,
-   "vFrom": 1275,
+   "from_": 2003,
+   "dur": 1223,
+   "vFrom": 1280,
    "head": 78,
    "n": 3,
-   "title": "تحديث: الفايزين في مسابقة Higgsfield",
+   "title": "تحديث: الفايزين في مسابقتين من Higgsfield",
    "src": "higgsfield.ai",
    "facts": [
     {
@@ -215,32 +265,57 @@
      "small": "5 ديسمبر · الدقيقة 5:23"
     },
     {
-     "at": 188,
+     "at": 90,
+     "big": "Talent Contest",
+     "small": "2,642 فيلم"
+    },
+    {
+     "at": 179,
      "big": "🥇 ANTHROPY",
      "small": "200 ألف دولار"
     },
     {
-     "at": 261,
+     "at": 260,
      "big": "🥈 Googly",
      "small": "150 ألف دولار"
     },
     {
-     "at": 329,
+     "at": 350,
      "big": "🥉 فيلم ساخر",
      "small": "100 ألف دولار · And first place and $200,000 goes to…"
     },
     {
-     "at": 484,
+     "at": 489,
      "big": "الأول والتالت من ريجا",
      "small": "لاتفيا"
     },
     {
-     "at": 532,
-     "big": "الـ 20 فيلم الكسبانين",
+     "at": 534,
+     "big": "Global Film Festival",
+     "small": "اتعلنت آخر أكتوبر · 5,000 فيلم"
+    },
+    {
+     "at": 739,
+     "big": "🥇 Listen to Meh",
+     "small": "نص مليون دولار"
+    },
+    {
+     "at": 826,
+     "big": "🥈 Fukushima",
+     "small": "200 ألف دولار"
+    },
+    {
+     "at": 865,
+     "big": "🥉 The Field Agent",
+     "small": "100 ألف دولار"
+    },
+    {
+     "at": 879,
+     "big": "الـ 34 فيلم الكسبانين",
      "small": "مقطع + QR لكل فيلم بعد الخبر ده"
     },
     {
-     "at": 734,
+     "at": 1109,
      "big": "مسابقة Runtime",
      "small": "التقديم لحد 13 ديسمبر · 2 الضهر بتوقيت مصر"
     }
@@ -254,7 +329,7 @@
     {
      "src": "projects/fatek/ep03/page_hfwin.png",
      "thumb": false,
-     "at": 122
+     "at": 116
     },
     {
      "src": "projects/fatek/ep03/win/01_clip.mp4",
@@ -262,7 +337,7 @@
      "video": true,
      "vfrom": 0.0,
      "rel": true,
-     "at": 188
+     "at": 179
     },
     {
      "src": "projects/fatek/ep03/win/02_clip.mp4",
@@ -270,7 +345,7 @@
      "video": true,
      "vfrom": 0.0,
      "rel": true,
-     "at": 261
+     "at": 260
     },
     {
      "src": "projects/fatek/ep03/win/03_clip.mp4",
@@ -278,7 +353,41 @@
      "video": true,
      "vfrom": 0.0,
      "rel": true,
-     "at": 329
+     "at": 350
+    },
+    {
+     "src": "projects/fatek/ep03/page_hffest.png",
+     "thumb": false,
+     "at": 534
+    },
+    {
+     "src": "projects/fatek/ep03/page_hffest2.png",
+     "thumb": false,
+     "at": 578
+    },
+    {
+     "src": "projects/fatek/ep03/fest/01_clip.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 0.0,
+     "rel": true,
+     "at": 739
+    },
+    {
+     "src": "projects/fatek/ep03/fest/02_clip.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 0.0,
+     "rel": true,
+     "at": 826
+    },
+    {
+     "src": "projects/fatek/ep03/fest/03_clip.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 0.0,
+     "rel": true,
+     "at": 865
     },
     {
      "src": "projects/fatek/ep03/hook_prize.mp4",
@@ -286,23 +395,23 @@
      "video": true,
      "vfrom": 0.0,
      "rel": true,
-     "at": 532
+     "at": 879
     },
     {
      "src": "projects/fatek/ep03/page_hfchg.png",
      "thumb": false,
-     "at": 653
+     "at": 1027
     }
    ],
    "logos": [
     {
-     "at": 47,
+     "at": 40,
      "src": "projects/fatek/ep01/logos/higgsfield.png"
     }
    ],
    "badges": [
     {
-     "at": 122,
+     "at": 116,
      "text": "من تمن أيام"
     }
    ],
@@ -317,7 +426,7 @@
   },
   {
    "kind": "winners",
-   "from_": 2667,
+   "from_": 3226,
    "dur": 3600,
    "per": 180,
    "films": [
@@ -501,18 +610,154 @@
      "country": "إسبانيا",
      "handle": "seeyousoonx"
     }
-   ]
+   ],
+   "boardTitle": "الأفلام الكسبانة في Higgsfield Talent Contest"
+  },
+  {
+   "kind": "winners",
+   "from_": 6826,
+   "dur": 2478,
+   "per": 177,
+   "films": [
+    {
+     "src": "projects/fatek/ep03/fest/01_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/01_qr.png",
+     "title": "Listen to Meh",
+     "place": "المركز الأول",
+     "prize": "$500,000",
+     "country": "",
+     "handle": "nue_nue"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/02_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/02_qr.png",
+     "title": "Fukushima",
+     "place": "المركز التاني",
+     "prize": "$200,000",
+     "country": "",
+     "handle": "aist"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/03_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/03_qr.png",
+     "title": "The Field Agent",
+     "place": "المركز التالت",
+     "prize": "$100,000",
+     "country": "",
+     "handle": "zackmmurray"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/04_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/04_qr.png",
+     "title": "The Tortoise and the Hare",
+     "place": "اختيار الجمهور",
+     "prize": "$100,000",
+     "country": "كوريا",
+     "handle": "benhamin"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/05_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/05_qr.png",
+     "title": "BALLAST",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "السنغال",
+     "handle": "studio141"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/06_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/06_qr.png",
+     "title": "FIX",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "كوريا",
+     "handle": "production_pi"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/07_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/07_qr.png",
+     "title": "ROAR",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "",
+     "handle": "vermeer_ice_9000"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/08_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/08_qr.png",
+     "title": "Soulless",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "",
+     "handle": "yoav_yariv"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/09_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/09_qr.png",
+     "title": "THE COAT",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "كولومبيا · فنزويلا",
+     "handle": "davidacfilm"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/10_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/10_qr.png",
+     "title": "Morek",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "تركيا",
+     "handle": "lovii"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/11_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/11_qr.png",
+     "title": "Lullaby",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "اليابان",
+     "handle": "keigo_matsumaru"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/12_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/12_qr.png",
+     "title": "GIRLS / DEMONS",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "برشلونة",
+     "handle": "tambv"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/13_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/13_qr.png",
+     "title": "The Elevator",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "الفلبين",
+     "handle": "curious_media"
+    },
+    {
+     "src": "projects/fatek/ep03/fest/14_clip.mp4",
+     "qr": "projects/fatek/ep03/fest/14_qr.png",
+     "title": "HUNGER",
+     "place": "تنويه خاص",
+     "prize": "$10,000",
+     "country": "",
+     "handle": "sssacccade"
+    }
+   ],
+   "boardTitle": "الأفلام الكسبانة في Global Film Festival"
   },
   {
    "kind": "sting",
-   "from_": 6267,
+   "from_": 9304,
    "dur": 35
   },
   {
    "kind": "item",
-   "from_": 6302,
+   "from_": 9339,
    "dur": 365,
-   "vFrom": 2124,
+   "vFrom": 2502,
    "head": 78,
    "n": 4,
    "title": "YouTube و الـ dynamic thumbnails",
@@ -541,9 +786,29 @@
    ],
    "shots": [
     {
+     "src": "projects/fatek/ep03/vid/thumbs_insider.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 145.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: YouTube · Made on YouTube",
+     "at": 78
+    },
+    {
+     "src": "projects/fatek/ep03/vid/thumbs_insider.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 169.5,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: YouTube · Made on YouTube",
+     "at": 107
+    },
+    {
      "src": "projects/fatek/ep03/page_thumbs.png",
      "thumb": false,
-     "at": 78
+     "at": 278
     }
    ],
    "logos": [
@@ -563,15 +828,26 @@
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
+   "kind": "hold",
+   "from_": 9704,
+   "dur": 135,
+   "clipSrc": "projects/fatek/ep03/vid/thumbs_insider.mp4",
+   "clipFrom": 145,
+   "label": "الفيديو: YouTube · Dynamic Thumbnails",
+   "vo": "projects/fatek/ep03/vo/vo_thumbs.wav",
+   "voAt": 15,
+   "voDur": 73
+  },
+  {
    "kind": "sting",
-   "from_": 6667,
+   "from_": 9839,
    "dur": 35
   },
   {
    "kind": "item",
-   "from_": 6702,
+   "from_": 9874,
    "dur": 557,
-   "vFrom": 2488,
+   "vFrom": 2866,
    "head": 78,
    "n": 5,
    "title": "Nano Banana 3 و Canva Cora",
@@ -605,14 +881,64 @@
    ],
    "shots": [
     {
+     "src": "projects/fatek/ep03/vid/nb3_deepmind.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 1.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: Google DeepMind",
+     "at": 78
+    },
+    {
+     "src": "projects/fatek/ep03/vid/nb3_deepmind.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 66.5,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: Google DeepMind · «غيّر الكلام اللي على العلبة لكوري»",
+     "at": 156
+    },
+    {
+     "src": "projects/fatek/ep03/vid/nb3_gemini.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 40.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: Google Gemini · layers",
+     "at": 246
+    },
+    {
      "src": "projects/fatek/ep03/page_nb3.png",
      "thumb": false,
-     "at": 78
+     "at": 274
+    },
+    {
+     "src": "projects/fatek/ep03/vid/cora_canva.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 20.5,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: Canva",
+     "at": 359
+    },
+    {
+     "src": "projects/fatek/ep03/vid/cora_canva.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 44.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: Canva",
+     "at": 421
     },
     {
      "src": "projects/fatek/ep03/page_cora.png",
      "thumb": false,
-     "at": 359
+     "at": 482
     }
    ],
    "logos": [
@@ -636,15 +962,37 @@
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
+   "kind": "hold",
+   "from_": 10431,
+   "dur": 150,
+   "clipSrc": "projects/fatek/ep03/vid/nb3_deepmind.mp4",
+   "clipFrom": 56.5,
+   "label": "الفيديو: Google DeepMind · Nano Banana 3",
+   "vo": "projects/fatek/ep03/vo/vo_nb3.wav",
+   "voAt": 15,
+   "voDur": 93
+  },
+  {
+   "kind": "hold",
+   "from_": 10581,
+   "dur": 150,
+   "clipSrc": "projects/fatek/ep03/vid/cora_canva.mp4",
+   "clipFrom": 49,
+   "label": "الفيديو: Canva · Cora",
+   "vo": "projects/fatek/ep03/vo/vo_cora.wav",
+   "voAt": 15,
+   "voDur": 99
+  },
+  {
    "kind": "sting",
-   "from_": 7259,
+   "from_": 10731,
    "dur": 35
   },
   {
    "kind": "item",
-   "from_": 7294,
+   "from_": 10766,
    "dur": 533,
-   "vFrom": 3043,
+   "vFrom": 3421,
    "head": 78,
    "n": 6,
    "title": "شخصية السنة + Claude Duet",
@@ -678,14 +1026,54 @@
    ],
    "shots": [
     {
+     "src": "projects/fatek/ep03/vid/time_dario.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 0.5,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: TIME · Dario Amodei",
+     "at": 78
+    },
+    {
      "src": "projects/fatek/ep03/page_time.png",
      "thumb": false,
-     "at": 78
+     "at": 117
+    },
+    {
+     "src": "projects/fatek/ep03/vid/duet_claude.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 14.5,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: Claude",
+     "at": 191
+    },
+    {
+     "src": "projects/fatek/ep03/vid/duet_claude.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 20.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: Claude",
+     "at": 258
+    },
+    {
+     "src": "projects/fatek/ep03/vid/duet_claude.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 76.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: Claude",
+     "at": 329
     },
     {
      "src": "projects/fatek/ep03/page_duet.png",
      "thumb": false,
-     "at": 191
+     "at": 448
     }
    ],
    "logos": [
@@ -709,15 +1097,26 @@
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
+   "kind": "hold",
+   "from_": 11299,
+   "dur": 150,
+   "clipSrc": "projects/fatek/ep03/vid/duet_claude.mp4",
+   "clipFrom": 79,
+   "label": "الفيديو: Claude · Claude Duet",
+   "vo": "projects/fatek/ep03/vo/vo_duet.wav",
+   "voAt": 15,
+   "voDur": 92
+  },
+  {
    "kind": "sting",
-   "from_": 7827,
+   "from_": 11449,
    "dur": 35
   },
   {
    "kind": "item",
-   "from_": 7862,
+   "from_": 11484,
    "dur": 262,
-   "vFrom": 3575,
+   "vFrom": 3952,
    "head": 78,
    "n": 7,
    "title": "تحديث: العربيات الصيني في أمريكا",
@@ -751,9 +1150,20 @@
      "at": 78
     },
     {
+     "src": "projects/fatek/ep03/vid/car_moolenaar.mp4",
+     "thumb": true,
+     "video": true,
+     "vfrom": 21.0,
+     "rel": true,
+     "full": true,
+     "label": "الفيديو: مجلس النواب الأمريكي · النائب John Moolenaar",
+     "inset": true,
+     "at": 84
+    },
+    {
      "src": "projects/fatek/ep03/page_carban.png",
      "thumb": false,
-     "at": 84
+     "at": 190
     }
    ],
    "logos": [],
@@ -773,15 +1183,24 @@
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
+   "kind": "hold",
+   "from_": 11746,
+   "dur": 249,
+   "clipSrc": "projects/fatek/ep03/vid/car_moolenaar.mp4",
+   "clipFrom": 5.6,
+   "label": "الفيديو: مجلس النواب الأمريكي · النائب John Moolenaar",
+   "sub": "بفخر بقف النهاردة علشان أدعم القانون المهم ده، اللي الحزبين متفقين عليه"
+  },
+  {
    "kind": "sting",
-   "from_": 8124,
+   "from_": 11995,
    "dur": 35
   },
   {
    "kind": "item",
-   "from_": 8159,
+   "from_": 12030,
    "dur": 211,
-   "vFrom": 3835,
+   "vFrom": 4213,
    "head": 78,
    "n": 8,
    "title": "تحديث: كورس الـ motion graphics",
@@ -810,8 +1229,13 @@
      "at": 78
     },
     {
-     "src": "projects/fatek/ep03/crs_EgZ5COFhud0.jpg",
+     "src": "projects/fatek/ep03/vid/course_02.mp4",
      "thumb": true,
+     "video": true,
+     "vfrom": 116.0,
+     "rel": true,
+     "full": true,
+     "label": "من الكورس · الفيديو 2",
      "at": 118
     },
     {
@@ -837,25 +1261,33 @@
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
+   "kind": "hold",
+   "from_": 12241,
+   "dur": 150,
+   "clipSrc": "projects/fatek/ep03/vid/course_02.mp4",
+   "clipFrom": 119,
+   "label": "من الكورس · الفيديو 2"
+  },
+  {
    "kind": "sting",
-   "from_": 8370,
+   "from_": 12391,
    "dur": 35
   },
   {
    "kind": "studio",
-   "from_": 8405,
+   "from_": 12426,
    "dur": 267,
-   "vFrom": 4045,
+   "vFrom": 4422,
    "ticker": true,
    "date": "الحلقة 3 · 5 ← 11 ديسمبر 2026"
   },
   {
    "kind": "outro",
-   "from_": 8672,
+   "from_": 12693,
    "dur": 300
   }
  ],
- "total": 8972,
+ "total": 12993,
  "caps": [
   {
    "from_": 0,
@@ -894,7 +1326,7 @@
   },
   {
    "from_": 70,
-   "to": 159,
+   "to": 158,
    "top": false,
    "words": [
     {
@@ -918,2181 +1350,2366 @@
      "w": "كسب"
     },
     {
-     "t": 139,
+     "t": 140,
      "w": "200"
     },
     {
-     "t": 146,
+     "t": 148,
      "w": "ألف"
     }
    ]
   },
   {
-   "from_": 160,
-   "to": 170,
+   "from_": 158,
+   "to": 175,
    "top": false,
    "words": [
     {
-     "t": 160,
+     "t": 158,
      "w": "دولار."
     }
    ]
   },
   {
-   "from_": 602,
-   "to": 646,
+   "from_": 608,
+   "to": 651,
    "top": true,
    "words": [
     {
-     "t": 602,
+     "t": 608,
      "w": "خلّينا"
     },
     {
-     "t": 617,
+     "t": 622,
      "w": "نبدأ"
     },
     {
-     "t": 625,
+     "t": 631,
      "w": "بأكبر"
     },
     {
-     "t": 634,
+     "t": 640,
      "w": "خبر."
     }
    ]
   },
   {
-   "from_": 654,
-   "to": 656,
+   "from_": 659,
+   "to": 662,
    "top": true,
    "words": [
     {
-     "t": 654,
+     "t": 659,
      "w": "OpenAI"
     },
     {
-     "t": 705,
+     "t": 712,
      "w": "نزّلت"
     },
     {
-     "t": 722,
+     "t": 729,
      "w": "GPT-6.3"
     },
     {
-     "t": 735,
+     "t": 742,
      "w": "Astra،"
     }
    ]
   },
   {
-   "from_": 756,
-   "to": 810,
+   "from_": 763,
+   "to": 817,
    "top": false,
    "words": [
     {
-     "t": 756,
+     "t": 763,
      "w": "الـ"
     },
     {
-     "t": 756,
+     "t": 763,
      "w": "model"
     },
     {
-     "t": 768,
+     "t": 775,
      "w": "الجديد"
     },
     {
-     "t": 787,
+     "t": 793,
      "w": "بتاعها."
     }
    ]
   },
   {
-   "from_": 811,
-   "to": 864,
+   "from_": 817,
+   "to": 870,
    "top": false,
    "words": [
     {
-     "t": 811,
+     "t": 817,
      "w": "ولأول"
     },
     {
-     "t": 811,
+     "t": 817,
      "w": "مرة"
     },
     {
-     "t": 826,
+     "t": 832,
      "w": "بيفهم"
     },
     {
-     "t": 841,
+     "t": 847,
      "w": "الصوت"
     },
     {
-     "t": 847,
+     "t": 853,
      "w": "والحركة"
     },
     {
-     "t": 864,
+     "t": 871,
      "w": "بنفسه،"
     }
    ]
   },
   {
-   "from_": 864,
-   "to": 951,
+   "from_": 871,
+   "to": 957,
    "top": false,
    "words": [
     {
-     "t": 864,
+     "t": 871,
      "w": "مش"
     },
     {
-     "t": 876,
+     "t": 883,
      "w": "بيحوّل"
     },
     {
-     "t": 901,
+     "t": 908,
      "w": "الفيديو"
     },
     {
-     "t": 911,
+     "t": 918,
      "w": "لكلام"
     },
     {
-     "t": 921,
+     "t": 928,
      "w": "مكتوب"
     },
     {
-     "t": 921,
+     "t": 928,
      "w": "وصور"
     },
     {
-     "t": 930,
+     "t": 936,
      "w": "ثابتة."
     }
    ]
   },
   {
-   "from_": 951,
-   "to": 1003,
+   "from_": 958,
+   "to": 1009,
    "top": false,
    "words": [
     {
-     "t": 951,
+     "t": 958,
      "w": "وفيه"
     },
     {
-     "t": 951,
+     "t": 958,
      "w": "persistent"
     },
     {
-     "t": 980,
+     "t": 987,
      "w": "mode"
     },
     {
-     "t": 980,
+     "t": 987,
      "w": "في"
     },
     {
-     "t": 990,
+     "t": 996,
      "w": "Codex،"
     }
    ]
   },
   {
-   "from_": 1003,
-   "to": 1063,
+   "from_": 1010,
+   "to": 1070,
    "top": false,
    "words": [
     {
-     "t": 1003,
+     "t": 1010,
      "w": "يشتغل"
     },
     {
-     "t": 1016,
+     "t": 1023,
      "w": "لوحده"
     },
     {
-     "t": 1033,
+     "t": 1040,
      "w": "ساعات"
     },
     {
-     "t": 1042,
+     "t": 1049,
      "w": "على"
     },
     {
-     "t": 1042,
+     "t": 1049,
      "w": "طلب"
     },
     {
-     "t": 1053,
+     "t": 1060,
      "w": "واحد."
     }
    ]
   },
   {
-   "from_": 1064,
-   "to": 1123,
+   "from_": 1071,
+   "to": 1129,
    "top": false,
    "words": [
     {
-     "t": 1064,
+     "t": 1071,
      "w": "والـ"
     },
     {
-     "t": 1064,
+     "t": 1071,
      "w": "usage"
     },
     {
-     "t": 1081,
+     "t": 1088,
      "w": "في"
     },
     {
-     "t": 1081,
+     "t": 1088,
      "w": "ChatGPT"
     },
     {
-     "t": 1110,
+     "t": 1117,
      "w": "Plus"
     },
     {
-     "t": 1114,
+     "t": 1121,
      "w": "و"
     },
     {
-     "t": 1114,
+     "t": 1121,
      "w": "Pro"
     }
    ]
   },
   {
-   "from_": 1123,
-   "to": 1165,
+   "from_": 1130,
+   "to": 1171,
    "top": false,
    "words": [
     {
-     "t": 1123,
+     "t": 1130,
      "w": "و"
     },
     {
-     "t": 1123,
+     "t": 1130,
      "w": "Business"
     },
     {
-     "t": 1151,
+     "t": 1158,
      "w": "بقى"
     },
     {
-     "t": 1158,
+     "t": 1165,
      "w": "3"
     },
     {
-     "t": 1158,
+     "t": 1165,
      "w": "أضعاف."
     }
    ]
   },
   {
-   "from_": 1165,
-   "to": 1242,
+   "from_": 1172,
+   "to": 1249,
    "top": false,
    "words": [
     {
-     "t": 1165,
+     "t": 1172,
      "w": "ومن"
     },
     {
-     "t": 1185,
+     "t": 1191,
      "w": "نفس"
     },
     {
-     "t": 1197,
+     "t": 1204,
      "w": "اليوم"
     },
     {
-     "t": 1203,
+     "t": 1210,
      "w": "موجود"
     },
     {
-     "t": 1212,
+     "t": 1219,
      "w": "على"
     },
     {
-     "t": 1222,
+     "t": 1229,
      "w": "Higgsfield."
     }
    ]
   },
   {
-   "from_": 1251,
-   "to": 1252,
+   "from_": 1257,
+   "to": 1258,
    "top": false,
    "words": [
     {
-     "t": 1251,
+     "t": 1257,
      "w": "YouTube"
     },
     {
-     "t": 1303,
+     "t": 1490,
      "w": "قالت"
     },
     {
-     "t": 1312,
+     "t": 1498,
      "w": "إن"
     },
     {
-     "t": 1314,
+     "t": 1501,
      "w": "الأغاني"
     },
     {
-     "t": 1325,
+     "t": 1512,
      "w": "المعمولة"
     },
     {
-     "t": 1325,
+     "t": 1512,
      "w": "بالـ"
     },
     {
-     "t": 1337,
+     "t": 1524,
      "w": "AI"
     }
    ]
   },
   {
-   "from_": 1348,
-   "to": 1402,
+   "from_": 1534,
+   "to": 1589,
    "top": false,
    "words": [
     {
-     "t": 1348,
+     "t": 1534,
      "w": "بالكامل"
     },
     {
-     "t": 1367,
+     "t": 1554,
      "w": "مش"
     },
     {
-     "t": 1372,
+     "t": 1559,
      "w": "هتاخد"
     },
     {
-     "t": 1381,
+     "t": 1567,
      "w": "من"
     },
     {
-     "t": 1383,
+     "t": 1570,
      "w": "فلوس"
     },
     {
-     "t": 1391,
+     "t": 1578,
      "w": "اشتراكات"
     },
     {
-     "t": 1391,
+     "t": 1578,
      "w": "Premium"
     }
    ]
   },
   {
-   "from_": 1403,
-   "to": 1432,
+   "from_": 1590,
+   "to": 1618,
    "top": false,
    "words": [
     {
-     "t": 1403,
+     "t": 1590,
      "w": "و"
     },
     {
-     "t": 1414,
+     "t": 1601,
      "w": "YouTube"
     },
     {
-     "t": 1414,
+     "t": 1601,
      "w": "Music،"
     }
    ]
   },
   {
-   "from_": 1432,
-   "to": 1499,
+   "from_": 1619,
+   "to": 1686,
    "top": false,
    "words": [
     {
-     "t": 1432,
+     "t": 1619,
      "w": "علشان"
     },
     {
-     "t": 1450,
+     "t": 1636,
      "w": "الفلوس"
     },
     {
-     "t": 1468,
+     "t": 1655,
      "w": "تروح"
     },
     {
-     "t": 1479,
+     "t": 1666,
      "w": "للفنانين"
     },
     {
-     "t": 1486,
+     "t": 1672,
      "w": "البشر."
     }
    ]
   },
   {
-   "from_": 1499,
-   "to": 1545,
+   "from_": 1686,
+   "to": 1731,
    "top": false,
    "words": [
     {
-     "t": 1499,
+     "t": 1686,
      "w": "بس"
     },
     {
-     "t": 1518,
+     "t": 1705,
      "w": "الأغنية"
     },
     {
-     "t": 1530,
+     "t": 1717,
      "w": "تفضل"
     },
     {
-     "t": 1539,
+     "t": 1726,
      "w": "موجودة،"
     }
    ]
   },
   {
-   "from_": 1545,
-   "to": 1597,
+   "from_": 1732,
+   "to": 1783,
    "top": false,
    "words": [
     {
-     "t": 1545,
+     "t": 1732,
      "w": "وتقدر"
     },
     {
-     "t": 1559,
+     "t": 1746,
      "w": "تكسب"
     },
     {
-     "t": 1574,
+     "t": 1761,
      "w": "من"
     },
     {
-     "t": 1581,
+     "t": 1768,
      "w": "الإعلانات"
     },
     {
-     "t": 1585,
+     "t": 1772,
      "w": "عادي."
     }
    ]
   },
   {
-   "from_": 1597,
-   "to": 1633,
+   "from_": 1784,
+   "to": 1820,
    "top": false,
    "words": [
     {
-     "t": 1597,
+     "t": 1784,
      "w": "وانتو"
     },
     {
-     "t": 1618,
+     "t": 1804,
      "w": "شايفين"
     },
     {
-     "t": 1625,
+     "t": 1812,
      "w": "إيه؟"
     }
    ]
   },
   {
-   "from_": 1634,
-   "to": 1691,
+   "from_": 1821,
+   "to": 1878,
    "top": false,
    "words": [
     {
-     "t": 1634,
+     "t": 1821,
      "w": "أغنية"
     },
     {
-     "t": 1643,
+     "t": 1830,
      "w": "الكلام"
     },
     {
-     "t": 1654,
+     "t": 1840,
      "w": "بتاعها"
     },
     {
-     "t": 1662,
+     "t": 1849,
      "w": "كاتبه"
     },
     {
-     "t": 1671,
+     "t": 1858,
      "w": "بني"
     },
     {
-     "t": 1671,
+     "t": 1858,
      "w": "آدم"
     },
     {
-     "t": 1679,
+     "t": 1866,
      "w": "والصوت"
     }
    ]
   },
   {
-   "from_": 1692,
-   "to": 1734,
+   "from_": 1879,
+   "to": 1921,
    "top": false,
    "words": [
     {
-     "t": 1692,
+     "t": 1879,
      "w": "تتحسب"
     },
     {
-     "t": 1711,
+     "t": 1897,
      "w": "AI"
     },
     {
-     "t": 1711,
+     "t": 1897,
      "w": "بالكامل؟"
     }
    ]
   },
   {
-   "from_": 1735,
-   "to": 1772,
+   "from_": 1921,
+   "to": 1959,
    "top": false,
    "words": [
     {
-     "t": 1735,
+     "t": 1921,
      "w": "قولولي"
     },
     {
-     "t": 1754,
+     "t": 1941,
      "w": "في"
     },
     {
-     "t": 1754,
+     "t": 1941,
      "w": "الـ"
     },
     {
-     "t": 1762,
+     "t": 1949,
      "w": "comments."
     }
    ]
   },
   {
-   "from_": 1780,
-   "to": 1782,
+   "from_": 1966,
+   "to": 1968,
    "top": false,
    "words": [
     {
-     "t": 1780,
+     "t": 1966,
      "w": "في"
     },
     {
-     "t": 1780,
+     "t": 1966,
      "w": "الحلقة"
     },
     {
-     "t": 1835,
+     "t": 2013,
      "w": "اللي"
     },
     {
-     "t": 1843,
+     "t": 2020,
      "w": "فاتت"
     },
     {
-     "t": 1847,
+     "t": 2023,
      "w": "قلنا"
     },
     {
-     "t": 1854,
+     "t": 2031,
      "w": "إن"
     },
     {
-     "t": 1862,
+     "t": 2038,
      "w": "Higgsfield"
     }
    ]
   },
   {
-   "from_": 1879,
-   "to": 1925,
+   "from_": 2058,
+   "to": 2119,
    "top": false,
    "words": [
     {
-     "t": 1879,
+     "t": 2058,
      "w": "هتعلن"
     },
     {
-     "t": 1890,
+     "t": 2058,
      "w": "الفايزين"
     },
     {
-     "t": 1904,
+     "t": 2080,
      "w": "في"
     },
     {
-     "t": 1904,
+     "t": 2083,
      "w": "مسابقة"
     },
     {
-     "t": 1907,
-     "w": "المليون"
+     "t": 2093,
+     "w": "الـ"
     },
     {
-     "t": 1916,
-     "w": "دولار،"
+     "t": 2093,
+     "w": "Talent"
+    },
+    {
+     "t": 2103,
+     "w": "Contest،"
     }
    ]
   },
   {
-   "from_": 1925,
-   "to": 1954,
+   "from_": 2119,
+   "to": 2148,
    "top": false,
    "words": [
     {
-     "t": 1925,
+     "t": 2119,
      "w": "والنتيجة"
     },
     {
-     "t": 1939,
+     "t": 2131,
      "w": "طلعت."
     }
    ]
   },
   {
-   "from_": 1955,
-   "to": 2004,
+   "from_": 2148,
+   "to": 2195,
    "top": false,
    "words": [
     {
-     "t": 1955,
+     "t": 2148,
      "w": "المركز"
     },
     {
-     "t": 1972,
+     "t": 2164,
      "w": "الأول"
     },
     {
-     "t": 1990,
+     "t": 2173,
      "w": "فيلم"
     },
     {
-     "t": 1998,
+     "t": 2182,
      "w": "ANTHROPY،"
     }
    ]
   },
   {
-   "from_": 2005,
-   "to": 2045,
+   "from_": 2196,
+   "to": 2250,
    "top": false,
    "words": [
     {
-     "t": 2005,
-     "w": "وخد"
+     "t": 2196,
+     "w": "وكسب"
     },
     {
-     "t": 2018,
+     "t": 2213,
      "w": "200"
     },
     {
-     "t": 2031,
+     "t": 2220,
      "w": "ألف"
     },
     {
-     "t": 2035,
+     "t": 2227,
      "w": "دولار."
     }
    ]
   },
   {
-   "from_": 2046,
-   "to": 2092,
+   "from_": 2250,
+   "to": 2274,
    "top": false,
    "words": [
     {
-     "t": 2046,
+     "t": 2250,
      "w": "التاني"
     },
     {
-     "t": 2061,
+     "t": 2263,
      "w": "Googly،"
     }
    ]
   },
   {
-   "from_": 2093,
-   "to": 2118,
+   "from_": 2274,
+   "to": 2334,
    "top": false,
    "words": [
     {
-     "t": 2093,
-     "w": "وخد"
+     "t": 2274,
+     "w": "وكسب"
     },
     {
-     "t": 2109,
+     "t": 2295,
      "w": "150"
     },
     {
-     "t": 2109,
+     "t": 2304,
      "w": "ألف."
     }
    ]
   },
   {
-   "from_": 2118,
-   "to": 2199,
+   "from_": 2334,
+   "to": 2390,
    "top": false,
    "words": [
     {
-     "t": 2118,
+     "t": 2334,
      "w": "والتالت"
     },
     {
-     "t": 2146,
+     "t": 2347,
      "w": "فيلم"
     },
     {
-     "t": 2158,
+     "t": 2353,
      "w": "ساخر"
     },
     {
-     "t": 2164,
+     "t": 2366,
      "w": "عن"
     },
     {
-     "t": 2175,
+     "t": 2370,
      "w": "مسابقات"
     },
     {
-     "t": 2179,
+     "t": 2382,
      "w": "أفلام"
     },
     {
-     "t": 2192,
+     "t": 2391,
      "w": "الـ"
     }
    ]
   },
   {
-   "from_": 2200,
-   "to": 2208,
+   "from_": 2391,
+   "to": 2402,
    "top": false,
    "words": [
     {
-     "t": 2200,
+     "t": 2391,
      "w": "AI"
     },
     {
-     "t": 2205,
+     "t": 2398,
      "w": "نفسها،"
     }
    ]
   },
   {
-   "from_": 2208,
-   "to": 2244,
+   "from_": 2403,
+   "to": 2433,
    "top": false,
    "words": [
     {
-     "t": 2208,
-     "w": "وخد"
+     "t": 2403,
+     "w": "وكسب"
     },
     {
-     "t": 2222,
+     "t": 2413,
      "w": "100"
     },
     {
-     "t": 2239,
+     "t": 2428,
      "w": "ألف."
     }
    ]
   },
   {
-   "from_": 2244,
-   "to": 2301,
+   "from_": 2434,
+   "to": 2491,
    "top": false,
    "words": [
     {
-     "t": 2244,
+     "t": 2434,
      "w": "والأول"
     },
     {
-     "t": 2265,
+     "t": 2452,
      "w": "والتالت"
     },
     {
-     "t": 2277,
+     "t": 2468,
      "w": "الاتنين"
     },
     {
-     "t": 2288,
+     "t": 2479,
      "w": "من"
     },
     {
-     "t": 2288,
+     "t": 2488,
      "w": "ريجا،"
     }
    ]
   },
   {
-   "from_": 2301,
-   "to": 2322,
+   "from_": 2492,
+   "to": 2536,
    "top": false,
    "words": [
     {
-     "t": 2301,
+     "t": 2492,
      "w": "في"
     },
     {
-     "t": 2313,
+     "t": 2503,
      "w": "لاتفيا."
     }
    ]
   },
   {
-   "from_": 2323,
-   "to": 2403,
+   "from_": 2537,
+   "to": 2607,
    "top": false,
    "words": [
     {
-     "t": 2323,
-     "w": "وحطّيتلكم"
+     "t": 2537,
+     "w": "وكمان"
     },
     {
-     "t": 2363,
-     "w": "مقطع"
+     "t": 2537,
+     "w": "Higgsfield"
     },
     {
-     "t": 2375,
-     "w": "من"
+     "t": 2563,
+     "w": "كانت"
     },
     {
-     "t": 2378,
-     "w": "كل"
+     "t": 2569,
+     "w": "أعلنت"
     },
     {
-     "t": 2386,
-     "w": "فيلم"
+     "t": 2578,
+     "w": "في"
     },
     {
-     "t": 2394,
-     "w": "كسب"
+     "t": 2581,
+     "w": "أكتوبر"
     },
     {
-     "t": 2394,
-     "w": "و"
+     "t": 2592,
+     "w": "الفايزين"
     }
    ]
   },
   {
-   "from_": 2403,
-   "to": 2445,
+   "from_": 2607,
+   "to": 2642,
    "top": false,
    "words": [
     {
-     "t": 2403,
+     "t": 2607,
+     "w": "في"
+    },
+    {
+     "t": 2611,
+     "w": "مسابقة"
+    },
+    {
+     "t": 2622,
+     "w": "تانية"
+    },
+    {
+     "t": 2631,
+     "w": "بمليون"
+    },
+    {
+     "t": 2631,
+     "w": "دولار،"
+    }
+   ]
+  },
+  {
+   "from_": 2643,
+   "to": 2689,
+   "top": false,
+   "words": [
+    {
+     "t": 2643,
+     "w": "اسمها"
+    },
+    {
+     "t": 2659,
+     "w": "Global"
+    },
+    {
+     "t": 2671,
+     "w": "Film"
+    },
+    {
+     "t": 2680,
+     "w": "Festival."
+    }
+   ]
+  },
+  {
+   "from_": 2690,
+   "to": 2765,
+   "top": false,
+   "words": [
+    {
+     "t": 2690,
+     "w": "المركز"
+    },
+    {
+     "t": 2718,
+     "w": "الأول"
+    },
+    {
+     "t": 2730,
+     "w": "Listen"
+    },
+    {
+     "t": 2742,
+     "w": "to"
+    },
+    {
+     "t": 2742,
+     "w": "Meh،"
+    }
+   ]
+  },
+  {
+   "from_": 2766,
+   "to": 2816,
+   "top": false,
+   "words": [
+    {
+     "t": 2766,
+     "w": "وكسب"
+    },
+    {
+     "t": 2778,
+     "w": "500"
+    },
+    {
+     "t": 2786,
+     "w": "ألف"
+    },
+    {
+     "t": 2795,
+     "w": "دولار،"
+    }
+   ]
+  },
+  {
+   "from_": 2817,
+   "to": 2844,
+   "top": false,
+   "words": [
+    {
+     "t": 2817,
+     "w": "والتاني"
+    },
+    {
+     "t": 2817,
+     "w": "Fukushima،"
+    }
+   ]
+  },
+  {
+   "from_": 2844,
+   "to": 2881,
+   "top": false,
+   "words": [
+    {
+     "t": 2844,
+     "w": "والتالت"
+    },
+    {
+     "t": 2865,
+     "w": "The"
+    },
+    {
+     "t": 2868,
+     "w": "Field"
+    },
+    {
+     "t": 2874,
+     "w": "Agent."
+    }
+   ]
+  },
+  {
+   "from_": 2882,
+   "to": 2954,
+   "top": false,
+   "words": [
+    {
+     "t": 2882,
+     "w": "وحطّيتلكم"
+    },
+    {
+     "t": 2915,
+     "w": "مقطع"
+    },
+    {
+     "t": 2926,
+     "w": "من"
+    },
+    {
+     "t": 2929,
+     "w": "كل"
+    },
+    {
+     "t": 2935,
+     "w": "فيلم"
+    },
+    {
+     "t": 2943,
+     "w": "كسب"
+    },
+    {
+     "t": 2952,
+     "w": "في"
+    }
+   ]
+  },
+  {
+   "from_": 2955,
+   "to": 3013,
+   "top": false,
+   "words": [
+    {
+     "t": 2955,
+     "w": "المسابقتين"
+    },
+    {
+     "t": 2971,
+     "w": "و"
+    },
+    {
+     "t": 2971,
      "w": "QR"
     },
     {
-     "t": 2409,
+     "t": 2989,
      "w": "علشان"
     },
     {
-     "t": 2420,
+     "t": 2989,
      "w": "تتفرجوا"
     },
     {
-     "t": 2430,
+     "t": 2997,
      "w": "عليه"
     },
     {
-     "t": 2442,
+     "t": 3010,
      "w": "كامل."
     }
    ]
   },
   {
-   "from_": 2446,
-   "to": 2495,
+   "from_": 3014,
+   "to": 3061,
    "top": false,
    "words": [
     {
-     "t": 2446,
+     "t": 3014,
      "w": "ولو"
     },
     {
-     "t": 2471,
+     "t": 3030,
      "w": "عايز"
     },
     {
-     "t": 2478,
+     "t": 3045,
      "w": "تجرّب،"
     }
    ]
   },
   {
-   "from_": 2495,
-   "to": 2565,
+   "from_": 3061,
+   "to": 3123,
    "top": false,
    "words": [
     {
-     "t": 2495,
+     "t": 3061,
      "w": "Higgsfield"
     },
     {
-     "t": 2517,
+     "t": 3080,
      "w": "عاملة"
     },
     {
-     "t": 2525,
+     "t": 3086,
      "w": "مسابقة"
     },
     {
-     "t": 2533,
+     "t": 3094,
      "w": "جديدة"
     },
     {
-     "t": 2542,
+     "t": 3103,
      "w": "اسمها"
     },
     {
-     "t": 2552,
+     "t": 3112,
      "w": "Runtime،"
     }
    ]
   },
   {
-   "from_": 2566,
-   "to": 2644,
+   "from_": 3123,
+   "to": 3199,
    "top": false,
    "words": [
     {
-     "t": 2566,
+     "t": 3123,
      "w": "والتقديم"
     },
     {
-     "t": 2591,
+     "t": 3147,
      "w": "لحد"
     },
     {
-     "t": 2597,
+     "t": 3152,
      "w": "بكرة"
     },
     {
-     "t": 2606,
+     "t": 3165,
      "w": "الساعة"
     },
     {
-     "t": 2613,
+     "t": 3175,
      "w": "2"
     },
     {
-     "t": 2619,
+     "t": 3180,
      "w": "الضهر"
     },
     {
-     "t": 2635,
+     "t": 3191,
      "w": "بتوقيت"
     }
    ]
   },
   {
-   "from_": 2645,
-   "to": 2658,
+   "from_": 3200,
+   "to": 3216,
    "top": false,
    "words": [
     {
-     "t": 2645,
+     "t": 3200,
      "w": "مصر."
     }
    ]
   },
   {
-   "from_": 2666,
-   "to": 2667,
+   "from_": 3225,
+   "to": 3226,
    "top": false,
    "words": [
     {
-     "t": 2666,
+     "t": 3225,
      "w": "وخبر"
     },
     {
-     "t": 2666,
+     "t": 3225,
      "w": "يهمّ"
     },
     {
-     "t": 6318,
+     "t": 9355,
      "w": "كل"
     },
     {
-     "t": 6326,
+     "t": 9362,
      "w": "YouTuber:"
     }
    ]
   },
   {
-   "from_": 6343,
-   "to": 6408,
+   "from_": 9380,
+   "to": 9445,
    "top": false,
    "words": [
     {
-     "t": 6343,
+     "t": 9380,
      "w": "YouTube"
     },
     {
-     "t": 6357,
+     "t": 9394,
      "w": "بدأت"
     },
     {
-     "t": 6365,
+     "t": 9402,
      "w": "تنزّل"
     },
     {
-     "t": 6375,
+     "t": 9412,
      "w": "الـ"
     },
     {
-     "t": 6375,
+     "t": 9412,
      "w": "dynamic"
     },
     {
-     "t": 6383,
+     "t": 9420,
      "w": "thumbnails."
     }
    ]
   },
   {
-   "from_": 6409,
-   "to": 6479,
+   "from_": 9446,
+   "to": 9515,
    "top": false,
    "words": [
     {
-     "t": 6409,
+     "t": 9446,
      "w": "تحط"
     },
     {
-     "t": 6428,
+     "t": 9464,
      "w": "لحد"
     },
     {
-     "t": 6443,
+     "t": 9479,
      "w": "3"
     },
     {
-     "t": 6443,
+     "t": 9479,
      "w": "thumbnails"
     },
     {
-     "t": 6454,
+     "t": 9491,
      "w": "للفيديو"
     },
     {
-     "t": 6454,
+     "t": 9491,
      "w": "الواحد،"
     }
    ]
   },
   {
-   "from_": 6479,
-   "to": 6548,
+   "from_": 9516,
+   "to": 9584,
    "top": false,
    "words": [
     {
-     "t": 6479,
+     "t": 9516,
      "w": "و"
     },
     {
-     "t": 6479,
+     "t": 9516,
      "w": "YouTube"
     },
     {
-     "t": 6506,
+     "t": 9542,
      "w": "يختار"
     },
     {
-     "t": 6517,
+     "t": 9554,
      "w": "لكل"
     },
     {
-     "t": 6517,
+     "t": 9554,
      "w": "مشاهد"
     },
     {
-     "t": 6527,
+     "t": 9563,
      "w": "الأنسب"
     },
     {
-     "t": 6539,
+     "t": 9576,
      "w": "ليه."
     }
    ]
   },
   {
-   "from_": 6548,
-   "to": 6579,
+   "from_": 9585,
+   "to": 9616,
    "top": false,
    "words": [
     {
-     "t": 6548,
+     "t": 9585,
      "w": "بس"
     },
     {
-     "t": 6564,
+     "t": 9601,
      "w": "من"
     },
     {
-     "t": 6577,
+     "t": 9614,
      "w": "الكمبيوتر،"
     }
    ]
   },
   {
-   "from_": 6580,
-   "to": 6624,
+   "from_": 9617,
+   "to": 9661,
    "top": false,
    "words": [
     {
-     "t": 6580,
+     "t": 9617,
      "w": "وللفيديوهات"
     },
     {
-     "t": 6595,
+     "t": 9632,
      "w": "الطويلة"
     },
     {
-     "t": 6615,
+     "t": 9652,
      "w": "بس،"
     }
    ]
   },
   {
-   "from_": 6624,
-   "to": 6658,
+   "from_": 9661,
+   "to": 9694,
    "top": false,
    "words": [
     {
-     "t": 6624,
+     "t": 9661,
      "w": "مش"
     },
     {
-     "t": 6632,
+     "t": 9668,
      "w": "للـ"
     },
     {
-     "t": 6642,
+     "t": 9679,
      "w": "Shorts."
     }
    ]
   },
   {
-   "from_": 6666,
-   "to": 6667,
+   "from_": 9703,
+   "to": 9704,
    "top": false,
    "words": [
     {
-     "t": 6666,
+     "t": 9703,
      "w": "وفي"
     },
     {
-     "t": 6666,
+     "t": 9703,
      "w": "الجرافيكس،"
     }
    ]
   },
   {
-   "from_": 6722,
-   "to": 6768,
+   "from_": 9894,
+   "to": 9940,
    "top": false,
    "words": [
     {
-     "t": 6722,
+     "t": 9894,
      "w": "Google"
     },
     {
-     "t": 6736,
+     "t": 9908,
      "w": "نزّلت"
     },
     {
-     "t": 6749,
+     "t": 9921,
      "w": "Nano"
     },
     {
-     "t": 6753,
+     "t": 9925,
      "w": "Banana"
     },
     {
-     "t": 6768,
+     "t": 9940,
      "w": "3،"
     }
    ]
   },
   {
-   "from_": 6768,
-   "to": 6840,
+   "from_": 9940,
+   "to": 10012,
    "top": false,
    "words": [
     {
-     "t": 6768,
+     "t": 9940,
      "w": "وبتقول"
     },
     {
-     "t": 6791,
+     "t": 9962,
      "w": "إنه"
     },
     {
-     "t": 6798,
+     "t": 9970,
      "w": "أدق"
     },
     {
-     "t": 6809,
+     "t": 9981,
      "w": "model"
     },
     {
-     "t": 6827,
+     "t": 9998,
      "w": "صور"
     },
     {
-     "t": 6827,
+     "t": 9998,
      "w": "عندها"
     },
     {
-     "t": 6835,
+     "t": 10007,
      "w": "لحد"
     }
    ]
   },
   {
-   "from_": 6841,
-   "to": 6857,
+   "from_": 10013,
+   "to": 10029,
    "top": false,
    "words": [
     {
-     "t": 6841,
+     "t": 10013,
      "w": "دلوقتي."
     }
    ]
   },
   {
-   "from_": 6858,
-   "to": 6915,
+   "from_": 10030,
+   "to": 10087,
    "top": false,
    "words": [
     {
-     "t": 6858,
+     "t": 10030,
      "w": "تعدّل"
     },
     {
-     "t": 6879,
+     "t": 10051,
      "w": "أي"
     },
     {
-     "t": 6879,
+     "t": 10051,
      "w": "حاجة"
     },
     {
-     "t": 6889,
+     "t": 10061,
      "w": "في"
     },
     {
-     "t": 6889,
+     "t": 10061,
      "w": "الصورة"
     },
     {
-     "t": 6898,
+     "t": 10070,
      "w": "والباقي"
     },
     {
-     "t": 6907,
+     "t": 10079,
      "w": "يفضل"
     }
    ]
   },
   {
-   "from_": 6915,
-   "to": 6947,
+   "from_": 10087,
+   "to": 10119,
    "top": false,
    "words": [
     {
-     "t": 6915,
+     "t": 10087,
      "w": "زي"
     },
     {
-     "t": 6920,
+     "t": 10092,
      "w": "ما"
     },
     {
-     "t": 6923,
+     "t": 10095,
      "w": "هو،"
     }
    ]
   },
   {
-   "from_": 6948,
-   "to": 6975,
+   "from_": 10120,
+   "to": 10147,
    "top": false,
    "words": [
     {
-     "t": 6948,
+     "t": 10120,
      "w": "وتقسمها"
     },
     {
-     "t": 6966,
+     "t": 10138,
      "w": "لـ"
     },
     {
-     "t": 6966,
+     "t": 10138,
      "w": "layers،"
     }
    ]
   },
   {
-   "from_": 6975,
-   "to": 7037,
+   "from_": 10147,
+   "to": 10208,
    "top": false,
    "words": [
     {
-     "t": 6975,
+     "t": 10147,
      "w": "و"
     },
     {
-     "t": 6975,
+     "t": 10147,
      "w": "upscale"
     },
     {
-     "t": 7004,
+     "t": 10176,
      "w": "لحد"
     },
     {
-     "t": 7016,
+     "t": 10187,
      "w": "8K."
     }
    ]
   },
   {
-   "from_": 7037,
-   "to": 7090,
+   "from_": 10209,
+   "to": 10262,
    "top": false,
    "words": [
     {
-     "t": 7037,
+     "t": 10209,
      "w": "وفي"
     },
     {
-     "t": 7046,
+     "t": 10218,
      "w": "نفس"
     },
     {
-     "t": 7052,
+     "t": 10223,
      "w": "اليوم"
     },
     {
-     "t": 7061,
+     "t": 10232,
      "w": "Canva"
     },
     {
-     "t": 7070,
+     "t": 10242,
      "w": "نزّلت"
     },
     {
-     "t": 7082,
+     "t": 10253,
      "w": "Cora،"
     }
    ]
   },
   {
-   "from_": 7091,
-   "to": 7176,
+   "from_": 10262,
+   "to": 10348,
    "top": false,
    "words": [
     {
-     "t": 7091,
+     "t": 10262,
      "w": "assistant"
     },
     {
-     "t": 7101,
+     "t": 10273,
      "w": "واحد"
     },
     {
-     "t": 7115,
+     "t": 10286,
      "w": "يعمل"
     },
     {
-     "t": 7123,
+     "t": 10295,
      "w": "بوسترات"
     },
     {
-     "t": 7139,
+     "t": 10311,
      "w": "ومواقع"
     },
     {
-     "t": 7160,
+     "t": 10331,
      "w": "وعروض"
     },
     {
-     "t": 7174,
+     "t": 10346,
      "w": "و"
     }
    ]
   },
   {
-   "from_": 7177,
-   "to": 7184,
+   "from_": 10349,
+   "to": 10355,
    "top": false,
    "words": [
     {
-     "t": 7177,
+     "t": 10349,
      "w": "charts،"
     }
    ]
   },
   {
-   "from_": 7184,
-   "to": 7249,
+   "from_": 10356,
+   "to": 10421,
    "top": false,
    "words": [
     {
-     "t": 7184,
+     "t": 10356,
      "w": "بدل"
     },
     {
-     "t": 7206,
+     "t": 10378,
      "w": "agents"
     },
     {
-     "t": 7213,
+     "t": 10385,
      "w": "كتير"
     },
     {
-     "t": 7226,
+     "t": 10397,
      "w": "كل"
     },
     {
-     "t": 7232,
+     "t": 10403,
      "w": "واحد"
     },
     {
-     "t": 7238,
+     "t": 10410,
      "w": "لحاجة."
     }
    ]
   },
   {
-   "from_": 7257,
-   "to": 7259,
+   "from_": 10429,
+   "to": 10431,
    "top": false,
    "words": [
     {
-     "t": 7257,
+     "t": 10429,
      "w": "ومجلة"
     },
     {
-     "t": 7257,
+     "t": 10429,
      "w": "TIME"
     },
     {
-     "t": 7306,
+     "t": 10777,
      "w": "اختارت"
     },
     {
-     "t": 7313,
+     "t": 10785,
      "w": "Dario"
     },
     {
-     "t": 7331,
+     "t": 10803,
      "w": "Amodei،"
     }
    ]
   },
   {
-   "from_": 7341,
-   "to": 7411,
+   "from_": 10813,
+   "to": 10882,
    "top": false,
    "words": [
     {
-     "t": 7341,
+     "t": 10813,
      "w": "الـ"
     },
     {
-     "t": 7354,
+     "t": 10826,
      "w": "CEO"
     },
     {
-     "t": 7366,
+     "t": 10838,
      "w": "بتاع"
     },
     {
-     "t": 7370,
+     "t": 10841,
      "w": "Anthropic"
     },
     {
-     "t": 7376,
+     "t": 10847,
      "w": "اللي"
     },
     {
-     "t": 7389,
+     "t": 10861,
      "w": "بتعمل"
     },
     {
-     "t": 7394,
+     "t": 10865,
      "w": "Claude،"
     }
    ]
   },
   {
-   "from_": 7411,
-   "to": 7443,
+   "from_": 10883,
+   "to": 10915,
    "top": false,
    "words": [
     {
-     "t": 7411,
+     "t": 10883,
      "w": "شخصية"
     },
     {
-     "t": 7426,
+     "t": 10898,
      "w": "السنة."
     }
    ]
   },
   {
-   "from_": 7444,
-   "to": 7501,
+   "from_": 10915,
+   "to": 10972,
    "top": false,
    "words": [
     {
-     "t": 7444,
+     "t": 10915,
      "w": "وفي"
     },
     {
-     "t": 7454,
+     "t": 10925,
      "w": "نفس"
     },
     {
-     "t": 7460,
+     "t": 10932,
      "w": "اليوم"
     },
     {
-     "t": 7475,
+     "t": 10947,
      "w": "Claude"
     },
     {
-     "t": 7485,
+     "t": 10957,
      "w": "Duet،"
     }
    ]
   },
   {
-   "from_": 7501,
-   "to": 7549,
+   "from_": 10973,
+   "to": 11021,
    "top": false,
    "words": [
     {
-     "t": 7501,
+     "t": 10973,
      "w": "الـ"
     },
     {
-     "t": 7501,
+     "t": 10973,
      "w": "agent"
     },
     {
-     "t": 7520,
+     "t": 10992,
      "w": "اللي"
     },
     {
-     "t": 7525,
+     "t": 10996,
      "w": "بيبدأ"
     },
     {
-     "t": 7533,
+     "t": 11005,
      "w": "الشغل"
     },
     {
-     "t": 7542,
+     "t": 11014,
      "w": "من"
     },
     {
-     "t": 7544,
+     "t": 11016,
      "w": "غير"
     }
    ]
   },
   {
-   "from_": 7550,
-   "to": 7568,
+   "from_": 11021,
+   "to": 11040,
    "top": false,
    "words": [
     {
-     "t": 7550,
+     "t": 11021,
      "w": "ما"
     },
     {
-     "t": 7552,
+     "t": 11024,
      "w": "تطلب،"
     }
    ]
   },
   {
-   "from_": 7569,
-   "to": 7622,
+   "from_": 11041,
+   "to": 11094,
    "top": false,
    "words": [
     {
-     "t": 7569,
+     "t": 11041,
      "w": "خرج"
     },
     {
-     "t": 7582,
+     "t": 11053,
      "w": "من"
     },
     {
-     "t": 7586,
+     "t": 11057,
      "w": "الـ"
     },
     {
-     "t": 7586,
+     "t": 11057,
      "w": "research"
     },
     {
-     "t": 7594,
+     "t": 11066,
      "w": "preview"
     },
     {
-     "t": 7610,
+     "t": 11082,
      "w": "ومن"
     },
     {
-     "t": 7618,
+     "t": 11090,
      "w": "غير"
     }
    ]
   },
   {
-   "from_": 7623,
-   "to": 7652,
+   "from_": 11095,
+   "to": 11123,
    "top": false,
    "words": [
     {
-     "t": 7623,
+     "t": 11095,
      "w": "waitlist،"
     }
    ]
   },
   {
-   "from_": 7652,
-   "to": 7712,
+   "from_": 11124,
+   "to": 11183,
    "top": false,
    "words": [
     {
-     "t": 7652,
+     "t": 11124,
      "w": "لمشتركين"
     },
     {
-     "t": 7668,
+     "t": 11140,
      "w": "Pro"
     },
     {
-     "t": 7682,
+     "t": 11153,
      "w": "و"
     },
     {
-     "t": 7682,
+     "t": 11153,
      "w": "Max"
     },
     {
-     "t": 7690,
+     "t": 11161,
      "w": "و"
     },
     {
-     "t": 7697,
+     "t": 11169,
      "w": "Ultra"
     },
     {
-     "t": 7705,
+     "t": 11176,
      "w": "و"
     }
    ]
   },
   {
-   "from_": 7712,
-   "to": 7718,
+   "from_": 11184,
+   "to": 11189,
    "top": false,
    "words": [
     {
-     "t": 7712,
+     "t": 11184,
      "w": "Team،"
     }
    ]
   },
   {
-   "from_": 7718,
-   "to": 7781,
+   "from_": 11190,
+   "to": 11253,
    "top": false,
    "words": [
     {
-     "t": 7718,
+     "t": 11190,
      "w": "ما"
     },
     {
-     "t": 7736,
+     "t": 11207,
      "w": "عدا"
     },
     {
-     "t": 7742,
+     "t": 11214,
      "w": "أوروبا"
     },
     {
-     "t": 7751,
+     "t": 11223,
      "w": "وبريطانيا"
     },
     {
-     "t": 7765,
+     "t": 11237,
      "w": "وسويسرا."
     }
    ]
   },
   {
-   "from_": 7782,
-   "to": 7818,
+   "from_": 11254,
+   "to": 11289,
    "top": false,
    "words": [
     {
-     "t": 7782,
+     "t": 11254,
      "w": "يعني"
     },
     {
-     "t": 7788,
+     "t": 11260,
      "w": "متاح"
     },
     {
-     "t": 7796,
+     "t": 11268,
      "w": "عندنا"
     },
     {
-     "t": 7804,
+     "t": 11276,
      "w": "في"
     },
     {
-     "t": 7807,
+     "t": 11278,
      "w": "مصر."
     }
    ]
   },
   {
-   "from_": 7826,
-   "to": 7827,
+   "from_": 11297,
+   "to": 11299,
    "top": false,
    "words": [
     {
-     "t": 7826,
+     "t": 11297,
      "w": "وزي"
     },
     {
-     "t": 7864,
+     "t": 11487,
      "w": "ما"
     },
     {
-     "t": 7868,
+     "t": 11490,
      "w": "قلنا،"
     }
    ]
   },
   {
-   "from_": 7877,
-   "to": 7945,
+   "from_": 11500,
+   "to": 11568,
    "top": false,
    "words": [
     {
-     "t": 7877,
+     "t": 11500,
      "w": "مجلس"
     },
     {
-     "t": 7898,
+     "t": 11520,
      "w": "النواب"
     },
     {
-     "t": 7905,
+     "t": 11528,
      "w": "الأمريكي"
     },
     {
-     "t": 7917,
+     "t": 11540,
      "w": "صوّت"
     },
     {
-     "t": 7927,
+     "t": 11550,
      "w": "على"
     },
     {
-     "t": 7931,
+     "t": 11554,
      "w": "قانون"
     },
     {
-     "t": 7939,
+     "t": 11562,
      "w": "منع"
     }
    ]
   },
   {
-   "from_": 7946,
-   "to": 8007,
+   "from_": 11569,
+   "to": 11630,
    "top": false,
    "words": [
     {
-     "t": 7946,
+     "t": 11569,
      "w": "العربيات"
     },
     {
-     "t": 7958,
+     "t": 11581,
      "w": "المتصلة"
     },
     {
-     "t": 7972,
+     "t": 11595,
      "w": "بالنت"
     },
     {
-     "t": 7972,
+     "t": 11595,
      "w": "من"
     },
     {
-     "t": 7981,
+     "t": 11604,
      "w": "الصين"
     },
     {
-     "t": 7986,
+     "t": 11609,
      "w": "وروسيا"
     },
     {
-     "t": 7996,
+     "t": 11618,
      "w": "ودول"
     }
    ]
   },
   {
-   "from_": 8008,
-   "to": 8024,
+   "from_": 11630,
+   "to": 11646,
    "top": false,
    "words": [
     {
-     "t": 8008,
+     "t": 11630,
      "w": "تانية،"
     }
    ]
   },
   {
-   "from_": 8024,
-   "to": 8070,
+   "from_": 11647,
+   "to": 11693,
    "top": false,
    "words": [
     {
-     "t": 8024,
+     "t": 11647,
      "w": "ووافق"
     },
     {
-     "t": 8047,
+     "t": 11670,
      "w": "عليه"
     },
     {
-     "t": 8051,
+     "t": 11674,
      "w": "بالإجماع."
     }
    ]
   },
   {
-   "from_": 8071,
-   "to": 8114,
+   "from_": 11693,
+   "to": 11736,
    "top": false,
    "words": [
     {
-     "t": 8071,
+     "t": 11693,
      "w": "لسه"
     },
     {
-     "t": 8083,
+     "t": 11706,
      "w": "محتاج"
     },
     {
-     "t": 8090,
+     "t": 11713,
      "w": "مجلس"
     },
     {
-     "t": 8098,
+     "t": 11721,
      "w": "الشيوخ."
     }
    ]
   },
   {
-   "from_": 8122,
-   "to": 8124,
+   "from_": 11745,
+   "to": 11746,
    "top": false,
    "words": [
     {
-     "t": 8122,
+     "t": 11745,
      "w": "ولآخر"
     },
     {
-     "t": 8122,
+     "t": 11745,
      "w": "خبر:"
     }
    ]
   },
   {
-   "from_": 8168,
-   "to": 8227,
+   "from_": 12039,
+   "to": 12098,
    "top": false,
    "words": [
     {
-     "t": 8168,
+     "t": 12039,
      "w": "كورس"
     },
     {
-     "t": 8180,
+     "t": 12051,
      "w": "الـ"
     },
     {
-     "t": 8190,
+     "t": 12061,
      "w": "motion"
     },
     {
-     "t": 8200,
+     "t": 12070,
      "w": "graphics"
     },
     {
-     "t": 8212,
+     "t": 12082,
      "w": "اللي"
     },
     {
-     "t": 8214,
+     "t": 12085,
      "w": "قلنا"
     },
     {
-     "t": 8219,
+     "t": 12090,
      "w": "عليه"
     }
    ]
   },
   {
-   "from_": 8228,
-   "to": 8268,
+   "from_": 12099,
+   "to": 12139,
    "top": false,
    "words": [
     {
-     "t": 8228,
+     "t": 12099,
      "w": "بدأ"
     },
     {
-     "t": 8236,
+     "t": 12107,
      "w": "ينزل"
     },
     {
-     "t": 8245,
+     "t": 12115,
      "w": "فعلا،"
     }
    ]
   },
   {
-   "from_": 8269,
-   "to": 8306,
+   "from_": 12139,
+   "to": 12177,
    "top": false,
    "words": [
     {
-     "t": 8269,
+     "t": 12139,
      "w": "وتلات"
     },
     {
-     "t": 8269,
+     "t": 12139,
      "w": "فيديوهات"
     },
     {
-     "t": 8277,
+     "t": 12148,
      "w": "نزلت"
     },
     {
-     "t": 8289,
+     "t": 12160,
      "w": "لحد"
     },
     {
-     "t": 8300,
+     "t": 12171,
      "w": "دلوقتي،"
     }
    ]
   },
   {
-   "from_": 8306,
-   "to": 8361,
+   "from_": 12177,
+   "to": 12231,
    "top": false,
    "words": [
     {
-     "t": 8306,
+     "t": 12177,
      "w": "والـ"
     },
     {
-     "t": 8321,
+     "t": 12192,
      "w": "QR"
     },
     {
-     "t": 8341,
+     "t": 12211,
      "w": "على"
     },
     {
-     "t": 8344,
+     "t": 12215,
      "w": "الشاشة."
     }
    ]
   },
   {
-   "from_": 8369,
-   "to": 8370,
+   "from_": 12239,
+   "to": 12241,
    "top": false,
    "words": [
     {
-     "t": 8369,
+     "t": 12239,
      "w": "ده"
     },
     {
-     "t": 8369,
+     "t": 12239,
      "w": "كان"
     },
     {
-     "t": 8415,
+     "t": 12436,
      "w": "فاتك"
     },
     {
-     "t": 8422,
+     "t": 12442,
      "w": "إيه؟"
     }
    ]
   },
   {
-   "from_": 8439,
-   "to": 8489,
+   "from_": 12460,
+   "to": 12509,
    "top": true,
    "words": [
     {
-     "t": 8439,
+     "t": 12460,
      "w": "المصادر"
     },
     {
-     "t": 8450,
+     "t": 12471,
      "w": "كلها"
     },
     {
-     "t": 8468,
+     "t": 12488,
      "w": "في"
     },
     {
-     "t": 8475,
+     "t": 12496,
      "w": "الوصف،"
     }
    ]
   },
   {
-   "from_": 8489,
-   "to": 8541,
+   "from_": 12510,
+   "to": 12562,
    "top": true,
    "words": [
     {
-     "t": 8489,
+     "t": 12510,
      "w": "ولو"
     },
     {
-     "t": 8502,
+     "t": 12523,
      "w": "فيه"
     },
     {
-     "t": 8507,
+     "t": 12527,
      "w": "خبر"
     },
     {
-     "t": 8513,
+     "t": 12533,
      "w": "شايف"
     },
     {
-     "t": 8520,
+     "t": 12540,
      "w": "إننا"
     },
     {
-     "t": 8526,
+     "t": 12547,
      "w": "لازم"
     },
     {
-     "t": 8533,
+     "t": 12553,
      "w": "نتكلم"
     }
    ]
   },
   {
-   "from_": 8542,
-   "to": 8587,
+   "from_": 12562,
+   "to": 12607,
    "top": true,
    "words": [
     {
-     "t": 8542,
+     "t": 12562,
      "w": "عنه"
     },
     {
-     "t": 8550,
+     "t": 12571,
      "w": "اكتبوا"
     },
     {
-     "t": 8564,
+     "t": 12584,
      "w": "في"
     },
     {
-     "t": 8565,
+     "t": 12586,
      "w": "الكومنت."
     }
    ]
   },
   {
-   "from_": 8588,
-   "to": 8638,
+   "from_": 12608,
+   "to": 12658,
    "top": true,
    "words": [
     {
-     "t": 8588,
+     "t": 12608,
      "w": "نتقابل"
     },
     {
-     "t": 8603,
+     "t": 12624,
      "w": "السبت"
     },
     {
-     "t": 8611,
+     "t": 12631,
      "w": "الجاي"
     },
     {
-     "t": 8618,
+     "t": 12639,
      "w": "إن"
     },
     {
-     "t": 8621,
+     "t": 12642,
      "w": "شاء"
     },
     {
-     "t": 8625,
+     "t": 12645,
      "w": "الله."
     }
    ]
   },
   {
-   "from_": 8639,
-   "to": 8663,
+   "from_": 12659,
+   "to": 12683,
    "top": true,
    "words": [
     {
-     "t": 8639,
+     "t": 12659,
      "w": "سلام."
     }
    ]
   }
  ],
  "week": "EP 03 · 12 DEC 2026",
- "adStrip": 480
+ "adStrip": 486
 }

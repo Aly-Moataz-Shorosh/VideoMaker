@@ -2,7 +2,7 @@
 
   python tools/recipes/fatek/contest_clips.py <winners.json> <out dir> [--len 6] [--only 2,5]
 
-winners.json = list of {n, title, url, hls (folder holding index.m3u8)}.
+winners.json = list of {n, title, url, hls (folder holding index.m3u8)} or {n, title, url, m3u8 (full master URL)}.
 Lesson: the platform's card preview is only the film's FIRST 15 s (titles) -> not a good clip.
 Clip choice without looking at frames:
   1. read the 480p stream once (nothing saved): scene-change times (select='gt(scene,0.3)') + black frames
@@ -18,8 +18,8 @@ import argparse, json, os, re, subprocess
 import qrcode
 
 
-def master_variants(hls):
-    txt = subprocess.check_output(['curl', '-s', '--max-time', '30', hls + 'index.m3u8'], text=True)  # urllib gets 403 (bot check)
+def master_variants(hls, master='index.m3u8'):
+    txt = subprocess.check_output(['curl', '-s', '--max-time', '30', hls + master], text=True, encoding='utf-8', errors='replace')  # urllib gets 403 (bot check)
     out = []
     for m in re.finditer(r'RESOLUTION=(\d+)x(\d+)[^\n]*\n([^\n]+\.m3u8)', txt):
         out.append((int(m.group(1)) * int(m.group(2)), int(m.group(1)), int(m.group(2)), m.group(3).strip()))
@@ -38,7 +38,7 @@ def analyse(url):
 def fetch_window(variant_url, t0, t1, dst):
     """init + the segments covering [t0, t1] -> one local mp4. Returns the film time where that file starts."""
     base = variant_url.rsplit('/', 1)[0] + '/'
-    pl = subprocess.check_output(['curl', '-s', '--max-time', '30', variant_url], text=True)
+    pl = subprocess.check_output(['curl', '-s', '--max-time', '30', variant_url], text=True, encoding='utf-8', errors='replace')
     init = re.search(r'#EXT-X-MAP:URI="([^"]+)"', pl).group(1)
     segs, t = [], 0.0
     for d, name in re.findall(r'#EXTINF:([\d.]+),\s*\n([^\n#]+)', pl):
@@ -87,7 +87,9 @@ def main():
         if only and w['n'] not in only:
             continue
         nn = f"{w['n']:02d}"
-        var = master_variants(w['hls'])
+        if 'm3u8' in w and 'hls' not in w:                                # festival pages give the full master URL (index.m3u8 or index_tracks_r1.m3u8)
+            w['hls'], w['master'] = w['m3u8'].rsplit('/', 1)[0] + '/', w['m3u8'].rsplit('/', 1)[1]
+        var = master_variants(w['hls'], w.get('master', 'index.m3u8'))
         small = next(v for v in var if v[2] >= 400)
         top = [v for v in var if v[2] <= a.max_h][-1]
         dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',

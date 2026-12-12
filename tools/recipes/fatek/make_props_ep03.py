@@ -2,14 +2,14 @@
 ep03: hook has no presenter circle (S00 not rendered), the 20 contest films run as a 'winners' board right after S04.
 hook -> intro (no captions) -> OPEN (fixed clip, its own sound) -> studio S01 (date + ad) -> [sting -> item]* -> sting -> S99 (ticker) -> outro.
 Hook ends EXACTLY at the trimmed end of S00 (no tail of the next piece before the intro). Captions = the SCRIPT text on Whisper word times."""
-import json, os, re, shutil, sys
+import json, os, subprocess, re, shutil, sys
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__)); VM = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 EP = os.path.join(VM, 'projects', 'النشرة الأسبوعية', '2026-12-12 ep03')
 ML = os.path.join(VM, 'motion-library'); PUB = os.path.join(ML, 'public', 'projects', 'fatek', 'ep03')
 R = os.path.join(EP, 'research')
 sys.path.insert(0, HERE)
-from ep03_data import HOOK, HOOK_CLIPS, ITEMS, DATE, WEEK, PLACE, COUNTRY, WIN_SEC
+from ep03_data import HOOK, HOOK_CLIPS, ITEMS, DATE, WEEK, PLACE, COUNTRY, WIN_SEC, NO_COUNTRY, VO
 FPS = 30
 parts = {p['key']: p for p in json.load(open(os.path.join(EP, 'assets/voice/ep03_parts.json')))}
 words = json.load(open(os.path.join(EP, 'assets/voice/words_check.json'), encoding='utf-8'))
@@ -81,17 +81,25 @@ for it in ITEMS:
         qrs=qrs, calm=bool(it.get('calm')), date=DATE)
     for h in it.get('holds', []):                                          # note 3: the product's own video with its sound, no voice
         hs, hfrom, hdur, hlab = h[:4]; assert os.path.exists(os.path.join(ML, 'public', hs)), hs
-        add('hold', F(hdur), clipSrc=hs, clipFrom=hfrom, label=hlab, **({'sub': h[4]} if len(h) > 4 else {}))
-    if it.get('winners'):
-        W = json.load(open(os.path.join(EP, 'research/higgsfield_winners/winners.json'), encoding='utf-8'))
+        vo = VO.get(os.path.basename(hs)[:-4])                             # note 5 (Aly): presenter voice over the product video, its sound ducks under it
+        if vo:
+            vf = f'projects/fatek/ep03/vo/{vo}.wav'; vd = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                 os.path.join(ML, 'public', vf)], capture_output=True, text=True).stdout)
+            assert 0.5 + vd + 0.8 <= hdur, (hs, vd, hdur)
+            vo = dict(vo=vf, voAt=F(0.5), voDur=F(vd))
+        add('hold', F(hdur), clipSrc=hs, clipFrom=hfrom, label=hlab, **({'sub': h[4]} if len(h) > 4 else {}), **(vo or {}))
+    for wdir, sub, wtitle, wsec in ([('higgsfield_winners', 'win', 'الأفلام الكسبانة في Higgsfield Talent Contest', WIN_SEC)] if it.get('winners') else []) + \
+            ([('festival_winners', 'fest', 'الأفلام الكسبانة في Global Film Festival', 5.9)] if it.get('festival') else []):
+        W = json.load(open(os.path.join(EP, 'research', wdir, 'winners.json'), encoding='utf-8'))
         films = []
         for w in W:
             loc = w.get('location_on_profile') or ''
+            if loc in NO_COUNTRY: loc = ''
             ctry = next((ar for en, ar in COUNTRY.items() if en in loc), '')
             if loc and not ctry: raise SystemExit('country? ' + loc)
-            films.append(dict(src=f'projects/fatek/ep03/win/{w["n"]:02d}_clip.mp4', qr=f'projects/fatek/ep03/win/{w["n"]:02d}_qr.png', title=w['title'],
+            films.append(dict(src=f'projects/fatek/ep03/{sub}/{w["n"]:02d}_clip.mp4', qr=f'projects/fatek/ep03/{sub}/{w["n"]:02d}_qr.png', title=w['title'],
                               place=PLACE[w['place']], prize=f'${w["prize"]:,}', country=ctry, handle=w['handle']))
-        add('winners', F(WIN_SEC) * len(films), per=F(WIN_SEC), films=films)
+        add('winners', F(wsec) * len(films), per=F(wsec), films=films, boardTitle=wtitle)
 add('sting', STING)
 p = parts['S99']; add('studio', F(p['dur'] + 0.3), vFrom=F(p['t0']), ticker=True, date=DATE)
 add('outro', OUTRO)
@@ -102,7 +110,8 @@ for line in open(os.path.join(EP, 'assets/voice/tts_sections.txt'), encoding='ut
     if '|' in line: k, x = line.rstrip('\n').split('|', 1); TXT[k] = x
 TXT['S00'] = TXT.pop('S00a') + ' ' + TXT.pop('S00b')
 TXT['S99'] = 'ده كان فاتك إيه؟ المصادر كلها في الوصف، ولو فيه خبر شايف إننا لازم نتكلم عنه اكتبوا في الكومنت. نتقابل السبت الجاي إن شاء الله. سلام.'
-SHOW = [('GPT ستة نقطة تلاتة', 'GPT-6.3'), ('Nano Banana three', 'Nano Banana 3'), ('eight K', '8K'), ('ميتين ألف دولار', '200 ألف دولار'),
+SHOW = [('مِتين ألف دولار', '200 ألف دولار'), ('مِيّة وخمسين ألف', '150 ألف'), ('ميت ألف', '100 ألف'), ('نُص مليون دولار', '500 ألف دولار'),
+        ('GPT ستة نقطة تلاتة', 'GPT-6.3'), ('Nano Banana three', 'Nano Banana 3'), ('eight K', '8K'), ('ميتين ألف دولار', '200 ألف دولار'),
         ('مية وخمسين ألف', '150 ألف'), ('مية ألف', '100 ألف'), ('اتنين الضهر', '2 الضهر'), ('تلات أضعاف', '3 أضعاف'), ('لحد تلات', 'لحد 3'),
         ('Anthropy', 'ANTHROPY'),
         ('ألفين وسبعة وعشرين', '2027'), ('ألفين وستة وعشرين', '2026'), ('ألفين وعشرين', '2020'), ('ألفين وتسعة وعشرين', '2029'),
@@ -164,7 +173,7 @@ def ts(fr):
 os.makedirs(os.path.join(EP, 'output'), exist_ok=True)
 open(os.path.join(EP, 'output', 'ep03.srt'), 'w', encoding='utf-8').write(
     '\n'.join(f'{i + 1}\n{ts(c["from_"])} --> {ts(c["to"])}\n{" ".join(w["w"] for w in c["words"])}\n' for i, c in enumerate(caps)))
-chap = [(s['from_'], s['title']) for s in segs if s['kind'] == 'item'] + [(s['from_'], 'الأفلام الكسبانة في Higgsfield Talent Contest') for s in segs if s['kind'] == 'winners']
+chap = [(s['from_'], s['title']) for s in segs if s['kind'] == 'item'] + [(s['from_'], s['boardTitle']) for s in segs if s['kind'] == 'winners']
 chap.sort()
 json.dump(chap, open(os.path.join(HERE, 'chapters_ep03.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('segments', len(segs), 'total', t, 'frames =', round(t / FPS, 1), 's | captions', len(caps))

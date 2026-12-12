@@ -31,14 +31,17 @@ ITEMS = [
               (full('ytmusic_fox32', 71, 'الفيديو: FOX 32 Chicago')[0], 'للفنانين', full('ytmusic_fox32', 71, 'الفيديو: FOX 32 Chicago')[1]), ('ytmusic2', '=بس')], logos=[('ep01:youtube.png', '=يوتيوب')], badges=[('من تمن أيام', 'قالت')],
        facts=[('بالكامل', 'أغنية AI بالكامل', 'مالهاش من فلوس Premium و YouTube Music'), ('البشر', 'الفلوس للفنانين البشر', ''),
               ('الإعلانات', 'بتكسب من الإعلانات عادي ✓', ''), ('كاتبه', 'كلام بني آدم + صوت AI = ؟', 'قولولي في الـ comments 👇')]),
-  dict(sec='S04', n=3, title='تحديث: الفايزين في Higgsfield Talent Contest', src='higgsfield.ai', winners=True,
-       shots=[(EP02_THUMB, ''), ('hfwin', 'والنتيجة'), (f'clip:{E3}/win/01_clip.mp4@0', 'أنثروبي'), (f'clip:{E3}/win/02_clip.mp4@0', 'جوجلي'),
-              (f'clip:{E3}/win/03_clip.mp4@0', 'والثالث'), (f'clip:{E3}/hook_prize.mp4@0', 'وحطت'), ('hfchg', 'ولو')],
+  dict(sec='S04', n=3, title='تحديث: الفايزين في مسابقتين من Higgsfield', src='higgsfield.ai', winners=True, festival=True,
+       shots=[(EP02_THUMB, ''), ('hfwin', 'والنتيجة'), (f'clip:{E3}/win/01_clip.mp4@0', 'أنتروبي'), (f'clip:{E3}/win/02_clip.mp4@0', 'جوجلي'),
+              (f'clip:{E3}/win/03_clip.mp4@0', 'ساخر'), ('hffest', 'وكمان'), ('hffest2', 'أكتوبر'), (f'clip:{E3}/fest/01_clip.mp4@0', 'لسنتماه'),
+              (f'clip:{E3}/fest/02_clip.mp4@0', 'فوكوشيما'), (f'clip:{E3}/fest/03_clip.mp4@0', 'Field'), (f'clip:{E3}/hook_prize.mp4@0', 'وحطت'), ('hfchg', 'ولو')],
        qrs=[('qr_ep02_hf.png', 'الحلقة')], logos=[('ep01:higgsfield.png', 'هيكسفيلد')], badges=[('من تمن أيام', 'والنتيجة')],
-       facts=[('الحلقة', 'زي ما قلنا في الحلقة 2', '5 ديسمبر · الدقيقة 5:23'), ('أنثروبي', '🥇 ANTHROPY', '200 ألف دولار'),
-              ('جوجلي', '🥈 Googly', '150 ألف دولار'), ('والثالث', '🥉 فيلم ساخر', '100 ألف دولار · And first place and $200,000 goes to…'),
-              ('ريجا', 'الأول والتالت من ريجا', 'لاتفيا'), ('وحطت', 'الـ 20 فيلم الكسبانين', 'مقطع + QR لكل فيلم بعد الخبر ده'),
-              ('Runtime', 'مسابقة Runtime', 'التقديم لحد 13 ديسمبر · 2 الضهر بتوقيت مصر')]),
+       facts=[('الحلقة', 'زي ما قلنا في الحلقة 2', '5 ديسمبر · الدقيقة 5:23'), ('التالنت', 'Talent Contest', '2,642 فيلم'), ('أنتروبي', '🥇 ANTHROPY', '200 ألف دولار'),
+              ('جوجلي', '🥈 Googly', '150 ألف دولار'), ('ساخر', '🥉 فيلم ساخر', '100 ألف دولار · And first place and $200,000 goes to…'),
+              ('ريجا', 'الأول والتالت من ريجا', 'لاتفيا'), ('وكمان', 'Global Film Festival', 'اتعلنت آخر أكتوبر · 5,000 فيلم'),
+              ('لسنتماه', '🥇 Listen to Meh', 'نص مليون دولار'), ('فوكوشيما', '🥈 Fukushima', '200 ألف دولار'), ('Field', '🥉 The Field Agent', '100 ألف دولار'),
+              ('وحطت', 'الـ 34 فيلم الكسبانين', 'مقطع + QR لكل فيلم بعد الخبر ده'),
+              ('Run', 'مسابقة Runtime', 'التقديم لحد 13 ديسمبر · 2 الضهر بتوقيت مصر')]),
   dict(sec='S05', n=4, title='YouTube و الـ dynamic thumbnails', src='9to5google.com',
        shots=[(full('thumbs_insider', 145, 'الفيديو: YouTube · Made on YouTube')[0], '', full('thumbs_insider', 145, 'الفيديو: YouTube · Made on YouTube')[1]),
               (full('thumbs_insider', 169.5, 'الفيديو: YouTube · Made on YouTube')[0], 'تحط', full('thumbs_insider', 169.5, 'الفيديو: YouTube · Made on YouTube')[1]),
@@ -79,8 +82,13 @@ ITEMS = [
        facts=[('الموشن', 'كورس motion graphics', 'بالمصري · ببلاش'), ('وتلات', '3 فيديوهات نزلوا', 'يوم ويوم لأ'), ('والQR', 'الـ playlist كلها', 'امسح الـ QR')]),
 ]
 # the 20 contest-winning films (shown after S04, 6 s each, own sound low): place -> Arabic label
-PLACE = {'1st': 'المركز الأول', '2nd': 'المركز التاني', '3rd': 'المركز التالت', 'Audience Choice': 'اختيار الجمهور', 'World Concept': 'أحسن عالم',
+PLACE = {'Honorable Mention': 'تنويه خاص', '1st': 'المركز الأول', '2nd': 'المركز التاني', '3rd': 'المركز التالت', 'Audience Choice': 'اختيار الجمهور', 'World Concept': 'أحسن عالم',
          'Art Direction': 'أحسن Art Direction', 'Storytelling': 'أحسن حكاية', 'Wild Card': 'Wild Card', 'Character Performance': 'أحسن أداء'}
 COUNTRY = {'Latvia': 'لاتفيا', 'Kazakhstan': 'كازاخستان', 'France': 'فرنسا', 'Spain': 'إسبانيا', 'Colombia - Venezuela': 'كولومبيا · فنزويلا',
-           'Brazil': 'البرازيل', 'Hong Kong': 'هونج كونج', 'Indonesia': 'إندونيسيا'}
+           'Brazil': 'البرازيل', 'Hong Kong': 'هونج كونج', 'Indonesia': 'إندونيسيا',
+           'KR': 'كوريا', 'korea': 'كوريا', 'Sénégal': 'السنغال', 'Turkey': 'تركيا', 'Japan': 'اليابان', 'Barcelona': 'برشلونة', 'Philippines': 'الفلبين'}
+NO_COUNTRY = ('World',)                 # profile says «World» = no country
 WIN_SEC = 6.0
+
+# note 5 (Aly 2026-12-12 «و ممكن تزود voice over»): presenter line over the product video (one TTS call, assets/voice/vo)
+VO = {'astra_intro': 'vo_astra', 'thumbs_insider': 'vo_thumbs', 'nb3_deepmind': 'vo_nb3', 'cora_canva': 'vo_cora', 'duet_claude': 'vo_duet'}

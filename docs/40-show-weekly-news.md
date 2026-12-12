@@ -403,3 +403,16 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   render -> level -16 LUFS -> CRF 23 -> .txt (titles / description with the source link + hashtags / pinned question). Then
   `python tools/news/news_db.py publish N --url <link> --thumb <thumb> --starts starts.json` ({item_id: start second in the PUBLISHED episode}).
   Kind-to-creators rule for opinions about named creators: praise first, AI use counts FOR them, the critique = a side note with 😉.
+- EP03 REVIEW 1 (2026-12-12, sheet `review_ep03_notes.md`):
+  - PRODUCT ITEMS: show the company's OFFICIAL video, not a stack of screenshots: full frame on its word (credit «الفيديو: …» top-left + the
+    latest fact card top-right); clips with their own lower third (news bar, name plate) = `inset` (framed, smaller) so captions never cover it.
+    Then a HOLD (segment 'hold': the product video with ITS OWN sound for 4-8 s, credit top-right, optional Arabic translation line) = time to
+    really SEE the product («حاسس ان الدنيا اتكروتت»). Videos: yt-dlp from the official channel -> `prep_media_ep03.py` (H.264 30 fps, padded 1080p).
+  - VOICE OVER on holds: one presenter line per hold, all lines in ONE TTS call (1 credit), cut on the pauses (silencedetect), hold = `vo`/`voAt`/`voDur`,
+    the product sound ducks to 0.22 under it. Each line must describe what is ON SCREEN at that second (check one still per hold).
+  - NUMBERS in the HeyGen voice (Arabic): 200 = «مِتين», 100 = `<pron ipa="/mit/">ميت</pron> ألف`, 150 = «مِيّة وخمسين», 500 = «نُص مليون»;
+    «خَد» breaks even with the fatha -> use «كسب». Captions map them back to digits (SHOW list). Test spellings in ONE short TTS (numbered options) and let Aly pick by ear.
+  - CONTESTS: name the exact contest on screen and in the voice. A platform can run two $1M contests (Higgsfield Talent Contest = ep01/ep02,
+    Global Film Festival = winners Oct 2026); when in doubt announce both with a films board each (`contest_clips.py` takes a full m3u8 URL too).
+  - Replacing ONE item's spoken piece: `splice_s04_ep03.py` (cut points in the silences, multiples of 0.2 s; old files kept *_v1) -> prep_ep03 -> props.
+  - Never ask Aly to /mcp Authenticate before calling the tool: the connectors are usually connected (the notice is stale).
