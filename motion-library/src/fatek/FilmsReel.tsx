@@ -90,6 +90,7 @@ const Clip: React.FC<{src: string; y: number; f: number; vol?: number; dur: numb
 };
 
 // ---- MONEY (Aly 2026-12-12 v2 «فلوس اتصرفت / فلوس كسبها… ممتع اوي في الحركة… sound زي Purchasing… مكنة حاجة سريعة») ----
+// (Aly 2026-12-12: NO sfx for the money, the machine or the receipt: only the films' own sound + music)
 // SPENT = a card taps a POS machine (beep beep), a receipt prints the credits x price and the total, money flies away.
 // WON   = bills rain onto a 3D pile with a bounce, a trophy lands on top, coins burst, cash-register ka-ching.
 const SOFT_RED = '#FF8F8F', SOFT_GREEN = '#B9EC8C';
@@ -234,9 +235,6 @@ const FilmCard: React.FC<{p: P; x: F; k: number; before: number}> = ({p, x, k, b
       <span style={{fontFamily: 'Safaa', fontSize: 32, color: 'rgba(255,255,255,.8)', ...rtl}}>كسب قد اللي اتصرف <bdi>{num(mult)}</bdi> مرة</span>
     </div>}
     <Meter p={p} value={meter} />
-    <Sequence from={cS} layout="none"><Audio src={staticFile('sfx/pos_buy.wav')} volume={0.55} /></Sequence>
-    {!x.lost && <Sequence from={pS} layout="none"><Audio src={staticFile('sfx/rustle.wav')} volume={0.25} /></Sequence>}
-    {!x.lost && <Sequence from={pEnd - 2} layout="none"><Audio src={staticFile('sfx/kaching.wav')} volume={0.55} /></Sequence>}
   </AbsoluteFill>;
 };
 
@@ -269,8 +267,6 @@ const Hook: React.FC<{p: P}> = ({p}) => {
       <span style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 56, color: GOLD, ...ltr}}>{nW}</span>
       <span style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 56, color: GOLD, transform: `translateY(${Math.abs(Math.sin(f / 6)) * 10}px)`}}>↓</span>
     </div>
-    <Sequence from={6} layout="none"><Audio src={staticFile('sfx/pos_buy.wav')} volume={0.5} /></Sequence>
-    <Sequence from={30} layout="none"><Audio src={staticFile('sfx/kaching.wav')} volume={0.5} /></Sequence>
   </AbsoluteFill>;
 };
 
@@ -309,7 +305,6 @@ const Summary: React.FC<{p: P}> = ({p}) => {
       <div style={{fontFamily: 'Montserrat', fontWeight: 600, fontSize: 22, color: 'rgba(255,255,255,.75)', lineHeight: 1.35, ...ltr}}>{p.rateNote}</div>
       <div style={{fontFamily: 'Cairo', fontWeight: 600, fontSize: 25, color: 'rgba(255,255,255,.75)', lineHeight: 1.45, marginTop: 8, textAlign: 'right', ...rtl}}>{p.rateNoteAr}</div>
     </div>
-    <Sequence from={22} layout="none"><Audio src={staticFile('sfx/kaching.wav')} volume={0.45} /></Sequence>
   </AbsoluteFill>;
 };
 

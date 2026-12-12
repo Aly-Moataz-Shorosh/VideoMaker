@@ -439,7 +439,7 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   - Render `render_reels_ep03.sh` (raw -> loudnorm -16 + CRF 23 -> output/reels), txt `make_reels_txt_ep03.py`.
   - Aly v2 on the films reels: hook = pictures + numbers only (money_with_wings −$X → trophy +$Y, clapper ×N); SPENT vs WON must read at a glance:
     SPENT = card taps a POS (beep), receipt prints credits × price = −$X, money flies away; WON = bills rain onto the pile (bounce), trophy lands, coins
-    burst. Sfx = synthesized `make_money_sfx.py` (pos_buy.wav / kaching.wav), never the old ding. Summary «أقل فيلم تكلفة» (not «أرخص فيلم كسب»),
+    burst. Aly then: NO sfx at all for the money / machine / receipt (only the films' own sound + music); make_money_sfx.py kept, unused. Summary «أقل فيلم تكلفة» (not «أرخص فيلم كسب»),
     most credits shows credits ≈ $. PRICE = AVERAGE credit price of all current individual plans, monthly + annual ($0.04; the cheapest Ultra price
     made his own film look far too cheap: he paid ~$440 for 9,251 credits). Pack prices are not public. His film carries a paper note (first AI film,
     one week of learning). Reel 1 hook = the product's own video FULL frame (blurred copy behind) + one big line, ~3 s.
