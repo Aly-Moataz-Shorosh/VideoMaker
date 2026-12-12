@@ -14,7 +14,8 @@ for l in desc:
     elif cur and l.startswith('   - '): src[cur].append(l[5:])
     elif cur and not l.strip(): cur = None if src.get(cur) else cur
 stats = json.load(open(os.path.join(EP, 'research', 'reels', 'film_stats.json'), encoding='utf-8'))
-RATE = 150 / 9000
+PLANS = [(19, 270), (19, 270), (59, 1200), (35, 1200), (129, 3000), (59, 3000), (250, 6000), (110, 6000), (375, 9000), (150, 9000)]
+RATE = round(sum(p / c for p, c in PLANS) / len(PLANS), 4)   # average credit price of all plans (Aly v2)
 usd = lambda x: f'${x:,.0f}' if x >= 100 else f'${x:.2f}'
 PIN_NEWS = 'الحلقة كاملة على القناة: «فاتك إيه؟» الحلقة 3 (8 أخبار في حوالي 7 دقايق). انهي خبر يهمك أكتر؟'
 
@@ -47,10 +48,11 @@ for name, (n, titles, body, tags) in NEWS.items():
     write(name, titles, body + '\n\nالمصادر:\n' + '\n'.join(s) + '\n\nمن «فاتك إيه؟» الحلقة 3، نشرة أسبوعية لأخبار الجرافيكس والفيديو والـ AI. الحلقة معمولة بمساعدة الـ AI (المذيع والصوت HeyGen).',
           tags, PIN_NEWS)
 
-NOTE = ('How the cost is estimated: credits spent on each film (shown on its Higgsfield page) × the lowest credit price '
-        '(Ultra plan: $150 for 9,000 credits = $0.0167 per credit, higgsfield.ai/pricing.md). It is an estimate: free/unlimited generations are not counted.\n'
-        'التكلفة تقديرية: الكريدتس اللي اتصرفت على كل فيلم (مكتوبة في صفحته على Higgsfield) × أرخص سعر للكريدت '
-        '(باقة Ultra: 150 دولار لـ 9,000 كريدت = 0.0167 دولار للكريدت). التوليد المجاني أو الـ unlimited مش محسوب.')
+NOTE = ('How the cost is estimated: credits spent on each film (shown on its Higgsfield page) × the AVERAGE credit price of all Higgsfield plans today '
+        '(Starter, Plus, Ultra 3,000 / 6,000 / 9,000, monthly and annual = $0.04 per credit, higgsfield.ai/pricing). It is an estimate: the real price depends on the plan, '
+        'and free / unlimited generations are not counted.\n'
+        'التكلفة تقديرية: الكريدتس اللي اتصرفت على كل فيلم (مكتوبة في صفحته على Higgsfield) × متوسط سعر الكريدت في كل باقات Higgsfield النهارده '
+        '(Starter و Plus و Ultra بأحجامها، شهري وسنوي = 0.04 دولار للكريدت). السعر الحقيقي بيختلف حسب الباقة، والتوليد المجاني أو الـ unlimited مش محسوب.')
 FILMS = {
     'talent': ('03a_talent_contest_films', 'Higgsfield Talent Contest', 'مسابقة المواهب من Higgsfield', 'https://higgsfield.ai/contests/talent-contest?tab=winners', 2642),
     'festival': ('03b_festival_films', 'Higgsfield Global Film Festival', 'مهرجان Higgsfield للأفلام', 'https://higgsfield.ai/contests/higgsfield-global-film-festival?tab=winners', 5000)}
@@ -61,17 +63,17 @@ for key, (name, en, ar, url, entered) in FILMS.items():
     cost = sum(x['credits'] for x in win) * RATE
     lines = []
     for x in sorted(fl, key=lambda x: (x['not_winner'], -x['prize'])):
-        p = "didn't win · مكسبش" if x['not_winner'] else f"${x['prize']:,}"
+        p = "didn't win · مكسبش (my first AI film, one week into learning AI · أول فيلم AI أعمله، بعد أسبوع بس من تعلم الـ AI)" if x['not_winner'] else f"${x['prize']:,}"
         lines.append(f"{x['title']} (@{x['handle']}) · prize {p} · cost ≈ {usd(x['credits'] * RATE)} ({x['credits']:,} credits) · {x['url']}")
     titles = [f"{len(win)} AI films won $1,000,000. Cost of each? | {len(win)} فيلم AI كسبوا مليون دولار… كل واحد كلّف كام؟",
               f"This AI film cost ≈ {usd(top['credits'] * RATE)} and won ${top['prize']:,} | فيلم AI كلّف حوالي {usd(top['credits'] * RATE)} وكسب {top['prize']:,} دولار",
               f"{en}: cost vs prize | التكلفة قصاد الجايزة"]
     body = (f"All {len(win)} winning films of the {en} ($1,000,000 in prizes, {entered:,} films entered), counted down to first place. "
             f"Every film here is made with AI. For each one: a clip, the prize, and an estimate of what it cost to make. Total cost of all winners ≈ {usd(cost)}; "
-            f"cheapest win: {cheap['title']} ≈ {usd(cheap['credits'] * RATE)}.\n"
+            f"lowest cost film: {cheap['title']} ≈ {usd(cheap['credits'] * RATE)}.\n"
             f"كل الأفلام الـ {len(win)} الكسبانة في {ar} (جوايز مليون دولار، واشترك {entered:,} فيلم)، بالعد التنازلي لحد المركز الأول. "
             f"كل الأفلام دي معمولة بالـ AI. ولكل فيلم: مقطع منه، والجايزة، وتقدير لتكلفته. تكلفة الأفلام الكسبانة كلها حوالي {usd(cost)}، "
-            f"وأرخص فيلم كسب: {cheap['title']} بحوالي {usd(cheap['credits'] * RATE)}.\n\n{NOTE}\n\n"
+            f"وأقل فيلم تكلفة: {cheap['title']} بحوالي {usd(cheap['credits'] * RATE)}.\n\n{NOTE}\n\n"
             f"Winners · الفايزين: {url}\nPrices · الأسعار: https://higgsfield.ai/pricing.md\n\nFilms · الأفلام:\n" + '\n'.join(lines) +
             "\n\nFrom «Fatek Eh?» weekly news, episode 3 · من «فاتك إيه؟» الحلقة 3")
     write(name, titles, body, '#AIFilm #Higgsfield #AI #فيلم_AI #فاتك_إيه #الذكاء_الاصطناعي',

@@ -7,9 +7,9 @@
   "entered": 5000,
   "site": "higgsfield.ai/contests"
  },
- "rate": 0.016666666666666666,
- "rateNote": "Cost = \"Credits spent\" shown on each film's Higgsfield page × the lowest credit price on higgsfield.ai/pricing (Ultra, 9,000 credits = $150/mo billed annually). Free / unlimited generations are not counted, so it is an estimate.",
- "rateNoteAr": "التكلفة تقديرية: عدد الكريدتس اللي اتصرفت على كل فيلم، ومكتوب في صفحته على Higgsfield، مضروب في أرخص سعر للكريدت وهو 9,000 كريدت بـ 150 دولار في الشهر في الاشتراك السنوي. والتوليد المجاني أو الـ unlimited مش محسوب.",
+ "rate": 0.04,
+ "rateNote": "Cost = \"Credits spent\" on each film's Higgsfield page × the AVERAGE credit price of all Higgsfield plans today ($0.04, monthly + annual, higgsfield.ai/pricing). An estimate: real prices differ by plan, and free / unlimited generations are not counted.",
+ "rateNoteAr": "التكلفة تقديرية: الكريدتس اللي اتصرفت على كل فيلم، ومكتوبة في صفحته على Higgsfield، مضروبة في متوسط سعر الكريدت في كل باقات Higgsfield النهارده وهو 0.04 دولار. السعر الحقيقي بيختلف حسب الباقة، والتوليد المجاني أو الـ unlimited مش محسوب.",
  "films": [
   {
    "src": "projects/fatek/ep03/reels/fest/15_clip.mp4",
@@ -41,7 +41,9 @@
      2
     ]
    ],
-   "lost": true
+   "lost": true,
+   "noteAr": "أول فيلم AI أعمله، وكنت بقالي أسبوع واحد بس بتعلم AI",
+   "noteEn": "My first AI film, one week into learning AI"
   },
   {
    "src": "projects/fatek/ep03/reels/fest/14_clip.mp4",

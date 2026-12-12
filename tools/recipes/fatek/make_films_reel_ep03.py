@@ -14,16 +14,20 @@ R = os.path.join(ROOT, 'projects', 'النشرة الأسبوعية', '2026-12-1
 sys.path.insert(0, HERE)
 from ep03_data import PLACE, COUNTRY, NO_COUNTRY
 
-RATE = 150 / 9000
+# Aly 2026-12-12 v2 «حسبة الفلوس… غلط… حاول توصل لاقرب متوسط»: average credit price over ALL current individual plans on higgsfield.ai/pricing.md
+# (Starter 270/$19, Plus 1,200 $59 or $35, Ultra 3,000 $129 or $59, 6,000 $250 or $110, 9,000 $375 or $150; monthly + annual, regular prices) = $0.040.
+# Credit packs are not public on the site. Aly's own calculator (older pack prices) gave $0.0474.
 EN_PLACE = {'1st': '1ST PLACE', '2nd': '2ND PLACE', '3rd': '3RD PLACE', 'Audience Choice': 'AUDIENCE CHOICE', 'World Concept': 'BEST WORLD CONCEPT',
             'Art Direction': 'BEST ART DIRECTION', 'Storytelling': 'BEST STORYTELLING', 'Wild Card': 'WILD CARD',
             'Character Performance': 'BEST CHARACTER PERFORMANCE', 'Honorable Mention': 'HONORABLE MENTION', 'Aly': 'MY OWN ENTRY'}
 EN_COUNTRY = {'KR': 'South Korea', 'korea': 'South Korea', 'Sénégal': 'Senegal', 'Colombia - Venezuela': 'Colombia · Venezuela'}
 STATS = {(s['contest'], s['n']): s for s in json.load(open(os.path.join(R, 'reels', 'film_stats.json'), encoding='utf-8'))}
-NOTE = ('Cost = "Credits spent" shown on each film\'s Higgsfield page × the lowest credit price on higgsfield.ai/pricing '
-        '(Ultra, 9,000 credits = $150/mo billed annually). Free / unlimited generations are not counted, so it is an estimate.')
-NOTE_AR = ('التكلفة تقديرية: عدد الكريدتس اللي اتصرفت على كل فيلم، ومكتوب في صفحته على Higgsfield، مضروب في أرخص سعر للكريدت '
-           'وهو 9,000 كريدت بـ 150 دولار في الشهر في الاشتراك السنوي. والتوليد المجاني أو الـ unlimited مش محسوب.')
+PLANS = [(19, 270), (19, 270), (59, 1200), (35, 1200), (129, 3000), (59, 3000), (250, 6000), (110, 6000), (375, 9000), (150, 9000)]
+RATE = round(sum(p / c for p, c in PLANS) / len(PLANS), 4)
+NOTE = (f'Cost = "Credits spent" on each film\'s Higgsfield page × the AVERAGE credit price of all Higgsfield plans today '
+        f'(${RATE:.2f}, monthly + annual, higgsfield.ai/pricing). An estimate: real prices differ by plan, and free / unlimited generations are not counted.')
+NOTE_AR = (f'التكلفة تقديرية: الكريدتس اللي اتصرفت على كل فيلم، ومكتوبة في صفحته على Higgsfield، مضروبة في متوسط سعر الكريدت في كل باقات Higgsfield النهارده '
+           f'وهو {RATE:.2f} دولار. السعر الحقيقي بيختلف حسب الباقة، والتوليد المجاني أو الـ unlimited مش محسوب.')
 
 
 def films(contest, wfile, clipdir, qrdir):
@@ -40,7 +44,8 @@ def films(contest, wfile, clipdir, qrdir):
         out.append(dict(src=clip, qr=f'projects/fatek/ep03/{qrdir}/{nn}_qr.png', title=w['title'].replace('…', '...'), handle=w['handle'],
                         countryEn=EN_COUNTRY.get(key, key), countryAr=COUNTRY.get(key, ''),
                         placeEn=EN_PLACE['Aly' if lost else w['place']], placeAr='فيلمي أنا' if lost else PLACE[w['place']],
-                        prize=0 if lost else w['prize'], credits=s['credits'], generations=s['generations'], stack=s['stack'], lost=lost))
+                        prize=0 if lost else w['prize'], credits=s['credits'], generations=s['generations'], stack=s['stack'], lost=lost,
+                        **(dict(noteAr='أول فيلم AI أعمله، وكنت بقالي أسبوع واحد بس بتعلم AI', noteEn='My first AI film, one week into learning AI') if lost else {})))
     win = [x for x in out if not x['lost']]
     order = list(reversed(win))                       # winners.json is 1st..last -> countdown = reversed
     return [x for x in out if x['lost']] + order

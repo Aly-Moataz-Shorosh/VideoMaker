@@ -168,6 +168,24 @@ const Hold: React.FC<{p: P; h: H}> = ({p, h}) => {
   </AbsoluteFill>;
 };
 
+// ---- HOOK: the product video fills the frame (blurred copy behind), one big line, then the news ----
+const HookCard: React.FC<{h: NonNullable<P['hook']>}> = ({h}) => {
+  const f = useCurrentFrame(); const from = Math.round(h.clipFrom * 30);
+  const z = interpolate(f, [0, h.dur], [1.0, 1.06]);
+  const a = interpolate(f, [2, 12], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
+  return <AbsoluteFill style={{background: C.ink}}>
+    <OffthreadVideo src={staticFile(h.src)} startFrom={from} muted style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(.45)', transform: 'scale(1.15)'}} />
+    <div style={{position: 'absolute', left: 0, top: 560, width: 1080, height: 608, overflow: 'hidden', boxShadow: '0 30px 80px rgba(0,0,0,.7)'}}>
+      <OffthreadVideo src={staticFile(h.src)} startFrom={from} volume={(t: number) => interpolate(t, [0, 6, h.dur - 6, h.dur], [0, 1, 1, 0.4], cl)}
+        style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />
+    </div>
+    <div style={{position: 'absolute', left: 50, right: 50, top: 230, textAlign: 'center', opacity: a, transform: `scale(${0.8 + 0.2 * a})`}}>
+      <div style={{fontFamily: 'Safaa', fontSize: 104, color: '#fff', lineHeight: 1.1, textShadow: '0 8px 30px rgba(0,0,0,.7)', ...rtl}}>{h.text}</div>
+    </div>
+    {h.label && <div style={{position: 'absolute', left: 60, right: 60, top: 1200, textAlign: 'center', fontFamily: 'Cairo', fontWeight: 700, fontSize: 32, color: C.lime, ...rtl}}>{h.label}</div>}
+  </AbsoluteFill>;
+};
+
 // ---- CTA end card: that episode's thumbnail + name + news count + QR ----
 const End: React.FC<{p: P}> = ({p}) => {
   const f = useCurrentFrame(); const e = p.end;
@@ -199,7 +217,7 @@ export const FatekReel: React.FC<P> = (p) => {
   return <AbsoluteFill style={{background: C.ink}}>
   <style>{fatekFontCss}</style>
   {p.hook && <Sequence durationInFrames={p.hook.dur} layout="none">
-    <Hold p={{...p, title: p.hook.text}} h={{dur: p.hook.dur, src: p.hook.src, clipFrom: p.hook.clipFrom, label: p.hook.label, sub: '', vo: '', voAt: 0, voDur: 0, caps: []}} />
+    <HookCard h={p.hook} />
   </Sequence>}
   {p.hook && <Sequence from={p.hook.dur - 4} durationInFrames={30} layout="none"><Audio src={staticFile('sfx/whoosh_2.wav')} volume={0.35} /></Sequence>}
   {p.pre.map((x, k) => { const from = tp; tp += x.dur; return <Sequence key={'p' + k} from={from} durationInFrames={x.dur} layout="none">

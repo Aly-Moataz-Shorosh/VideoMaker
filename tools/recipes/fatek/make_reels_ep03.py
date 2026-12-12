@@ -89,7 +89,7 @@ for n in (1, 4, 5, 6, 7):
     if n in TITLES: r['title'] = TITLES[n]
     if n == 1:   # hook = the end video that OpenAI says is all made with Astra (its own sound), then the news
         h = r['holds'][0]
-        r['hook'] = dict(src=h['src'], clipFrom=HOOK_FROM, dur=96, text='الفيديو ده كله معمول بالـ AI؟ 🤯', label=h['label'])
+        r['hook'] = dict(src=h['src'], clipFrom=HOOK_FROM, dur=96, text='الفيديو ده كله معمول بالـ AI؟', label=h['label'])
     if n == 7:
         r['pre'] = [PRE7]; r['tag'] = 'الجديد · 9 ديسمبر'
     out = os.path.join(HERE, f'reel_ep03_{n}.json'); json.dump(r, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
