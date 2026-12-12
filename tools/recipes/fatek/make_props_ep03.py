@@ -164,7 +164,7 @@ def ts(fr):
 os.makedirs(os.path.join(EP, 'output'), exist_ok=True)
 open(os.path.join(EP, 'output', 'ep03.srt'), 'w', encoding='utf-8').write(
     '\n'.join(f'{i + 1}\n{ts(c["from_"])} --> {ts(c["to"])}\n{" ".join(w["w"] for w in c["words"])}\n' for i, c in enumerate(caps)))
-chap = [(s['from_'], s['title']) for s in segs if s['kind'] == 'item'] + [(s['from_'], 'الأفلام الكسبانة في مسابقة Higgsfield') for s in segs if s['kind'] == 'winners']
+chap = [(s['from_'], s['title']) for s in segs if s['kind'] == 'item'] + [(s['from_'], 'الأفلام الكسبانة في Higgsfield Talent Contest') for s in segs if s['kind'] == 'winners']
 chap.sort()
 json.dump(chap, open(os.path.join(HERE, 'chapters_ep03.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('segments', len(segs), 'total', t, 'frames =', round(t / FPS, 1), 's | captions', len(caps))
