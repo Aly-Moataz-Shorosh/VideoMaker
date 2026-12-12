@@ -135,13 +135,28 @@ def check(evfile):
     print('missing:', bad)
 
 
+ROW_LIMIT = 150   # seconds per evidence row (load + mark + shot, 3 tries)
+
 def shoot(evfile, out, only=None):
     from playwright.sync_api import sync_playwright
     ev = json.load(open(evfile, encoding='utf-8')); os.makedirs(out, exist_ok=True)
     with sync_playwright() as p:
         b, ctx = browser(p, images=True); pg = ctx.new_page()
+        # watchdog (ep03: a page hung pg.evaluate for 4 hours - evaluate has no timeout):
+        # a row taking > ROW_LIMIT s is marked TIMEOUT, the file is saved, and the run stops (rerun the rest with only=)
+        import threading
+        cur = {'e': None, 't': time.time()}
+        def dog():
+            while True:
+                time.sleep(5)
+                if cur['e'] is not None and time.time() - cur['t'] > ROW_LIMIT:
+                    cur['e']['status'] = f'TIMEOUT > {ROW_LIMIT}s'; print(cur['e']['id'], cur['e']['status'], flush=True)
+                    json.dump(ev, open(evfile, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                    print('stopped: rerun the rows after', cur['e']['id'], flush=True); os._exit(3)
+        threading.Thread(target=dog, daemon=True).start()
         for e in ev:
             if only and e['id'] not in only: continue
+            cur['e'] = e; cur['t'] = time.time()
             e.setdefault('shot', e['id'] + '.png')
             for attempt in range(3):              # pages that reload themselves (Facebook) get another try
                 try:
@@ -164,7 +179,7 @@ def shoot(evfile, out, only=None):
                     e['status'] = 'ok' if br == 0 else f'WARN {br} images not loaded'; print(e['id'], e['status'], flush=True); break
                 except Exception as ex:
                     e['status'] = 'ERR ' + str(ex)[:80]; print(e['id'], e['status'], flush=True); pg.close(); pg = ctx.new_page()
-        b.close()
+        cur['e'] = None; b.close()
     json.dump(ev, open(evfile, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('ok', sum(e.get('status') == 'ok' for e in ev), 'of', len(ev))
 
