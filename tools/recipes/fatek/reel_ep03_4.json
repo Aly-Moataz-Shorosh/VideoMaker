@@ -1,0 +1,266 @@
+{
+ "presenter": "projects/fatek/ep03/presenter.mp4",
+ "voice": "projects/fatek/ep03/voice.wav",
+ "bed": "projects/fatek/bed_A.wav",
+ "vFrom": 2502,
+ "dur": 365,
+ "title": "الثمبنيل بقى بيتحرك",
+ "src": "9to5google.com",
+ "shots": [
+  {
+   "at": 0,
+   "src": "projects/fatek/ep03/vid/thumbs_insider.mp4",
+   "video": true,
+   "vfrom": 145.0
+  },
+  {
+   "at": 107,
+   "src": "projects/fatek/ep03/vid/thumbs_insider.mp4",
+   "video": true,
+   "vfrom": 169.5
+  },
+  {
+   "at": 278,
+   "src": "projects/fatek/ep03/page_thumbs.png"
+  }
+ ],
+ "facts": [
+  {
+   "at": 78,
+   "big": "dynamic thumbnails",
+   "small": ""
+  },
+  {
+   "at": 125,
+   "big": "لحد 3 thumbnails",
+   "small": "للفيديو الواحد"
+  },
+  {
+   "at": 203,
+   "big": "YouTube يختار لكل مشاهد",
+   "small": "الأنسب ليه"
+  },
+  {
+   "at": 278,
+   "big": "من الكمبيوتر بس 💻",
+   "small": "فيديوهات طويلة · مش Shorts"
+  }
+ ],
+ "logos": [
+  {
+   "at": 41,
+   "src": "projects/fatek/ep01/logos/youtube.png"
+  }
+ ],
+ "qrs": [],
+ "caps": [
+  {
+   "from_": 41,
+   "to": 106,
+   "words": [
+    {
+     "t": 41,
+     "w": "YouTube"
+    },
+    {
+     "t": 55,
+     "w": "بدأت"
+    },
+    {
+     "t": 63,
+     "w": "تنزّل"
+    },
+    {
+     "t": 73,
+     "w": "الـ"
+    },
+    {
+     "t": 73,
+     "w": "dynamic"
+    },
+    {
+     "t": 81,
+     "w": "thumbnails."
+    }
+   ]
+  },
+  {
+   "from_": 107,
+   "to": 176,
+   "words": [
+    {
+     "t": 107,
+     "w": "تحط"
+    },
+    {
+     "t": 125,
+     "w": "لحد"
+    },
+    {
+     "t": 140,
+     "w": "3"
+    },
+    {
+     "t": 140,
+     "w": "thumbnails"
+    },
+    {
+     "t": 152,
+     "w": "للفيديو"
+    },
+    {
+     "t": 152,
+     "w": "الواحد،"
+    }
+   ]
+  },
+  {
+   "from_": 177,
+   "to": 245,
+   "words": [
+    {
+     "t": 177,
+     "w": "و"
+    },
+    {
+     "t": 177,
+     "w": "YouTube"
+    },
+    {
+     "t": 203,
+     "w": "يختار"
+    },
+    {
+     "t": 215,
+     "w": "لكل"
+    },
+    {
+     "t": 215,
+     "w": "مشاهد"
+    },
+    {
+     "t": 224,
+     "w": "الأنسب"
+    },
+    {
+     "t": 237,
+     "w": "ليه."
+    }
+   ]
+  },
+  {
+   "from_": 246,
+   "to": 277,
+   "words": [
+    {
+     "t": 246,
+     "w": "بس"
+    },
+    {
+     "t": 262,
+     "w": "من"
+    },
+    {
+     "t": 275,
+     "w": "الكمبيوتر،"
+    }
+   ]
+  },
+  {
+   "from_": 278,
+   "to": 322,
+   "words": [
+    {
+     "t": 278,
+     "w": "وللفيديوهات"
+    },
+    {
+     "t": 293,
+     "w": "الطويلة"
+    },
+    {
+     "t": 313,
+     "w": "بس،"
+    }
+   ]
+  },
+  {
+   "from_": 322,
+   "to": 355,
+   "words": [
+    {
+     "t": 322,
+     "w": "مش"
+    },
+    {
+     "t": 329,
+     "w": "للـ"
+    },
+    {
+     "t": 340,
+     "w": "Shorts."
+    }
+   ]
+  }
+ ],
+ "holds": [
+  {
+   "dur": 135,
+   "src": "projects/fatek/ep03/vid/thumbs_insider.mp4",
+   "clipFrom": 145,
+   "label": "الفيديو: YouTube · Dynamic Thumbnails",
+   "sub": "",
+   "vo": "projects/fatek/ep03/vo/vo_thumbs.wav",
+   "voAt": 15,
+   "voDur": 73,
+   "caps": [
+    {
+     "from_": 15,
+     "to": 100,
+     "words": [
+      {
+       "t": 15,
+       "w": "ودي"
+      },
+      {
+       "t": 20,
+       "w": "YouTube"
+      },
+      {
+       "t": 32,
+       "w": "وهي"
+      },
+      {
+       "t": 36,
+       "w": "بتعلن"
+      },
+      {
+       "t": 45,
+       "w": "عن"
+      },
+      {
+       "t": 48,
+       "w": "الـ"
+      },
+      {
+       "t": 53,
+       "w": "dynamic"
+      },
+      {
+       "t": 65,
+       "w": "thumbnails."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "thumb": "projects/fatek/ep03/ep03_thumb.jpg",
+  "qr": "",
+  "name": "فاتك إيه؟ · الحلقة 3",
+  "count": "فيها 8 أخبار",
+  "line": "لو عايز تشوف النشرة بتاعت الأسبوع كاملة، خش على الحلقة من الـ QR ده",
+  "dur": 150
+ }
+}

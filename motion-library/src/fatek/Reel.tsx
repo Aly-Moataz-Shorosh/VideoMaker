@@ -25,8 +25,20 @@ export const reelSchema = z.object({
   caps: z.array(z.object({from_: z.number(), to: z.number(), words: z.array(z.object({t: z.number(), w: z.string()}))})).default([]),
   end: z.object({thumb: z.string(), qr: z.string(), name: z.string(), count: z.string(), line: z.string(), dur: z.number()}).default(
     {thumb: '', qr: '', name: '', count: '', line: '', dur: 150}),
-  music: z.string().default('projects/fatek/theme_v4a.mp3'), musicFrom: z.number().default(21.04)});
+  music: z.string().default('projects/fatek/theme_v4a.mp3'), musicFrom: z.number().default(21.04),
+  // ep03 (2026-12-12): a chip over the title, earlier pieces BEFORE the item (an update's context from the previous episode),
+  // and HOLDS after it (the product's own video with its sound + the presenter's voice-over line), like the episode
+  tag: z.string().default(''),
+  pre: z.array(z.object({presenter: z.string(), voice: z.string(), vFrom: z.number(), dur: z.number(), title: z.string(), src: z.string(), tag: z.string().default(''),
+    shots: z.array(z.object({at: z.number(), src: z.string(), video: z.boolean().optional(), vfrom: z.number().optional()})).default([]),
+    facts: z.array(z.object({at: z.number(), big: z.string(), small: z.string()})).default([]), logos: z.array(at).default([]), qrs: z.array(at).default([]),
+    caps: z.array(z.object({from_: z.number(), to: z.number(), words: z.array(z.object({t: z.number(), w: z.string()}))})).default([])})).default([]),
+  holds: z.array(z.object({dur: z.number(), src: z.string(), clipFrom: z.number().default(0), vo: z.string().default(''), voAt: z.number().default(0),
+    voDur: z.number().default(0), label: z.string().default(''), sub: z.string().default(''),
+    caps: z.array(z.object({from_: z.number(), to: z.number(), words: z.array(z.object({t: z.number(), w: z.string()}))})).default([])})).default([])});
 type P = z.infer<typeof reelSchema>;
+type H = P['holds'][number];
+export const reelLen = (p: P) => p.pre.reduce((s, x) => s + x.dur, 0) + p.dur + p.holds.reduce((s, x) => s + x.dur, 0) + p.end.dur;
 
 const Bg: React.FC = () => {
   const f = useCurrentFrame();
@@ -63,9 +75,11 @@ const Body: React.FC<{p: P}> = ({p}) => {
   const said = g ? g.words.filter(x => f >= x.t).length : 0;
   return <AbsoluteFill>
     <Bg />
+    {p.tag && <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}>
+      <span style={{background: C.lime, color: C.ink, fontFamily: 'Safaa', fontSize: 40, padding: '2px 26px 8px', borderRadius: 10, ...rtl}}>{p.tag}</span></div>}
     {/* title */}
     <div style={{position: 'absolute', left: 60, right: 60, top: 150, textAlign: 'center', opacity: titleP, transform: `translateY(${(1 - titleP) * -20}px)`}}>
-      <div style={{fontFamily: 'Safaa', fontSize: 92, color: '#fff', lineHeight: 1.1, ...rtl}}>{p.title}</div>
+      <div style={{fontFamily: 'Safaa', fontSize: p.title.length > 14 ? 78 : 92, color: '#fff', lineHeight: 1.1, ...rtl}}>{p.title}</div>
       <div style={{fontFamily: 'Cairo', fontSize: 28, color: C.lime, marginTop: 6, ...rtl}}>المصدر: {p.src}</div>
     </div>
     {/* real clip / page card (16:9 picture, whole, no crop) */}
@@ -109,10 +123,41 @@ const Body: React.FC<{p: P}> = ({p}) => {
       return <div style={{position: 'absolute', left: 520, top: 1295, width: 420, height: 190, display: 'flex', alignItems: 'center', justifyContent: 'center',
         background: '#fff', borderRadius: 20, boxShadow: '0 14px 30px rgba(0,0,0,.45), 0 0 0 4px rgba(200,255,46,.85)', opacity: a * o, transform: `scale(${0.7 + 0.3 * a})`}}>
         <Img src={staticFile(lg.src)} style={{maxWidth: 360, maxHeight: 150, objectFit: 'contain'}} /></div>; })()}
-    {q && <div style={{position: 'absolute', left: 600, top: 1250, background: '#fff', padding: 14, borderRadius: 14, opacity: interpolate(f, [q.at, q.at + 8], [0, 1], cl)}}>
+    {q && <div style={{position: 'absolute', left: 600, top: 1300, background: '#fff', padding: 14, borderRadius: 14, opacity: interpolate(f, [q.at, q.at + 8], [0, 1], cl)}}>
       <Img src={staticFile(q.src)} style={{width: 250, height: 250}} /></div>}
     {/* whole-line captions */}
     {g && <div style={{position: 'absolute', left: 60, right: 60, top: 1590, display: 'flex', justifyContent: 'center', opacity: interpolate(f, [g.from_, g.from_ + 4], [0, 1], cl)}}>
+      <div style={{background: 'rgba(11,16,38,.8)', borderRadius: 16, padding: '8px 26px 12px', border: '1px solid rgba(200,255,46,.35)',
+        fontFamily: 'Cairo', fontWeight: 700, fontSize: 46, lineHeight: 1.35, color: '#fff', textAlign: 'center', ...rtl}}>
+        {g.words.map((w, k) => <span key={k} style={{color: k === said - 1 ? C.lime : k < said ? '#fff' : 'rgba(255,255,255,.55)'}}>{w.w}{' '}</span>)}
+      </div>
+    </div>}
+  </AbsoluteFill>;
+};
+
+// ---- HOLD: the product's own video with its sound (+ the presenter's voice-over line, product ducked under it) ----
+const Hold: React.FC<{p: P; h: H}> = ({p, h}) => {
+  const f = useCurrentFrame(); const d = h.dur;
+  const g = h.caps.find(c => f >= c.from_ && f < c.to);
+  const said = g ? g.words.filter(x => f >= x.t).length : 0;
+  return <AbsoluteFill>
+    <Bg />
+    <div style={{position: 'absolute', left: 60, right: 60, top: 150, textAlign: 'center'}}>
+      <div style={{fontFamily: 'Safaa', fontSize: p.title.length > 14 ? 78 : 92, color: '#fff', lineHeight: 1.1, ...rtl}}>{p.title}</div>
+    </div>
+    <div style={{position: 'absolute', left: 20, top: 400, width: 1040, height: 585, borderRadius: 18, overflow: 'hidden', background: '#000',
+      boxShadow: '0 30px 70px rgba(0,0,0,.6), 0 0 0 4px rgba(200,255,46,.8)'}}>
+      <OffthreadVideo src={staticFile(h.src)} startFrom={Math.round(h.clipFrom * 30)}
+        volume={(t: number) => 0.8 * interpolate(t, [0, 8, d - 10, d], [0, 1, 1, 0], cl) *
+          (h.vo ? interpolate(t, [h.voAt - 6, h.voAt, h.voAt + h.voDur, h.voAt + h.voDur + 9], [1, 0.22, 0.22, 1], cl) : 1)}
+        style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+    </div>
+    {h.label && <div style={{position: 'absolute', left: 60, right: 60, top: 1010, textAlign: 'center', fontFamily: 'Cairo', fontWeight: 700, fontSize: 30, color: C.lime, ...rtl}}>{h.label}</div>}
+    {h.sub && <div style={{position: 'absolute', left: 70, right: 70, top: 1090, textAlign: 'center', ...rtl}}>
+      <span style={{background: 'rgba(11,16,38,.85)', color: '#fff', fontFamily: 'Cairo', fontWeight: 700, fontSize: 44, lineHeight: 1.6, padding: '4px 18px 8px',
+        boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{h.sub}</span></div>}
+    {h.vo && <Sequence from={h.voAt} layout="none"><Audio src={staticFile(h.vo)} /></Sequence>}
+    {g && <div style={{position: 'absolute', left: 60, right: 60, top: 1590, display: 'flex', justifyContent: 'center'}}>
       <div style={{background: 'rgba(11,16,38,.8)', borderRadius: 16, padding: '8px 26px 12px', border: '1px solid rgba(200,255,46,.35)',
         fontFamily: 'Cairo', fontWeight: 700, fontSize: 46, lineHeight: 1.35, color: '#fff', textAlign: 'center', ...rtl}}>
         {g.words.map((w, k) => <span key={k} style={{color: k === said - 1 ? C.lime : k < said ? '#fff' : 'rgba(255,255,255,.55)'}}>{w.w}{' '}</span>)}
@@ -144,15 +189,26 @@ const End: React.FC<{p: P}> = ({p}) => {
   </AbsoluteFill>;
 };
 
-export const FatekReel: React.FC<P> = (p) => <AbsoluteFill style={{background: C.ink}}>
+export const FatekReel: React.FC<P> = (p) => {
+  const t0 = p.pre.reduce((s, x) => s + x.dur, 0);
+  const tH = t0 + p.dur, tE = tH + p.holds.reduce((s, x) => s + x.dur, 0);
+  let tp = 0, th = tH;
+  return <AbsoluteFill style={{background: C.ink}}>
   <style>{fatekFontCss}</style>
-  <Sequence durationInFrames={p.dur} layout="none">
+  {p.pre.map((x, k) => { const from = tp; tp += x.dur; return <Sequence key={'p' + k} from={from} durationInFrames={x.dur} layout="none">
+    <Body p={{...p, ...x, notes: []}} />
+    <Audio src={staticFile(x.voice)} startFrom={x.vFrom} endAt={x.vFrom + x.dur} />
+    <Audio src={staticFile(p.bed)} startFrom={0} volume={0.55} />
+  </Sequence>; })}
+  <Sequence from={t0} durationInFrames={p.dur} layout="none">
     <Body p={p} />
     <Audio src={staticFile(p.voice)} startFrom={p.vFrom} endAt={p.vFrom + p.dur} />
     <Audio src={staticFile(p.bed)} startFrom={0} volume={0.55} />
   </Sequence>
-  <Sequence from={p.dur} durationInFrames={p.end.dur} layout="none">
+  {p.holds.map((h, k) => { const from = th; th += h.dur; return <Sequence key={'h' + k} from={from} durationInFrames={h.dur} layout="none"><Hold p={p} h={h} /></Sequence>; })}
+  <Sequence from={tE} durationInFrames={p.end.dur} layout="none">
     <End p={p} />
     <Audio src={staticFile(p.music)} startFrom={Math.round(p.musicFrom * 30)} volume={(f) => interpolate(f, [0, 10, p.end.dur - 20, p.end.dur], [0, 0.7, 0.7, 0], cl)} />
   </Sequence>
 </AbsoluteFill>;
+};

@@ -1,0 +1,657 @@
+{
+ "contest": {
+  "nameEn": "Higgsfield Talent Contest",
+  "nameAr": "مسابقة المواهب من Higgsfield",
+  "shot": "projects/fatek/ep03/reels/hero_talent.png",
+  "total": 1000000,
+  "entered": 2642,
+  "site": "higgsfield.ai/contests"
+ },
+ "rate": 0.016666666666666666,
+ "rateNote": "Cost = \"Credits spent\" shown on each film's Higgsfield page × the lowest credit price on higgsfield.ai/pricing (Ultra, 9,000 credits = $150/mo billed annually). Free / unlimited generations are not counted, so it is an estimate.",
+ "rateNoteAr": "التكلفة تقديرية: عدد الكريدتس اللي اتصرفت على كل فيلم، ومكتوب في صفحته على Higgsfield، مضروب في أرخص سعر للكريدت وهو 9,000 كريدت بـ 150 دولار في الشهر في الاشتراك السنوي. والتوليد المجاني أو الـ unlimited مش محسوب.",
+ "films": [
+  {
+   "src": "projects/fatek/ep03/reels/win/20_clip.mp4",
+   "qr": "projects/fatek/ep03/win/20_qr.png",
+   "title": "FLORES LA CANDELA",
+   "handle": "seeyousoonx",
+   "countryEn": "Spain",
+   "countryAr": "إسبانيا",
+   "placeEn": "BEST CHARACTER PERFORMANCE",
+   "placeAr": "أحسن أداء",
+   "prize": 30000,
+   "credits": 15763,
+   "generations": 307,
+   "stack": [
+    [
+     "Soul Cinematic",
+     45.3
+    ],
+    [
+     "Seedance 2.5",
+     31.3
+    ],
+    [
+     "GPT Image 2.6",
+     14.3
+    ],
+    [
+     "Nano Banana 2",
+     5.2
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/19_clip.mp4",
+   "qr": "projects/fatek/ep03/win/19_qr.png",
+   "title": "Spare Change",
+   "handle": "vumster",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "BEST CHARACTER PERFORMANCE",
+   "placeAr": "أحسن أداء",
+   "prize": 30000,
+   "credits": 2081,
+   "generations": 451,
+   "stack": [
+    [
+     "Seedance 2.5",
+     40.6
+    ],
+    [
+     "Seedream 5.5",
+     25.5
+    ],
+    [
+     "Higgsfield Soul V2",
+     17.5
+    ],
+    [
+     "Nano Banana 2.1",
+     13.1
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/18_clip.mp4",
+   "qr": "projects/fatek/ep03/win/18_qr.png",
+   "title": "Hold Your Horses",
+   "handle": "myrzakhan",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "BEST CHARACTER PERFORMANCE",
+   "placeAr": "أحسن أداء",
+   "prize": 30000,
+   "credits": 11939,
+   "generations": 785,
+   "stack": [
+    [
+     "Seedream 5.5",
+     35.3
+    ],
+    [
+     "Soul Cinematic",
+     27.1
+    ],
+    [
+     "Seedance 2.5",
+     21.8
+    ],
+    [
+     "Seedream 5.0 Pro",
+     13.8
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/17_clip.mp4",
+   "qr": "projects/fatek/ep03/win/17_qr.png",
+   "title": "Hands Are Funny Little Things",
+   "handle": "lindohabie",
+   "countryEn": "Indonesia",
+   "countryAr": "إندونيسيا",
+   "placeEn": "WILD CARD",
+   "placeAr": "Wild Card",
+   "prize": 30000,
+   "credits": 42731,
+   "generations": 2296,
+   "stack": [
+    [
+     "Seedream 5.5",
+     33.8
+    ],
+    [
+     "Seedance 2.5",
+     24.6
+    ],
+    [
+     "GPT Image 2.6",
+     18.5
+    ],
+    [
+     "ElevenLabs Music v2.5",
+     7
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/16_clip.mp4",
+   "qr": "projects/fatek/ep03/win/16_qr.png",
+   "title": "Hit by history",
+   "handle": "sergeysoboleff",
+   "countryEn": "Latvia",
+   "countryAr": "لاتفيا",
+   "placeEn": "WILD CARD",
+   "placeAr": "Wild Card",
+   "prize": 30000,
+   "credits": 27682,
+   "generations": 658,
+   "stack": [
+    [
+     "Seedance 2.5",
+     76.4
+    ],
+    [
+     "Seedream 5.5",
+     12.2
+    ],
+    [
+     "GPT Image 2.6",
+     9.4
+    ],
+    [
+     "Soul Cinematic",
+     2
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/15_clip.mp4",
+   "qr": "projects/fatek/ep03/win/15_qr.png",
+   "title": "WHO AM I?",
+   "handle": "h8888m",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "WILD CARD",
+   "placeAr": "Wild Card",
+   "prize": 30000,
+   "credits": 31874,
+   "generations": 816,
+   "stack": [
+    [
+     "Seedance 2.5",
+     33.7
+    ],
+    [
+     "Soul Cinematic",
+     26.5
+    ],
+    [
+     "Seedream 5.0 Pro",
+     14.7
+    ],
+    [
+     "Nano Banana Pro",
+     8.5
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/14_clip.mp4",
+   "qr": "projects/fatek/ep03/win/14_qr.png",
+   "title": "The Shoulder's Story",
+   "handle": "transformingapple_pure",
+   "countryEn": "Hong Kong",
+   "countryAr": "هونج كونج",
+   "placeEn": "BEST STORYTELLING",
+   "placeAr": "أحسن حكاية",
+   "prize": 30000,
+   "credits": 2116,
+   "generations": 377,
+   "stack": [
+    [
+     "Nano Banana Pro",
+     60.5
+    ],
+    [
+     "Seedream 5.5",
+     22.5
+    ],
+    [
+     "Seedance 2.5",
+     15.9
+    ],
+    [
+     "Cinematic Video Editor",
+     0.5
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/13_clip.mp4",
+   "qr": "projects/fatek/ep03/win/13_qr.png",
+   "title": "Not a Christmas Movie",
+   "handle": "mjay_ia",
+   "countryEn": "Brazil",
+   "countryAr": "البرازيل",
+   "placeEn": "BEST STORYTELLING",
+   "placeAr": "أحسن حكاية",
+   "prize": 30000,
+   "credits": 8023,
+   "generations": 59,
+   "stack": [
+    [
+     "Seedance 2.5",
+     76.3
+    ],
+    [
+     "Seedream 5.0 Pro",
+     13.5
+    ],
+    [
+     "GPT Image 2.6",
+     10.2
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/12_clip.mp4",
+   "qr": "projects/fatek/ep03/win/12_qr.png",
+   "title": "Are You Okay, Sweetheart?",
+   "handle": "issproduction",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "BEST STORYTELLING",
+   "placeAr": "أحسن حكاية",
+   "prize": 30000,
+   "credits": 581,
+   "generations": 343,
+   "stack": [
+    [
+     "Seedance 2.5",
+     51.6
+    ],
+    [
+     "Soul Cinematic",
+     16.9
+    ],
+    [
+     "Cinematic Studio Soul Location",
+     16
+    ],
+    [
+     "Higgsfield Soul V2",
+     8.5
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/11_clip.mp4",
+   "qr": "projects/fatek/ep03/win/11_qr.png",
+   "title": "10,000 hours",
+   "handle": "anime-revised",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "BEST ART DIRECTION",
+   "placeAr": "أحسن Art Direction",
+   "prize": 30000,
+   "credits": 857,
+   "generations": 321,
+   "stack": [
+    [
+     "Seedream 4.5",
+     49.5
+    ],
+    [
+     "Seedance 2.5",
+     42.7
+    ],
+    [
+     "Seedance 2.0",
+     3.8
+    ],
+    [
+     "Seedream 5.5",
+     1.9
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/10_clip.mp4",
+   "qr": "projects/fatek/ep03/win/10_qr.png",
+   "title": "Cardboard Kingdom",
+   "handle": "swannyoann",
+   "countryEn": "France",
+   "countryAr": "فرنسا",
+   "placeEn": "BEST ART DIRECTION",
+   "placeAr": "أحسن Art Direction",
+   "prize": 30000,
+   "credits": 134836,
+   "generations": 1988,
+   "stack": [
+    [
+     "Seedream 5.0 Pro",
+     59.1
+    ],
+    [
+     "Seedance 2.5",
+     22.3
+    ],
+    [
+     "Seedream 5.5",
+     13.6
+    ],
+    [
+     "Higgsfield Soul V2",
+     1.5
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/09_clip.mp4",
+   "qr": "projects/fatek/ep03/win/09_qr.png",
+   "title": "You're Here - I'm Not",
+   "handle": "davidacfilm",
+   "countryEn": "Colombia · Venezuela",
+   "countryAr": "كولومبيا · فنزويلا",
+   "placeEn": "BEST ART DIRECTION",
+   "placeAr": "أحسن Art Direction",
+   "prize": 30000,
+   "credits": 21543,
+   "generations": 1947,
+   "stack": [
+    [
+     "Seedream 5.5",
+     57.8
+    ],
+    [
+     "Seedance 2.5",
+     31.5
+    ],
+    [
+     "Seedream 5.0 Pro",
+     9.8
+    ],
+    [
+     "GPT Image 2.6",
+     0.7
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/08_clip.mp4",
+   "qr": "projects/fatek/ep03/win/08_qr.png",
+   "title": "DESERTA",
+   "handle": "andreatrias",
+   "countryEn": "Spain",
+   "countryAr": "إسبانيا",
+   "placeEn": "BEST WORLD CONCEPT",
+   "placeAr": "أحسن عالم",
+   "prize": 30000,
+   "credits": 7530,
+   "generations": 577,
+   "stack": [
+    [
+     "Cinematic Studio Soul Location",
+     78.8
+    ],
+    [
+     "Seedance 2.5",
+     12.8
+    ],
+    [
+     "Seedream 5.0 Pro",
+     8
+    ],
+    [
+     "Kling 4.0",
+     0.2
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/07_clip.mp4",
+   "qr": "projects/fatek/ep03/win/07_qr.png",
+   "title": "Seventh",
+   "handle": "luchy1",
+   "countryEn": "Kazakhstan",
+   "countryAr": "كازاخستان",
+   "placeEn": "BEST WORLD CONCEPT",
+   "placeAr": "أحسن عالم",
+   "prize": 30000,
+   "credits": 915,
+   "generations": 506,
+   "stack": [
+    [
+     "Soul Cinematic",
+     36.3
+    ],
+    [
+     "Seedance 2.5",
+     35
+    ],
+    [
+     "GPT Image 2.0",
+     9.7
+    ],
+    [
+     "Seedream 5.5",
+     7.3
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/06_clip.mp4",
+   "qr": "projects/fatek/ep03/win/06_qr.png",
+   "title": "Little Boy",
+   "handle": "tambv",
+   "countryEn": "Spain",
+   "countryAr": "إسبانيا",
+   "placeEn": "BEST WORLD CONCEPT",
+   "placeAr": "أحسن عالم",
+   "prize": 30000,
+   "credits": 47695,
+   "generations": 1107,
+   "stack": [
+    [
+     "Seedance 2.5",
+     35
+    ],
+    [
+     "Soul Cinematic",
+     22.4
+    ],
+    [
+     "Soul Location",
+     20.4
+    ],
+    [
+     "GPT Image 2.6",
+     7
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/05_clip.mp4",
+   "qr": "projects/fatek/ep03/win/05_qr.png",
+   "title": "OUT OF CHARACTER",
+   "handle": "avaren",
+   "countryEn": "France",
+   "countryAr": "فرنسا",
+   "placeEn": "AUDIENCE CHOICE",
+   "placeAr": "اختيار الجمهور",
+   "prize": 50000,
+   "credits": 63917,
+   "generations": 491,
+   "stack": [
+    [
+     "Seedance 2.5",
+     61.5
+    ],
+    [
+     "Seedream 5.5",
+     17.1
+    ],
+    [
+     "Seedream 5.0 Pro",
+     15.1
+    ],
+    [
+     "GPT Image 2.6",
+     5.9
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/04_clip.mp4",
+   "qr": "projects/fatek/ep03/win/04_qr.png",
+   "title": "Locker",
+   "handle": "reel_akz",
+   "countryEn": "Kazakhstan",
+   "countryAr": "كازاخستان",
+   "placeEn": "AUDIENCE CHOICE",
+   "placeAr": "اختيار الجمهور",
+   "prize": 50000,
+   "credits": 4744,
+   "generations": 242,
+   "stack": [
+    [
+     "Seedance 2.5",
+     59.9
+    ],
+    [
+     "Seedream 5.5",
+     37.6
+    ],
+    [
+     "Seedream 5.0 Pro",
+     2.5
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/03_clip.mp4",
+   "qr": "projects/fatek/ep03/win/03_qr.png",
+   "title": "And first place and $200,000 goes to...",
+   "handle": "shestak",
+   "countryEn": "Latvia",
+   "countryAr": "لاتفيا",
+   "placeEn": "3RD PLACE",
+   "placeAr": "المركز التالت",
+   "prize": 100000,
+   "credits": 28909,
+   "generations": 1125,
+   "stack": [
+    [
+     "Seedream 5.5",
+     31.1
+    ],
+    [
+     "Seedance 2.5",
+     27.6
+    ],
+    [
+     "Higgsfield Soul V2",
+     14.1
+    ],
+    [
+     "GPT Image 2.6",
+     8.8
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/02_clip.mp4",
+   "qr": "projects/fatek/ep03/win/02_qr.png",
+   "title": "Googly",
+   "handle": "machinamachina",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "2ND PLACE",
+   "placeAr": "المركز التاني",
+   "prize": 150000,
+   "credits": 33131,
+   "generations": 644,
+   "stack": [
+    [
+     "Seedance 2.5",
+     50.6
+    ],
+    [
+     "Nano Banana Pro",
+     35.5
+    ],
+    [
+     "Seedream 5.5",
+     12.9
+    ],
+    [
+     "Topaz Video",
+     0.5
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/win/01_clip.mp4",
+   "qr": "projects/fatek/ep03/win/01_qr.png",
+   "title": "ANTHROPY",
+   "handle": "kasheev",
+   "countryEn": "Latvia",
+   "countryAr": "لاتفيا",
+   "placeEn": "1ST PLACE",
+   "placeAr": "المركز الأول",
+   "prize": 200000,
+   "credits": 6540,
+   "generations": 584,
+   "stack": [
+    [
+     "Seedance 2.5",
+     30.5
+    ],
+    [
+     "Cinematic Studio Soul Cast",
+     20.7
+    ],
+    [
+     "Cinematic Studio Soul Location",
+     19.3
+    ],
+    [
+     "Seedream 5.5",
+     19
+    ]
+   ],
+   "lost": false
+  }
+ ],
+ "hookDur": 105,
+ "per": 240,
+ "sumDur": 150,
+ "end": {
+  "thumb": "projects/fatek/ep03/ep03_thumb.jpg",
+  "qr": "",
+  "nameEn": "«Fatek Eh?» weekly news · Episode 3",
+  "nameAr": "فاتك إيه؟ · الحلقة 3",
+  "dur": 150
+ }
+}

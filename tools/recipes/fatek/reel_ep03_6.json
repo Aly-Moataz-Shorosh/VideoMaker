@@ -1,0 +1,409 @@
+{
+ "presenter": "projects/fatek/ep03/presenter.mp4",
+ "voice": "projects/fatek/ep03/voice.wav",
+ "bed": "projects/fatek/bed_A.wav",
+ "vFrom": 3421,
+ "dur": 533,
+ "title": "شخصية السنة + Claude Duet",
+ "src": "thewrap.com · claude.com",
+ "shots": [
+  {
+   "at": 0,
+   "src": "projects/fatek/ep03/vid/time_dario.mp4",
+   "video": true,
+   "vfrom": 0.5
+  },
+  {
+   "at": 117,
+   "src": "projects/fatek/ep03/page_time.png"
+  },
+  {
+   "at": 191,
+   "src": "projects/fatek/ep03/vid/duet_claude.mp4",
+   "video": true,
+   "vfrom": 14.5
+  },
+  {
+   "at": 258,
+   "src": "projects/fatek/ep03/vid/duet_claude.mp4",
+   "video": true,
+   "vfrom": 20.0
+  },
+  {
+   "at": 329,
+   "src": "projects/fatek/ep03/vid/duet_claude.mp4",
+   "video": true,
+   "vfrom": 76.0
+  },
+  {
+   "at": 448,
+   "src": "projects/fatek/ep03/page_duet.png"
+  }
+ ],
+ "facts": [
+  {
+   "at": 78,
+   "big": "Dario Amodei",
+   "small": "شخصية السنة · TIME"
+  },
+  {
+   "at": 191,
+   "big": "Claude Duet",
+   "small": "agent بيبدأ الشغل لوحده"
+  },
+  {
+   "at": 329,
+   "big": "من غير waitlist ✓",
+   "small": "Pro · Max · Ultra · Team"
+  },
+  {
+   "at": 448,
+   "big": "ما عدا أوروبا وبريطانيا وسويسرا",
+   "small": "EEA · UK · Switzerland"
+  },
+  {
+   "at": 512,
+   "big": "متاح في مصر ✓",
+   "small": ""
+  }
+ ],
+ "logos": [
+  {
+   "at": 82,
+   "src": "projects/fatek/ep01/logos/anthropic.png"
+  },
+  {
+   "at": 191,
+   "src": "projects/fatek/ep01/logos/claude.svg"
+  }
+ ],
+ "qrs": [],
+ "caps": [
+  {
+   "from_": 47,
+   "to": 116,
+   "words": [
+    {
+     "t": 47,
+     "w": "الـ"
+    },
+    {
+     "t": 60,
+     "w": "CEO"
+    },
+    {
+     "t": 72,
+     "w": "بتاع"
+    },
+    {
+     "t": 75,
+     "w": "Anthropic"
+    },
+    {
+     "t": 81,
+     "w": "اللي"
+    },
+    {
+     "t": 95,
+     "w": "بتعمل"
+    },
+    {
+     "t": 99,
+     "w": "Claude،"
+    }
+   ]
+  },
+  {
+   "from_": 117,
+   "to": 149,
+   "words": [
+    {
+     "t": 117,
+     "w": "شخصية"
+    },
+    {
+     "t": 132,
+     "w": "السنة."
+    }
+   ]
+  },
+  {
+   "from_": 149,
+   "to": 206,
+   "words": [
+    {
+     "t": 149,
+     "w": "وفي"
+    },
+    {
+     "t": 159,
+     "w": "نفس"
+    },
+    {
+     "t": 166,
+     "w": "اليوم"
+    },
+    {
+     "t": 181,
+     "w": "Claude"
+    },
+    {
+     "t": 191,
+     "w": "Duet،"
+    }
+   ]
+  },
+  {
+   "from_": 207,
+   "to": 255,
+   "words": [
+    {
+     "t": 207,
+     "w": "الـ"
+    },
+    {
+     "t": 207,
+     "w": "agent"
+    },
+    {
+     "t": 226,
+     "w": "اللي"
+    },
+    {
+     "t": 230,
+     "w": "بيبدأ"
+    },
+    {
+     "t": 239,
+     "w": "الشغل"
+    },
+    {
+     "t": 248,
+     "w": "من"
+    },
+    {
+     "t": 250,
+     "w": "غير"
+    }
+   ]
+  },
+  {
+   "from_": 255,
+   "to": 274,
+   "words": [
+    {
+     "t": 255,
+     "w": "ما"
+    },
+    {
+     "t": 258,
+     "w": "تطلب،"
+    }
+   ]
+  },
+  {
+   "from_": 275,
+   "to": 328,
+   "words": [
+    {
+     "t": 275,
+     "w": "خرج"
+    },
+    {
+     "t": 287,
+     "w": "من"
+    },
+    {
+     "t": 291,
+     "w": "الـ"
+    },
+    {
+     "t": 291,
+     "w": "research"
+    },
+    {
+     "t": 300,
+     "w": "preview"
+    },
+    {
+     "t": 316,
+     "w": "ومن"
+    },
+    {
+     "t": 324,
+     "w": "غير"
+    }
+   ]
+  },
+  {
+   "from_": 329,
+   "to": 357,
+   "words": [
+    {
+     "t": 329,
+     "w": "waitlist،"
+    }
+   ]
+  },
+  {
+   "from_": 358,
+   "to": 417,
+   "words": [
+    {
+     "t": 358,
+     "w": "لمشتركين"
+    },
+    {
+     "t": 374,
+     "w": "Pro"
+    },
+    {
+     "t": 387,
+     "w": "و"
+    },
+    {
+     "t": 387,
+     "w": "Max"
+    },
+    {
+     "t": 395,
+     "w": "و"
+    },
+    {
+     "t": 403,
+     "w": "Ultra"
+    },
+    {
+     "t": 410,
+     "w": "و"
+    }
+   ]
+  },
+  {
+   "from_": 418,
+   "to": 423,
+   "words": [
+    {
+     "t": 418,
+     "w": "Team،"
+    }
+   ]
+  },
+  {
+   "from_": 424,
+   "to": 487,
+   "words": [
+    {
+     "t": 424,
+     "w": "ما"
+    },
+    {
+     "t": 441,
+     "w": "عدا"
+    },
+    {
+     "t": 448,
+     "w": "أوروبا"
+    },
+    {
+     "t": 457,
+     "w": "وبريطانيا"
+    },
+    {
+     "t": 471,
+     "w": "وسويسرا."
+    }
+   ]
+  },
+  {
+   "from_": 488,
+   "to": 523,
+   "words": [
+    {
+     "t": 488,
+     "w": "يعني"
+    },
+    {
+     "t": 494,
+     "w": "متاح"
+    },
+    {
+     "t": 502,
+     "w": "عندنا"
+    },
+    {
+     "t": 510,
+     "w": "في"
+    },
+    {
+     "t": 512,
+     "w": "مصر."
+    }
+   ]
+  }
+ ],
+ "holds": [
+  {
+   "dur": 150,
+   "src": "projects/fatek/ep03/vid/duet_claude.mp4",
+   "clipFrom": 79,
+   "label": "الفيديو: Claude · Claude Duet",
+   "sub": "",
+   "vo": "projects/fatek/ep03/vo/vo_duet.wav",
+   "voAt": 15,
+   "voDur": 92,
+   "caps": [
+    {
+     "from_": 15,
+     "to": 119,
+     "words": [
+      {
+       "t": 15,
+       "w": "وده"
+      },
+      {
+       "t": 21,
+       "w": "Claude"
+      },
+      {
+       "t": 34,
+       "w": "Duet،"
+      },
+      {
+       "t": 44,
+       "w": "بيكمّل"
+      },
+      {
+       "t": 57,
+       "w": "الشغل"
+      },
+      {
+       "t": 67,
+       "w": "وانت"
+      },
+      {
+       "t": 75,
+       "w": "ماشي"
+      },
+      {
+       "t": 84,
+       "w": "في"
+      },
+      {
+       "t": 88,
+       "w": "الشارع."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "thumb": "projects/fatek/ep03/ep03_thumb.jpg",
+  "qr": "",
+  "name": "فاتك إيه؟ · الحلقة 3",
+  "count": "فيها 8 أخبار",
+  "line": "لو عايز تشوف النشرة بتاعت الأسبوع كاملة، خش على الحلقة من الـ QR ده",
+  "dur": 150
+ }
+}

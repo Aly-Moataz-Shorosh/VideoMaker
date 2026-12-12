@@ -1,0 +1,485 @@
+{
+ "presenter": "projects/fatek/ep03/presenter.mp4",
+ "voice": "projects/fatek/ep03/voice.wav",
+ "bed": "projects/fatek/bed_A.wav",
+ "vFrom": 2866,
+ "dur": 557,
+ "title": "Nano Banana 3 + Canva Cora",
+ "src": "blog.google · techcrunch.com",
+ "shots": [
+  {
+   "at": 0,
+   "src": "projects/fatek/ep03/vid/nb3_deepmind.mp4",
+   "video": true,
+   "vfrom": 1.0
+  },
+  {
+   "at": 156,
+   "src": "projects/fatek/ep03/vid/nb3_deepmind.mp4",
+   "video": true,
+   "vfrom": 66.5
+  },
+  {
+   "at": 246,
+   "src": "projects/fatek/ep03/vid/nb3_gemini.mp4",
+   "video": true,
+   "vfrom": 40.0
+  },
+  {
+   "at": 274,
+   "src": "projects/fatek/ep03/page_nb3.png"
+  },
+  {
+   "at": 359,
+   "src": "projects/fatek/ep03/vid/cora_canva.mp4",
+   "video": true,
+   "vfrom": 20.5
+  },
+  {
+   "at": 421,
+   "src": "projects/fatek/ep03/vid/cora_canva.mp4",
+   "video": true,
+   "vfrom": 44.0
+  },
+  {
+   "at": 482,
+   "src": "projects/fatek/ep03/page_cora.png"
+  }
+ ],
+ "facts": [
+  {
+   "at": 78,
+   "big": "Nano Banana 3",
+   "small": "أدق model صور عند Google"
+  },
+  {
+   "at": 156,
+   "big": "عدّل حاجة واحدة",
+   "small": "والباقي يفضل زي ما هو"
+  },
+  {
+   "at": 264,
+   "big": "layers + upscale لحد 8K",
+   "small": ""
+  },
+  {
+   "at": 380,
+   "big": "Canva Cora",
+   "small": "assistant واحد"
+  },
+  {
+   "at": 421,
+   "big": "بوسترات · مواقع · عروض",
+   "small": "و charts · بدل agents كتير"
+  }
+ ],
+ "logos": [
+  {
+   "at": 20,
+   "src": "projects/fatek/ep02/logos/google.svg"
+  },
+  {
+   "at": 359,
+   "src": "projects/fatek/ep03/logos/canva.svg"
+  }
+ ],
+ "qrs": [],
+ "caps": [
+  {
+   "from_": 20,
+   "to": 66,
+   "words": [
+    {
+     "t": 20,
+     "w": "Google"
+    },
+    {
+     "t": 34,
+     "w": "نزّلت"
+    },
+    {
+     "t": 47,
+     "w": "Nano"
+    },
+    {
+     "t": 51,
+     "w": "Banana"
+    },
+    {
+     "t": 66,
+     "w": "3،"
+    }
+   ]
+  },
+  {
+   "from_": 66,
+   "to": 138,
+   "words": [
+    {
+     "t": 66,
+     "w": "وبتقول"
+    },
+    {
+     "t": 88,
+     "w": "إنه"
+    },
+    {
+     "t": 96,
+     "w": "أدق"
+    },
+    {
+     "t": 107,
+     "w": "model"
+    },
+    {
+     "t": 124,
+     "w": "صور"
+    },
+    {
+     "t": 124,
+     "w": "عندها"
+    },
+    {
+     "t": 133,
+     "w": "لحد"
+    }
+   ]
+  },
+  {
+   "from_": 139,
+   "to": 155,
+   "words": [
+    {
+     "t": 139,
+     "w": "دلوقتي."
+    }
+   ]
+  },
+  {
+   "from_": 156,
+   "to": 213,
+   "words": [
+    {
+     "t": 156,
+     "w": "تعدّل"
+    },
+    {
+     "t": 177,
+     "w": "أي"
+    },
+    {
+     "t": 177,
+     "w": "حاجة"
+    },
+    {
+     "t": 187,
+     "w": "في"
+    },
+    {
+     "t": 187,
+     "w": "الصورة"
+    },
+    {
+     "t": 196,
+     "w": "والباقي"
+    },
+    {
+     "t": 205,
+     "w": "يفضل"
+    }
+   ]
+  },
+  {
+   "from_": 213,
+   "to": 245,
+   "words": [
+    {
+     "t": 213,
+     "w": "زي"
+    },
+    {
+     "t": 218,
+     "w": "ما"
+    },
+    {
+     "t": 221,
+     "w": "هو،"
+    }
+   ]
+  },
+  {
+   "from_": 246,
+   "to": 273,
+   "words": [
+    {
+     "t": 246,
+     "w": "وتقسمها"
+    },
+    {
+     "t": 264,
+     "w": "لـ"
+    },
+    {
+     "t": 264,
+     "w": "layers،"
+    }
+   ]
+  },
+  {
+   "from_": 273,
+   "to": 334,
+   "words": [
+    {
+     "t": 273,
+     "w": "و"
+    },
+    {
+     "t": 273,
+     "w": "upscale"
+    },
+    {
+     "t": 302,
+     "w": "لحد"
+    },
+    {
+     "t": 313,
+     "w": "8K."
+    }
+   ]
+  },
+  {
+   "from_": 335,
+   "to": 388,
+   "words": [
+    {
+     "t": 335,
+     "w": "وفي"
+    },
+    {
+     "t": 344,
+     "w": "نفس"
+    },
+    {
+     "t": 349,
+     "w": "اليوم"
+    },
+    {
+     "t": 358,
+     "w": "Canva"
+    },
+    {
+     "t": 368,
+     "w": "نزّلت"
+    },
+    {
+     "t": 379,
+     "w": "Cora،"
+    }
+   ]
+  },
+  {
+   "from_": 388,
+   "to": 474,
+   "words": [
+    {
+     "t": 388,
+     "w": "assistant"
+    },
+    {
+     "t": 399,
+     "w": "واحد"
+    },
+    {
+     "t": 412,
+     "w": "يعمل"
+    },
+    {
+     "t": 421,
+     "w": "بوسترات"
+    },
+    {
+     "t": 437,
+     "w": "ومواقع"
+    },
+    {
+     "t": 457,
+     "w": "وعروض"
+    },
+    {
+     "t": 472,
+     "w": "و"
+    }
+   ]
+  },
+  {
+   "from_": 475,
+   "to": 481,
+   "words": [
+    {
+     "t": 475,
+     "w": "charts،"
+    }
+   ]
+  },
+  {
+   "from_": 482,
+   "to": 547,
+   "words": [
+    {
+     "t": 482,
+     "w": "بدل"
+    },
+    {
+     "t": 504,
+     "w": "agents"
+    },
+    {
+     "t": 511,
+     "w": "كتير"
+    },
+    {
+     "t": 523,
+     "w": "كل"
+    },
+    {
+     "t": 529,
+     "w": "واحد"
+    },
+    {
+     "t": 536,
+     "w": "لحاجة."
+    }
+   ]
+  }
+ ],
+ "holds": [
+  {
+   "dur": 150,
+   "src": "projects/fatek/ep03/vid/nb3_deepmind.mp4",
+   "clipFrom": 56.5,
+   "label": "الفيديو: Google DeepMind · Nano Banana 3",
+   "sub": "",
+   "vo": "projects/fatek/ep03/vo/vo_nb3.wav",
+   "voAt": 15,
+   "voDur": 93,
+   "caps": [
+    {
+     "from_": 15,
+     "to": 120,
+     "words": [
+      {
+       "t": 15,
+       "w": "هنا"
+      },
+      {
+       "t": 22,
+       "w": "طلب"
+      },
+      {
+       "t": 29,
+       "w": "منه"
+      },
+      {
+       "t": 36,
+       "w": "يغيّر"
+      },
+      {
+       "t": 47,
+       "w": "الخط"
+      },
+      {
+       "t": 57,
+       "w": "بس،"
+      },
+      {
+       "t": 64,
+       "w": "والباقي"
+      },
+      {
+       "t": 80,
+       "w": "فضل"
+      },
+      {
+       "t": 87,
+       "w": "زي"
+      },
+      {
+       "t": 92,
+       "w": "ما"
+      },
+      {
+       "t": 96,
+       "w": "هو."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dur": 150,
+   "src": "projects/fatek/ep03/vid/cora_canva.mp4",
+   "clipFrom": 49,
+   "label": "الفيديو: Canva · Cora",
+   "sub": "",
+   "vo": "projects/fatek/ep03/vo/vo_cora.wav",
+   "voAt": 15,
+   "voDur": 99,
+   "caps": [
+    {
+     "from_": 15,
+     "to": 126,
+     "words": [
+      {
+       "t": 15,
+       "w": "وهنا"
+      },
+      {
+       "t": 24,
+       "w": "Cora"
+      },
+      {
+       "t": 33,
+       "w": "بتعمل"
+      },
+      {
+       "t": 44,
+       "w": "خطة"
+      },
+      {
+       "t": 51,
+       "w": "حملة"
+      },
+      {
+       "t": 60,
+       "w": "كاملة"
+      },
+      {
+       "t": 72,
+       "w": "لبراند"
+      },
+      {
+       "t": 85,
+       "w": "من"
+      },
+      {
+       "t": 90,
+       "w": "طلب"
+      },
+      {
+       "t": 97,
+       "w": "واحد."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "thumb": "projects/fatek/ep03/ep03_thumb.jpg",
+  "qr": "",
+  "name": "فاتك إيه؟ · الحلقة 3",
+  "count": "فيها 8 أخبار",
+  "line": "لو عايز تشوف النشرة بتاعت الأسبوع كاملة، خش على الحلقة من الـ QR ده",
+  "dur": 150
+ }
+}

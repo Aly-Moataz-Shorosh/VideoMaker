@@ -27,7 +27,8 @@ import {AiWorldVShort12, vshort2Schema} from './aiworld/VShort12';
 import {AiWorldVSong11, vsongSchema} from './aiworld/VSong11';
 import {FatekSting, stingSchema} from './fatek/Sting';
 import {FatekEpisode, episodeSchema} from './fatek/Episode';
-import {FatekReel, reelSchema} from './fatek/Reel';
+import {FatekReel, reelSchema, reelLen} from './fatek/Reel';
+import {FatekFilmsReel, filmsReelSchema, filmsReelLen} from './fatek/FilmsReel';
 import {ClaudeOpinion, claudeOpinionSchema} from './claude/ClaudeOpinion';
 import {CfsExplainer, cfsSchema} from './cfs/Explainer';
 import {FatekThumb, thumbSchema} from './fatek/Thumb';
@@ -51,7 +52,10 @@ export const Root: React.FC = () => (
       calculateMetadata={({props}) => ({durationInFrames: Math.max(30, props.total)})} />
     <Composition id="fatek-reel" component={FatekReel} schema={reelSchema} defaultProps={reelSchema.parse({})}
       durationInFrames={300} fps={30} width={1080} height={1920}
-      calculateMetadata={({props}) => ({durationInFrames: Math.max(30, props.dur + props.end.dur)})} />
+      calculateMetadata={({props}) => ({durationInFrames: Math.max(30, reelLen(props))})} />
+    <Composition id="fatek-films-reel" component={FatekFilmsReel} schema={filmsReelSchema} defaultProps={filmsReelSchema.parse({})}
+      durationInFrames={300} fps={30} width={1080} height={1920}
+      calculateMetadata={({props}) => ({durationInFrames: Math.max(30, filmsReelLen(props))})} />
     <Composition id="fatek-sting" component={FatekSting} schema={stingSchema} defaultProps={stingSchema.parse({})}
       durationInFrames={33} fps={30} width={1920} height={1080} />
     <Composition id="fatek-hf-sting" component={FatekHfSting} schema={hfStingSchema} defaultProps={hfStingSchema.parse({})}

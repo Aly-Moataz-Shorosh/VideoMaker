@@ -425,3 +425,15 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
   - Fix WITHOUT a full render (Aly: «صلح من غير ما تعيد الفيديو من الاول»): render only the changed frame ranges (render_ranges.sh, --frames=a-b),
     then one ffmpeg concat of old raw pieces + new parts (trim by frame / audio by sample, re-encode once) -> qa_episode + level_episode.
   - Thumbnail: fatek-thumb draft (thumb_ep03.json) -> Higgsfield gpt_image_2_6 2k (1.75 cr each). Ask for «no statue / no Oscar-like award» in the prompt.
+- EP03 REELS (Aly 2026-12-12: reel per news 1/4/5/6/7, the contest news as TWO silent «films» reels):
+  - News reels = `fatek-reel` (Reel.tsx) from `make_reels_ep03.py`: episode presenter + voice (zero credits), then the item's HOLDS (product video with
+    its own sound + the presenter's voice-over line, captioned from the TTS text on Whisper times). An UPDATE reel gets `pre` = the same story from the
+    previous episode: find its second by matching the published audio (yt-dlp section) against that episode's voice.wav (envelope correlation), cut on
+    silences, Whisper words; chip `tag` «من الحلقة اللي فاتت · date» then «الجديد · date». Short reel titles, never «و» between English words (use +).
+  - Films reels = `fatek-films-reel` (FilmsReel.tsx) from `make_films_reel_ep03.py`: banner = contest page screenshot + names EN/AR + $ + films entered;
+    hook (#1 cost vs prize), countdown cards (clip + QR + place), Aly's own film first as «MY FILM / مكسبش 🙂», summary, end card. Everything EN + AR.
+    COST = credits spent on the film's Higgsfield project page (SSR payload `Credits spent`, fetched in the browser pane) × the cheapest credit
+    (Ultra $150 / 9,000, higgsfield.ai/pricing.md) = an ESTIMATE, written on screen + in the .txt.
+  - Aly on v1 card «الدنيا دوشة… اهدى وفني اكتر… stack فلوس بتتحط فوق بعض»: no neon bars/chips; two 3D PILES of bills that drop one by one
+    (CSS preserve-3d, bills = amount^(1/4) capped 24, exact number under each), soft colours, thin meter. Clips 8.5-9 s (contest_clips.py --len).
+  - Render `render_reels_ep03.sh` (raw -> loudnorm -16 + CRF 23 -> output/reels), txt `make_reels_txt_ep03.py`.

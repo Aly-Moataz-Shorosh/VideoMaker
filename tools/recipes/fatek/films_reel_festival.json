@@ -1,0 +1,505 @@
+{
+ "contest": {
+  "nameEn": "Higgsfield Global Film Festival",
+  "nameAr": "مهرجان Higgsfield للأفلام",
+  "shot": "projects/fatek/ep03/reels/hero_festival.png",
+  "total": 1000000,
+  "entered": 5000,
+  "site": "higgsfield.ai/contests"
+ },
+ "rate": 0.016666666666666666,
+ "rateNote": "Cost = \"Credits spent\" shown on each film's Higgsfield page × the lowest credit price on higgsfield.ai/pricing (Ultra, 9,000 credits = $150/mo billed annually). Free / unlimited generations are not counted, so it is an estimate.",
+ "rateNoteAr": "التكلفة تقديرية: عدد الكريدتس اللي اتصرفت على كل فيلم، ومكتوب في صفحته على Higgsfield، مضروب في أرخص سعر للكريدت وهو 9,000 كريدت بـ 150 دولار في الشهر في الاشتراك السنوي. والتوليد المجاني أو الـ unlimited مش محسوب.",
+ "films": [
+  {
+   "src": "projects/fatek/ep03/reels/fest/15_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/15_qr.png",
+   "title": "THE INCOMPLETE TRUTH",
+   "handle": "alyshorosh",
+   "countryEn": "Egypt",
+   "countryAr": "مصر",
+   "placeEn": "MY OWN ENTRY",
+   "placeAr": "فيلمي أنا",
+   "prize": 0,
+   "credits": 9251,
+   "generations": 1505,
+   "stack": [
+    [
+     "Nano Banana Pro",
+     50.4
+    ],
+    [
+     "Cinematic Studio Soul Location",
+     37.7
+    ],
+    [
+     "Seedance 2.5",
+     7.6
+    ],
+    [
+     "GPT Image 2.0",
+     2
+    ]
+   ],
+   "lost": true
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/14_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/14_qr.png",
+   "title": "HUNGER",
+   "handle": "sssacccade",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 3146,
+   "generations": 427,
+   "stack": [
+    [
+     "Seedance 2.5",
+     48.5
+    ],
+    [
+     "Seedream 5.0 Pro",
+     43.6
+    ],
+    [
+     "Nano Banana Pro Unlimited",
+     5.6
+    ],
+    [
+     "Nano Banana Pro",
+     1.6
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/13_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/13_qr.png",
+   "title": "The Elevator",
+   "handle": "curious_media",
+   "countryEn": "Philippines",
+   "countryAr": "الفلبين",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 14646,
+   "generations": 1948,
+   "stack": [
+    [
+     "Nano Banana Pro",
+     29.5
+    ],
+    [
+     "Cinematic Studio Soul Location",
+     18
+    ],
+    [
+     "Soul Cinematic",
+     15.3
+    ],
+    [
+     "Seedream 5.0 Pro",
+     14.2
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/12_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/12_qr.png",
+   "title": "GIRLS / DEMONS",
+   "handle": "tambv",
+   "countryEn": "Barcelona",
+   "countryAr": "برشلونة",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 3812,
+   "generations": 468,
+   "stack": [
+    [
+     "Soul Cinematic",
+     58.1
+    ],
+    [
+     "Seedance 2.0",
+     16
+    ],
+    [
+     "GPT Image 2.5",
+     11.1
+    ],
+    [
+     "GPT Image 2.0",
+     5.4
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/11_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/11_qr.png",
+   "title": "Lullaby",
+   "handle": "keigo_matsumaru",
+   "countryEn": "Japan",
+   "countryAr": "اليابان",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 37123,
+   "generations": 1225,
+   "stack": [
+    [
+     "Seedream 5.0 Pro",
+     56
+    ],
+    [
+     "Seedance 2.5",
+     35.1
+    ],
+    [
+     "Topaz Video",
+     8.1
+    ],
+    [
+     "MiniMax H3 Max",
+     0.4
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/10_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/10_qr.png",
+   "title": "Morek",
+   "handle": "lovii",
+   "countryEn": "Turkey",
+   "countryAr": "تركيا",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 17779,
+   "generations": 249,
+   "stack": [
+    [
+     "Seedance 2.5",
+     50.2
+    ],
+    [
+     "Seedream 5.0 Pro",
+     44.6
+    ],
+    [
+     "Cinematic Video Editor",
+     2.8
+    ],
+    [
+     "Seedream 4.5",
+     1.2
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/09_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/09_qr.png",
+   "title": "THE COAT",
+   "handle": "davidacfilm",
+   "countryEn": "Colombia · Venezuela",
+   "countryAr": "كولومبيا · فنزويلا",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 5580,
+   "generations": 1578,
+   "stack": [
+    [
+     "Seedream 5.0 Pro",
+     35.9
+    ],
+    [
+     "Seedance 2.5",
+     30.8
+    ],
+    [
+     "Nano Banana Pro",
+     29.5
+    ],
+    [
+     "Nano Banana 2",
+     2.4
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/08_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/08_qr.png",
+   "title": "Soulless",
+   "handle": "yoav_yariv",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 25599,
+   "generations": 1908,
+   "stack": [
+    [
+     "Seedream 5.0 Pro",
+     51
+    ],
+    [
+     "Seedance 2.5",
+     24.4
+    ],
+    [
+     "GPT Image 2.0",
+     12.1
+    ],
+    [
+     "Topaz Video",
+     5.5
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/07_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/07_qr.png",
+   "title": "ROAR",
+   "handle": "vermeer_ice_9000",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 7010,
+   "generations": 651,
+   "stack": [
+    [
+     "Seedream 5.0 Pro",
+     64.8
+    ],
+    [
+     "Seedance 2.0",
+     17.1
+    ],
+    [
+     "Nano Banana Pro",
+     5.8
+    ],
+    [
+     "Seedream 4.5",
+     4.9
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/06_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/06_qr.png",
+   "title": "FIX",
+   "handle": "production_pi",
+   "countryEn": "South Korea",
+   "countryAr": "كوريا",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 17609,
+   "generations": 767,
+   "stack": [
+    [
+     "Seedream 5.0 Pro",
+     55
+    ],
+    [
+     "Seedance 2.5",
+     37.9
+    ],
+    [
+     "Cinematic Video Editor",
+     2.2
+    ],
+    [
+     "GPT Image 2.0",
+     1.3
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/05_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/05_qr.png",
+   "title": "BALLAST",
+   "handle": "studio141",
+   "countryEn": "Senegal",
+   "countryAr": "السنغال",
+   "placeEn": "HONORABLE MENTION",
+   "placeAr": "تنويه خاص",
+   "prize": 10000,
+   "credits": 345,
+   "generations": 638,
+   "stack": [
+    [
+     "Seedance 2.5",
+     28.5
+    ],
+    [
+     "Soul Cinematic",
+     22.4
+    ],
+    [
+     "Nano Banana Pro",
+     16.1
+    ],
+    [
+     "Cinematic Studio Soul Location",
+     11
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/04_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/04_qr.png",
+   "title": "The Tortoise and the Hare",
+   "handle": "benhamin",
+   "countryEn": "South Korea",
+   "countryAr": "كوريا",
+   "placeEn": "AUDIENCE CHOICE",
+   "placeAr": "اختيار الجمهور",
+   "prize": 100000,
+   "credits": 22980,
+   "generations": 821,
+   "stack": [
+    [
+     "Seedance 2.5",
+     43.5
+    ],
+    [
+     "Seedream 5.0 Pro",
+     37.7
+    ],
+    [
+     "GPT Image 2.0",
+     13.6
+    ],
+    [
+     "Higgsfield Genjutsu - Object Swap",
+     2.7
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/03_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/03_qr.png",
+   "title": "The Field Agent",
+   "handle": "zackmmurray",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "3RD PLACE",
+   "placeAr": "المركز التالت",
+   "prize": 100000,
+   "credits": 11322,
+   "generations": 877,
+   "stack": [
+    [
+     "Nano Banana Pro",
+     46.7
+    ],
+    [
+     "Seedance 2.5",
+     43.8
+    ],
+    [
+     "GPT Image 2.0",
+     4.3
+    ],
+    [
+     "Nano Banana Pro Unlimited",
+     1.7
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/02_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/02_qr.png",
+   "title": "Fukushima",
+   "handle": "aist",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "2ND PLACE",
+   "placeAr": "المركز التاني",
+   "prize": 200000,
+   "credits": 48014,
+   "generations": 3104,
+   "stack": [
+    [
+     "Seedream 5.0 Pro",
+     65.4
+    ],
+    [
+     "GPT Image 2.0",
+     13.9
+    ],
+    [
+     "GPT Image 2.5",
+     9.4
+    ],
+    [
+     "Seedance 2.5",
+     8.1
+    ]
+   ],
+   "lost": false
+  },
+  {
+   "src": "projects/fatek/ep03/reels/fest/01_clip.mp4",
+   "qr": "projects/fatek/ep03/fest/01_qr.png",
+   "title": "Listen to Meh",
+   "handle": "nue_nue",
+   "countryEn": "",
+   "countryAr": "",
+   "placeEn": "1ST PLACE",
+   "placeAr": "المركز الأول",
+   "prize": 500000,
+   "credits": 60980,
+   "generations": 1158,
+   "stack": [
+    [
+     "Seedance 2.5",
+     53.4
+    ],
+    [
+     "Seedream 5.0 Pro",
+     38.5
+    ],
+    [
+     "Cinematic Studio Image",
+     7.6
+    ],
+    [
+     "GPT Image 2.0",
+     0.2
+    ]
+   ],
+   "lost": false
+  }
+ ],
+ "hookDur": 105,
+ "per": 255,
+ "sumDur": 150,
+ "end": {
+  "thumb": "projects/fatek/ep03/ep03_thumb.jpg",
+  "qr": "",
+  "nameEn": "«Fatek Eh?» weekly news · Episode 3",
+  "nameAr": "فاتك إيه؟ · الحلقة 3",
+  "dur": 150
+ }
+}
