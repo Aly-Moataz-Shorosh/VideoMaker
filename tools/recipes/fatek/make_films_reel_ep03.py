@@ -46,7 +46,7 @@ def films(contest, wfile, clipdir, qrdir):
     return [x for x in out if x['lost']] + order
 
 
-END = dict(thumb='projects/fatek/ep03/ep03_thumb.jpg', qr='', nameEn='«Fatek Eh?» weekly news · Episode 3', nameAr='فاتك إيه؟ · الحلقة 3', dur=150)
+END = dict(thumb='projects/fatek/ep03/ep03_thumb.jpg', qr='projects/fatek/ep03/qr_ep03.png', nameEn='«Fatek Eh?» weekly news · Episode 3', nameAr='فاتك إيه؟ · الحلقة 3', dur=150)
 for name, contest, wfile, clipdir, en, ar, shot, entered, per in [
         ('talent', 'talent', 'higgsfield_winners/winners.json', 'win', 'Higgsfield Talent Contest', 'مسابقة المواهب من Higgsfield',
          'projects/fatek/ep03/reels/hero_talent.png', 2642, 240),

@@ -17,7 +17,8 @@ VO_TEXT = {   # the exact TTS lines (one call, 2026-12-12); Whisper gives the ti
     'vo_nb3': 'هنا طلب منه يغيّر الخط بس، والباقي فضل زي ما هو.',
     'vo_cora': 'وهنا Cora بتعمل خطة حملة كاملة لبراند من طلب واحد.',
     'vo_duet': 'وده Claude Duet، بيكمّل الشغل وانت ماشي في الشارع.'}
-END = dict(thumb='projects/fatek/ep03/ep03_thumb.jpg', qr='', name='فاتك إيه؟ · الحلقة 3', count='فيها 8 أخبار',
+END = dict(thumb='projects/fatek/ep03/ep03_thumb.jpg', qr='projects/fatek/ep03/qr_ep03.png',   # youtu.be/E2M110u7L-s
+           name='فاتك إيه؟ · الحلقة 3', count='فيها 8 أخبار',
            line='لو عايز تشوف النشرة بتاعت الأسبوع كاملة، خش على الحلقة من الـ QR ده', dur=150)
 
 
@@ -81,10 +82,14 @@ PRE7 = dict(presenter='projects/fatek/ep02/presenter.mp4', voice='projects/fatek
                    dict(at=f(365.80), big='القيود من 2027', small='لو القانون عدّى')],
             logos=[], qrs=[], caps=pcaps)
 
+HOOK_FROM = 100.0   # seconds in astra_intro.mp4 (the hold plays 108-114 s at the end, so the hook takes an earlier moment)
 TITLES = {4: 'الثمبنيل بقى بيتحرك', 5: 'Nano Banana 3 + Canva Cora', 7: 'تحديث: العربيات الصيني'}   # short, no «و» between English words
 for n in (1, 4, 5, 6, 7):
     r = item_reel(n)
     if n in TITLES: r['title'] = TITLES[n]
+    if n == 1:   # hook = the end video that OpenAI says is all made with Astra (its own sound), then the news
+        h = r['holds'][0]
+        r['hook'] = dict(src=h['src'], clipFrom=HOOK_FROM, dur=96, text='الفيديو ده كله معمول بالـ AI؟ 🤯', label=h['label'])
     if n == 7:
         r['pre'] = [PRE7]; r['tag'] = 'الجديد · 9 ديسمبر'
     out = os.path.join(HERE, f'reel_ep03_{n}.json'); json.dump(r, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

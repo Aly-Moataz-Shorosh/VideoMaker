@@ -394,10 +394,17 @@
  ],
  "end": {
   "thumb": "projects/fatek/ep03/ep03_thumb.jpg",
-  "qr": "",
+  "qr": "projects/fatek/ep03/qr_ep03.png",
   "name": "فاتك إيه؟ · الحلقة 3",
   "count": "فيها 8 أخبار",
   "line": "لو عايز تشوف النشرة بتاعت الأسبوع كاملة، خش على الحلقة من الـ QR ده",
   "dur": 150
+ },
+ "hook": {
+  "src": "projects/fatek/ep03/vid/astra_intro.mp4",
+  "clipFrom": 100.0,
+  "dur": 96,
+  "text": "الفيديو ده كله معمول بالـ AI؟ 🤯",
+  "label": "الفيديو: OpenAI · Introducing GPT-6.3 Astra"
  }
 }

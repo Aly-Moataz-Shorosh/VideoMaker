@@ -29,6 +29,8 @@ export const reelSchema = z.object({
   // ep03 (2026-12-12): a chip over the title, earlier pieces BEFORE the item (an update's context from the previous episode),
   // and HOLDS after it (the product's own video with its sound + the presenter's voice-over line), like the episode
   tag: z.string().default(''),
+  // HOOK before everything (Aly 2026-12-12, reel 1: «حط هوك لشكل الفيديو اللي في الاخر اللي معمول ب astra»): the product video big + one line
+  hook: z.object({src: z.string(), clipFrom: z.number(), dur: z.number(), text: z.string(), label: z.string().default('')}).optional(),
   pre: z.array(z.object({presenter: z.string(), voice: z.string(), vFrom: z.number(), dur: z.number(), title: z.string(), src: z.string(), tag: z.string().default(''),
     shots: z.array(z.object({at: z.number(), src: z.string(), video: z.boolean().optional(), vfrom: z.number().optional()})).default([]),
     facts: z.array(z.object({at: z.number(), big: z.string(), small: z.string()})).default([]), logos: z.array(at).default([]), qrs: z.array(at).default([]),
@@ -38,7 +40,7 @@ export const reelSchema = z.object({
     caps: z.array(z.object({from_: z.number(), to: z.number(), words: z.array(z.object({t: z.number(), w: z.string()}))})).default([])})).default([])});
 type P = z.infer<typeof reelSchema>;
 type H = P['holds'][number];
-export const reelLen = (p: P) => p.pre.reduce((s, x) => s + x.dur, 0) + p.dur + p.holds.reduce((s, x) => s + x.dur, 0) + p.end.dur;
+export const reelLen = (p: P) => (p.hook ? p.hook.dur : 0) + p.pre.reduce((s, x) => s + x.dur, 0) + p.dur + p.holds.reduce((s, x) => s + x.dur, 0) + p.end.dur;
 
 const Bg: React.FC = () => {
   const f = useCurrentFrame();
@@ -190,11 +192,16 @@ const End: React.FC<{p: P}> = ({p}) => {
 };
 
 export const FatekReel: React.FC<P> = (p) => {
-  const t0 = p.pre.reduce((s, x) => s + x.dur, 0);
+  const hk = p.hook ? p.hook.dur : 0;
+  const t0 = hk + p.pre.reduce((s, x) => s + x.dur, 0);
   const tH = t0 + p.dur, tE = tH + p.holds.reduce((s, x) => s + x.dur, 0);
-  let tp = 0, th = tH;
+  let tp = hk, th = tH;
   return <AbsoluteFill style={{background: C.ink}}>
   <style>{fatekFontCss}</style>
+  {p.hook && <Sequence durationInFrames={p.hook.dur} layout="none">
+    <Hold p={{...p, title: p.hook.text}} h={{dur: p.hook.dur, src: p.hook.src, clipFrom: p.hook.clipFrom, label: p.hook.label, sub: '', vo: '', voAt: 0, voDur: 0, caps: []}} />
+  </Sequence>}
+  {p.hook && <Sequence from={p.hook.dur - 4} durationInFrames={30} layout="none"><Audio src={staticFile('sfx/whoosh_2.wav')} volume={0.35} /></Sequence>}
   {p.pre.map((x, k) => { const from = tp; tp += x.dur; return <Sequence key={'p' + k} from={from} durationInFrames={x.dur} layout="none">
     <Body p={{...p, ...x, notes: []}} />
     <Audio src={staticFile(x.voice)} startFrom={x.vFrom} endAt={x.vFrom + x.dur} />
