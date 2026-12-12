@@ -70,14 +70,18 @@ for it in ITEMS:
     head = F(min(max(2.6, first - 0.2), 4.5))
     facts = [dict(at=max(head, F(at(k, an) - v0)), big=bg, small=sm) for an, bg, sm in it['facts']]
     shots = []
-    for j, (sid, an) in enumerate(it['shots']):
-        d = shot(sid); d['at'] = head if j == 0 else max(head, F(at(k, an) - v0)); shots.append(d)
+    for j, sh in enumerate(it['shots']):
+        sid, an = sh[0], sh[1]; opt = sh[2] if len(sh) > 2 else {}
+        d = shot(sid); d.update(opt); d['at'] = head if j == 0 else max(head, F(at(k, an) - v0)); shots.append(d)
     shots.sort(key=lambda x: x['at'])
     logos = [dict(at=F(at(k, an) - v0), src=logo(lg)) for lg, an in it.get('logos', [])]
     badges = [dict(at=F(at(k, an) - v0), text=tx) for tx, an in it.get('badges', [])]
     qrs = [dict(at=max(head, F(at(k, an) - v0)), src=f'projects/fatek/ep03/{q}') for q, an in it.get('qrs', [])]
     add('item', dur, vFrom=F(v0), head=head, n=it['n'], title=it['title'], src=it['src'], facts=facts, shots=shots, logos=logos, badges=badges,
         qrs=qrs, calm=bool(it.get('calm')), date=DATE)
+    for h in it.get('holds', []):                                          # note 3: the product's own video with its sound, no voice
+        hs, hfrom, hdur, hlab = h[:4]; assert os.path.exists(os.path.join(ML, 'public', hs)), hs
+        add('hold', F(hdur), clipSrc=hs, clipFrom=hfrom, label=hlab, **({'sub': h[4]} if len(h) > 4 else {}))
     if it.get('winners'):
         W = json.load(open(os.path.join(EP, 'research/higgsfield_winners/winners.json'), encoding='utf-8'))
         films = []
@@ -148,7 +152,7 @@ caps.sort(key=lambda c: c['from_'])
 for c in caps: c['top'] = any(c['from_'] < a1 and c['to'] > a0 for a0, a1 in strip_ep)
 for i in range(len(caps) - 1): caps[i]['to'] = min(caps[i]['to'], caps[i + 1]['from_'])
 # no caption may touch the intro / open / sting / outro (Aly: no caption over the intro)
-quiet = [(s['from_'], s['from_'] + s['dur']) for s in segs if s['kind'] in ('intro', 'open', 'sting', 'outro', 'winners')]
+quiet = [(s['from_'], s['from_'] + s['dur']) for s in segs if s['kind'] in ('intro', 'open', 'sting', 'outro', 'winners', 'hold')]
 for c in caps:
     for a0, a1 in quiet:
         assert not (c['from_'] < a1 and c['to'] > a0), ('caption over', c)

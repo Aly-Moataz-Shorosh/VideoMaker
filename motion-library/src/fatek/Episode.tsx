@@ -15,7 +15,8 @@ const seg = z.object({kind: z.string(), from_: z.number(), dur: z.number(), vFro
   lines: z.array(z.object({at: z.number(), text: z.string()})).optional(), head: z.number().optional(), n: z.number().optional(),
   title: z.string().optional(), src: z.string().optional(),
   facts: z.array(z.object({at: z.number(), big: z.string(), small: z.string()})).optional(),
-  shots: z.array(z.object({at: z.number(), src: z.string(), thumb: z.boolean().optional(), video: z.boolean().optional(), vfrom: z.number().optional(), rel: z.boolean().optional()})).optional(),
+  shots: z.array(z.object({at: z.number(), src: z.string(), thumb: z.boolean().optional(), video: z.boolean().optional(), vfrom: z.number().optional(), rel: z.boolean().optional(),
+    full: z.boolean().optional(), label: z.string().optional(), inset: z.boolean().optional()})).optional(),   // ep03 note 3: official video FULL frame + «الفيديو: …» credit
   thumbs: z.array(z.string()).optional(), qr: z.string().optional(), logo: z.string().optional(), calm: z.boolean().optional(),
   logos: z.array(z.object({at: z.number(), src: z.string()})).optional(),             // review_03 note 20: logo on its word
   qrs: z.array(z.object({at: z.number(), src: z.string()})).optional(),               // QR on its word (his film / his reel / his video)
@@ -25,7 +26,8 @@ const seg = z.object({kind: z.string(), from_: z.number(), dur: z.number(), vFro
                                                          // ep02: week date chip on studio shots («اكتب تاريخ النشرة»)
   clips: z.array(z.object({at: z.number(), src: z.string()})).optional(),            // note 1: generated hook clips
   noFace: z.boolean().optional(),                                                     // ep03: hook voice not rendered -> no presenter circle
-  per: z.number().optional(),                                                         // ep03 'winners': frames per film
+  per: z.number().optional(), clipSrc: z.string().optional(), clipFrom: z.number().optional(), label: z.string().optional(), sub: z.string().optional(),   // ep03 'watch' hold
+                                                         // ep03 'winners': frames per film
   films: z.array(z.object({src: z.string(), qr: z.string(), title: z.string(), place: z.string(), prize: z.string(),
     country: z.string().optional(), handle: z.string()})).optional()});
 export const episodeSchema = z.object({presenter: z.string().default('projects/fatek/ep01/presenter.mp4'),
@@ -165,6 +167,33 @@ const Studio: React.FC<{s: Seg; presenter: string; still: boolean; item?: boolea
   </AbsoluteFill>;
 };
 
+// the latest fact card ON the full-frame video (top-right, clear of the credit top-left, the circle and the captions)
+const FactOver: React.FC<{fact: {at: number; big: string; small?: string}; f: number}> = ({fact, f}) => {
+  const p = interpolate(f, [fact.at, fact.at + 8], [0, 1], {...cl, easing: Easing.out(Easing.back(1.6))});
+  return <div style={{position: 'absolute', right: 96, top: 110, maxWidth: 640, background: 'rgba(11,16,38,.86)', borderRight: `6px solid ${C.lime}`, borderRadius: 8,
+    padding: '10px 22px 14px', opacity: p, transform: `translateX(${(1 - p) * 40}px)`, boxShadow: '0 16px 40px rgba(0,0,0,.5)', ...rtl}}>
+    <div style={{fontFamily: 'Safaa', fontSize: 46, color: '#fff', lineHeight: 1.25}}>{fact.big}</div>
+    {fact.small && <div style={{fontFamily: 'Cairo', fontSize: 26, color: C.lime, lineHeight: 1.3}}>{fact.small}</div>}
+  </div>;
+};
+// «الفيديو: …» credit, top-left (clear of the circle bottom-right and the captions)
+const Credit: React.FC<{text: string; right?: boolean}> = ({text, right}) => <div style={{position: 'absolute', ...(right ? {right: 96, top: 60} : {left: 96, top: 120}),
+  background: 'rgba(11,16,38,.82)', borderRight: `4px solid ${C.lime}`,
+  padding: '3px 14px 6px', fontFamily: 'Cairo', fontWeight: 700, fontSize: 24, color: '#fff', borderRadius: 4, ...rtl}}>{text}</div>;
+// ---- HOLD (ep03 note 3 «مشوفتش حاجة»): a few seconds of the product's own video with ITS sound, no voice ----
+const Hold: React.FC<{s: Seg}> = ({s}) => {
+  const f = useCurrentFrame(); const d = s.dur;
+  const p = interpolate(f, [0, 6, d - 6, d], [0, 1, 1, 0], cl);
+  return <AbsoluteFill style={{background: C.ink}}>
+    <OffthreadVideo src={staticFile(s.clipSrc || '')} startFrom={Math.round((s.clipFrom || 0) * 30)}
+      volume={(t: number) => 0.8 * interpolate(t, [0, 8, d - 10, d], [0, 1, 1, 0], cl)} style={{width: '100%', height: '100%', objectFit: 'contain', opacity: p}} />
+    {s.label && <Credit text={s.label} right />}
+    {s.sub && <div style={{position: 'absolute', left: 260, right: 260, bottom: 235, textAlign: 'center', ...rtl}}>
+      <span style={{background: 'rgba(11,16,38,.85)', color: '#fff', fontFamily: 'Cairo', fontWeight: 700, fontSize: 40, lineHeight: 1.6, padding: '4px 18px 8px',
+        boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{s.sub}</span></div>}
+  </AbsoluteFill>;
+};
+
 // ---- BOARD (after the studio head) ----
 const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presenter, still}) => {
   const f = useCurrentFrame() + (s.head || 0);                        // f = frame inside the item
@@ -178,6 +207,20 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
   const facts = (s.facts || []).filter(x => f >= x.at);
   const shown = facts.slice(-3);                                       // max 3 cards (column ends above the circle): older ones slide out (no crowding)
   const titleP = interpolate(f, [head, head + 10], [0, 1], cl);
+  if (cur && cur.full && cur.video) {                                   // ep03 note 2/3: the product's own video fills the frame, circle stays
+    const p = interpolate(since, [0, 8], [0, 1], cl);
+    return <AbsoluteFill style={{background: C.ink}}>
+      {cur.inset && <BoardBg />}
+      <Sequence from={(cur.rel ? Math.max(cur.at, head) - head : 0) - Math.round((cur.vfrom || 0) * 30)} layout="none"><OffthreadVideo src={staticFile(cur.src)} muted
+        style={cur.inset   // inset: the video's own name/headline bar ends above our captions (FOX 32, House floor)
+          ? {position: 'absolute', left: 144, top: 40, width: 1632, height: 918, borderRadius: 14, boxShadow: '0 0 0 4px rgba(43,75,255,.6)', objectFit: 'contain', background: C.ink, opacity: p}
+          : {width: '100%', height: '100%', objectFit: 'contain', background: C.ink, opacity: p}} /></Sequence>
+      {cur.label && <Credit text={cur.label} />}
+      {facts.length > 0 && <FactOver fact={facts[facts.length - 1]} f={f} />}
+      <Badge f={f} list={(s.badges || []).filter(b => b.at >= head)} x={110} y={60} />
+      <Circle src={presenter} vFrom={(s.vFrom || 0) + head} cx={1640} cy={798} r={125} still={still} />
+    </AbsoluteFill>;
+  }
   return <AbsoluteFill>
     <BoardBg calm={s.calm} />
     {/* title bar */}
@@ -198,6 +241,8 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
           style={{width: '100%', height: '100%', objectFit: 'contain', background: C.ink}} /></Sequence>
         : <Img src={staticFile(cur.src)} style={{width: '100%', height: '100%', objectFit: 'contain', background: cur.thumb ? C.ink : '#fff', objectPosition: 'center',
         transform: `scale(${zoom})`, transformOrigin: cur.thumb ? '50% 50%' : '50% 45%'}} />}
+      {cur.label && <div style={{position: 'absolute', right: 12, top: 12, background: 'rgba(11,16,38,.8)', color: '#fff', fontFamily: 'Cairo', fontSize: 20,
+        padding: '2px 12px 4px', borderRadius: 6, ...rtl}}>{cur.label}</div>}
       {shots.length > 1 && <div style={{position: 'absolute', left: 16, bottom: 14, display: 'flex', gap: 8}}>
         {shots.map((_, k) => <div key={k} style={{width: 34, height: 8, borderRadius: 4, background: k === ci ? C.lime : 'rgba(11,16,38,.35)'}} />)}</div>}
     </div>}
@@ -236,7 +281,7 @@ const Winners: React.FC<{s: Seg}> = ({s}) => {
     <div style={{position: 'absolute', right: 96, left: 96, top: 66, display: 'flex', alignItems: 'center', gap: 18, flexDirection: 'row-reverse', opacity: titleP}}>
       <div style={{background: C.lime, color: C.ink, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 40, padding: '4px 16px', lineHeight: 1.1,
         clipPath: 'polygon(6% 0, 100% 0, 94% 100%, 0 100%)', ...ltr}}>{String(i + 1).padStart(2, '0')}/{films.length}</div>
-      <span style={{fontFamily: 'Safaa', fontSize: 56, color: '#fff', ...rtl}}>الأفلام الكسبانة في مسابقة Higgsfield</span>
+      <span style={{fontFamily: 'Safaa', fontSize: 56, color: '#fff', ...rtl}}>الأفلام الكسبانة في Higgsfield Talent Contest</span>
     </div>
     <div style={{position: 'absolute', right: 96, top: 140, fontFamily: 'Cairo', fontSize: 22, color: C.lime, opacity: titleP * .9, ...rtl}}>المصدر: higgsfield.ai · امسح الـ QR وشوف الفيلم كامل</div>
     {films.map((x, k) => <Sequence key={k} from={k * per} durationInFrames={per} layout="none">
@@ -282,6 +327,7 @@ export const FatekEpisode: React.FC<z.infer<typeof episodeSchema>> = ({presenter
       {s.kind === 'studio' && <Studio s={s} presenter={presenter} still={still} />}
       {s.kind === 'item' && <Item s={s} presenter={presenter} still={still} />}
       {s.kind === 'winners' && <Winners s={s} />}
+      {s.kind === 'hold' && <Hold s={s} />}
       {s.kind === 'outro' && <FatekOutro week={week} sound music="projects/fatek/theme_v4a.mp3" musicFrom={21.04} />}
       {['hook', 'studio', 'item'].includes(s.kind) && <>
         <Audio src={staticFile(voice)} startFrom={s.vFrom || 0} />
