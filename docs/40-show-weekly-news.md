@@ -339,6 +339,12 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
      NEVER SAID by the presenter. No «أخبار الأسبوع من … لـ …» in the voice script. (Dates of single news inside items stay.)
      Same for the EPISODE NUMBER (Aly 2026-12-05, «متقولش ده عدد كام بعد كدا»): never said («ده عدد اتنين» = no); it is written only
      (EP chip, date chip, thumbnail, titles). S01 opens straight with the first line / «خلينا نبسطها»-style lead into the news.
+  10. NO STALE LISTS + NO SILENT LONG TASKS (Aly 2026-12-12, ep03: «متغلطش الغلطات دي تاني ابدا»): the source shots ran from the OLD
+     evidence.json (before he removed 7 news), hung 4 h on a removed item's page (Variety / GTA) and nobody noticed. RULES:
+     (a) the moment a news is removed, remove its rows from evidence.json / props / news.db picks too; before ANY batch (shots, clips,
+     voice, render) build its list FROM THE CURRENT script_vN.md, never from an older file;
+     (b) every background job has a time limit per item (evidence.py ROW_LIMIT 150 s, curl --max-time, timeout N) and I check it at every
+     turn; a job longer than its expected time = look at its log at once, stop it and say so — never let it run unwatched.
 - RESEARCH LESSON 2 (Aly 2026-12-04, ep02: «واضح ان في حاجات بتفوتك»; the US Chinese-car ban vote was missed): sweep.py reads every page as it
   is TODAY, and Techmeme / Verge / HN only hold ~24 h, so Mon-Tue stories had scrolled off (Buffett's death, YouTube Oscars rights, Fincher's AI
   doubles, Pantone 2027 were all missed). FIX = step 2b: `python tools/news/daily.py <from> <to> research/daily.md` = each DAY of the window as
