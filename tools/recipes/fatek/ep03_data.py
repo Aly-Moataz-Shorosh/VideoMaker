@@ -82,11 +82,11 @@ ITEMS = [
        facts=[('الموشن', 'كورس motion graphics', 'بالمصري · ببلاش'), ('وتلات', '3 فيديوهات نزلوا', 'يوم ويوم لأ'), ('والQR', 'الـ playlist كلها', 'امسح الـ QR')]),
 ]
 # the 20 contest-winning films (shown after S04, 6 s each, own sound low): place -> Arabic label
-PLACE = {'Honorable Mention': 'تنويه خاص', '1st': 'المركز الأول', '2nd': 'المركز التاني', '3rd': 'المركز التالت', 'Audience Choice': 'اختيار الجمهور', 'World Concept': 'أحسن عالم',
+PLACE = {'Aly': '', 'Honorable Mention': 'تنويه خاص', '1st': 'المركز الأول', '2nd': 'المركز التاني', '3rd': 'المركز التالت', 'Audience Choice': 'اختيار الجمهور', 'World Concept': 'أحسن عالم',
          'Art Direction': 'أحسن Art Direction', 'Storytelling': 'أحسن حكاية', 'Wild Card': 'Wild Card', 'Character Performance': 'أحسن أداء'}
 COUNTRY = {'Latvia': 'لاتفيا', 'Kazakhstan': 'كازاخستان', 'France': 'فرنسا', 'Spain': 'إسبانيا', 'Colombia - Venezuela': 'كولومبيا · فنزويلا',
            'Brazil': 'البرازيل', 'Hong Kong': 'هونج كونج', 'Indonesia': 'إندونيسيا',
-           'KR': 'كوريا', 'korea': 'كوريا', 'Sénégal': 'السنغال', 'Turkey': 'تركيا', 'Japan': 'اليابان', 'Barcelona': 'برشلونة', 'Philippines': 'الفلبين'}
+           'KR': 'كوريا', 'korea': 'كوريا', 'Sénégal': 'السنغال', 'Turkey': 'تركيا', 'Japan': 'اليابان', 'Barcelona': 'برشلونة', 'Philippines': 'الفلبين', 'Egypt': 'مصر'}
 NO_COUNTRY = ('World',)                 # profile says «World» = no country
 WIN_SEC = 6.0
 

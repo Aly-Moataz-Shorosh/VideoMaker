@@ -416,3 +416,12 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
     Global Film Festival = winners Oct 2026); when in doubt announce both with a films board each (`contest_clips.py` takes a full m3u8 URL too).
   - Replacing ONE item's spoken piece: `splice_s04_ep03.py` (cut points in the silences, multiples of 0.2 s; old files kept *_v1) -> prep_ep03 -> props.
   - Never ask Aly to /mcp Authenticate before calling the tool: the connectors are usually connected (the notice is stale).
+- EP03 REVIEW 2 (Aly 2026-12-12, notes 8-13 -> output/ep03_review_03.mp4 + thumbnail A/B):
+  - SILENT contest films: some Higgsfield masters (index_tracks_r1.m3u8) keep the ORIGINAL sound in a separate `#EXT-X-MEDIA:TYPE=AUDIO DEFAULT=YES`
+    rendition (others are dubs) -> contest_clips.py add_audio / --audio-only. Check every clip with volumedetect, never assume.
+  - Chapters: ONE chapter per contest (no chapter per film / per board). Aly's own film = last card of its board, `not_winner` -> «مكسبش 🙂» red (films[].lost).
+  - FLICKER = a full-frame shot / hold fading in from opacity 0 shows the empty board for a few frames -> hard cut in, fade out only
+    (Episode.tsx). Flash detector: 9x16 grid, cell jumps up and back in 3 frames, >= 8 cells, at shot starts.
+  - Fix WITHOUT a full render (Aly: «صلح من غير ما تعيد الفيديو من الاول»): render only the changed frame ranges (render_ranges.sh, --frames=a-b),
+    then one ffmpeg concat of old raw pieces + new parts (trim by frame / audio by sample, re-encode once) -> qa_episode + level_episode.
+  - Thumbnail: fatek-thumb draft (thumb_ep03.json) -> Higgsfield gpt_image_2_6 2k (1.75 cr each). Ask for «no statue / no Oscar-like award» in the prompt.

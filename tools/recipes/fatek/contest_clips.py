@@ -13,7 +13,7 @@ Clip choice without looking at frames:
      so only the init + the few .m4s segments around the window are fetched with curl and joined locally.
 Writes <out>/NN_clip.mp4, <out>/NN_qr.png (QR to the film page) and <out>/clips.json. Aly reviews the clips.
 """
-import argparse, json, os, re, subprocess
+import argparse, json, os, re, subprocess, urllib.parse
 
 import qrcode
 
@@ -24,6 +24,26 @@ def master_variants(hls, master='index.m3u8'):
     for m in re.finditer(r'RESOLUTION=(\d+)x(\d+)[^\n]*\n([^\n]+\.m3u8)', txt):
         out.append((int(m.group(1)) * int(m.group(2)), int(m.group(1)), int(m.group(2)), m.group(3).strip()))
     return sorted(out)
+
+
+def default_audio(hls, master):
+    """Some films keep the sound in a separate rendition (#EXT-X-MEDIA TYPE=AUDIO, DEFAULT=YES = the original language; the others are
+    Higgsfield's dubbed versions). Returns its playlist URL or None (sound inside the video variant)."""
+    txt = subprocess.check_output(['curl', '-s', '--max-time', '30', hls + master], text=True, encoding='utf-8', errors='replace')
+    for l in txt.splitlines():
+        if l.startswith('#EXT-X-MEDIA:TYPE=AUDIO') and 'DEFAULT=YES' in l:
+            return urllib.parse.urljoin(hls + master, re.search(r'URI="([^"]+)"', l).group(1))
+    return None
+
+
+def add_audio(clip, aurl, t, L):
+    """Fetch the sound of [t, t+L] from the audio rendition and mux it under the clip (picture copied, not re-encoded)."""
+    apart = clip + '.a.part'
+    t_file = fetch_window(aurl, t, t + L, apart)
+    tmp = clip + '.mux.mp4'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', clip, '-ss', f'{t - t_file:.3f}', '-i', apart, '-t', f'{L:.3f}', '-map', '0:v', '-map', '1:a',
+                    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', tmp], check=True)
+    os.replace(tmp, clip); os.remove(apart)
 
 
 def analyse(url):
@@ -39,7 +59,7 @@ def fetch_window(variant_url, t0, t1, dst):
     """init + the segments covering [t0, t1] -> one local mp4. Returns the film time where that file starts."""
     base = variant_url.rsplit('/', 1)[0] + '/'
     pl = subprocess.check_output(['curl', '-s', '--max-time', '30', variant_url], text=True, encoding='utf-8', errors='replace')
-    init = re.search(r'#EXT-X-MAP:URI="([^"]+)"', pl).group(1)
+    m = re.search(r'#EXT-X-MAP:URI="([^"]+)"', pl); init = m.group(1) if m else None
     segs, t = [], 0.0
     for d, name in re.findall(r'#EXTINF:([\d.]+),\s*\n([^\n#]+)', pl):
         d = float(d)
@@ -47,7 +67,7 @@ def fetch_window(variant_url, t0, t1, dst):
             segs.append((t, name.strip()))
         t += d
     with open(dst, 'wb') as f:
-        for name in [init] + [n for _, n in segs]:
+        for name in ([init] if init else []) + [n for _, n in segs]:
             f.write(subprocess.check_output(['curl', '-s', '--fail', '--max-time', '120', base + name]))
     return segs[0][0]
 
@@ -77,6 +97,7 @@ def main():
     ap.add_argument('--len', type=float, default=6.0)
     ap.add_argument('--only', default='')
     ap.add_argument('--max-h', type=int, default=1080)
+    ap.add_argument('--audio-only', action='store_true', help='keep the cut clips (same window from clips.json), only add the separate sound track')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     W = json.load(open(a.src, encoding='utf-8'))
@@ -89,6 +110,12 @@ def main():
         nn = f"{w['n']:02d}"
         if 'm3u8' in w and 'hls' not in w:                                # festival pages give the full master URL (index.m3u8 or index_tracks_r1.m3u8)
             w['hls'], w['master'] = w['m3u8'].rsplit('/', 1)[0] + '/', w['m3u8'].rsplit('/', 1)[1]
+        aurl = default_audio(w['hls'], w.get('master', 'index.m3u8'))
+        clip = os.path.join(a.out, f'{nn}_clip.mp4')
+        if a.audio_only:
+            if aurl and w['n'] in res:
+                add_audio(clip, aurl, res[w['n']]['start'], res[w['n']]['len']); print(nn, 'sound added', flush=True)
+            continue
         var = master_variants(w['hls'], w.get('master', 'index.m3u8'))
         small = next(v for v in var if v[2] >= 400)
         top = [v for v in var if v[2] <= a.max_h][-1]
@@ -102,6 +129,7 @@ def main():
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', f'{t - t_file:.3f}', '-i', part, '-t', f'{a.len:.3f}',
                         '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', clip], check=True)
         os.remove(part)   # temp segment join (not a deliverable)
+        if aurl: add_audio(clip, aurl, t, a.len)                          # Aly 2026-12-12: «مفيش اصوات ليه في كذا فيلم»
         qrcode.make(w['url'], border=2).save(os.path.join(a.out, f'{nn}_qr.png'))
         r = dict(n=w['n'], title=w['title'], film_dur=round(dur, 1), start=t, len=a.len, shots_in_clip=n + 1,
                  size=f'{top[1]}x{top[2]}', cuts_total=len(cuts))

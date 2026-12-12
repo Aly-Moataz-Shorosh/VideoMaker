@@ -28,7 +28,7 @@ const seg = z.object({kind: z.string(), from_: z.number(), dur: z.number(), vFro
   noFace: z.boolean().optional(),                                                     // ep03: hook voice not rendered -> no presenter circle
   per: z.number().optional(), boardTitle: z.string().optional(), clipSrc: z.string().optional(), clipFrom: z.number().optional(), label: z.string().optional(), sub: z.string().optional(), vo: z.string().optional(), voAt: z.number().optional(), voDur: z.number().optional(),   // ep03 'watch' hold (+ presenter voice over)
                                                          // ep03 'winners': frames per film
-  films: z.array(z.object({src: z.string(), qr: z.string(), title: z.string(), place: z.string(), prize: z.string(),
+  films: z.array(z.object({src: z.string(), qr: z.string(), title: z.string(), place: z.string(), prize: z.string(), lost: z.boolean().optional(),
     country: z.string().optional(), handle: z.string()})).optional()});
 export const episodeSchema = z.object({presenter: z.string().default('projects/fatek/ep01/presenter.mp4'),
   voice: z.string().default('projects/fatek/ep01/voice.wav'), bed: z.string().default('projects/fatek/bed_A.wav'),
@@ -183,7 +183,7 @@ const Credit: React.FC<{text: string; right?: boolean}> = ({text, right}) => <di
 // ---- HOLD (ep03 note 3 «مشوفتش حاجة»): a few seconds of the product's own video with ITS sound, no voice ----
 const Hold: React.FC<{s: Seg}> = ({s}) => {
   const f = useCurrentFrame(); const d = s.dur;
-  const p = interpolate(f, [0, 6, d - 6, d], [0, 1, 1, 0], cl);
+  const p = interpolate(f, [d - 6, d], [1, 0], cl);                     // starts on a cut (a fade from dark flashed after a bright board)
   return <AbsoluteFill style={{background: C.ink}}>
     <OffthreadVideo src={staticFile(s.clipSrc || '')} startFrom={Math.round((s.clipFrom || 0) * 30)}
       volume={(t: number) => 0.8 * interpolate(t, [0, 8, d - 10, d], [0, 1, 1, 0], cl) *
@@ -205,13 +205,14 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
   const cur = shots.filter(x => f >= x.at).pop() || shots[0];
   const ci = cur ? shots.indexOf(cur) : 0;
   const since = cur ? f - Math.max(cur.at, head) : 0;
-  const swap = interpolate(since, [0, 9], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+  const prevFull = ci > 0 && !!shots[ci - 1].full && !!shots[ci - 1].video;   // coming back from a full-frame video: no fade from faint (flicker)
+  const swap = prevFull ? 1 : interpolate(since, [0, 9], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
   const zoom = 1;                                                       // no zoom: pictures always whole (Aly note 5)
   const facts = (s.facts || []).filter(x => f >= x.at);
   const shown = facts.slice(-3);                                       // max 3 cards (column ends above the circle): older ones slide out (no crowding)
   const titleP = interpolate(f, [head, head + 10], [0, 1], cl);
   if (cur && cur.full && cur.video) {                                   // ep03 note 2/3: the product's own video fills the frame, circle stays
-    const p = interpolate(since, [0, 8], [0, 1], cl);
+    const p = 1;                                                        // Aly 2026-12-12 «FLICKER»: a fade-in from empty = a flash of the bare board -> hard cut
     return <AbsoluteFill style={{background: C.ink}}>
       {cur.inset && <BoardBg />}
       <Sequence from={(cur.rel ? Math.max(cur.at, head) - head : 0) - Math.round((cur.vfrom || 0) * 30)} layout="none"><OffthreadVideo src={staticFile(cur.src)} muted
@@ -299,7 +300,8 @@ const Winners: React.FC<{s: Seg}> = ({s}) => {
       <div style={{background: `url(${PAPER})`, clipPath: tornPoly(i * 13 + 5, 1.6, 30), padding: '16px 28px 22px', boxShadow: '0 14px 30px rgba(0,0,0,.45)', textAlign: 'right', ...rtl}}>
         <div style={{fontFamily: 'Safaa', fontSize: 40, color: C.ink, lineHeight: 1.15}}>{w.place}</div>
         <div style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: w.title.length > 24 ? 30 : 38, color: C.ink, lineHeight: 1.15, marginTop: 8, textAlign: 'left', ...ltr}}>{w.title}</div>
-        <div style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 52, color: '#1f8a3a', marginTop: 8, textAlign: 'left', ...ltr}}>{w.prize}</div>
+        {w.lost ? <div style={{fontFamily: 'Safaa', fontSize: 50, color: '#c0392b', marginTop: 8, lineHeight: 1.15}}>{w.prize}</div>
+          : <div style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 52, color: '#1f8a3a', marginTop: 8, textAlign: 'left', ...ltr}}>{w.prize}</div>}
         <div style={{fontFamily: 'Cairo', fontWeight: 700, fontSize: 26, color: '#33406b', marginTop: 6}}>{w.country ? `البلد: ${w.country}` : 'البلد: مش مكتوب في البروفايل'}</div>
         <div style={{fontFamily: 'Montserrat', fontWeight: 600, fontSize: 22, color: '#33406b', marginTop: 2, textAlign: 'left', ...ltr}}>@{w.handle}</div>
       </div>

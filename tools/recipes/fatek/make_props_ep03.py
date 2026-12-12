@@ -99,6 +99,8 @@ for it in ITEMS:
             if loc and not ctry: raise SystemExit('country? ' + loc)
             films.append(dict(src=f'projects/fatek/ep03/{sub}/{w["n"]:02d}_clip.mp4', qr=f'projects/fatek/ep03/{sub}/{w["n"]:02d}_qr.png', title=w['title'],
                               place=PLACE[w['place']], prize=f'${w["prize"]:,}', country=ctry, handle=w['handle']))
+            if w.get('not_winner'):                                        # Aly 2026-12-12: «حط الفيلم بتاعي و وضح انه مكسبش»
+                films[-1].update(place='فيلمي أنا · كان مشترك في المسابقة', prize='مكسبش 🙂', lost=True)
         add('winners', F(wsec) * len(films), per=F(wsec), films=films, boardTitle=wtitle)
 add('sting', STING)
 p = parts['S99']; add('studio', F(p['dur'] + 0.3), vFrom=F(p['t0']), ticker=True, date=DATE)
@@ -173,7 +175,10 @@ def ts(fr):
 os.makedirs(os.path.join(EP, 'output'), exist_ok=True)
 open(os.path.join(EP, 'output', 'ep03.srt'), 'w', encoding='utf-8').write(
     '\n'.join(f'{i + 1}\n{ts(c["from_"])} --> {ts(c["to"])}\n{" ".join(w["w"] for w in c["words"])}\n' for i, c in enumerate(caps)))
-chap = [(s['from_'], s['title']) for s in segs if s['kind'] == 'item'] + [(s['from_'], s['boardTitle']) for s in segs if s['kind'] == 'winners']
+# Aly 2026-12-12: «خلي الافلام كلها تحت عنوان واحد للمسابقة الاولى و عنوان واحد للمسابقة التانية»
+CH_CONTEST = {'Talent': 'Higgsfield Talent Contest: النتيجة والأفلام الكسبانة', 'Global': 'Higgsfield Global Film Festival: الأفلام الكسبانة + فيلمي'}
+chap = [(s['from_'], CH_CONTEST['Talent'] if any(x.get('winners') for x in ITEMS if x['n'] == s.get('n')) else s['title']) for s in segs if s['kind'] == 'item'] + \
+       [(s['from_'], CH_CONTEST['Global']) for s in segs if s['kind'] == 'winners' and 'Global' in s['boardTitle']]
 chap.sort()
 json.dump(chap, open(os.path.join(HERE, 'chapters_ep03.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 print('segments', len(segs), 'total', t, 'frames =', round(t / FPS, 1), 's | captions', len(caps))

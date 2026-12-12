@@ -1,0 +1,4 @@
+{"bg": "projects/fatek/thumb/ep03_bg.png", "headline": "فيلم AI كسب 200 ألف دولار!", "ep": "03",
+ "toon": "projects/fatek/thumb/toon_point.png",
+ "cards": [{"src": "projects/fatek/thumb/ep03_anthropy_b.jpg", "x": 560, "y": 130, "w": 720, "h": 430, "rot": -2, "tag": "$200,000"},
+           {"src": "projects/fatek/thumb/ep03_dario.jpg", "x": 1320, "y": 215, "w": 440, "h": 380, "rot": 2, "tag": "TIME"}]}
