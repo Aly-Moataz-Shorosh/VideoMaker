@@ -23,7 +23,11 @@ const seg = z.object({kind: z.string(), from_: z.number(), dur: z.number(), vFro
   ad: z.boolean().optional(),                                                         // note 22: ad sign on the studio screen + ad strip
   date: z.string().optional(), adSignOnly: z.boolean().optional(),              // ep02: ad strip runs at episode level (adStrip)
                                                          // ep02: week date chip on studio shots («اكتب تاريخ النشرة»)
-  clips: z.array(z.object({at: z.number(), src: z.string()})).optional()});          // note 1: generated hook clips
+  clips: z.array(z.object({at: z.number(), src: z.string()})).optional(),            // note 1: generated hook clips
+  noFace: z.boolean().optional(),                                                     // ep03: hook voice not rendered -> no presenter circle
+  per: z.number().optional(),                                                         // ep03 'winners': frames per film
+  films: z.array(z.object({src: z.string(), qr: z.string(), title: z.string(), place: z.string(), prize: z.string(),
+    country: z.string().optional(), handle: z.string()})).optional()});
 export const episodeSchema = z.object({presenter: z.string().default('projects/fatek/ep01/presenter.mp4'),
   voice: z.string().default('projects/fatek/ep01/voice.wav'), bed: z.string().default('projects/fatek/bed_A.wav'),
   segs: z.array(seg).default([]), total: z.number().default(300), still: z.boolean().default(false), week: z.string().default('EP 01 · 2026'), adStrip: z.number().default(-1),
@@ -119,7 +123,7 @@ const Hook: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, present
         <span style={{fontFamily: 'Safaa', fontSize: small ? 58 : 92, color: C.ink, lineHeight: 1.25, textAlign: 'center', display: 'block', whiteSpace: small ? 'nowrap' : 'normal', ...rtl}}>{cur.text}</span>
       </div>
     </div>}
-    <Circle src={presenter} vFrom={s.vFrom || 0} cx={1640} cy={798} r={125} still={still} />
+    {!s.noFace && <Circle src={presenter} vFrom={s.vFrom || 0} cx={1640} cy={798} r={125} still={still} />}
   </AbsoluteFill>;
 };
 
@@ -218,6 +222,50 @@ const Board: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presen
   </AbsoluteFill>;
 };
 
+// ---- WINNERS (ep03, Aly: «مقطع من كل فيديو كسب + QR + البلد»): one contest film per `per` frames, its own sound low ----
+const Winners: React.FC<{s: Seg}> = ({s}) => {
+  const f = useCurrentFrame(); const per = s.per || 180; const films = s.films || [];
+  const i = Math.min(films.length - 1, Math.floor(f / per)); const w = films[i]; const lf = f - i * per;
+  if (!w) return null;
+  const inP = interpolate(lf, [0, 10], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+  const outP = interpolate(lf, [per - 8, per], [1, 0], cl);
+  const titleP = interpolate(f, [0, 12], [0, 1], cl);
+  const ltr = {direction: 'ltr' as const, unicodeBidi: 'isolate' as const};
+  return <AbsoluteFill>
+    <BoardBg />
+    <div style={{position: 'absolute', right: 96, left: 96, top: 66, display: 'flex', alignItems: 'center', gap: 18, flexDirection: 'row-reverse', opacity: titleP}}>
+      <div style={{background: C.lime, color: C.ink, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 40, padding: '4px 16px', lineHeight: 1.1,
+        clipPath: 'polygon(6% 0, 100% 0, 94% 100%, 0 100%)', ...ltr}}>{String(i + 1).padStart(2, '0')}/{films.length}</div>
+      <span style={{fontFamily: 'Safaa', fontSize: 56, color: '#fff', ...rtl}}>الأفلام الكسبانة في مسابقة Higgsfield</span>
+    </div>
+    <div style={{position: 'absolute', right: 96, top: 140, fontFamily: 'Cairo', fontSize: 22, color: C.lime, opacity: titleP * .9, ...rtl}}>المصدر: higgsfield.ai · امسح الـ QR وشوف الفيلم كامل</div>
+    {films.map((x, k) => <Sequence key={k} from={k * per} durationInFrames={per} layout="none">
+      <Audio src={staticFile(x.src)} volume={(t: number) => 0.45 * interpolate(t, [0, 8, per - 10, per], [0, 1, 1, 0], cl)} />
+    </Sequence>)}
+    <div style={{position: 'absolute', left: 110, top: 200, width: 1056, height: 704, borderRadius: 16, overflow: 'hidden', background: C.ink,
+      boxShadow: '0 30px 70px rgba(0,0,0,.6), 0 0 0 4px rgba(43,75,255,.6)', opacity: inP * outP, transform: `translateX(${(1 - inP) * -60}px)`}}>
+      <Sequence from={i * per} durationInFrames={per} layout="none"><OffthreadVideo key={w.src} src={staticFile(w.src)} muted
+        style={{width: '100%', height: '100%', objectFit: 'contain', background: C.ink}} /></Sequence>
+    </div>
+    <div style={{position: 'absolute', left: 1230, width: 594, top: 200, opacity: inP * outP, transform: `translateX(${(1 - inP) * 80}px)`}}>
+      <div style={{background: `url(${PAPER})`, clipPath: tornPoly(i * 13 + 5, 1.6, 30), padding: '16px 28px 22px', boxShadow: '0 14px 30px rgba(0,0,0,.45)', textAlign: 'right', ...rtl}}>
+        <div style={{fontFamily: 'Safaa', fontSize: 40, color: C.ink, lineHeight: 1.15}}>{w.place}</div>
+        <div style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: w.title.length > 24 ? 30 : 38, color: C.ink, lineHeight: 1.15, marginTop: 8, textAlign: 'left', ...ltr}}>{w.title}</div>
+        <div style={{fontFamily: 'Montserrat', fontWeight: 900, fontSize: 52, color: '#1f8a3a', marginTop: 8, textAlign: 'left', ...ltr}}>{w.prize}</div>
+        <div style={{fontFamily: 'Cairo', fontWeight: 700, fontSize: 26, color: '#33406b', marginTop: 6}}>{w.country ? `البلد: ${w.country}` : 'البلد: مش مكتوب في البروفايل'}</div>
+        <div style={{fontFamily: 'Montserrat', fontWeight: 600, fontSize: 22, color: '#33406b', marginTop: 2, textAlign: 'left', ...ltr}}>@{w.handle}</div>
+      </div>
+    </div>
+    <div style={{position: 'absolute', left: 1236, top: 672, display: 'flex', alignItems: 'center', gap: 18, opacity: inP * outP}}>
+      <div style={{background: '#fff', padding: 8, borderRadius: 10}}><Img src={staticFile(w.qr)} style={{width: 170, height: 170, display: 'block'}} /></div>
+      <span style={{fontFamily: 'Safaa', fontSize: 36, color: '#fff', lineHeight: 1.2, ...rtl}}>شوف الفيلم<br />كامل</span>
+    </div>
+    <div style={{position: 'absolute', left: 110, top: 922, display: 'flex', gap: 8}}>
+      {films.map((_, k) => <div key={k} style={{width: 44, height: 8, borderRadius: 4, background: k === i ? C.lime : k < i ? 'rgba(200,255,46,.4)' : 'rgba(255,255,255,.18)'}} />)}
+    </div>
+  </AbsoluteFill>;
+};
+
 const Item: React.FC<{s: Seg; presenter: string; still: boolean}> = ({s, presenter, still}) => <>
   <Sequence durationInFrames={s.head} layout="none"><Studio s={s} presenter={presenter} still={still} item /></Sequence>
   <Sequence from={s.head} layout="none"><Board s={s} presenter={presenter} still={still} /></Sequence>
@@ -233,6 +281,7 @@ export const FatekEpisode: React.FC<z.infer<typeof episodeSchema>> = ({presenter
       {s.kind === 'sting' && <OffthreadVideo src={staticFile('projects/fatek/ep01/sting_v12.mp4')} style={{width: '100%', height: '100%'}} />}
       {s.kind === 'studio' && <Studio s={s} presenter={presenter} still={still} />}
       {s.kind === 'item' && <Item s={s} presenter={presenter} still={still} />}
+      {s.kind === 'winners' && <Winners s={s} />}
       {s.kind === 'outro' && <FatekOutro week={week} sound music="projects/fatek/theme_v4a.mp3" musicFrom={21.04} />}
       {['hook', 'studio', 'item'].includes(s.kind) && <>
         <Audio src={staticFile(voice)} startFrom={s.vFrom || 0} />
