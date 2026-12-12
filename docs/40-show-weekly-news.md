@@ -323,7 +323,8 @@ Sky structure (sting, lower third, blades) + Josephine warmth ONLY for the past 
 - NEXT EPISODE CHECKLIST (Aly: «في الحلقة اللي جاية ابقى اقولك تاخد بالك منها» -> apply all of these WITHOUT being told):
   1. Voice text rules (above): «نزّل» shadda, English words in Latin, names as in English, numbers with «و» as Egyptian words, no «...»,
      closing questions closed + cut after the word, «إن شاء الله» in the closing line; send Aly 2 short test clips of tricky words first.
-  2. Hook = Higgsfield generated clips per line (480p draft -> upscale, or draft mode -> finalize), small title at top; the intro starts
+  2. Hook = Higgsfield generated clips per line (480p draft -> upscale_video bytedance preset aigc 1080p 24 fps = ~0.8 credit per 4 s clip;
+     NOT a 1080p re-generation/finalize = 64 credits — ep03 I quoted 64 by mistake, Aly: «زي كل مرة»), small title at top; the intro starts
      RIGHT after the hook's last word (no tail / breath before the intro).
   3. Fixed opening clip brand/avatar-studio/fatek_open_line.mp4 (no new generation). Presenter = cartoon look 7398…, one HeyGen render.
   4. Pictures: official video of each news first (company YouTube / blog embed), else official page images; real frames on the spoken
