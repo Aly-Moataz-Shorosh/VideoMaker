@@ -37,6 +37,8 @@ Full context: `docs/01-about-aly.md`.
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
    (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`; explainer VIDEO = `docs/42-recipe-cfs-explainer.md`).
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
+6f. AI SHORT FILM / cinematic AI scene (one-shot generated film, Egyptian characters, VFX, dialogue): `docs/43-recipe-ai-short-film-prompt.md`
+   (prompt skeleton + model weak spots + the two prompts Aly liked, Higgsfield Arena 2026-12-14).
 6c. Vertical SHORTS from an AI long video with his talking twin (mind maps, circle/full-frame twin, CTA sync, face + name lessons): `docs/39-recipe-ai-shorts-v3.md`.
 7. Only if needed: `docs/02-current-workflow.md`, `docs/04-pipeline-plan.md`, `docs/08-token-rules.md`,
    `docs/09-chat-history.md`.

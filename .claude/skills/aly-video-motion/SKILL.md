@@ -477,6 +477,14 @@ Comp `ai-world-vsong` (src/aiworld/VSong11.tsx), props `song_vreel_props.py`, re
 - Mixed Arabic/English lyric: English words = one LTR token; «و»/«الـ»/«للـ»/«بالـ» glued to the English in one no-wrap block (else «و» shows like «g»
   or sits alone at the line end); straight quotes -> «»; punctuation after English drawn outside the LTR part.
 
+## AI SHORT FILM prompt (Higgsfield Arena, 2026-12-14, docs/43) — Aly: «عجبني فيديو التنورة اللي على الشمال و نفس الكلام في الفيديو بتاع الشاي»
+- For ANY short film / generated cinematic scene in any project, write the prompt with the docs/43 skeleton: line 1 «One continuous N-second shot, no cuts,
+  photoreal cinema camera, <time>, <place>»; character from a ref AND described in words + «same face in every frame»; timeline blocks 0-4 s… one visible beat each with counts;
+  camera as its own action per block; guard lines after each risky action («nothing spills», «appears once and only once», «comes out unchanged»); sound line; no text/logos.
+- Egyptians: describe the Egyptian look + «no Gulf robe, no head cloth or cord, no turban»; check the ref image is clearly Egyptian before any video.
+- Pick 1-3 model weak spots (counter-motion, hide/reappear, morphing, dialogue to the right mouth, landmark once only, liquid physics, Arabic sign) and end with a small human turn.
+- 1-3 references. A drawn staging plan (top view + red camera path) makes the camera follow. Never name a model in the prompt. Credits first (docs/33).
+
 ## AI shorts with his twin — round 4 lessons (aiFullVideoCost shorts v3, 2026-11-29, docs/39 §9)
 - His NAME in HeyGen's voice: write «علي شُرُشْ» (sukun) in HeyGen TTS, generate the whole sentence, then a new twin on it. Never a spliced name,
   never a voice changer, never ElevenLabs inside a HeyGen-voiced video. Test spellings as ONE numbered video; he picks by ear.
