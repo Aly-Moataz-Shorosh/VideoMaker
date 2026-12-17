@@ -4,9 +4,9 @@ import {C, ap, lin, useT} from './kit';
 // On-screen speech, the way of the Kreel reels: 2-3 short staggered lines, white bold + light italic, one serif word that glows teal / amber.
 // g = "word@sec:style word@sec / next line"  style: b bold (default) · l light italic · a teal accent · A amber accent ; _ = space inside a token
 type Tok = {w: string; t: number; s: string};
-const parse = (g: string): Tok[][] => g.split('/').map((l) => l.trim().split(/\s+/).map((k) => {
-  const m = k.match(/^(.+)@([\d.]+)(?::(\w))?$/); if (!m) throw new Error('kin token: ' + k);
-  return {w: m[1].replace(/_/g, ' '), t: Number(m[2]), s: m[3] || 'b'}; }));
+const parse = (g: string): Tok[][] => { let last = 0; return g.split('/').map((l) => l.trim().split(/\s+/).map((k) => {
+  const m = k.match(/^(.+)@([\d.]+)(?::(\w))?$/); if (!m) { const n = k.match(/^(.+?)(?::(\w))?$/)!; return {w: n[1].replace(/_/g, ' '), t: last + 0.2, s: n[2] || 'b'}; }
+  last = Number(m[2]); return {w: m[1].replace(/_/g, ' '), t: last, s: m[3] || 'b'}; })); };
 const css: Record<string, React.CSSProperties> = {
   b: {fontFamily: 'Cairo', fontWeight: 800, fontSize: 84, color: '#fff'},
   l: {fontFamily: 'Cairo', fontWeight: 400, fontSize: 75, color: '#fff', transform: 'skewX(8deg)'},

@@ -1,6 +1,6 @@
 """Sound of the whole FINAL timeline (voice untouched, only gain): voice + song + low bed + sfx -> work/mix.wav, work/sfx.wav ; then pilot windows."""
 import subprocess, glob, numpy as np, wave, sys
-SR=48000; FPS=30; F0,SONG,SRC=2978,314,8298; TOT=(SRC+SONG)/FPS; N=int(TOT*SR)
+SR=48000; FPS=30; F0,SONG,SRC,END=2978,314,8298,150; TOT=(SRC+SONG+END)/FPS; N=int(TOT*SR)
 LIB='../../motion-library/public/sfx/'
 def load(p,a=0,d=None):
     c=['ffmpeg','-v','error','-ss',str(a)]+(['-t',str(d)] if d else [])+['-i',p,'-ac','2','-ar',str(SR),'-f','f32le','-']
@@ -24,7 +24,7 @@ song=np.zeros((N,2),np.float32); put(song,fade(load(glob.glob('input/Ahmed*.mp4'
 bed=np.zeros((N,2),np.float32); b=load('assets/suno/story_bed_8a34.mp3'); L=len(b)/SR-3; t=0
 while t<TOT: put(bed,fade(b,1.5 if t else .4,3),t); t+=L
 env=np.ones(N); T=np.arange(N)/SR
-env*=np.interp(T,[0,97.6,99.1,sg(0),sg(10.2),sg(12.2),TOT],[1,1,0,0,0,1,1]); bed*=env[:,None].astype(np.float32)
+env*=np.interp(T,[0,97.6,99.1,sg(0),sg(10.2),sg(12.2),tl(276.4),tl(276.9),TOT],[1,1,0,0,0,1,1,2.2,2.2]); bed*=env[:,None].astype(np.float32)
 sfx=np.zeros((N,2),np.float32)
 def fx(n,t,gain,a=0,d=None,fi=0,fo=.03):
     p=n if '/' in n else LIB+n+'.wav'; x=load(p,a,d); pk=np.abs(x).max()+1e-9; put(sfx,fade(x/pk*db(gain+9),fi,min(fo,len(x)/SR/2)),t)
@@ -37,8 +37,3 @@ if pk>db(-1): # soft knee only on rare peaks
 def save(p,x):
     w=wave.open(p,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes()); w.close()
 save('work/mix.wav',out); save('work/sfx.wav',sfx*G)
-gap=np.zeros((int(.4*SR),2),np.float32); W=[(0,450),(2884,3292),(4084,4617)]; parts=[]
-for i,(a,e) in enumerate(W):
-    parts.append(fade(out[int(a/FPS*SR):int(e/FPS*SR)],.02,.03)); 
-    if i<len(W)-1: parts.append(gap)
-save('work/pilot/pilot.wav',np.concatenate(parts))

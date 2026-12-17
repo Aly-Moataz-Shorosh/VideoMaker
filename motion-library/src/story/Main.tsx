@@ -4,38 +4,59 @@ import {C, Grain, TimeCtx, bubble, img, lin, soft} from './kit';
 import {Kin, Lyric} from './Kinetic';
 import {BtsScene, JarScene, PileScene} from './opening';
 import {SongScene} from './song';
-import {FollowCard, FollowStrip, NileScene, RealPage, Stamp} from './youssef';
+import {FollowCard, FollowStrip, NileScene, Stamp} from './youssef';
+import {FixTag, FunnelScene, GrowScene, LangScene, LateScene, LockScene, LostScene, MachineScene, TwentyScene} from './mid';
+import {Note, PicCard, RealPage} from './parts';
+import {rnd} from './kit';
+import {ClosestScene, HoursScene, LastScene, MonthsScene, RankScene, TimelineScene, TopicsScene, WhereScene, WhoScene, WordsScene} from './pdf';
+import {RecapScene, ScriptScene, SecretScene} from './recap';
+import {BlueprintScene, CommentScene, END, EndCard, PollScene, ReachScene, ShareScene, SystemScene} from './end';
 
 // FINAL timeline: his edit, with the song cut in after «كانت هتفرق في الوداع» (frame F0). F0 sits in the silence after his last letter. Everything else is addressed in SOURCE seconds.
-export const F0 = 2978, SONG = 314, SRC = 8298, TOTAL = SRC + SONG;
+export const F0 = 2978, SONG = 314, SRC = 8298, TOTAL = SRC + SONG + END;
 export const srcOf = (f: number) => (f < F0 ? f / 30 : f < F0 + SONG ? F0 / 30 : (f - SONG) / 30);
 export const frameOf = (s: number) => { const f = Math.round(s * 30); return f < F0 ? f : f + SONG; };
 
 const scaled = (d: string, s: number, x: number, y: number) => { let i = 0; return d.replace(/-?\d+(\.\d+)?/g, (n) => (Number(n) * s + (i++ % 2 ? y : x)).toFixed(1)); };
 const clipAt = (kind: 'bubble' | 'circle', p: number, x: number, y: number) => kind === 'circle' ? `circle(${(p * 2100).toFixed(1)}px at ${x}px ${y}px)` : `path('${scaled(bubble(210, 230).d, p * 17, x, y)}')`;
 /** a scene that opens out of a shape in the shot before it, and (close) folds back into him */
-const Rev: React.FC<{T: number; a: number; b: number; x?: number; y?: number; kind?: 'bubble' | 'circle'; close?: [number, number]; rim?: string[]; children: React.ReactNode}> = ({T, a, b, x = 540, y = 900, kind = 'circle', close, rim = [C.peach, C.cream], children}) => {
+const Rev: React.FC<{T: number; a: number; b: number; x?: number; y?: number; kind?: 'bubble' | 'circle' | 'pixel'; close?: [number, number]; rim?: string[]; children: React.ReactNode}> = ({T, a, b, x = 540, y = 900, kind = 'circle', close, rim = [C.peach, C.cream], children}) => {
   if (T < a || T >= b) return null;
   const D = 0.42, p = (d: number) => { const q = lin(T, a + d, a + d + D); return q * q * (2.2 - 1.2 * q); };
   const out = close ? 1 - soft(lin(T, b - 0.3, b)) : 1;
   if (close && T > b - 0.3) return <AbsoluteFill style={{clipPath: `circle(${(out * 1500).toFixed(1)}px at ${close[0]}px ${close[1]}px)`}}>{children}</AbsoluteFill>;
+  if (kind === 'pixel') return <Pixel T={T} a={a} x={x} y={y}>{children}</Pixel>;
   const main = p(0.1);
   return (<>{main < 1 && rim.map((c, i) => <AbsoluteFill key={i} style={{background: c, clipPath: clipAt(kind, p(i * 0.05), x, y)}} />)}
     {main > 0 && <AbsoluteFill style={{clipPath: main < 1 ? clipAt(kind, main, x, y) : undefined}}>{children}</AbsoluteFill>}</>);
 };
 
+/** dramatic entrance (ref: Mental Health Shorts): the real shot breaks into squares that fly off and the drawing is under it */
+const CELL = 60, COLS = 18, ROWS = 32, DUR = 1.0;
+const Pixel: React.FC<{T: number; a: number; x: number; y: number; children: React.ReactNode}> = ({T, a, x, y, children}) => {
+  const dt = T - a; if (dt > DUR + 0.2) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const md = Math.hypot(1080, 1920) * 0.75, rt = (i: number, j: number) => 0.05 + (Math.hypot(i * CELL + 30 - x, j * CELL + 30 - y) / md) * 0.72 + rnd(i * 31 + j, 7) * 0.2;
+  let rects = ''; const fly: React.ReactNode[] = [];
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) { const r = rt(i, j), k = dt - r;
+    if (k > 0) rects += `<rect x='${i * CELL}' y='${j * CELL}' width='${CELL + 1}' height='${CELL + 1}'/>`;
+    if (k > -0.02 && k < 0.35 && (i + j * 3) % 2 === 0) { const q = k / 0.35, s = CELL * (0.55 - 0.45 * q); fly.push(<div key={i + '-' + j} style={{position: 'absolute', left: i * CELL + 30 - s / 2 + (rnd(i, j) - 0.5) * 160 * q, top: j * CELL + 30 - s / 2 - 120 * q * q - 40 * q, width: s, height: s, background: [C.peach, C.cream, C.royal, C.sky, C.navy][(i + j) % 5], opacity: 1 - q}} />); } }
+  const mask = `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'>${rects}</svg>`)}")`;
+  return (<><AbsoluteFill style={{WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: '1080px 1920px', maskSize: '1080px 1920px'}}>{children}</AbsoluteFill>{fly}</>);
+};
+
+const DRAWN: [number, number][] = [[1.1, 9.5], [15.2, 22.35], [23.9, 33.1], [33.1, 46.55], [46.55, 52.05], [54.9, 60.78], [65.1, 78.8], [81.3, 85.7], [87.3, 96.05], [101.4, 106.3], [109.3, 125.65], [127.5, 143.6], [146.0, 194.9], [196.8, 269.25]];
 const TALK = (T: number) => { // calm push in on every return to him, never the same framing twice in a row
   const seg: [number, number, number, number][] = [[0, 1.4, 1.02, 1.07], [9.3, 12.3, 1.12, 1.17], [95, 99.2, 1.03, 1.1], [125, 128, 1.1, 1.14]];
   const s = seg.find((k) => T >= k[0] && T < k[1]); return s ? s[2] + (s[3] - s[2]) * lin(T, s[0], s[1]) : 1.04; };
 
 export const Main: React.FC = () => {
   const f = useCurrentFrame(), T = srcOf(f), inSong = f >= F0 && f < F0 + SONG, sg = (f - F0) / 30;
-  const drawn = (T > 1.1 && T < 9.5) || (T > 127.5 && T < 143.6);
+  const drawn = DRAWN.some(([a, b]) => T > a && T < b);
   return (
     <AbsoluteFill style={{background: C.deep}}>
       <AbsoluteFill style={{transform: `scale(${TALK(T).toFixed(4)})`, transformOrigin: '54% 42%'}}>
         <Sequence durationInFrames={F0}><OffthreadVideo src={img('edited.mp4')} muted style={{width: 1080, height: 1920}} /></Sequence>
-        <Sequence from={F0 + SONG}><OffthreadVideo src={img('edited.mp4')} startFrom={F0} muted style={{width: 1080, height: 1920}} /></Sequence>
+        <Sequence from={F0 + SONG} durationInFrames={SRC - F0}><OffthreadVideo src={img('edited.mp4')} startFrom={F0} muted style={{width: 1080, height: 1920}} /></Sequence>
       </AbsoluteFill>
       <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(5,4,54,0) 52%, rgba(5,4,54,.62) 74%, rgba(5,4,54,.8) 100%)`}} />
       {!inSong && T > 96 && T < 99.2 && <AbsoluteFill style={{background: C.deep, opacity: 0.45 * lin(T, 97.4, 99.1)}} />}
@@ -44,6 +65,33 @@ export const Main: React.FC = () => {
           <Rev T={T} a={0.84} b={5.62} kind="bubble" x={600} y={960}><PileScene /></Rev>
           <Rev T={T} a={5.18} b={9.62} y={790} close={[580, 800]}><JarScene /></Rev>
           <Rev T={T} a={11.78} b={15} x={540} y={1250} rim={[C.teal, C.navy]}><BtsScene from={frameOf(11.85)} /></Rev>
+          <Rev T={T} a={14.95} b={22.35} x={540} y={640}><MachineScene /></Rev>
+          <Rev T={T} a={23.7} b={33.12} x={540} y={1180} rim={[C.sky, C.navy]}><LockScene /></Rev>
+          <Rev T={T} a={33.1} b={46.56} kind="bubble" x={540} y={700}><FunnelScene /></Rev>
+          <Rev T={T} a={46.55} b={52.05} x={540} y={1000} rim={[C.violet, C.navy]} close={[540, 980]}><TwentyScene /></Rev>
+          <Rev T={T} a={54.75} b={60.78} x={840} y={610} rim={[C.amber, C.coral]}><LangScene /></Rev>
+          <Rev T={T} a={64.95} b={78.8} kind="pixel" x={540} y={760}><LostScene /></Rev>
+          <Rev T={T} a={81.1} b={85.72} x={540} y={1350} rim={[C.amber, C.navy]}><LateScene /></Rev>
+          <Rev T={T} a={87.15} b={96.06} kind="pixel" x={540} y={1300} close={[540, 900]}><GrowScene /></Rev>
+          <Rev T={T} a={101.2} b={106.32} x={540} y={760} rim={[C.violet, C.navy]}><SecretScene /></Rev>
+          <Rev T={T} a={109.1} b={117.42} kind="bubble" x={540} y={760}><RecapScene /></Rev>
+          <Rev T={T} a={117.4} b={125.7} x={540} y={760} rim={[C.pink, C.royal]} close={[540, 900]}><ScriptScene /></Rev>
+          <Rev T={T} a={145.85} b={152.44} x={540} y={1300} rim={[C.teal, C.navy]}><WhereScene /></Rev>
+          <Rev T={T} a={152.44} b={156.32} x={170} y={1500} rim={[C.sky, C.royal]}><TimelineScene /></Rev>
+          <Rev T={T} a={156.32} b={158.46} x={540} y={1100} rim={[C.coral, C.navy]}><WhoScene /></Rev>
+          <Rev T={T} a={158.46} b={160.96} x={540} y={1180} rim={[C.violet, C.navy]}><HoursScene /></Rev>
+          <Rev T={T} a={160.96} b={163.62} x={940} y={720} rim={[C.teal, C.royal]}><TopicsScene /></Rev>
+          <Rev T={T} a={163.62} b={168.34} kind="bubble" x={540} y={1000}><WordsScene /></Rev>
+          <Rev T={T} a={168.34} b={181.48} kind="pixel" x={540} y={1000}><RankScene /></Rev>
+          <Rev T={T} a={181.48} b={194.9} x={540} y={1000} rim={[C.amber, C.navy]}><MonthsScene /></Rev>
+          <Rev T={T} a={196.64} b={206.16} x={540} y={1150} rim={[C.peach, C.royal]}><ClosestScene /></Rev>
+          <Rev T={T} a={206.16} b={217.84} kind="pixel" x={540} y={1300}><LastScene /></Rev>
+          <Rev T={T} a={217.84} b={224.36} x={540} y={1180} rim={[C.pink, C.royal]}><CommentScene /></Rev>
+          <Rev T={T} a={224.36} b={238.6} kind="bubble" x={540} y={1000}><ShareScene /></Rev>
+          <Rev T={T} a={238.6} b={247.0} x={540} y={900} rim={[C.violet, C.navy]}><SystemScene from={frameOf(238.6)} /></Rev>
+          <Rev T={T} a={247.0} b={256.12} x={540} y={1000} rim={[C.sky, C.royal]}><BlueprintScene /></Rev>
+          <Rev T={T} a={256.12} b={261.78} x={540} y={1150} rim={[C.amber, C.coral]}><ReachScene /></Rev>
+          <Rev T={T} a={261.78} b={269.28} kind="bubble" x={540} y={640} close={[540, 900]}><PollScene /></Rev>
           <Rev T={T} a={127.12} b={129.35} kind="bubble" x={600} y={960}><FollowCard at={127.3} out={129.35} /></Rev>
           <Rev T={T} a={128.95} b={143.5} x={240} y={1260} rim={[C.peach, C.pink]}><NileScene /></Rev>
         </>}
@@ -58,21 +106,150 @@ export const Main: React.FC = () => {
           <Kin g="وخدت@9.64:l كل@9.96:l / البيانات@10.28:a / والمعلومات@10.84 / الضخمة_دي@11.28:A" out={11.88} y={1330} s={0.92} />
           <Kin g="وقعدت@11.92:l أنا@12.42 / وكلود@12.6:A وكودكس@13.3:a" out={14.0} y={360} />
           <Kin g="نتكلم@14.02 / مع_بعض@14.52:a" out={15} y={360} />
+          <Kin g="ونشوف@14.98:l إزاي@15.38:l / نوصل@16.36 لعمليات@16.72 / حسابية@17.34:a وإحصائية@17.88:A" out={18.6} y={300} s={0.86} />
+          <Kin g="بأحسن@19.88 تحليل@20.8:a / للمعلومات_دي_كلها@21.38:l" out={22.3} y={300} s={0.86} />
+          <Kin g="ومع_ذلك@22.4:l / حاولت@23.0 إن_أنا@23.48:l" out={23.7} />
+          <Kin g="أستخدم@23.72:l كل_حاجة@24.1 / على_جهازي@24.76:a" out={25.6} y={320} />
+          <Kin g="بما_فيها@25.62:l NLP@26.14:L" out={27.6} y={320} />
+          <Kin g="محتاجش@28.24 خالص@28.74:l / أدّي@29.08:l لكلود@29.38:A" out={29.98} y={320} />
+          <Kin g="ولا_الكودكس@30.0 / الشات@30.5:a بتاعي@30.78:l" out={31.28} y={320} />
+          <Kin g="دي_خصوصيات@31.3 / كتير_جداً@32.24:A" out={33.1} y={320} />
+          <Kin g="اكتشفنا@33.12:l إننا_جمعنا@33.68 / مليون@34.32:A ومية_ألف@34.88 / رسالة@35.4:a" out={35.85} y={330} s={0.82} />
+          <Kin g="حوالي@35.86:l نصّهم@36.3:a / في_جروبات@36.78 / أو_شات_بوتس@37.4" out={38.12} y={330} s={0.82} />
+          <Kin g="أو_مع_ناس@38.14:l / اتكلمت_معاهم@38.9 / أقل_من_مية_رسالة@40.2:A" out={41.24} y={330} s={0.82} />
+          <Kin g="فناس@41.26:l أصلاً@41.52:l / مش_قريبين@41.82:a" out={42.8} y={330} s={0.82} />
+          <Kin g="فصفصنا@42.82:A على_حوالي@43.46:l / سبعمية_وحاجة_ألف@43.98" out={45.3} y={330} s={0.82} />
+          <Kin g="في@45.32:l سبعتاشر@45.48:a سنة@46.26" out={46.55} y={330} s={0.82} />
+          <Kin g="لكن@46.58:l برضو@46.84:l / اكتشفت@47.2 حاجة@47.58 / غريبة_جداً@47.84:a" out={48.4} y={330} s={0.86} />
+          <Kin g="نص@49.3:A المسجات_دي@49.74 / مع@50.66:l عشرين@50.88:a / بني_آدم_بس@51.26" out={52.05} y={330} s={0.86} />
+          <Kin g="واكتشفت@52.08:l إحصائيات@52.74 / جميلة@53.28:a وممتعة@53.8:A" out={54.74} />
+          <Kin g="زي_مثلاً@54.78:l / بقيت@56.2:l بكتب@56.42 / عربي@56.74:A مؤخراً@57.1:l" out={57.62} y={330} s={0.86} />
+          <Kin g="وأول_سنين_عمري@57.64:l / على_السوشيال@58.82 / كنت_بكتب@59.62:l فرانكو@60.18:a" out={60.78} y={330} s={0.86} />
+          <Kin g="وعرفت@60.8:l قيمة@61.72:a / ناس_كتير@62.02" out={63.02} />
+          <Kin g="وبرضو@63.04:l عرفت_قيمة@63.48 / ناس@64.16 كتيرة_جداً@64.42:A" out={65.08} />
+          <Kin g="خرجوا@65.1 من_حياتي@65.6:l / وللأسف@66.14:a / مبقيناش_نتكلم@66.58" out={67.26} y={1700} s={0.86} />
+          <Kin g="يعني_مثلاً@67.28:l / أكتر_واحد@68.02 / كان_بيني_وبينه@68.96:l" out={70.0} y={1700} s={0.86} />
+          <Kin g="Voice_Notes@70.02:L" out={70.46} y={1700} s={0.86} />
+          <Kin g="حوالي@70.48:l / حاجة_وتسعين@71.28:A ساعة@72.24" out={73.32} y={1700} s={0.86} />
+          <Kin g="أكتر_من@73.34:l ضعف@74.28:a / اللي_في@76.0:l تاني_مركز@76.4" out={77.34} y={1700} s={0.86} />
+          <Kin g="ده_مثلاً@77.36:l / مبقاش_في_حياتي@77.84 خالص@78.44:A" out={78.8} y={1700} s={0.86} />
+          <Kin g="إحصائيات@78.8:l زي_كده / غلّست@79.9:a عليها@80.38:l" out={81.12} />
+          <Kin g="وخلّتني@81.14:l أكمّل_الكود_ده@81.8 / متأخر_شوية@82.84:a" out={83.68} y={1730} s={0.86} />
+          <Kin g="عشان_كنت@83.7:l متضايق@84.24:A / من_النتايج@84.74" out={85.72} y={1730} s={0.86} />
+          <Kin g="بس_في_الآخر@85.74:l / الإنسان@86.34 بيتعلّم@86.7:a" out={87.15} />
+          <Kin g="ومفيش_حد@87.5:l مولود@87.92:a / بكل_الخبرة@88.32 الحياتية@89.06:l" out={89.56} y={330} s={0.86} />
+          <Kin g="بس_لازم@89.58:l نستفيد@90.14:A / بشكل_إيجابي@90.7" out={91.38} y={330} s={0.86} />
+          <Kin g="ناخد_بالنا@92.2:l / من_الناس@93.02 / اللي_حوالينا@93.34:a" out={93.85} y={330} s={0.86} />
+          <Kin g="ونقدّر@93.86:l النعمة_دي@94.6:A / أكتر_بكتير@95.2" out={96.05} y={330} s={0.86} />
+          <FixTag />
+          <Note at={73.4} out={78.8} a="تنويه: الفويس نوتس كانت كتير" b="لكن في الكلام المكتوب وعدد الرسايل، في ناس تانية سابقة" y={615} r={-1} small />
+          <Note at={31.3} out={34.7} a="للأسف في شوية حاجات فلتت" b="بس لحقت بدري، الحمد لله" y={1500} r={1.5} />
+          <Note at={57.0} out={60.78} a="التحوّل ده حصل بعد ما دخلت الكلية" y={1580} r={-1.5} />
+          <Note at={63.1} out={66.9} a="مش بعرف أحافظ على الناس أوي" b="بس بحاول أتحسّن" />
+          <Note at={66.9} out={71.6} a="أي حد خسرته، لما راجعت نفسي لقيت إني أنا السبب" b="بس دي الحياة… خدها ببساطة" r={2} />
+          <Note at={71.6} out={76.0} a="من الناس اللي مبقيناش نتكلم:" b="واحد كان أكتر حد بكلّمه من 2012 لـ 2015" />
+          <Note at={76.0} out={80.8} a="كل الناس اللي مبقيناش نتكلم طيبين" b="وبتمنّى لهم حياة سعيدة، دنيا وآخرة 🤍" r={2} />
+          <Note at={80.8} out={85.7} a="والحمد لله اتصالحت مع أخطائي" b="لأني بشر وبغلط" />
           <Kin g="ونتعلّم@96.1:l حاجة@96.78:l / حتى@97.06 من_أغنية@97.32:a" out={97.88} />
           <Kin g="مية_مية@97.9:A / كانت@98.28 هتفرق@98.44 / في@98.7:l الوداع@98.8:A" out={99.25} />
+          <Kin g="إحصائيات@99.18:l كتير_جداً@99.72 / رهيبة@100.36:A" out={101.2} />
+          <Kin g="اتعلّمتها@101.22 عن_نفسي@101.86:l / وفاجأتني@102.44:A صراحة@103.22:l" out={103.74} y={300} s={0.86} />
+          <Kin g="بس@103.76:l مش_هقدر@103.9 أشاركها@104.1:a / لأنها@104.48:l خصوصية@104.86:A جداً@105.76:l" out={106.3} y={300} s={0.86} />
+          <Kin g="أما@106.32:l بقى@106.74:l / الجانب@106.94 اللايت@107.34:a / واللذيذ@108.24:A منه" out={109.08} />
+          <Kin g="إني@109.1:l عملت@109.36 حاجة@109.78:l / زي@110.06:l Recap@110.22:L / على_يوتيوب@110.7" out={111.36} y={300} s={0.86} />
+          <Kin g="أو_زي@111.38:l Memories@111.58:L / بتاعة_فيسبوك@112.0" out={112.76} y={300} s={0.86} />
+          <Kin g="حاجة_اسمها@112.78:l / حكايتنا@113.32:A" out={114.34} y={300} s={0.86} />
+          <Kin g="أوتوماتيك@114.36:a / وديناميك@114.98:l جداً@115.58:l" out={115.9} y={300} s={0.86} />
+          <Kin g="مش_محتاجة@115.92:l / توكنز@116.48:A عشان_تشتغل@116.8:l" out={117.4} y={300} s={0.86} />
+          <Kin g="هي@117.42:l سكريبت@117.66:a / على_طول@118.12:l جاهز@118.44:A" out={118.82} y={300} s={0.86} />
+          <Kin g="مجرد@118.84:l ما_أقوله@119.24:l / اسم_الشخص@119.7:a" out={120.5} y={300} s={0.86} />
+          <Kin g="يقدر@120.52:l يجمع_لي@120.88 / PDF@121.48:L" out={122.74} y={300} s={0.86} />
+          <Kin g="عبارة_عن@122.76:l تجميع@123.5:a / حكايتي@124.08:A مع_الشخص_ده@124.78:l" out={125.68} y={300} s={0.86} />
+          <Kin g="رقمه@143.48:l لايه@143.8:l / على@144.28:l تلاتاشر_ألف@144.46:A / بس_تمام@145.22:l" out={145.84} />
+          <Kin g="وكمان@145.86:l هنعرف@146.34 / إني_اتكلمت_معاه@146.72:l" out={147.48} x={400} y={330} s={0.8} />
+          <Kin g="ستين@147.5:A في_المية@147.66:l / على_واتساب@148.1" out={148.96} x={400} y={330} s={0.8} />
+          <Kin g="وحوالي@148.64:l أربعين@148.98:A / على_مسنجر@149.56" out={150.3} x={400} y={330} s={0.8} />
+          <Kin g="وتلاتة@150.32:A في_المية@150.74:l / على_إنستجرام@151.6" out={152.42} x={400} y={330} s={0.8} />
+          <Kin g="وكمان@152.44:l هنلاقي@152.88 / تايم_لاين@153.34:A / على_مدار_السنين@155.02:l" out={156.3} x={400} y={330} s={0.8} />
+          <Kin g="ونعرف@156.68:l مين@157.02:a / كان_بيتكلم@157.28:l أكتر@157.74:A" out={158.44} x={400} y={330} s={0.8} />
+          <Kin g="والأوقات@159.06:a / اللي_كنت_بكلمه@159.64:l فيها@160.48" out={160.94} x={400} y={330} s={0.8} />
+          <Kin g="وكل@161.72:l التوبيكس@162.0:A / اللي_كنا_بنتكلم_فيها@162.5:l" out={163.6} x={400} y={330} s={0.8} />
+          <Kin g="وأكتر@165.22:l الكلمات@165.5:a / اتكلمنا_فيها@165.84:l" out={166.48} x={400} y={330} s={0.8} />
+          <Kin g="طب_إيه@166.5:l أول@166.9:l / حاجة@167.44 هقولها؟@167.72:l" out={167.98} x={400} y={330} s={0.8} />
+          <Kin g="جو@168.0:A" out={168.32} x={400} y={330} s={0.8} />
+          <Kin g="وكمان@168.34:l نعرف@168.98:l / ترتيبه@169.26:a / من_أكتر@169.7:l ٤٦٧_واحد@170.38:A" out={172.2} x={540} y={1690} s={0.8} />
+          <Kin g="وملاحظين@172.22:l / إنه_دايماً@173.18 / في_التوب@173.76:l تونتي@174.3:A" out={176.0} x={400} y={330} s={0.8} />
+          <Kin g="أكتر@174.98:l عشرين@175.54:A / اتكلمت_معاهم@175.94:l" out={177.06} x={400} y={330} s={0.8} />
+          <Kin g="وطبعاً@177.08:l ده_على@177.48 / السوشيال_ميديا@178.2:a بس@178.74:l" out={178.92} x={400} y={330} s={0.8} />
+          <Kin g="مبقدرش@179.08:l أحسب@179.44 / الناس_اللي_برّه@179.74:a / السوشيال_ميديا@180.92:l" out={181.46} x={400} y={330} s={0.8} />
+          <Kin g="وأقدر@181.48:l أعرف@182.78 / كل_الشهور@183.06:A / اللي_كان_فيها@183.86:l رقم_واحد@184.36:a" out={185.9} x={540} y={1690} s={0.8} />
+          <Kin g="طبيعي@185.92:l إنها@186.48:l / سنة@186.76:l ٢٠١٦@186.98:N" out={187.48} x={400} y={330} s={0.8} />
+          <Kin g="لأنها@187.5:l كانت / تانوية_عامة@188.02:A" out={188.6} x={400} y={330} s={0.8} />
+          <Kin g="واحنا_الاتنين@188.62:l / علمي_رياضة@189.48:a" out={190.42} x={400} y={330} s={0.8} />
+          <Kin g="فكنا@190.0:l بنتكلم@190.44 كتير@190.8:a" out={191.14} x={400} y={330} s={0.8} />
+          <Kin g="وأكيد@191.16:l / آخر_فترة@192.04:a / السنة_دي@192.76:l وسنة_قبلها@193.34" out={194.32} x={400} y={330} s={0.8} />
+          <Kin g="بحكم@193.92:l حاجات_كتير@194.34:a" out={194.9} x={400} y={330} s={0.8} />
+          <Kin g="كفاية_كده@194.9:l / مش_هقول_لكم@195.42 / كل_خصوصياتنا@195.82:A" out={196.62} />
+          <Kin g="وكمان@196.64:l في@197.26:l / حسبة@197.54:a معقدة@197.94:A / اشتغلت_فيها@198.54:l" out={199.18} x={400} y={330} s={0.8} />
+          <Kin g="عشان@199.2:l أعرف@199.42 / مين_أقرب_الناس@200.04:a / ليا@200.96:l على_مدار_السنين@201.16" out={201.98} x={400} y={330} s={0.8} />
+          <Kin g="فبناءً@202.0:l على_الحسبة_دي@202.64 / عرفت@203.16:l إنه@203.5:l / من_أقرب_الناس@203.9:a" out={204.84} x={400} y={330} s={0.8} />
+          <Kin g="في@204.72:l ٢٠١٦@204.86:N / والسنة_دي@205.16:A" out={206.14} x={400} y={330} s={0.8} />
+          <Kin g="وكمان@206.16:l أقدر_أشوف@206.68 / آخر_مسج@207.28:A / بعتهالي@208.04:l" out={208.8} x={540} y={1690} s={0.8} />
+          <Kin g="اللي_هي@208.8:l كانت / من_كام_يوم@209.24:a" out={210.02} x={540} y={1690} s={0.8} />
+          <Kin g="بس@210.04:l طبعاً@210.3:l / آخر_رسالة@210.56:a / لما_بدأت@211.2:l شغل_السكريبت@211.94" out={212.82} x={400} y={330} s={0.8} />
+          <Kin g="لأن@212.84:l أي_كلام@213.2 / من_بعد_اليوم_ده@213.68:a" out={214.34} x={400} y={330} s={0.8} />
+          <Kin g="مش_هيتسجل@214.36:A" out={215.24} x={400} y={330} s={0.8} />
+          <Kin g="احنا_بنتكلم@215.26:l النهارده@215.58:a / ومش_متسجلة@215.88:l" out={216.58} x={400} y={330} s={0.8} />
+          <Kin g="والموضوع@216.6:l / ديناميك@217.12:A جداً@217.54:l" out={217.82} x={400} y={330} s={0.8} />
+          <Kin g="فلو_انت@217.84:l / من_الناس@218.38 / اللي_كان_بيني_وبينهم@218.74:l كلام@219.44:a" out={219.98} y={300} s={0.86} />
+          <Kin g="اكتب_لي@220.0:l كومنت@220.4:A / وابعت_لي@220.78:l برايفت@221.18:a" out={221.8} y={300} s={0.86} />
+          <Kin g="وفي_ثانية@221.52:l / هبعت_لك@222.16 PDF@222.7:L" out={223.38} y={300} s={0.86} />
+          <Kin g="اللي_بيحكي@223.14:l / حكايتنا@223.78:A" out={224.34} y={300} s={0.86} />
+          <Kin g="وأي_حد@224.36:l / بعت_له@225.32 PDF@225.76:L" out={226.98} y={300} s={0.86} />
+          <Kin g="في_الفري@227.02:l جداً@227.54:l / وهبقى@227.9 مرحّب@228.2:a / إنك_تنشر@228.86:l سكرينشوتس@229.62:A" out={230.4} y={300} s={0.82} />
+          <Kin g="من@230.42:l PDF@230.78:L بتاعنا@231.74" out={232.06} y={300} s={0.82} />
+          <Kin g="في@232.08:l ستوريز@232.24:A / وشير@232.66 معاها@233.0:l / الريل_دي@233.26:a" out={233.58} y={300} s={0.82} />
+          <Kin g="وهعمل_لهم@233.6:l منشن@234.42:A / في_الستوريز@234.92:l عندي@235.42" out={235.66} y={300} s={0.82} />
+          <Kin g="عشان@235.68:l الناس_تشوف@236.16 / قد_إيه@236.7:l الموضوع@237.24 / روش@237.54:A وجامد_جداً@237.84:a" out={238.56} y={300} s={0.82} />
+          <Kin g="الموضوع@238.6:l كبير@239.28:a / والسيستم@239.68 كبير_جداً@240.16:A" out={240.74} y={300} s={0.86} />
+          <Kin g="ومليان@240.76:l / بيدجز@241.24:a كتيرة@241.66:A" out={242.02} y={300} s={0.86} />
+          <Kin g="بس_طبعاً@242.04:l / مش_هقدر@242.6 أوريكوا@243.02:a / أي_حاجة@243.34:l" out={243.7} y={300} s={0.86} />
+          <Kin g="لأن@243.72:l الموضوع@243.98 فيه / خصوصية@244.8:A عالية@245.6:a / جداً_جداً@246.24:l" out={247.0} y={300} s={0.86} />
+          <Kin g="لو_حابين@247.02:l / تعرفوا_أكتر@247.76:a / جمعت_الداتا@248.72 إزاي@249.34:l" out={249.6} y={300} s={0.82} />
+          <Kin g="وعملت@249.62:l الإحصائيات@249.96:A إزاي@250.48:l" out={250.8} y={300} s={0.82} />
+          <Kin g="وكل_حاجة@250.82:l / وشكل@251.62 السيستم@251.94:a / والتفاصيل_كلها@252.38:l" out={253.28} y={300} s={0.82} />
+          <Kin g="بدون_ما@253.3:l أوريكوا@253.7 / أي@254.08:l داتا@254.48:A" out={254.94} y={300} s={0.82} />
+          <Kin g="لأنها_كلها@254.7:l / حاجات@255.26 خاصة_بيا@255.58:a" out={256.1} y={300} s={0.82} />
+          <Kin g="اعملوا@256.12:l ريتش@256.64:A عالي@256.94:a / على_الريل_ده@257.3:l" out={257.94} y={300} s={0.86} />
+          <Kin g="لو@257.96:l الريل_ده@258.18 / أو_الفيديو_ده@258.74:l / انتشر@259.38:a جامد@259.84:A" out={260.26} y={300} s={0.86} />
+          <Kin g="ساعتها@260.28:l ممكن@260.64:l / أعمل@260.9 فيديو@261.28:A" out={261.76} y={300} s={0.86} />
+          <Kin g="بس@261.54:l قولولي@261.78 / في_كومنت@262.3:a" out={262.66} y={300} s={0.86} />
+          <Kin g="عايزين@262.68:l الفيديو_ده@263.08 / ريل@263.48:a برضو@263.84:l / ملخص@264.18 سريع@264.7:A" out={265.08} y={300} s={0.86} />
+          <Kin g="يتعمل_إزاي@265.1:l / ولا@265.92:l عايزينه@266.2 / فيديو@266.58:a يوتيوب@266.86:A طويل@267.26:a" out={267.54} y={300} s={0.86} />
+          <Kin g="أشرح_لكم@267.56:l / ده_ممكن@268.16 يتعمل_إزاي@268.72:a" out={269.28} y={300} s={0.86} />
+          <Kin g="بخصوصية@269.3:a تامة@270.0:A" out={270.3} />
+          <Kin g="لأن@270.32:l أكيد@270.62:l / مش_هدّي@271.02 / ١٧_سنة@271.4:A من_عمري@272.22:l" out={272.68} />
+          <Kin g="بس@273.4:l ودي@273.88:l / كانت@274.22 أكتر_حاجة@274.52:a / شاغلاني@274.96:A" out={275.4} />
+          <Kin g="الكام_يوم@275.42:l / اللي_فاتوا@276.14:a" out={276.6} />
+          <RealPage n={4} at={146.0} out={152.44} /><RealPage n={5} at={152.6} out={156.32} /><RealPage n={6} at={156.5} out={158.46} /><RealPage n={7} at={158.6} out={160.96} />
+          <RealPage n={8} at={161.1} out={163.62} /><RealPage n={9} at={163.8} out={168.34} /><RealPage n={10} at={168.5} out={181.48} />
+          <RealPage n={11} at={181.6} out={194.9} big={{until: 184.2, w: 820, x: 540, y: 300, crop: [0.04, 0.68]}} />
+          <RealPage n={12} at={196.8} out={206.16} />
+          <RealPage n={13} at={206.3} out={217.84} big={{until: 209.9, w: 660, x: 540, y: 120, crop: [0.28, 0.58]}} />
           <Kin g="يعني@125.7:l مثلاً@126.1:l / تعالوا@126.42 نشوف@126.74 / حكايتي@126.9:a" out={127.28} />
           <Kin g="مع@127.28:l يوسف_محمد@127.44:A" out={128.06} y={290} />
           <Kin g="أول_حاجة@128.08:l / بعتّهاله@128.54:a" out={129.04} y={290} />
-          <Kin g="كان_على@129.06:l / براوزر@129.38 جديد@129.74 / اسمه@130.02:l RockMelt@130.32:L" out={130.76} x={410} y={370} s={0.82} stag={30} />
-          <Kin g="وفاكر@130.78:l إني_كنت@131.2:l / محبّه_أوي@131.54:A / البراوزر_ده@131.92" out={132.42} x={410} y={370} s={0.82} stag={30} />
-          <Kin g="وعلى_فكرة@132.44:l / قعدت_عليه@133.02 / كتير_جداً@133.5:a" out={133.98} x={410} y={370} s={0.82} stag={30} />
+          <Kin g="كان_على@129.06:l / براوزر@129.38 جديد@129.74 / اسمه@130.02:l RockMelt@130.32:L" out={130.76} x={540} y={1735} s={0.82} stag={30} />
+          <Kin g="وفاكر@130.78:l إني_كنت@131.2:l / محبّه_أوي@131.54:A / البراوزر_ده@131.92" out={132.42} x={540} y={1735} s={0.82} stag={30} />
+          <Kin g="وعلى_فكرة@132.44:l / قعدت_عليه@133.02 / كتير_جداً@133.5:a" out={133.98} x={540} y={1735} s={0.82} stag={30} />
           <Kin g="وكنت@134:l مضايق_أوي@134.42 / إن_هو@134.9:l وقف@135.14:A" out={135.5} x={410} y={350} s={0.82} stag={30} />
           <Kin g="واضطريت@135.52 أروح@135.94:l / لكروم@136.14:a" out={136.52} x={410} y={350} s={0.82} stag={30} />
           <Kin g="وكمان@136.54:l هيوضّح_لنا@137.02:l / كام_ألف_رسالة@137.76:a / اتكلمنا_فيها@138.72" out={139.4} x={410} y={370} s={0.82} stag={30} />
           <Kin g="ساعة@139.75 فويس_نوتس@140.3:a" out={141.2} x={400} y={560} s={0.82} />
           <Kin g="رسالة@142.24 فيها@142.94:l ضحك@143.14:A" out={143.47} x={400} y={560} s={0.82} />
-          <RealPage n={2} at={129.5} out={136.6} /><RealPage n={3} at={137.1} out={143.5} />
-          <Stamp at={129.95} out={132.4} a="15 APR" b="2012" x={540} y={800} />
+          <PicCard src="rm_shot.jpg" at={129.38} out={131.0} x={540} y={420} w={660} r={-3} label="RockMelt" ltr />
+          <RealPage n={2} at={131.0} out={136.6} big={{until: 133.9, w: 640, x: 540, y: 120, crop: [0.12, 0.56]}} /><RealPage n={3} at={137.1} out={143.5} />
+          <Stamp at={129.95} out={132.4} a="15 APR" b="2012" x={540} y={880} />
           <FollowStrip at={129.6} out={134.2} />
         </> : <>
           <Lyric g="عيشوا@.07 بذمة@.6 وودّعوا@1.05" out={1.62} y={1330} />
@@ -83,5 +260,6 @@ export const Main: React.FC = () => {
           <Lyric g="وه@8.55 وه@9.3 وه@10.02" out={10.46} y={330} />
         </>}
       </TimeCtx.Provider>
+      {f >= SRC + SONG && <EndCard e={(f - SRC - SONG) / 30} />}
     </AbsoluteFill>);
 };

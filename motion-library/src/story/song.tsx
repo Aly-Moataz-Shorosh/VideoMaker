@@ -2,6 +2,7 @@ import React from 'react';
 import {OffthreadVideo, Sequence} from 'remotion';
 import {Bub, C, Spray, ap, blinkAt, img, jit, lin, rnd, step12, useT, wave} from './kit';
 import {AlyFull} from './people';
+import {Street} from './street';
 
 const boat = (c: string, d: string, e: string) => <g><path d="M0 -120 L-74 -8 L0 -20Z" fill={c} /><path d="M0 -120 L74 -8 L0 -20Z" fill={d} /><path d="M-150 -24 L-74 -8 L0 -22 L74 -8 L150 -24 L96 56 L-96 56Z" fill={c} /><path d="M0 -22 L74 -8 L150 -24 L96 56 L0 56Z" fill={d} /><path d="M-150 -24 L-74 -8 L0 -22 L74 -8 L150 -24" stroke={e} strokeWidth={4} fill="none" opacity={0.5} /></g>;
 export const PaperBoat: React.FC<{x: number; y: number; s?: number; rot?: number; c?: string; d?: string; e?: string; children?: React.ReactNode}> = ({x, y, s = 1, rot = 0, c = C.cream, d = C.pink, e = C.violet, children}) =>
@@ -12,13 +13,15 @@ export const note = (c: string) => <path d="M-14 26 a16 12 0 1 1 -4 -10 L-18 -50
 const SUN = {x: 620, y: 1010};
 export const SongScene: React.FC<{from: number; dur: number}> = ({from, dur}) => {
   const T = useT(), t = step12(T);
-  const rise = lin(T, 2.35, 3.35), tide = 2050 - 2250 * rise * rise * (3 - 2 * rise), z = 1 + 0.10 * lin(T, 2.6, 10.4), end = lin(T, 9.7, 10.44);
-  const boatX = 560 + 160 * lin(T, 3.2, 10.4), boatY = 1290 - 250 * ap(T, 3.2, 7), bs = 1 - 0.72 * lin(T, 3.2, 10);
+  const rise = lin(T, 2.35, 3.35), tide = 2050 - 2250 * rise * rise * (3 - 2 * rise), z = 1 + 0.08 * lin(T, 6.2, 10.4), end = lin(T, 9.7, 10.44);
+  const boatX = 560 + 160 * lin(T, 6.5, 10.4), boatY = 1290 - 250 * ap(T, 6.5, 9), bs = 1 - 0.72 * lin(T, 6.5, 10.2);
+  const rise2 = lin(T, 6.2, 7.0), tide2 = 2050 - 2250 * rise2 * rise2 * (3 - 2 * rise2);
   const L = 1 - 0.55 * end;
   return (<>
     {T < 3.5 && <Sequence from={from} durationInFrames={Math.min(dur, 110)}><OffthreadVideo src={img('slow.mp4')} muted style={{width: 1080, height: 1920, filter: 'saturate(.6) brightness(.92) contrast(1.06)', transform: `scale(${1.04 + 0.05 * lin(T, 0, 3.4)})`}} /></Sequence>}
     {T < 3.5 && <div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse 70% 48% at 52% 42%, rgba(5,4,54,0) 30%, rgba(5,4,54,${0.4 + 0.4 * ap(T, 0, 1)}) 92%), linear-gradient(180deg, rgba(11,10,82,.28), rgba(11,10,82,.22) 50%, rgba(5,4,54,.72))`}} />}
-    {T > 2.3 && <div style={{position: 'absolute', inset: 0, clipPath: rise < 1 ? `path('${wave(tide, 34, 130, t * 5)}')` : undefined}}>
+    {T > 2.3 && T < 7.05 && <div style={{position: 'absolute', inset: 0, clipPath: rise < 1 ? `path('${wave(tide, 34, 130, t * 5)}')` : undefined}}><Street /></div>}
+    {T > 6.15 && <div style={{position: 'absolute', inset: 0, clipPath: rise2 < 1 ? `path('${wave(tide2, 34, 130, t * 5)}')` : undefined}}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         <g transform={`translate(540 1100) scale(${z}) translate(-540 -1100)`}>
           <rect x={-60} y={-60} width={1200} height={2040} fill={C.violet} /><Spray c="navy" x={-100} y={-100} w={1280} h={1050} dir="t" /><Spray c="peach" x={-100} y={620} w={1280} h={440} /><Spray c="cream" x={SUN.x - 420} y={SUN.y - 420} w={840} kind="rad" o={L} />
@@ -39,18 +42,15 @@ export const SongScene: React.FC<{from: number; dur: number}> = ({from, dur}) =>
               <g transform="translate(0 -16)"><path d="M-30 0 C-34 -70 -24 -104 0 -106 C24 -104 34 -70 30 0Z" fill={C.navy} /><circle cy={-134} r={27} fill={C.navy} /><path d={`M18 -88 L44 -${128 + Math.round(Math.sin(t * 9) * 8)} L${52 + Math.sin(t * 9) * 12} -176`} stroke={C.navy} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" fill="none" /><path d="M24 -150 Q32 -134 24 -118" stroke={C.peach} strokeWidth={5} fill="none" /></g>
             </PaperBoat></g>
           <path d={wave(1400, 12, 120, -t * 1.6)} fill={C.royal} opacity={0.9} /><Spray d={wave(1400, 12, 120, -t * 1.6)} c="navy" x={-60} y={1380} w={1200} h={600} />
-          {/* what was said: a bubble that lands on the water and stays as a ring */}
-          {T > 4.8 && [0, 1, 2].map((i) => { const a = 4.9 + i * 0.42, p = lin(T, a, a + 1.1), q = lin(T, a + 1.0, a + 2.6); const x0 = 360, x1 = 560 + i * 170; return <g key={i}>
-            {p > 0 && q < 0.35 && <Bub x={x0 + (x1 - x0) * p} y={1130 - 210 * Math.sin(p * 3.14) + 360 * p} w={150} h={84} c={[C.cream, C.peach, C.sky][i]} sh={(['peach', 'coral', 'blue'] as const)[i]} lines={2} rot={-8 + p * 16} s={Math.min(1, p * 5) * (1 - q * 2.6)} />}
-            {q > 0 && q < 1 && [0, 0.35].map((k) => <ellipse key={k} cx={x1} cy={1500} rx={Math.max(0, (q - k * 0.5)) * 230} ry={Math.max(0, (q - k * 0.5)) * 50} fill="none" stroke={C.cream} strokeWidth={6} opacity={1 - q} />)}</g>; })}
           {/* pier + him */}
           <path d="M-60 1530 L430 1530 L470 1580 L-60 1580Z" fill={C.navy} /><Spray d="M-60 1530 L430 1530 L470 1580 L-60 1580Z" c="peach" x={120} y={1500} w={360} h={90} dir="r" o={0.7} />
           {[60, 230, 400].map((x) => <g key={x}><rect x={x} y={1575} width={34} height={420} fill={C.deep} /><Spray c="coral" x={x + 14} y={1575} w={22} h={240} dir="r" o={0.6} /></g>)}
           <ellipse cx={240} cy={1536} rx={110} ry={14} fill={C.deep} opacity={0.7} />
-          <g transform="translate(240 1534) scale(1.2)"><AlyFull mood="sad" look={[1, -0.2]} blink={blinkAt(t, 0.4) || (T > 7.6 && T < 7.9)} armR={T > 4 && T < 6.6 ? `M64 -312 L112 ${-330 + jit(t, 1, 5)} L${150 + Math.sin(t * 8) * 16} -410` : 'M64 -312 L98 -236 L84 -166'} /></g>
+          <g transform="translate(240 1534) scale(1.2)"><AlyFull mood="sad" look={[1, -0.2]} blink={blinkAt(t, 0.4) || (T > 9.0 && T < 9.3)} armR={T > 6.9 && T < 8.7 ? `M64 -312 L112 ${-330 + jit(t, 1, 5)} L${150 + Math.sin(t * 8) * 16} -410` : 'M64 -312 L98 -236 L84 -166'} /></g>
         </g>
         <Spray c="navy" x={-200} y={1500} w={1480} h={520} o={0.8} />
       </svg></div>}
+    {T > 6.15 && rise2 < 1 && <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}><path d={wave(tide2, 34, 130, t * 5)} fill="none" stroke={C.cream} strokeWidth={14} /></svg>}
     {T > 2.3 && rise < 1 && <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}><path d={wave(tide, 34, 130, t * 5)} fill="none" stroke={C.cream} strokeWidth={14} /></svg>}
     <div style={{position: 'absolute', inset: 0, background: C.deep, opacity: 0.25 * (1 - ap(T, 0, 0.3)) + lin(T, 10.2, 10.46) * 0.9}} />
   </>);

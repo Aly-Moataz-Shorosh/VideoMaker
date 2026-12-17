@@ -10,7 +10,7 @@ if (typeof document !== 'undefined') for (const [n, f, w] of [['Cairo', 'Cairo.t
 if (typeof document !== 'undefined') {
   const cols = ['navy', 'royal', 'blue', 'sky', 'cream', 'peach', 'pink', 'coral', 'violet', 'teal', 'amber'], list: string[] = [];
   for (const k of ['lin', 'rad']) for (const c of cols) for (const z of [256, 512, 1024]) list.push(`tex/${k}_${c}_${z}.png`);
-  list.push('tex/paper.png', ...[0, 1, 2, 3].map((i) => `tex/grain${i}.png`), 'whatsapp.svg', 'messenger.svg', 'facebook.svg', 'instagram.svg', 'twitter.svg', 'claude.svg', 'codex.svg', 'chrome.svg', 'rockmelt.png');
+  list.push('tex/paper.png', ...[0, 1, 2, 3].map((i) => `tex/grain${i}.png`), 'whatsapp.svg', 'messenger.svg', 'facebook.svg', 'instagram.svg', 'twitter.svg', 'claude.svg', 'codex.svg', 'chrome.svg', 'rm_globe.png', 'rm_shot.jpg', 'tiktok.svg', 'youtube-icon.svg', 'pdf/p05.jpg');
   const h = delayRender('textures', {timeoutInMilliseconds: 120000}); const keep: HTMLImageElement[] = ((window as unknown as {__tex: HTMLImageElement[]}).__tex = []);
   Promise.all(list.map((n) => { const i = new Image(); i.src = staticFile('projects/mylife/' + n); keep.push(i); return i.decode().catch(() => console.log('missing', n)); })).then(() => continueRender(h));
 }

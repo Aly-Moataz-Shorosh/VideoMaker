@@ -64,7 +64,7 @@ export const NileScene: React.FC = () => {
           <path d={wave(W, 9, 90, t * 1.8, 2900)} fill={C.blue} /><Spray d={wave(W, 9, 90, t * 1.8, 2900)} c="cream" x={40} y={W - 480} w={1000} h={960} kind="rad" o={0.85} /><Spray c="navy" x={-60} y={W + 60} w={1200} h={1540} />
           {Array.from({length: 9}, (_, i) => { const w = 70 + i * 34 + 30 * rnd(i + Math.floor(t * 7), 2); return <rect key={i} x={540 - w / 2 + jit(t, i, 16)} y={W + 20 + i * 26} width={w} height={7} rx={4} fill={C.cream} opacity={0.7} />; })}
           {/* the first message becomes a boat with the browser on its sail */}
-          <g opacity={1 - 0.75 * sink}><PaperBoat x={bx} y={by} s={0.6 + 0.95 * fold} rot={br} d={C.peach} e={C.coral}><image href={img('rockmelt.png')} x={-30} y={-96} width={60} height={70} /></PaperBoat></g>
+          <g opacity={1 - 0.75 * sink}><PaperBoat x={bx} y={by} s={0.6 + 0.95 * fold} rot={br} d={C.peach} e={C.coral}><image href={img('rm_globe.png')} x={-40} y={-100} width={80} height={81} /></PaperBoat></g>
           {sink > 0.1 && Array.from({length: 9}, (_, i) => { const p = ((T - 135) * 1.3 + i / 9) % 1; return T > 135 + i * 0.05 ? <circle key={i} cx={bx + (rnd(i, 4) - 0.5) * 190} cy={W + 420 - 420 * p} r={6 + rnd(i, 5) * 12} fill="none" stroke={C.cream} strokeWidth={5} opacity={(1 - p)} /> : null; })}
           <path d={wave(W + 44, 10, 100, -t * 1.5, 2900)} fill={C.royal} opacity={0.82} /><Spray c="navy" x={-60} y={W + 120} w={1200} h={1500} /><Spray c="navy" x={-60} y={W + 700} w={1200} h={930} /><Spray c="navy" x={-60} y={W + 1130} w={1200} h={500} />
           {/* hearts: he loved it */}
