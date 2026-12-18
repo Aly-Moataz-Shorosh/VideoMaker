@@ -157,23 +157,13 @@ export const END = 150;
 const H: [string, string][] = [['youtube-icon.svg', '@alyshorosh'], ['tiktok.svg', '@alyshorosh'], ['instagram.svg', '@alyshorosh'], ['facebook.svg', 'aly.shorosh']];
 export const EndCard: React.FC<{e: number}> = ({e}) => {
   const t = step12(e); const wave = Math.sin(t * 9) * 0.5 + 0.5;
-  // banner plane «فيديو جديد كل يوم»: comes in from the right behind him, circles him and leaves on the right in front of his legs
-  const u = lin(e, 0.7, 4.7), th = -2 * Math.PI * u, rx = 470 + 520 * (Math.max(0, 1 - u * 5) + Math.max(0, (u - 0.8) * 5));
-  const px = 540 + rx * Math.cos(th), py = 1250 + 150 * Math.sin(th), ps = 0.72 + 0.16 * Math.sin(th), dir = Math.sin(2 * Math.PI * u) > 0 ? -1 : 1;
-  const plane = u > 0 && u < 1 ? (<g transform={`translate(${px.toFixed(1)} ${(py + Math.sin(t * 5) * 6).toFixed(1)}) scale(${ps.toFixed(3)})`}>
-    <path d={`M0 0 L${-dir * 120} 6`} stroke={C.cream} strokeWidth={3} opacity={0.8} />
-    <g transform={`translate(${-dir * (120 + 230)} ${8 + Math.sin(t * 7) * 4})`}><path d={`M-230 -40 L230 -40 Q${dir * 236} 0 230 40 L-230 40 Q${-dir * 222} ${Math.sin(t * 9) * 8} -230 -40Z`} fill={C.cream} />
-      <text x={0} y={15} textAnchor="middle" direction="rtl" fontFamily="Cairo" fontWeight={900} fontSize={44} fill={C.navy}>فيديو جديد كل يوم</text></g>
-    <g transform={`scale(${dir} 1)`}><path d="M-70 -14 Q-80 0 -70 14 L40 16 Q70 10 76 0 Q70 -10 40 -16Z" fill={C.coral} /><path d="M-10 -14 L-34 -58 L-14 -58 L22 -14Z" fill={C.amber} /><path d="M-10 14 L-26 44 L-10 44 L18 14Z" fill={C.amber} opacity={0.85} />
-      <path d="M-62 -10 L-84 -40 L-70 -40 L-48 -12Z" fill={C.amber} /><circle cx={38} cy={-4} r={9} fill={C.sky} /><rect x={74} y={-30} width={6} height={60} rx={3} fill={C.cream} opacity={0.35 + 0.4 * Math.abs(Math.sin(t * 40))} /></g>
-  </g>) : null;
-  const behind = Math.sin(th) < 0;
   return (<AbsoluteFill style={{opacity: ap(e, 0, 0.35)}}>
     <Svg><Sky base={C.royal} glow="peach" gy={1200} stars={40} t={t} />
       <rect x={-20} y={1500} width={1120} height={440} fill={C.navy} /><Spray c="violet" x={-20} y={1490} w={1120} h={160} dir="t" o={0.8} />
-      {behind && plane}
       <g transform={`translate(540 1520) scale(1.15)`}><AlyFull mood="smile" blink={blinkAt(t)} look={[0, 0]} armR={`M64 -312 L${130 + 10 * wave} -380 L${120 + 30 * wave} -470`} /></g>
-      {!behind && plane}
+      {/* a star that shines on «فيديو جديد كل يوم» so the eye goes there (Aly: no plane) */}
+      {[[878, 520, 1, 1.0], [205, 578, 0.6, 1.35]].map(([x, y, k, at], i) => { const tw = e < at ? 0 : back(e, at, 0.45) * (0.75 + 0.25 * Math.sin((e - at) * 5 + i * 2)); return tw > 0 ? <g key={i} transform={`translate(${x} ${y}) rotate(${(e - at) * 40}) scale(${(k * tw).toFixed(3)})`}>
+        <circle r={46} fill={C.amber} opacity={0.25} /><path d="M0 -58 Q6 -6 58 0 Q6 6 0 58 Q-6 6 -58 0 Q-6 -6 0 -58Z" fill={C.cream} /><circle r={9} fill="#fff" /></g> : null; })}
       {H.map(([src], i) => <g key={i}><Tile x={180 + i * 240} y={720} s={0.68 * back(e, 0.9 + i * 0.12, 0.4)} src={src} /></g>)}
       <g opacity={ap(e, 1.4, 0.4)} fill="none" stroke={C.cream} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
         <path d="M150 790 L150 806 L690 806 L690 790" /><path d="M870 790 L870 806 L930 806 L930 790" /></g>

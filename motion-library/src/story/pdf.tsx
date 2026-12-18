@@ -168,7 +168,7 @@ export const MonthsScene: React.FC = () => {
       <g transform={`translate(0 ${drop})`}>
       <rect x={0} y={1460} width={1080} height={460} fill={C.deep} opacity={0.75} />
       <g transform="translate(330 1580) scale(.5)"><AlyBust mood="calm" look={[0.4, 0.9]} blink={blinkAt(t)} /></g><g transform="translate(760 1560) scale(.5)"><YoussefBust mood="talk" mouth={0.5} look={[-0.4, 0.9]} blink={blinkAt(t, 1)} /></g>
-      <rect x={140} y={1660} width={800} height={30} rx={10} fill="#6B3E2E" />
+      <rect x={140} y={1775} width={800} height={30} rx={10} fill="#6B3E2E" />
       {['π', '∫', 'x²', '√', 'Σ', 'sin'].map((s, i) => { const p = ((T - 188) * 0.6 + i / 6) % 1; return <text key={i} x={[100, 200, 520, 880, 975, 545][i] + Math.sin(p * 6 + i) * 14} y={1640 - 230 * p} fontFamily="Montserrat" fontWeight={900} fontSize={54} fill={[C.amber, C.teal, C.cream, C.pink][i % 4]} opacity={Math.min(1, (1 - p) * 3)}>{s}</text>; })}
       </g>
     </g>}
