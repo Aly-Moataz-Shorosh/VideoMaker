@@ -230,7 +230,7 @@ export const GrowScene: React.FC = () => {
     {plant > 0 && <g transform={`translate(730 ${G})`}><path d={`M0 0 Q-10 ${-120 * plant} 0 ${-260 * plant}`} stroke={C.teal} strokeWidth={14} fill="none" strokeLinecap="round" />
       {[0, 1, 2].map((i) => { const k = lin(plant, 0.3 + i * 0.2, 0.6 + i * 0.2); return <path key={i} d="M0 0 Q40 -50 90 -20 Q40 10 0 0Z" fill={C.teal} transform={`translate(0 ${-80 - i * 70}) scale(${(i % 2 ? -1 : 1) * k} ${k}) rotate(-20)`} />; })}</g>}
     {/* the people around him */}
-    {people.map((dx, i) => <Person key={i} x={540 + dx} y={G + 10} s={0.8 + (Math.abs(dx) < 200 ? 0.1 : 0)} c={ring > 0.5 ? C.violet : '#2A2370'} sh={ring > 0.5 ? 'pink' : 'navy'} lit={ring} o={ring} />)}
+    {people.map((dx, i) => <Person key={i} x={540 + dx} y={G + 10} s={0.8 + (Math.abs(dx) < 200 ? 0.1 : 0)} c={C.violet} sh="pink" lit={ring} o={ring} />)}
     {ring > 0 && T > 93.3 && people.map((dx, i) => { const p = lin(T, 93.34 + i * 0.1, 94.8 + i * 0.1); return p > 0 && p < 1 ? <g key={i} transform={`translate(${540 + dx} ${G - 330 - 150 * p}) scale(${1.1 - 0.3 * p})`} opacity={Math.min(1, (1 - p) * 3)}>{heart(i % 2 ? C.coral : C.pink)}</g> : null; })}
     {/* baby -> him */}
     {baby > 0 && <g transform={`translate(540 ${G}) scale(${baby})`}><path d="M-150 0 Q-160 -120 -120 -130 L120 -130 Q160 -120 150 0Z" fill="#6B3E2E" /><path d="M-170 0 L170 0" stroke="#4A2A1F" strokeWidth={14} strokeLinecap="round" />

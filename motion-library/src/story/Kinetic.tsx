@@ -35,12 +35,15 @@ export const Kin: React.FC<{g: string; out: number; x?: number; y?: number; s?: 
     </div>);
 };
 /** sung line: whole line dim, every word rises a little and turns gold on its own time */
-export const Lyric: React.FC<{g: string; out: number; y?: number}> = ({g, out, y = 330}) => {
+/** sigh = a breath, not a word: each one appears softly and fades away (Aly 2026-12-18: «هُـه… هُـه… هُـه») */
+export const Lyric: React.FC<{g: string; out: number; y?: number; sigh?: boolean}> = ({g, out, y = 330, sigh}) => {
   const t = useT(); const L = React.useMemo(() => parse(g), [g]); const a = L[0][0].t - 0.12;
   if (t < a || t >= out) return null;
   const o = Math.min(ap(t, a, 0.2), 1 - lin(t, out - 0.16, out));
   return (<div dir="rtl" style={{position: 'absolute', left: 60, width: 960, top: y, transform: 'translateY(-50%)', textAlign: 'center', opacity: o, fontFamily: 'ArefRuqaa', fontWeight: 700, fontSize: 112, lineHeight: 1.25}}>
     {L[0].map((k, j) => { const p = ap(t, k.t, 0.25);
+      if (sigh) { const f = p * (1 - 0.75 * lin(t, k.t + 0.25, k.t + 0.85));
+        return <span key={j} style={{display: 'inline-block', margin: '0 18px', fontSize: 92, opacity: f, transform: `translateY(${(-18 * lin(t, k.t, k.t + 0.9)).toFixed(1)}px)`, color: C.amber, textShadow: '0 0 24px rgba(255,160,50,.5), 0 4px 14px rgba(5,4,54,.8)'}}>{k.w}</span>; }
       return (<span key={j} style={{display: 'inline-block', margin: '0 14px', transform: `translateY(${(-10 * p).toFixed(1)}px)`, color: p > 0.4 ? C.amber : 'rgba(255,240,210,.5)',
         textShadow: p > 0.4 ? '0 0 30px rgba(255,160,50,.7), 0 4px 14px rgba(5,4,54,.8)' : '0 4px 14px rgba(5,4,54,.8)'}}>{k.w}</span>); })}
   </div>);

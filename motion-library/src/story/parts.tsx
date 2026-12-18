@@ -85,14 +85,14 @@ export const RealPage: React.FC<{n: number; at: number; out: number; big?: {unti
 };
 
 /** side paper note (his own words written, not said): small, taped, at one side of the frame */
-export const Note: React.FC<{at: number; out: number; a: string; b?: string; y?: number; r?: number; side?: 'l' | 'r'; small?: boolean}> = ({at, out, a, b, y = 130, r = -2, side = 'r'}) => {
+export const Note: React.FC<{at: number; out: number; a: string; b?: string; y?: number; r?: number; side?: 'l' | 'r'; small?: boolean; w?: number}> = ({at, out, a, b, y = 130, r = -2, side = 'r', w = 430}) => {
   const T = useT(); if (T < at || T >= out) return null;
   const p = back(T, at, 0.5), q = lin(T, out - 0.25, out), dx = side === 'r' ? 1 : -1;
-  return (<div dir="rtl" style={{position: 'absolute', [side === 'r' ? 'right' : 'left']: 44, top: y, width: 430, transform: `translate(${dx * ((1 - p) * 120 + q * 80)}px, 0) rotate(${r + (1 - p) * 5 * dx}deg)`, opacity: Math.min(1, p * 2) * (1 - q)}}>
+  return (<div dir="rtl" style={{position: 'absolute', [side === 'r' ? 'right' : 'left']: 44, top: y, width: w, transform: `translate(${dx * ((1 - p) * 120 + q * 80)}px, 0) rotate(${r + (1 - p) * 5 * dx}deg)`, opacity: Math.min(1, p * 2) * (1 - q)}}>
     <div style={{position: 'absolute', left: '50%', top: -16, width: 120, height: 32, marginLeft: -60, background: 'rgba(255,240,210,.75)', transform: 'rotate(3deg)', boxShadow: '0 2px 6px rgba(0,0,0,.15)'}} />
     <div style={{background: C.cream, borderRadius: 8, padding: '18px 24px 20px', boxShadow: '0 16px 36px rgba(5,4,54,.5)', textAlign: 'center', backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 44px, rgba(27,54,196,.12) 44px 46px)'}}>
-      <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 31, lineHeight: 1.4, color: C.navy}}>{a}</div>
-      {b && <div style={{fontFamily: 'Cairo', fontWeight: 600, fontSize: 27, lineHeight: 1.45, color: C.royal, marginTop: 6}}>{b}</div>}
+      <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: w < 400 ? 28 : 31, lineHeight: 1.4, color: C.navy}}>{a}</div>
+      {b && <div style={{fontFamily: 'Cairo', fontWeight: 600, fontSize: w < 400 ? 24 : 27, lineHeight: 1.45, color: C.royal, marginTop: 6, whiteSpace: 'pre-line'}}>{b}</div>}
     </div></div>);
 };
 

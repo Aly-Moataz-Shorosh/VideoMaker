@@ -72,7 +72,8 @@ export const HoursScene: React.FC = () => {
       <circle cy={70} r={40} fill={C.amber} />
       <path d={`M0 0 L${Math.cos(ang(20 * hand)) * 150} ${Math.sin(ang(20 * hand)) * 150}`} stroke={C.cream} strokeWidth={14} strokeLinecap="round" /><circle r={16} fill={C.cream} />
     </g>
-    {T > 160.2 && <g transform={`translate(${540 + Math.cos(ang(20)) * 400} ${1180 + Math.sin(ang(20)) * 400}) scale(${back(T, 160.2, 0.4)})`}><Big x={0} y={30} n="8 PM" s={88} c={C.amber} /></g>}
+    {T > 160.2 && <g opacity={ap(T, 160.2, 0.3)}><path d={`M178 690 L${540 + Math.cos(ang(20)) * 512} ${1180 + Math.sin(ang(20)) * 512}`} stroke={C.amber} strokeWidth={5} strokeDasharray="4 12" strokeLinecap="round" /><circle cx={540 + Math.cos(ang(20)) * 512} cy={1180 + Math.sin(ang(20)) * 512} r={9} fill={C.amber} /></g>}
+    {T > 160.2 && <g transform={`translate(215 610) scale(${back(T, 160.2, 0.4)})`}><Big x={0} y={30} n="8 PM" s={88} c={C.amber} /></g>}
   </Svg>);
 };
 
@@ -147,7 +148,7 @@ export const RankScene: React.FC = () => {
 /** p11 181.48-194.9 : the months he was number 1; 2016 = thanaweya amma, both science-math */
 const STAR: Record<number, number[]> = {2016: [1, 2, 3, 4, 5, 6, 7], 2021: [8], 2025: [9], 2026: [1, 2, 3, 10, 12]};
 export const MonthsScene: React.FC = () => {
-  const T = useT(), t = step12(T); const grid = ap(T, 184.3, 0.5), study = ease(T, 187.9, 188.5) * (1 - ease(T, 190.9, 191.3));
+  const T = useT(), t = step12(T); const grid = ap(T, 184.3, 0.5), study = ease(T, 187.9, 188.5) * (1 - ease(T, 190.9, 191.3)), drop = 120 * (1 - ease(T, 187.9, 188.6)) + 420 * ease(T, 190.6, 191.3);
   const GX = 250, GY = 700, S = 50;
   const starAt = (y: number, m: number) => (y === 2016 ? 186.9 + m * 0.08 : 191.9 + (y - 2021) * 0.25 + m * 0.05);
   const n = Object.entries(STAR).reduce((a, [y, ms]) => a + ms.filter((m) => T > starAt(Number(y), m)).length, 0);
@@ -164,10 +165,12 @@ export const MonthsScene: React.FC = () => {
     </g>
     {/* 2016: both of them studying science-math */}
     {study > 0 && <g opacity={study}>
+      <g transform={`translate(0 ${drop})`}>
       <rect x={0} y={1460} width={1080} height={460} fill={C.deep} opacity={0.75} />
-      <g transform="translate(330 1720) scale(.5)"><AlyBust mood="calm" look={[0.4, 0.9]} blink={blinkAt(t)} /></g><g transform="translate(760 1700) scale(.5)"><YoussefBust mood="talk" mouth={0.5} look={[-0.4, 0.9]} blink={blinkAt(t, 1)} /></g>
-      <rect x={140} y={1800} width={800} height={30} rx={10} fill="#6B3E2E" />
-      {['π', '∫', 'x²', '√', 'Σ', 'sin'].map((s, i) => { const p = ((T - 188) * 0.6 + i / 6) % 1; return <text key={i} x={[100, 200, 520, 880, 975, 545][i] + Math.sin(p * 6 + i) * 14} y={1780 - 260 * p} fontFamily="Montserrat" fontWeight={900} fontSize={54} fill={[C.amber, C.teal, C.cream, C.pink][i % 4]} opacity={Math.min(1, (1 - p) * 3)}>{s}</text>; })}
+      <g transform="translate(330 1580) scale(.5)"><AlyBust mood="calm" look={[0.4, 0.9]} blink={blinkAt(t)} /></g><g transform="translate(760 1560) scale(.5)"><YoussefBust mood="talk" mouth={0.5} look={[-0.4, 0.9]} blink={blinkAt(t, 1)} /></g>
+      <rect x={140} y={1660} width={800} height={30} rx={10} fill="#6B3E2E" />
+      {['π', '∫', 'x²', '√', 'Σ', 'sin'].map((s, i) => { const p = ((T - 188) * 0.6 + i / 6) % 1; return <text key={i} x={[100, 200, 520, 880, 975, 545][i] + Math.sin(p * 6 + i) * 14} y={1640 - 230 * p} fontFamily="Montserrat" fontWeight={900} fontSize={54} fill={[C.amber, C.teal, C.cream, C.pink][i % 4]} opacity={Math.min(1, (1 - p) * 3)}>{s}</text>; })}
+      </g>
     </g>}
   </Svg>);
 };
