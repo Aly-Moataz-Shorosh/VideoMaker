@@ -162,7 +162,7 @@ export const EndCard: React.FC<{e: number}> = ({e}) => {
       <rect x={-20} y={1500} width={1120} height={440} fill={C.navy} /><Spray c="violet" x={-20} y={1490} w={1120} h={160} dir="t" o={0.8} />
       <g transform={`translate(540 1520) scale(1.15)`}><AlyFull mood="smile" blink={blinkAt(t)} look={[0, 0]} armR={`M64 -312 L${130 + 10 * wave} -380 L${120 + 30 * wave} -470`} /></g>
       {/* a star that shines on «فيديو جديد كل يوم» so the eye goes there (Aly: no plane) */}
-      {[[878, 520, 1, 1.0], [205, 578, 0.6, 1.35]].map(([x, y, k, at], i) => { const tw = e < at ? 0 : back(e, at, 0.45) * (0.75 + 0.25 * Math.sin((e - at) * 5 + i * 2)); return tw > 0 ? <g key={i} transform={`translate(${x} ${y}) rotate(${(e - at) * 40}) scale(${(k * tw).toFixed(3)})`}>
+      {[[834, 520, 1, 1.0], [246, 584, 0.6, 1.35]].map(([x, y, k, at], i) => { const tw = e < at ? 0 : back(e, at, 0.45) * (0.75 + 0.25 * Math.sin((e - at) * 5 + i * 2)); return tw > 0 ? <g key={i} transform={`translate(${x} ${y}) rotate(${(e - at) * 40}) scale(${(k * tw).toFixed(3)})`}>
         <circle r={46} fill={C.amber} opacity={0.25} /><path d="M0 -58 Q6 -6 58 0 Q6 6 0 58 Q-6 6 -58 0 Q-6 -6 0 -58Z" fill={C.cream} /><circle r={9} fill="#fff" /></g> : null; })}
       {H.map(([src], i) => <g key={i}><Tile x={180 + i * 240} y={720} s={0.68 * back(e, 0.9 + i * 0.12, 0.4)} src={src} /></g>)}
       <g opacity={ap(e, 1.4, 0.4)} fill="none" stroke={C.cream} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">

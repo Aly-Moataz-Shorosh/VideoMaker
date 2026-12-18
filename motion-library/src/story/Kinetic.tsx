@@ -15,9 +15,9 @@ const css: Record<string, React.CSSProperties> = {
   N: {fontFamily: 'Montserrat', fontWeight: 900, fontSize: 104, color: C.teal, direction: 'ltr', textShadow: '0 0 26px rgba(31,209,168,.7), 0 4px 12px rgba(5,4,54,.6)'},
   L: {fontFamily: 'Montserrat', fontWeight: 900, fontStyle: 'italic', fontSize: 84, color: C.teal, direction: 'ltr', textShadow: '0 0 26px rgba(31,209,168,.7), 0 4px 12px rgba(5,4,54,.6)'},
 };
-export const Kin: React.FC<{g: string; out: number; x?: number; y?: number; s?: number; stag?: number}> = ({g, out, x = 540, y = 1330, s = 1, stag = 46}) => {
+export const Kin: React.FC<{g: string; out: number; x?: number; y?: number; s?: number; stag?: number; after?: number}> = ({g, out, x = 540, y = 1330, s = 1, stag = 46, after = 0}) => {
   const t = useT(); const L = React.useMemo(() => parse(g), [g]); const first = L[0][0].t;
-  if (t < first - 0.06 || t >= out) return null;
+  if (t < first - 0.06 || t < after || t >= out) return null;  // after: a camera caption waits until the drawn scene over it has gone
   const bye = 1 - lin(t, out - 0.12, out);
   return (
     <div dir="rtl" style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${s})`, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: bye, filter: bye < 1 ? `blur(${(1 - bye) * 8}px)` : undefined}}>
