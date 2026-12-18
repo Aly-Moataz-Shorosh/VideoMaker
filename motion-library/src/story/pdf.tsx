@@ -120,7 +120,8 @@ export const WordsScene: React.FC = () => {
 const DOTS = Array.from({length: 467}, (_, i) => ({gx: 150 + (i % 26) * 30.5, gy: 760 + Math.floor(i / 26) * 34, r: rnd(i, 1), a: rnd(i, 2)}));
 export const RankScene: React.FC = () => {
   const T = useT(), t = step12(T); const lift = ease(T, 169.3, 170.0), stairs = ease(T, 172.3, 173.0), phone = ease(T, 177.1, 177.9), out = ap(T, 179.7, 0.5);
-  const me = 8; const ranks = [12, 16, 5, 9, 6]; const ri = Math.min(4, Math.floor(Math.max(0, T - 173.8) / 0.65)), rank = ranks[ri];
+  const me = 8; const ranks = [12, 16, 5, 9, 6]; const ri = Math.min(4, Math.floor(Math.max(0, T - 172.9) / 0.84)), rank = ranks[ri];
+  const by = ['بعدد الرسايل', 'بالكلام المكتوب بس', 'بمدة الفويسات', 'بالكلام كله، كتابة وصوت', 'بعدد الأيام اللي اتكلمناها'][ri];
   const PX = 540, PY = 1140, PW = 480, PH = 760;
   return (<Svg>
     <Sky base={C.navy} glow="royal" gy={1100} stars={30} t={t} />
@@ -132,13 +133,14 @@ export const RankScene: React.FC = () => {
       const x = d.gx + (px - d.gx) * phone, y = d.gy + (py - d.gy) * phone; return <circle key={i} cx={x} cy={y} r={9 * p} fill={d.r > 0.5 ? C.sky : C.violet} opacity={(0.4 + 0.5 * d.r) * (1 - 0.6 * stairs * (1 - phone))} />; })}
     {/* top-20 stairs */}
     {stairs > 0 && phone < 1 && <g opacity={stairs * (1 - phone)}>{Array.from({length: 20}, (_, k) => { const x = 140 + k * 41, h = 40 + (19 - k) * 26; return <g key={k}><rect x={x} y={1700 - h} width={38} height={h} rx={6} fill={k + 1 === rank ? C.amber : C.royal} /><text x={x + 19} y={1740} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={20} fill={C.cream}>{k + 1}</text></g>; })}
-      <text x={140} y={1110} fontFamily="Montserrat" fontWeight={900} fontSize={76} fill={C.cream}>TOP 20</text></g>}
+      <text x={140} y={960} fontFamily="Montserrat" fontWeight={900} fontSize={76} fill={C.cream}>TOP 20</text></g>}
     {/* Youssef's dot */}
     {(() => { const d = DOTS[me]; const sx = 140 + (rank - 1) * 41 + 19, sy = 1700 - (40 + (20 - rank) * 26) - 70; const px = PX, py = PY - 60;
       const bx = d.gx + (540 - d.gx) * lift, by = d.gy + (680 - d.gy) * lift; const x = stairs > 0 ? bx + (sx - bx) * stairs : bx, y = stairs > 0 ? by + (sy - by) * stairs : by; const X = x + (px - x) * phone, Y = y + (py - y) * phone;
-      return <g transform={`translate(${X} ${Y - Math.abs(Math.sin(t * 6)) * 10 * stairs * (1 - phone)}) scale(${0.3 + 0.5 * lift})`}><Spray c="amber" x={-200} y={-200} w={400} kind="rad" /><circle r={110} fill={C.peach} /><clipPath id="yd"><circle r={110} /></clipPath><g clipPath="url(#yd)"><g transform="translate(0 20) scale(.75)"><YoussefHead mood="smile" blink={blinkAt(t, 1)} /></g></g><circle r={110} fill="none" stroke={C.amber} strokeWidth={10} /></g>; })()}
+      return <g transform={`translate(${X} ${Y - Math.abs(Math.sin(t * 6)) * 10 * stairs * (1 - phone)}) scale(${0.3 + 0.5 * lift})`}><Spray c="amber" x={-200} y={-200} w={400} kind="rad" /><circle r={124} fill={C.peach} /><clipPath id="yd"><circle r={124} /></clipPath><g clipPath="url(#yd)"><g transform="translate(0 26) scale(.6)"><YoussefHead mood="smile" blink={blinkAt(t, 1)} /></g></g><circle r={124} fill="none" stroke={C.amber} strokeWidth={10} /></g>; })()}
     {T > 169.7 && stairs < 1 && <g opacity={ap(T, 169.7, 0.3) * (1 - stairs)}><Big x={540} y={540 + 0} n="467" s={130} c={C.cream} /></g>}
-    {stairs > 0 && phone < 1 && <g opacity={1 - phone}><Big x={940} y={1110} n={`#${rank}`} s={110} c={C.amber} /></g>}
+    {stairs > 0 && phone < 1 && <g opacity={1 - phone}><Big x={940} y={960} n={`#${rank}`} s={110} c={C.amber} />
+      {T > 172.9 && <g key={ri} transform={`translate(1030 1040) scale(${back(T, 172.9 + ri * 0.84, 0.35)})`}><text x={0} y={0} textAnchor="start" direction="rtl" fontFamily="Cairo" fontWeight={800} fontSize={40} fill={C.cream}>{by}</text></g>}</g>}
   </Svg>);
 };
 
@@ -163,9 +165,9 @@ export const MonthsScene: React.FC = () => {
     {/* 2016: both of them studying science-math */}
     {study > 0 && <g opacity={study}>
       <rect x={0} y={1460} width={1080} height={460} fill={C.deep} opacity={0.75} />
-      <g transform="translate(330 1830) scale(.5)"><AlyBust mood="calm" look={[0.4, 0.9]} blink={blinkAt(t)} /></g><g transform="translate(760 1810) scale(.5)"><YoussefBust mood="talk" mouth={0.5} look={[-0.4, 0.9]} blink={blinkAt(t, 1)} /></g>
-      <rect x={140} y={1820} width={800} height={30} rx={10} fill="#6B3E2E" />
-      {['π', '∫', 'x²', '√', 'Σ', 'sin'].map((s, i) => { const p = ((T - 188) * 0.6 + i / 6) % 1; return <text key={i} x={200 + i * 140 + Math.sin(p * 6 + i) * 20} y={1780 - 260 * p} fontFamily="Montserrat" fontWeight={900} fontSize={54} fill={[C.amber, C.teal, C.cream, C.pink][i % 4]} opacity={Math.min(1, (1 - p) * 3)}>{s}</text>; })}
+      <g transform="translate(330 1720) scale(.5)"><AlyBust mood="calm" look={[0.4, 0.9]} blink={blinkAt(t)} /></g><g transform="translate(760 1700) scale(.5)"><YoussefBust mood="talk" mouth={0.5} look={[-0.4, 0.9]} blink={blinkAt(t, 1)} /></g>
+      <rect x={140} y={1800} width={800} height={30} rx={10} fill="#6B3E2E" />
+      {['π', '∫', 'x²', '√', 'Σ', 'sin'].map((s, i) => { const p = ((T - 188) * 0.6 + i / 6) % 1; return <text key={i} x={[100, 200, 520, 880, 975, 545][i] + Math.sin(p * 6 + i) * 14} y={1780 - 260 * p} fontFamily="Montserrat" fontWeight={900} fontSize={54} fill={[C.amber, C.teal, C.cream, C.pink][i % 4]} opacity={Math.min(1, (1 - p) * 3)}>{s}</text>; })}
     </g>}
   </Svg>);
 };

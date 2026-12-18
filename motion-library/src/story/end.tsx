@@ -62,7 +62,7 @@ export const ShareScene: React.FC = () => {
             <g transform="translate(230 400) rotate(-4)"><rect x={-150} y={-250} width={300} height={520} rx={10} fill="#fff" /><image href={img('pdf/p05.jpg')} x={-140} y={-240} width={280} height={498} /></g>
             {reel > 0 && <g transform={`translate(330 740) scale(${reel})`}><rect x={-80} y={-110} width={160} height={220} rx={20} fill={C.amber} /><path d="M-20 -30 L30 0 L-20 30Z" fill={C.navy} /><text y={90} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={30} fill={C.navy}>REEL</text></g>}</g>}
       </Phone>
-      {story > 0 && [0, 1, 2, 3].map((i) => { const p = back(T, 232.24 + i * 0.12, 0.4); return <g key={i} transform={`translate(${780 + (i % 2) * 150} ${560 + Math.floor(i / 2) * 180}) scale(${p})`}><circle r={66} fill="none" stroke={i % 2 ? C.amber : C.coral} strokeWidth={10} /><circle r={52} fill={[C.sky, C.pink, C.peach, C.teal][i]} /><path d="M0 -14 a18 18 0 1 1 0.1 0 M-34 40 Q0 0 34 40" fill={C.navy} opacity={0.5} /></g>; })}
+      {story > 0 && [0, 1, 2, 3].map((i) => { const p = back(T, 232.24 + i * 0.12, 0.4); return <g key={i} transform={`translate(${780 + (i % 2) * 150} ${560 + Math.floor(i / 2) * 180}) scale(${p})`}><circle r={66} fill="none" stroke={i % 2 ? C.amber : C.coral} strokeWidth={10} /><circle r={52} fill={[C.sky, C.pink, C.peach, C.teal][i]} /><circle cy={-12} r={18} fill={C.navy} opacity={0.55} /><path d="M-32 42 Q-32 12 0 12 Q32 12 32 42Z" fill={C.navy} opacity={0.55} /></g>; })}
       {/* share arrow */}
       {reel > 0 && T < 234.42 && <g transform={`translate(860 1240) scale(${reel})`}><circle r={70} fill={C.cream} /><path d="M-30 30 Q-20 -20 30 -20 M10 -42 L34 -20 L10 2" fill="none" stroke={C.royal} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" /></g>}
       {/* mention */}
@@ -75,7 +75,7 @@ export const ShareScene: React.FC = () => {
   </Svg>);
 };
 
-/** 238.6-246.95 : the system is big, full of pages; I can't show any of it: very private. The clip itself is pixelated + blurred. */
+/** 238.6-246.95 : the system is big, full of pages; I can't show any of it: very private. Clip = THE SYSTEM 3:00-4:00 sped up 6.5x, light blur, every bit of writing unreadable (work/sys_blur.py). */
 export const SystemScene: React.FC<{from: number}> = ({from}) => {
   const T = useT(), t = step12(T); const tabs = lin(T, 241.1, 241.9), priv = ap(T, 242.0, 0.6), lk = back(T, 242.3, 0.45);
   const MX = 90, MY = 640, MW = 900, MH = 506;
@@ -86,13 +86,12 @@ export const SystemScene: React.FC<{from: number}> = ({from}) => {
       <rect x={MX - 24} y={MY - 24} width={MW + 48} height={MH + 48} rx={30} fill={C.deep} /><rect x={500} y={MY + MH + 24} width={80} height={120} fill={C.deep} /><rect x={380} y={MY + MH + 140} width={320} height={26} rx={13} fill={C.deep} />
     </Svg>
     <div style={{position: 'absolute', left: MX, top: MY, width: MW, height: MH, overflow: 'hidden', borderRadius: 10}}>
-      <Sequence from={from}><OffthreadVideo src={img('system_px.mp4')} muted style={{width: MW, height: MH, objectFit: 'cover', filter: `blur(${4 + 22 * priv}px) saturate(${1 - 0.5 * priv})`, transform: 'scale(1.08)'}} /></Sequence>
-      <div style={{position: 'absolute', inset: 0, background: `rgba(11,10,82,${0.55 * priv})`}} />
+      <Sequence from={from}><OffthreadVideo src={img('system_sel.mp4')} muted style={{width: MW, height: MH, objectFit: 'cover'}} /></Sequence>
+      <div style={{position: 'absolute', inset: 0, background: `rgba(11,10,82,${0.3 * priv})`}} />
     </div>
     <Svg>
       {lk > 0 && <Lock x={540} y={MY + MH / 2 - 10} s={0.9 * lk} shut={ap(T, 242.8, 0.25)} />}
-      {priv > 0 && <g opacity={priv}>{[0, 1, 2, 3].map((i) => <rect key={i} x={MX + 40 + (i % 2) * 460} y={MY + 60 + Math.floor(i / 2) * 260} width={360} height={46} rx={8} fill={C.deep} transform={`rotate(${(i % 2 ? 1 : -1) * 3} ${MX + 220 + (i % 2) * 460} ${MY + 80 + Math.floor(i / 2) * 260})`} />)}</g>}
-    </Svg>
+          </Svg>
   </AbsoluteFill>);
 };
 
@@ -162,13 +161,13 @@ export const EndCard: React.FC<{e: number}> = ({e}) => {
     <Svg><Sky base={C.royal} glow="peach" gy={1200} stars={40} t={t} />
       <rect x={-20} y={1500} width={1120} height={440} fill={C.navy} /><Spray c="violet" x={-20} y={1490} w={1120} h={160} dir="t" o={0.8} />
       <g transform={`translate(540 1520) scale(1.15)`}><AlyFull mood="smile" blink={blinkAt(t)} look={[0, 0]} armR={`M64 -312 L${130 + 10 * wave} -380 L${120 + 30 * wave} -470`} /></g>
-      {H.map(([src], i) => <g key={i}><Tile x={180 + i * 240} y={1710} s={0.68 * back(e, 0.9 + i * 0.12, 0.4)} src={src} /></g>)}
+      {H.map(([src], i) => <g key={i}><Tile x={180 + i * 240} y={650} s={0.68 * back(e, 0.9 + i * 0.12, 0.4)} src={src} /></g>)}
     </Svg>
     <div dir="rtl" style={{position: 'absolute', left: 0, right: 0, top: 260, textAlign: 'center', transform: `scale(${back(e, 0.2, 0.5)})`}}>
       <div style={{fontFamily: 'Cairo', fontWeight: 900, fontSize: 120, color: C.cream, textShadow: '0 8px 30px rgba(5,4,54,.6)'}}>تابعني</div>
       <div style={{fontFamily: 'Cairo', fontWeight: 800, fontSize: 64, color: C.amber, marginTop: 10, opacity: ap(e, 0.6, 0.4)}}>فيديو جديد كل يوم</div>
     </div>
-    <div dir="ltr" style={{position: 'absolute', left: 0, right: 0, top: 1800, display: 'flex', justifyContent: 'center', gap: 22, opacity: ap(e, 1.4, 0.4)}}>
+    <div dir="ltr" style={{position: 'absolute', left: 0, right: 0, top: 740, display: 'flex', justifyContent: 'center', gap: 22, opacity: ap(e, 1.4, 0.4)}}>
       {['@alyshorosh', 'FB: aly.shorosh'].map((h) => <div key={h} style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 38, color: C.cream}}>{h}</div>)}
     </div>
   </AbsoluteFill>);
