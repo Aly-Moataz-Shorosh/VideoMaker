@@ -3,6 +3,7 @@ import {AbsoluteFill, Composition, continueRender, delayRender, registerRoot, st
 import {Main, TOTAL} from './Main';
 import {C, Grain, Spray} from './kit';
 import {AlyBust, AlyFull, YoussefBust, YoussefFull} from './people';
+import {Thumb} from './thumb';
 
 if (typeof document !== 'undefined') for (const [n, f, w] of [['Cairo', 'Cairo.ttf', '200 1000'], ['Montserrat', 'Montserrat.ttf', '100 900'], ['ArefRuqaa', 'ArefRuqaa.ttf', '400 700']]) {
   const h = delayRender('font ' + n); new FontFace(n, `url(${staticFile('fonts/' + f)})`, {weight: w}).load().then((x) => { (document.fonts as unknown as {add: (f: FontFace) => void}).add(x); continueRender(h); }); }
@@ -27,6 +28,7 @@ const Cast: React.FC = () => (
   </AbsoluteFill>);
 export const Root: React.FC = () => (<>
   <Composition id="cast" component={Cast} width={1080} height={1920} fps={30} durationInFrames={30} />
+  <Composition id="mylife-thumb" component={Thumb} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{v: 'a'}} />
   <Composition id="mylife" component={Main} width={1080} height={1920} fps={30} durationInFrames={TOTAL} />
 </>);
 registerRoot(Root);
