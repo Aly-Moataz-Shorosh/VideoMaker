@@ -301,6 +301,16 @@
    "recipe": "docs/41-recipe-keyframe-studio-shorts.md",
    "scripts": "tools/recipes/motioncourse/shorts/ (make_mc.py -> mcpub.sh + bundle -> render_mc.py -> make_mc_txt.py)",
    "sample": "styles/32 keyframe-studio/sample.mp4 (best reel 20 typewriter, review 3; old draft sample = sample_draft.mp4)"
+  },
+  "33": {
+   "folder": "33 drawn-story-reel",
+   "name": "Personal story reel on HIS finished edit (nothing cut): drawn scenes open out of a circle / speech bubble / flying pixel squares in his shot, tell each sentence, fold back into him; flat shapes + stippled spray shading + back light (Benoit Drigny / Brume), night royal blue + peach glow + cream, paper + film grain, drawings on twos (12 fps); his drawn character traced from face landmarks (AlyHead/Bust/Full, moods), Youssef taller, private people = faceless silhouettes; Kreel captions (one ArefRuqaa glowing word), side paper notes, real document page small top-right, Suno bed + song + sfx on every action, end card «تابعني» + «فيديو جديد كل يوم» with stars behind + platform handles; covers drawn in the same look",
+   "approved": "APPROVED 2026-12-18 after v1-v4 (62 notes) + covers («الستايل ده عجبني و مميز و غالبا هستخدمه كتير حتى الشخصيات و الصورة بتاعت ال thumbnail»); cover = drawn version a (his real face via Higgsfield rejected)",
+   "input": "his 9:16 talk edit + the story's material (PDF/pages/screenshots) + his notes per second",
+   "build": "comps mylife / cast / mylife-thumb / mylife-thumb-w (motion-library/src/story/)",
+   "recipe": "docs/44-recipe-drawn-story-reel.md",
+   "scripts": "tools/recipes/mylife/ (make_spray.py textures, lm.py faces, sys_blur.py, sfx_plan.py + mix.py, render_full.sh, join_full.sh, cuts.json, thumbstill.mjs) + motion-library mlpub.sh / mlbundle.sh / mlstills.mjs / mlrender.sh; sound kit brand/story/",
+   "sample": "styles/33 drawn-story-reel/sample.mp4 (opening 12 s) + sample_pdf_scene.mp4 + characters.jpg + thumbnail_reel.jpg + thumbnail_youtube.jpg"
   }
  },
  "_always": "Every style: his ORIGINAL voice (only per-sentence gain to one level, no cleanup), edges fitted on the waveform, sfx, CTA clip + comment card at the end of shorts, <video>.txt beside every output, sfx + voice stems. Word script only on request. Shorts: ASK one short (whole goal of the video) or several (suggestions, he picks) first; no short ever reaches 3:00."

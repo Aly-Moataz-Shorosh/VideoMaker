@@ -22,7 +22,7 @@ But (v2 review): keep the sentence that gives the hook its meaning (what it's FO
 
 ## 0. Style number first
 `notes.txt` line `الستايل: NN` → `styles/styles.json` tells the recipe/scripts for that number (01 youtube-motion, 02 reels-roto,
-03 tutorial-short, 04 film-faceless, 05 film-face, 06 vhs-faceless, 07 map-history, 08 timeline-history, 09 pop-studio, 10 glass-face, 11 tutorial-hook-glass, 12 lottie-mix, 13 lecture-stage, 14 online-interview, 15 glass-face-talk, 16 journey-series, 17 online-episode-3d, 18 meet-shorts, 19 trend-reel-3d, 20 scene-analysis, 26 event-talk-reel; 21-25 = AI drafts; samples in `styles/`). No number → ask him ONE
+03 tutorial-short, 04 film-faceless, 05 film-face, 06 vhs-faceless, 07 map-history, 08 timeline-history, 09 pop-studio, 10 glass-face, 11 tutorial-hook-glass, 12 lottie-mix, 13 lecture-stage, 14 online-interview, 15 glass-face-talk, 16 journey-series, 17 online-episode-3d, 18 meet-shorts, 19 trend-reel-3d, 20 scene-analysis, 26 event-talk-reel, 27 ai-world-explainer, 28 ai-shorts-mindmap, 29 weekly-news-fatek, 30 claude-opinion, 31 weekly-news-reel, 32 keyframe-studio, 33 drawn-story-reel; 21-25 = AI drafts; samples in `styles/`). No number → ask him ONE
 question with the list. A newly approved look = a new numbered folder (sample.mp4 12 s, cover.jpg, اقرأني.txt) + styles.json entry.
 
 ## 1. Read the job first
@@ -499,3 +499,15 @@ Comp `ai-world-vsong` (src/aiworld/VSong11.tsx), props `song_vreel_props.py`, re
 - His ASIDE on a word («اكتب في ورقة تظهر على جنب … و غمزة») = `notes[]` side paper note (big line + small line + emoji 😉) on the word, the presenter never says it.
 - Opinions about a named creator: praise first, AI use counts FOR them; the critique = a soft side note with a wink.
 - Inside the long episode, change only what he names without a full render: cut phrases (`cut_episode_ep02.py`) or add a spoken line in one item (`replace_item_ep02.py`).
+
+## DRAWN STORY REEL = style 33 drawn-story-reel (mylifemesseges, 2026-12-18, docs/44) — APPROVED «الستايل ده عجبني و مميز… هستخدمه كتير»
+- His finished 9:16 edit stays whole; drawn scenes open out of a circle / speech bubble / flying pixel squares IN his shot, tell THAT sentence,
+  fold back into him (`Rev`); calm push-in on every return to him. Kit `motion-library/src/story/` (Spray stipple shading, Grain, Sky, Bub, Tile,
+  Person silhouettes, PdfIcon, Kin/Lyric captions, Note side papers), palette night royal + peach + cream, drawings on twos (12 fps).
+- HIS DRAWN CHARACTER is reusable: `AlyHead/AlyBust/AlyFull` (traced from face landmarks, moods smile/talk/calm/sad/laugh, arms as paths);
+  a new real person = lm.py on a public photo; private people = faceless `Person`, never a name. Sheet: styles/33/characters.jpg (comp `cast`).
+- Never a camera flash < 1 s between scenes: check gaps between scenes AND his own edit's cuts (spike cut detection), extend the scene edge;
+  captions near an edge wait (`Kin after`). Notes small at one side, leave with their scene. Stars / attention marks BEHIND text.
+- COVER in this style = OUR drawing (him laughing on a hill of chat bubbles, glowing PDF, app tiles, gold ArefRuqaa title), comps
+  `mylife-thumb` (9:16, v a|b) + `mylife-thumb-w` (16:9); `node out/thumbstill.mjs`. His real face via Higgsfield was REJECTED («وش كلي غريب»).
+- Private data: only the PDF he chose; system screens light-blurred (`sys_blur.py`), nothing readable; chat text never to any API.

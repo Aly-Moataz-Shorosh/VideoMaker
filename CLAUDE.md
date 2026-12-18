@@ -527,3 +527,11 @@ Done (2026-10-06):
   v2 needs real builds photographed, full Module Sheets for boxes 13–20, sourced word origins/dates. Waiting for his review.
   2026-12-08 plan v2 (29 eps + recap, staged buying, PDFs only for Aly) + EXPLAINER VIDEO instead of the PDF: comp `cfs-explainer` (src/cfs/, EN edge-tts voice +
   AR subtitles, 32 scenes with real sims; props = knowledge/video/build_voice.py) -> knowledge/video/output/computer_from_scratch_explainer_v1.mp4 (9:37). Recipe docs/42-recipe-cfs-explainer.md. Waiting for review.
+- 2026-12-17/18 `projects/2026-12-17 reel-h mylifemesseges` (his 9:16 talk about his private project «My life in messages», nothing cut, 4:52) ->
+  `output/mylife_full_v4.mp4` (+ .txt) after 4 versions / 62 notes (`review_notes.md`, all ✓). NEW look `src/story/` (comp `mylife`): drawn scenes
+  opening out of circles / bubbles / pixel squares in his shot, stippled spray shading + grain, his drawn character traced from landmarks,
+  Kreel captions, side notes, real PDF page beside its motion, Suno bed + Mekky song + sfx, end card «تابعني». Covers drawn in the same look
+  (`mylife-thumb` a = chosen, `mylife-thumb-w` YouTube); Higgsfield cover with his real face rejected. Count = 1.7M messages (700k filtered).
+  APPROVED -> **style 33 drawn-story-reel** (styles/33, recipe `docs/44-recipe-drawn-story-reel.md`, scripts `tools/recipes/mylife/`, sound `brand/story/`).
+  Render parts D:/Temp/ml_chunks_v1/_v2/_v3 + ml_chunks (v4) kept (ask before deleting). His project folder `E:/root/output/_claude/Aly/My life in messages` = READ ONLY.
+
