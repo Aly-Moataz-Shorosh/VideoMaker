@@ -1,0 +1,39 @@
+{
+ "source": "_raw/clean/kids_voices.wav",
+ "items": [
+  {
+   "file": "kids_full.wav",
+   "dur": 59.8
+  },
+  {
+   "file": "kids_loop01.wav",
+   "src_s": 2.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "kids_loop02.wav",
+   "src_s": 12.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "kids_loop03.wav",
+   "src_s": 22.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "kids_loop04.wav",
+   "src_s": 32.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "kids_loop05.wav",
+   "src_s": 42.0,
+   "dur": 10.0,
+   "loop": true
+  }
+ ]
+}

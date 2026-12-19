@@ -1,0 +1,1745 @@
+{
+ "typing_burst_001.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.16
+   ],
+   [
+    "Typing",
+    0.09
+   ],
+   [
+    "Wood block",
+    0.05
+   ],
+   [
+    "Rattle",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_002.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.11
+   ],
+   [
+    "Typewriter",
+    0.1
+   ],
+   [
+    "Typing",
+    0.07
+   ],
+   [
+    "Music",
+    0.04
+   ]
+  ],
+  "music": 0.04
+ },
+ "typing_burst_003.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.46
+   ],
+   [
+    "Typing",
+    0.24
+   ],
+   [
+    "Typewriter",
+    0.08
+   ],
+   [
+    "Wood block",
+    0.06
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_004.wav": {
+  "top": [
+   [
+    "Coin (dropping)",
+    0.32
+   ],
+   [
+    "Rattle",
+    0.03
+   ],
+   [
+    "Mechanisms",
+    0.02
+   ],
+   [
+    "Computer keyboard",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_005.wav": {
+  "top": [
+   [
+    "Knock",
+    0.02
+   ],
+   [
+    "Tick",
+    0.02
+   ],
+   [
+    "Music",
+    0.01
+   ],
+   [
+    "Computer keyboard",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_006.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.17
+   ],
+   [
+    "Typing",
+    0.08
+   ],
+   [
+    "Rattle",
+    0.06
+   ],
+   [
+    "Coin (dropping)",
+    0.05
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_007.wav": {
+  "top": [
+   [
+    "Coin (dropping)",
+    0.41
+   ],
+   [
+    "Creak",
+    0.02
+   ],
+   [
+    "Rattle",
+    0.02
+   ],
+   [
+    "Single-lens reflex camera",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_008.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.16
+   ],
+   [
+    "Typing",
+    0.06
+   ],
+   [
+    "Rattle",
+    0.03
+   ],
+   [
+    "Coin (dropping)",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_009.wav": {
+  "top": [
+   [
+    "Chopping (food)",
+    0.06
+   ],
+   [
+    "Computer keyboard",
+    0.03
+   ],
+   [
+    "Typewriter",
+    0.02
+   ],
+   [
+    "Knock",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_010.wav": {
+  "top": [
+   [
+    "Tick",
+    0.01
+   ],
+   [
+    "Grunt",
+    0.01
+   ],
+   [
+    "Single-lens reflex camera",
+    0.01
+   ],
+   [
+    "Music",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_011.wav": {
+  "top": [
+   [
+    "Coin (dropping)",
+    0.08
+   ],
+   [
+    "Beep, bleep",
+    0.04
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Ringtone",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_012.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.07
+   ],
+   [
+    "Typing",
+    0.03
+   ],
+   [
+    "Rattle",
+    0.02
+   ],
+   [
+    "Coin (dropping)",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_013.wav": {
+  "top": [
+   [
+    "Chopping (food)",
+    0.05
+   ],
+   [
+    "Knock",
+    0.02
+   ],
+   [
+    "Single-lens reflex camera",
+    0.02
+   ],
+   [
+    "Computer keyboard",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_014.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.1
+   ],
+   [
+    "Typing",
+    0.03
+   ],
+   [
+    "Typewriter",
+    0.03
+   ],
+   [
+    "Knock",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_015.wav": {
+  "top": [
+   [
+    "Tick",
+    0.04
+   ],
+   [
+    "Chopping (food)",
+    0.03
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Tick-tock",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_016.wav": {
+  "top": [
+   [
+    "Wood block",
+    0.07
+   ],
+   [
+    "Coin (dropping)",
+    0.07
+   ],
+   [
+    "Percussion",
+    0.06
+   ],
+   [
+    "Music",
+    0.05
+   ]
+  ],
+  "music": 0.05
+ },
+ "typing_burst_017.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.03
+   ],
+   [
+    "Typewriter",
+    0.03
+   ],
+   [
+    "Knock",
+    0.02
+   ],
+   [
+    "Rattle",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_018.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.11
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Ringtone",
+    0.02
+   ],
+   [
+    "Coin (dropping)",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_019.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.29
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Coin (dropping)",
+    0.02
+   ],
+   [
+    "Ringtone",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_020.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.5
+   ],
+   [
+    "Typing",
+    0.26
+   ],
+   [
+    "Typewriter",
+    0.05
+   ],
+   [
+    "Rattle",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_021.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.05
+   ],
+   [
+    "Chopping (food)",
+    0.05
+   ],
+   [
+    "Typewriter",
+    0.02
+   ],
+   [
+    "Typing",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_022.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.21
+   ],
+   [
+    "Typing",
+    0.09
+   ],
+   [
+    "Wood block",
+    0.06
+   ],
+   [
+    "Rattle",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_023.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.13
+   ],
+   [
+    "Typing",
+    0.07
+   ],
+   [
+    "Coin (dropping)",
+    0.04
+   ],
+   [
+    "Rattle",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_024.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.25
+   ],
+   [
+    "Typing",
+    0.13
+   ],
+   [
+    "Typewriter",
+    0.05
+   ],
+   [
+    "Rattle",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_025.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.15
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Ringtone",
+    0.03
+   ],
+   [
+    "Coin (dropping)",
+    0.02
+   ]
+  ],
+  "music": 0.04
+ },
+ "typing_burst_026.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.19
+   ],
+   [
+    "Coin (dropping)",
+    0.05
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Chink, clink",
+    0.01
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_027.wav": {
+  "top": [
+   [
+    "Coin (dropping)",
+    0.07
+   ],
+   [
+    "Mechanisms",
+    0.02
+   ],
+   [
+    "Whack, thwack",
+    0.02
+   ],
+   [
+    "Knock",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_028.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.07
+   ],
+   [
+    "Coin (dropping)",
+    0.04
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Ringtone",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_029.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.07
+   ],
+   [
+    "Knock",
+    0.06
+   ],
+   [
+    "Typing",
+    0.03
+   ],
+   [
+    "Rattle",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_030.wav": {
+  "top": [
+   [
+    "Tick",
+    0.03
+   ],
+   [
+    "Grunt",
+    0.02
+   ],
+   [
+    "Tick-tock",
+    0.02
+   ],
+   [
+    "Music",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_031.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.13
+   ],
+   [
+    "Knock",
+    0.12
+   ],
+   [
+    "Wood block",
+    0.07
+   ],
+   [
+    "Rattle",
+    0.05
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_032.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.08
+   ],
+   [
+    "Wood block",
+    0.07
+   ],
+   [
+    "Chopping (food)",
+    0.04
+   ],
+   [
+    "Knock",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_033.wav": {
+  "top": [
+   [
+    "Music",
+    0.11
+   ],
+   [
+    "Beep, bleep",
+    0.07
+   ],
+   [
+    "Typewriter",
+    0.05
+   ],
+   [
+    "Plop",
+    0.03
+   ]
+  ],
+  "music": 0.11
+ },
+ "typing_burst_034.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.13
+   ],
+   [
+    "Music",
+    0.06
+   ],
+   [
+    "Tick",
+    0.02
+   ],
+   [
+    "Plop",
+    0.02
+   ]
+  ],
+  "music": 0.06
+ },
+ "typing_burst_035.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.58
+   ],
+   [
+    "Typing",
+    0.36
+   ],
+   [
+    "Typewriter",
+    0.16
+   ],
+   [
+    "Rattle",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_036.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.48
+   ],
+   [
+    "Typing",
+    0.31
+   ],
+   [
+    "Typewriter",
+    0.12
+   ],
+   [
+    "Wood block",
+    0.09
+   ]
+  ],
+  "music": 0.04
+ },
+ "typing_burst_037.wav": {
+  "top": [
+   [
+    "Wood block",
+    0.15
+   ],
+   [
+    "Percussion",
+    0.13
+   ],
+   [
+    "Music",
+    0.12
+   ],
+   [
+    "Computer keyboard",
+    0.08
+   ]
+  ],
+  "music": 0.12
+ },
+ "typing_burst_038.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.22
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Chink, clink",
+    0.03
+   ],
+   [
+    "Ringtone",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_039.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.23
+   ],
+   [
+    "Typing",
+    0.08
+   ],
+   [
+    "Typewriter",
+    0.06
+   ],
+   [
+    "Wood block",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_040.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.02
+   ],
+   [
+    "Typewriter",
+    0.02
+   ],
+   [
+    "Knock",
+    0.02
+   ],
+   [
+    "Wood block",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_041.wav": {
+  "top": [
+   [
+    "Grunt",
+    0.03
+   ],
+   [
+    "Finger snapping",
+    0.02
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Tick",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_042.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.28
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Ringtone",
+    0.02
+   ],
+   [
+    "Coin (dropping)",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_043.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.11
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Tick",
+    0.02
+   ],
+   [
+    "Plop",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_044.wav": {
+  "top": [
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Plop",
+    0.05
+   ],
+   [
+    "Wood block",
+    0.03
+   ],
+   [
+    "Knock",
+    0.03
+   ]
+  ],
+  "music": 0.08
+ },
+ "typing_burst_045.wav": {
+  "top": [
+   [
+    "Grunt",
+    0.03
+   ],
+   [
+    "Tick",
+    0.02
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Finger snapping",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_046.wav": {
+  "top": [
+   [
+    "Chopping (food)",
+    0.03
+   ],
+   [
+    "Wood block",
+    0.03
+   ],
+   [
+    "Typewriter",
+    0.03
+   ],
+   [
+    "Tick",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_047.wav": {
+  "top": [
+   [
+    "Grunt",
+    0.07
+   ],
+   [
+    "Tick",
+    0.02
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Tick-tock",
+    0.01
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_048.wav": {
+  "top": [
+   [
+    "Music",
+    0.1
+   ],
+   [
+    "Typewriter",
+    0.07
+   ],
+   [
+    "Tick",
+    0.07
+   ],
+   [
+    "Tick-tock",
+    0.03
+   ]
+  ],
+  "music": 0.1
+ },
+ "typing_burst_049.wav": {
+  "top": [
+   [
+    "Wood block",
+    0.07
+   ],
+   [
+    "Computer keyboard",
+    0.06
+   ],
+   [
+    "Rattle",
+    0.05
+   ],
+   [
+    "Music",
+    0.04
+   ]
+  ],
+  "music": 0.04
+ },
+ "typing_burst_050.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.11
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Coin (dropping)",
+    0.03
+   ],
+   [
+    "Ringtone",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_051.wav": {
+  "top": [
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Finger snapping",
+    0.02
+   ],
+   [
+    "Wood block",
+    0.01
+   ],
+   [
+    "Plop",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_052.wav": {
+  "top": [
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Tick",
+    0.02
+   ],
+   [
+    "Grunt",
+    0.01
+   ],
+   [
+    "Tick-tock",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_053.wav": {
+  "top": [
+   [
+    "Tick",
+    0.05
+   ],
+   [
+    "Chopping (food)",
+    0.04
+   ],
+   [
+    "Finger snapping",
+    0.03
+   ],
+   [
+    "Tick-tock",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_054.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.27
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Coin (dropping)",
+    0.02
+   ],
+   [
+    "Ringtone",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_055.wav": {
+  "top": [
+   [
+    "Computer keyboard",
+    0.41
+   ],
+   [
+    "Typing",
+    0.2
+   ],
+   [
+    "Rattle",
+    0.03
+   ],
+   [
+    "Wood block",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_056.wav": {
+  "top": [
+   [
+    "Tick",
+    0.04
+   ],
+   [
+    "Tick-tock",
+    0.02
+   ],
+   [
+    "Grunt",
+    0.02
+   ],
+   [
+    "Ding",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_057.wav": {
+  "top": [
+   [
+    "Tick",
+    0.08
+   ],
+   [
+    "Tick-tock",
+    0.04
+   ],
+   [
+    "Grunt",
+    0.02
+   ],
+   [
+    "Ding",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_058.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.15
+   ],
+   [
+    "Music",
+    0.06
+   ],
+   [
+    "Knock",
+    0.04
+   ],
+   [
+    "Tick",
+    0.04
+   ]
+  ],
+  "music": 0.06
+ },
+ "typing_burst_059.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.44
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Ding",
+    0.01
+   ],
+   [
+    "Ringtone",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_060.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.41
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Ding",
+    0.02
+   ],
+   [
+    "Clang",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_061.wav": {
+  "top": [
+   [
+    "Creak",
+    0.23
+   ],
+   [
+    "Mechanisms",
+    0.17
+   ],
+   [
+    "Coin (dropping)",
+    0.08
+   ],
+   [
+    "Gears",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_062.wav": {
+  "top": [
+   [
+    "Tick",
+    0.04
+   ],
+   [
+    "Grunt",
+    0.02
+   ],
+   [
+    "Tick-tock",
+    0.02
+   ],
+   [
+    "Ding",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_063.wav": {
+  "top": [
+   [
+    "Tick",
+    0.06
+   ],
+   [
+    "Tick-tock",
+    0.04
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Coin (dropping)",
+    0.01
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_064.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.09
+   ],
+   [
+    "Coin (dropping)",
+    0.04
+   ],
+   [
+    "Clang",
+    0.02
+   ],
+   [
+    "Music",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_065.wav": {
+  "top": [
+   [
+    "Tick",
+    0.08
+   ],
+   [
+    "Tick-tock",
+    0.05
+   ],
+   [
+    "Ding",
+    0.02
+   ],
+   [
+    "Grunt",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_066.wav": {
+  "top": [
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Ringtone",
+    0.08
+   ],
+   [
+    "Beep, bleep",
+    0.08
+   ],
+   [
+    "Plop",
+    0.01
+   ]
+  ],
+  "music": 0.08
+ },
+ "typing_burst_067.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.34
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Coin (dropping)",
+    0.02
+   ],
+   [
+    "Ringtone",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_068.wav": {
+  "top": [
+   [
+    "Tick",
+    0.08
+   ],
+   [
+    "Tick-tock",
+    0.03
+   ],
+   [
+    "Finger snapping",
+    0.01
+   ],
+   [
+    "Plop",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_069.wav": {
+  "top": [
+   [
+    "Tick",
+    0.04
+   ],
+   [
+    "Grunt",
+    0.02
+   ],
+   [
+    "Tick-tock",
+    0.02
+   ],
+   [
+    "Music",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_070.wav": {
+  "top": [
+   [
+    "Grunt",
+    0.05
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Beep, bleep",
+    0.01
+   ],
+   [
+    "Tick",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_071.wav": {
+  "top": [
+   [
+    "Coin (dropping)",
+    0.3
+   ],
+   [
+    "Creak",
+    0.08
+   ],
+   [
+    "Scrape",
+    0.05
+   ],
+   [
+    "Mechanisms",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_072.wav": {
+  "top": [
+   [
+    "Wood block",
+    0.09
+   ],
+   [
+    "Computer keyboard",
+    0.08
+   ],
+   [
+    "Rattle",
+    0.04
+   ],
+   [
+    "Knock",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_073.wav": {
+  "top": [
+   [
+    "Wood block",
+    0.19
+   ],
+   [
+    "Rattle",
+    0.13
+   ],
+   [
+    "Knock",
+    0.12
+   ],
+   [
+    "Percussion",
+    0.08
+   ]
+  ],
+  "music": 0.02
+ },
+ "typing_burst_074.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.18
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Ding",
+    0.01
+   ],
+   [
+    "Coin (dropping)",
+    0.01
+   ]
+  ],
+  "music": 0.03
+ },
+ "typing_burst_075.wav": {
+  "top": [
+   [
+    "Wood block",
+    0.09
+   ],
+   [
+    "Computer keyboard",
+    0.06
+   ],
+   [
+    "Rattle",
+    0.05
+   ],
+   [
+    "Knock",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_076.wav": {
+  "top": [
+   [
+    "Plop",
+    0.18
+   ],
+   [
+    "Tick",
+    0.06
+   ],
+   [
+    "Wood block",
+    0.03
+   ],
+   [
+    "Tick-tock",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_077.wav": {
+  "top": [
+   [
+    "Wood block",
+    0.19
+   ],
+   [
+    "Percussion",
+    0.11
+   ],
+   [
+    "Computer keyboard",
+    0.06
+   ],
+   [
+    "Rattle",
+    0.04
+   ]
+  ],
+  "music": 0.04
+ },
+ "typing_burst_078.wav": {
+  "top": [
+   [
+    "Wood block",
+    0.49
+   ],
+   [
+    "Percussion",
+    0.34
+   ],
+   [
+    "Drum",
+    0.1
+   ],
+   [
+    "Music",
+    0.1
+   ]
+  ],
+  "music": 0.1
+ },
+ "typing_burst_079.wav": {
+  "top": [
+   [
+    "Tick",
+    0.1
+   ],
+   [
+    "Tick-tock",
+    0.04
+   ],
+   [
+    "Beep, bleep",
+    0.03
+   ],
+   [
+    "Single-lens reflex camera",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_080.wav": {
+  "top": [
+   [
+    "Tick",
+    0.16
+   ],
+   [
+    "Tick-tock",
+    0.11
+   ],
+   [
+    "Knock",
+    0.07
+   ],
+   [
+    "Clock",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_081.wav": {
+  "top": [
+   [
+    "Knock",
+    0.12
+   ],
+   [
+    "Tick",
+    0.12
+   ],
+   [
+    "Tick-tock",
+    0.08
+   ],
+   [
+    "Rattle",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_082.wav": {
+  "top": [
+   [
+    "Tick",
+    0.11
+   ],
+   [
+    "Tick-tock",
+    0.04
+   ],
+   [
+    "Beep, bleep",
+    0.03
+   ],
+   [
+    "Grunt",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "typing_burst_083.wav": {
+  "top": [
+   [
+    "Beep, bleep",
+    0.09
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Clang",
+    0.01
+   ],
+   [
+    "Grunt",
+    0.01
+   ]
+  ],
+  "music": 0.04
+ }
+}

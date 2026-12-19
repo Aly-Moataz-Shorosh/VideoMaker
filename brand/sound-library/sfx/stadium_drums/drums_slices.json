@@ -1,0 +1,39 @@
+{
+ "source": "_raw/clean/stadium_drums.wav",
+ "items": [
+  {
+   "file": "drums_full.wav",
+   "dur": 89.84
+  },
+  {
+   "file": "drums_loop01.wav",
+   "src_s": 2.0,
+   "dur": 15.0,
+   "loop": true
+  },
+  {
+   "file": "drums_loop02.wav",
+   "src_s": 17.0,
+   "dur": 15.0,
+   "loop": true
+  },
+  {
+   "file": "drums_loop03.wav",
+   "src_s": 32.0,
+   "dur": 15.0,
+   "loop": true
+  },
+  {
+   "file": "drums_loop04.wav",
+   "src_s": 47.0,
+   "dur": 15.0,
+   "loop": true
+  },
+  {
+   "file": "drums_loop05.wav",
+   "src_s": 62.0,
+   "dur": 15.0,
+   "loop": true
+  }
+ ]
+}

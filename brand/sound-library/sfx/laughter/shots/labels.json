@@ -1,0 +1,191 @@
+{
+ "laugh_001.wav": {
+  "top": [
+   [
+    "Hair dryer",
+    0.14
+   ],
+   [
+    "Screaming",
+    0.08
+   ],
+   [
+    "Gasp",
+    0.06
+   ],
+   [
+    "Groan",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "laugh_002.wav": {
+  "top": [
+   [
+    "Hair dryer",
+    0.63
+   ],
+   [
+    "Whoop",
+    0.01
+   ],
+   [
+    "Slap, smack",
+    0.01
+   ],
+   [
+    "Screaming",
+    0.01
+   ]
+  ],
+  "music": 0.0
+ },
+ "laugh_003.wav": {
+  "top": [
+   [
+    "Hair dryer",
+    0.78
+   ],
+   [
+    "Static",
+    0.02
+   ],
+   [
+    "Slap, smack",
+    0.01
+   ],
+   [
+    "White noise",
+    0.01
+   ]
+  ],
+  "music": 0.0
+ },
+ "laugh_004.wav": {
+  "top": [
+   [
+    "Hair dryer",
+    0.14
+   ],
+   [
+    "Static",
+    0.03
+   ],
+   [
+    "White noise",
+    0.03
+   ],
+   [
+    "Hiss",
+    0.03
+   ]
+  ],
+  "music": 0.0
+ },
+ "laugh_005.wav": {
+  "top": [
+   [
+    "Hair dryer",
+    0.05
+   ],
+   [
+    "Clapping",
+    0.03
+   ],
+   [
+    "Crowd",
+    0.02
+   ],
+   [
+    "Slap, smack",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "laugh_006.wav": {
+  "top": [
+   [
+    "Hair dryer",
+    0.14
+   ],
+   [
+    "Static",
+    0.06
+   ],
+   [
+    "White noise",
+    0.05
+   ],
+   [
+    "Groan",
+    0.01
+   ]
+  ],
+  "music": 0.0
+ },
+ "laugh_007.wav": {
+  "top": [
+   [
+    "Hair dryer",
+    0.08
+   ],
+   [
+    "Static",
+    0.06
+   ],
+   [
+    "White noise",
+    0.05
+   ],
+   [
+    "Groan",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "laugh_008.wav": {
+  "top": [
+   [
+    "Static",
+    0.13
+   ],
+   [
+    "White noise",
+    0.07
+   ],
+   [
+    "Spray",
+    0.01
+   ],
+   [
+    "Steam",
+    0.01
+   ]
+  ],
+  "music": 0.0
+ },
+ "laugh_009.wav": {
+  "top": [
+   [
+    "Static",
+    0.07
+   ],
+   [
+    "Snort",
+    0.06
+   ],
+   [
+    "White noise",
+    0.03
+   ],
+   [
+    "Animal",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ }
+}

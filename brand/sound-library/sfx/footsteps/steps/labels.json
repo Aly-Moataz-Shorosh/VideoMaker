@@ -1,0 +1,2711 @@
+{
+ "step_001.wav": {
+  "top": [
+   [
+    "Wind noise (microphone)",
+    0.23
+   ],
+   [
+    "Wind",
+    0.14
+   ],
+   [
+    "Boat, Water vehicle",
+    0.03
+   ],
+   [
+    "Vehicle",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_002.wav": {
+  "top": [
+   [
+    "Wind noise (microphone)",
+    0.27
+   ],
+   [
+    "Wind",
+    0.18
+   ],
+   [
+    "Boat, Water vehicle",
+    0.11
+   ],
+   [
+    "Vehicle",
+    0.09
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_003.wav": {
+  "top": [
+   [
+    "Wind noise (microphone)",
+    0.05
+   ],
+   [
+    "Wind",
+    0.05
+   ],
+   [
+    "Explosion",
+    0.05
+   ],
+   [
+    "Vehicle",
+    0.04
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_004.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.06
+   ],
+   [
+    "Music",
+    0.06
+   ],
+   [
+    "Explosion",
+    0.03
+   ],
+   [
+    "Car",
+    0.03
+   ]
+  ],
+  "music": 0.06
+ },
+ "step_005.wav": {
+  "top": [
+   [
+    "Bang",
+    0.42
+   ],
+   [
+    "Burst, pop",
+    0.18
+   ],
+   [
+    "Explosion",
+    0.15
+   ],
+   [
+    "Slam",
+    0.08
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_006.wav": {
+  "top": [
+   [
+    "Bang",
+    0.21
+   ],
+   [
+    "Music",
+    0.09
+   ],
+   [
+    "Explosion",
+    0.09
+   ],
+   [
+    "Burst, pop",
+    0.07
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_007.wav": {
+  "top": [
+   [
+    "Knock",
+    0.24
+   ],
+   [
+    "Music",
+    0.09
+   ],
+   [
+    "Slam",
+    0.07
+   ],
+   [
+    "Bang",
+    0.04
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_008.wav": {
+  "top": [
+   [
+    "Music",
+    0.21
+   ],
+   [
+    "Bang",
+    0.07
+   ],
+   [
+    "Vehicle",
+    0.04
+   ],
+   [
+    "Slam",
+    0.04
+   ]
+  ],
+  "music": 0.21
+ },
+ "step_009.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.28
+   ],
+   [
+    "Vehicle",
+    0.2
+   ],
+   [
+    "Car",
+    0.18
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_010.wav": {
+  "top": [
+   [
+    "Heart sounds, heartbeat",
+    0.28
+   ],
+   [
+    "Throbbing",
+    0.24
+   ],
+   [
+    "Hum",
+    0.23
+   ],
+   [
+    "Vehicle",
+    0.06
+   ]
+  ],
+  "music": 0.0
+ },
+ "step_011.wav": {
+  "top": [
+   [
+    "Throbbing",
+    0.69
+   ],
+   [
+    "Hum",
+    0.6
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.39
+   ],
+   [
+    "Static",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_012.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.24
+   ],
+   [
+    "Burst, pop",
+    0.15
+   ],
+   [
+    "Music",
+    0.06
+   ],
+   [
+    "Vehicle",
+    0.04
+   ]
+  ],
+  "music": 0.06
+ },
+ "step_013.wav": {
+  "top": [
+   [
+    "Slam",
+    0.13
+   ],
+   [
+    "Knock",
+    0.08
+   ],
+   [
+    "Music",
+    0.05
+   ],
+   [
+    "Bang",
+    0.05
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_014.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.1
+   ],
+   [
+    "Vehicle",
+    0.09
+   ],
+   [
+    "Car",
+    0.06
+   ],
+   [
+    "Burst, pop",
+    0.06
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_015.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.08
+   ],
+   [
+    "Burst, pop",
+    0.05
+   ],
+   [
+    "Animal",
+    0.03
+   ],
+   [
+    "Eruption",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_016.wav": {
+  "top": [
+   [
+    "Knock",
+    0.07
+   ],
+   [
+    "Music",
+    0.05
+   ],
+   [
+    "Vehicle",
+    0.04
+   ],
+   [
+    "Car",
+    0.04
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_017.wav": {
+  "top": [
+   [
+    "Knock",
+    0.1
+   ],
+   [
+    "Throbbing",
+    0.06
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.05
+   ],
+   [
+    "Hum",
+    0.05
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_018.wav": {
+  "top": [
+   [
+    "Knock",
+    0.07
+   ],
+   [
+    "Vehicle",
+    0.05
+   ],
+   [
+    "Car",
+    0.04
+   ],
+   [
+    "Chopping (food)",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_019.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.09
+   ],
+   [
+    "Car",
+    0.07
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Explosion",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_020.wav": {
+  "top": [
+   [
+    "Music",
+    0.14
+   ],
+   [
+    "Bang",
+    0.09
+   ],
+   [
+    "Explosion",
+    0.07
+   ],
+   [
+    "Car",
+    0.05
+   ]
+  ],
+  "music": 0.14
+ },
+ "step_021.wav": {
+  "top": [
+   [
+    "Bang",
+    0.16
+   ],
+   [
+    "Knock",
+    0.11
+   ],
+   [
+    "Slam",
+    0.07
+   ],
+   [
+    "Music",
+    0.06
+   ]
+  ],
+  "music": 0.06
+ },
+ "step_022.wav": {
+  "top": [
+   [
+    "Bang",
+    0.16
+   ],
+   [
+    "Explosion",
+    0.11
+   ],
+   [
+    "Burst, pop",
+    0.07
+   ],
+   [
+    "Music",
+    0.07
+   ]
+  ],
+  "music": 0.07
+ },
+ "step_023.wav": {
+  "top": [
+   [
+    "Knock",
+    0.07
+   ],
+   [
+    "Music",
+    0.06
+   ],
+   [
+    "Fireworks",
+    0.04
+   ],
+   [
+    "Vehicle",
+    0.03
+   ]
+  ],
+  "music": 0.06
+ },
+ "step_024.wav": {
+  "top": [
+   [
+    "Music",
+    0.29
+   ],
+   [
+    "Musical instrument",
+    0.02
+   ],
+   [
+    "Guitar",
+    0.02
+   ],
+   [
+    "Plucked string instrument",
+    0.02
+   ]
+  ],
+  "music": 0.29
+ },
+ "step_025.wav": {
+  "top": [
+   [
+    "Wind noise (microphone)",
+    0.22
+   ],
+   [
+    "Explosion",
+    0.14
+   ],
+   [
+    "Wind",
+    0.13
+   ],
+   [
+    "Burst, pop",
+    0.05
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_026.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.24
+   ],
+   [
+    "Eruption",
+    0.22
+   ],
+   [
+    "Explosion",
+    0.13
+   ],
+   [
+    "Car",
+    0.09
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_027.wav": {
+  "top": [
+   [
+    "Music",
+    0.14
+   ],
+   [
+    "Vehicle",
+    0.05
+   ],
+   [
+    "Car",
+    0.03
+   ],
+   [
+    "Bang",
+    0.02
+   ]
+  ],
+  "music": 0.14
+ },
+ "step_028.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.16
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ],
+   [
+    "Vehicle",
+    0.05
+   ],
+   [
+    "Wind noise (microphone)",
+    0.04
+   ]
+  ],
+  "music": 0.04
+ },
+ "step_029.wav": {
+  "top": [
+   [
+    "Knock",
+    0.1
+   ],
+   [
+    "Slam",
+    0.08
+   ],
+   [
+    "Bang",
+    0.07
+   ],
+   [
+    "Door",
+    0.05
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_030.wav": {
+  "top": [
+   [
+    "Music",
+    0.13
+   ],
+   [
+    "Vehicle",
+    0.05
+   ],
+   [
+    "Motorboat, speedboat",
+    0.03
+   ],
+   [
+    "Boat, Water vehicle",
+    0.02
+   ]
+  ],
+  "music": 0.13
+ },
+ "step_031.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.41
+   ],
+   [
+    "Burst, pop",
+    0.19
+   ],
+   [
+    "Bang",
+    0.11
+   ],
+   [
+    "Music",
+    0.06
+   ]
+  ],
+  "music": 0.06
+ },
+ "step_032.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.68
+   ],
+   [
+    "Burst, pop",
+    0.4
+   ],
+   [
+    "Bang",
+    0.09
+   ],
+   [
+    "Music",
+    0.07
+   ]
+  ],
+  "music": 0.07
+ },
+ "step_033.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.67
+   ],
+   [
+    "Burst, pop",
+    0.32
+   ],
+   [
+    "Eruption",
+    0.22
+   ],
+   [
+    "Rumble",
+    0.11
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_034.wav": {
+  "top": [
+   [
+    "Music",
+    0.18
+   ],
+   [
+    "Bang",
+    0.15
+   ],
+   [
+    "Slam",
+    0.06
+   ],
+   [
+    "Explosion",
+    0.04
+   ]
+  ],
+  "music": 0.18
+ },
+ "step_035.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.32
+   ],
+   [
+    "Burst, pop",
+    0.16
+   ],
+   [
+    "Music",
+    0.09
+   ],
+   [
+    "Bang",
+    0.09
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_036.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.2
+   ],
+   [
+    "Vehicle",
+    0.11
+   ],
+   [
+    "Car",
+    0.09
+   ],
+   [
+    "Burst, pop",
+    0.09
+   ]
+  ],
+  "music": 0.06
+ },
+ "step_037.wav": {
+  "top": [
+   [
+    "Music",
+    0.32
+   ],
+   [
+    "Bang",
+    0.15
+   ],
+   [
+    "Explosion",
+    0.05
+   ],
+   [
+    "Burst, pop",
+    0.05
+   ]
+  ],
+  "music": 0.32
+ },
+ "step_038.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.21
+   ],
+   [
+    "Car",
+    0.16
+   ],
+   [
+    "Vehicle",
+    0.13
+   ],
+   [
+    "Burst, pop",
+    0.09
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_039.wav": {
+  "top": [
+   [
+    "Music",
+    0.32
+   ],
+   [
+    "Bang",
+    0.22
+   ],
+   [
+    "Explosion",
+    0.12
+   ],
+   [
+    "Burst, pop",
+    0.08
+   ]
+  ],
+  "music": 0.32
+ },
+ "step_040.wav": {
+  "top": [
+   [
+    "Throbbing",
+    0.3
+   ],
+   [
+    "Vehicle",
+    0.22
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.17
+   ],
+   [
+    "Car",
+    0.13
+   ]
+  ],
+  "music": 0.0
+ },
+ "step_041.wav": {
+  "top": [
+   [
+    "Throbbing",
+    0.08
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.04
+   ],
+   [
+    "Vehicle",
+    0.03
+   ],
+   [
+    "Car",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_042.wav": {
+  "top": [
+   [
+    "Music",
+    0.28
+   ],
+   [
+    "Bang",
+    0.11
+   ],
+   [
+    "Explosion",
+    0.03
+   ],
+   [
+    "Musical instrument",
+    0.03
+   ]
+  ],
+  "music": 0.28
+ },
+ "step_043.wav": {
+  "top": [
+   [
+    "Music",
+    0.25
+   ],
+   [
+    "Bang",
+    0.18
+   ],
+   [
+    "Slam",
+    0.03
+   ],
+   [
+    "Explosion",
+    0.03
+   ]
+  ],
+  "music": 0.25
+ },
+ "step_044.wav": {
+  "top": [
+   [
+    "Music",
+    0.19
+   ],
+   [
+    "Bang",
+    0.18
+   ],
+   [
+    "Explosion",
+    0.06
+   ],
+   [
+    "Burst, pop",
+    0.05
+   ]
+  ],
+  "music": 0.19
+ },
+ "step_045.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.33
+   ],
+   [
+    "Bang",
+    0.33
+   ],
+   [
+    "Burst, pop",
+    0.23
+   ],
+   [
+    "Music",
+    0.09
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_046.wav": {
+  "top": [
+   [
+    "Bang",
+    0.18
+   ],
+   [
+    "Explosion",
+    0.11
+   ],
+   [
+    "Slam",
+    0.08
+   ],
+   [
+    "Burst, pop",
+    0.08
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_047.wav": {
+  "top": [
+   [
+    "Music",
+    0.29
+   ],
+   [
+    "Bang",
+    0.1
+   ],
+   [
+    "Musical instrument",
+    0.03
+   ],
+   [
+    "Vehicle",
+    0.02
+   ]
+  ],
+  "music": 0.29
+ },
+ "step_048.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.28
+   ],
+   [
+    "Car",
+    0.27
+   ],
+   [
+    "Explosion",
+    0.13
+   ],
+   [
+    "Burst, pop",
+    0.05
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_049.wav": {
+  "top": [
+   [
+    "Music",
+    0.31
+   ],
+   [
+    "Bang",
+    0.1
+   ],
+   [
+    "Slam",
+    0.06
+   ],
+   [
+    "Drum",
+    0.06
+   ]
+  ],
+  "music": 0.31
+ },
+ "step_050.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.2
+   ],
+   [
+    "Bang",
+    0.11
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ],
+   [
+    "Music",
+    0.08
+   ]
+  ],
+  "music": 0.08
+ },
+ "step_051.wav": {
+  "top": [
+   [
+    "Music",
+    0.36
+   ],
+   [
+    "Bang",
+    0.09
+   ],
+   [
+    "Musical instrument",
+    0.05
+   ],
+   [
+    "Electronic music",
+    0.03
+   ]
+  ],
+  "music": 0.36
+ },
+ "step_052.wav": {
+  "top": [
+   [
+    "Bang",
+    0.23
+   ],
+   [
+    "Explosion",
+    0.15
+   ],
+   [
+    "Slam",
+    0.1
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_053.wav": {
+  "top": [
+   [
+    "Car",
+    0.14
+   ],
+   [
+    "Vehicle",
+    0.11
+   ],
+   [
+    "Music",
+    0.05
+   ],
+   [
+    "Explosion",
+    0.05
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_054.wav": {
+  "top": [
+   [
+    "Music",
+    0.22
+   ],
+   [
+    "Bang",
+    0.05
+   ],
+   [
+    "Explosion",
+    0.03
+   ],
+   [
+    "Vehicle",
+    0.02
+   ]
+  ],
+  "music": 0.22
+ },
+ "step_055.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.28
+   ],
+   [
+    "Car",
+    0.23
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.07
+   ],
+   [
+    "Engine",
+    0.05
+   ]
+  ],
+  "music": 0.04
+ },
+ "step_056.wav": {
+  "top": [
+   [
+    "Music",
+    0.36
+   ],
+   [
+    "Bang",
+    0.16
+   ],
+   [
+    "Slam",
+    0.07
+   ],
+   [
+    "Musical instrument",
+    0.04
+   ]
+  ],
+  "music": 0.36
+ },
+ "step_057.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.11
+   ],
+   [
+    "Car",
+    0.11
+   ],
+   [
+    "Explosion",
+    0.1
+   ],
+   [
+    "Burst, pop",
+    0.05
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_058.wav": {
+  "top": [
+   [
+    "Music",
+    0.3
+   ],
+   [
+    "Drum",
+    0.07
+   ],
+   [
+    "Drum kit",
+    0.05
+   ],
+   [
+    "Bang",
+    0.05
+   ]
+  ],
+  "music": 0.3
+ },
+ "step_059.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.28
+   ],
+   [
+    "Car",
+    0.16
+   ],
+   [
+    "Motorboat, speedboat",
+    0.07
+   ],
+   [
+    "Wind noise (microphone)",
+    0.06
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_060.wav": {
+  "top": [
+   [
+    "Music",
+    0.13
+   ],
+   [
+    "Slam",
+    0.09
+   ],
+   [
+    "Bang",
+    0.09
+   ],
+   [
+    "Knock",
+    0.04
+   ]
+  ],
+  "music": 0.13
+ },
+ "step_061.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.27
+   ],
+   [
+    "Music",
+    0.15
+   ],
+   [
+    "Burst, pop",
+    0.15
+   ],
+   [
+    "Bang",
+    0.08
+   ]
+  ],
+  "music": 0.15
+ },
+ "step_062.wav": {
+  "top": [
+   [
+    "Music",
+    0.35
+   ],
+   [
+    "Musical instrument",
+    0.05
+   ],
+   [
+    "Drum",
+    0.04
+   ],
+   [
+    "Bang",
+    0.03
+   ]
+  ],
+  "music": 0.35
+ },
+ "step_063.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.29
+   ],
+   [
+    "Burst, pop",
+    0.29
+   ],
+   [
+    "Fireworks",
+    0.14
+   ],
+   [
+    "Firecracker",
+    0.12
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_064.wav": {
+  "top": [
+   [
+    "Bang",
+    0.13
+   ],
+   [
+    "Burst, pop",
+    0.13
+   ],
+   [
+    "Explosion",
+    0.13
+   ],
+   [
+    "Slam",
+    0.08
+   ]
+  ],
+  "music": 0.04
+ },
+ "step_065.wav": {
+  "top": [
+   [
+    "Bang",
+    0.3
+   ],
+   [
+    "Explosion",
+    0.19
+   ],
+   [
+    "Burst, pop",
+    0.13
+   ],
+   [
+    "Music",
+    0.12
+   ]
+  ],
+  "music": 0.12
+ },
+ "step_066.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.2
+   ],
+   [
+    "Burst, pop",
+    0.16
+   ],
+   [
+    "Bang",
+    0.07
+   ],
+   [
+    "Artillery fire",
+    0.06
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_067.wav": {
+  "top": [
+   [
+    "Music",
+    0.31
+   ],
+   [
+    "Drum",
+    0.1
+   ],
+   [
+    "Drum kit",
+    0.06
+   ],
+   [
+    "Musical instrument",
+    0.06
+   ]
+  ],
+  "music": 0.31
+ },
+ "step_068.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.63
+   ],
+   [
+    "Burst, pop",
+    0.35
+   ],
+   [
+    "Bang",
+    0.11
+   ],
+   [
+    "Eruption",
+    0.09
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_069.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.25
+   ],
+   [
+    "Bang",
+    0.24
+   ],
+   [
+    "Burst, pop",
+    0.16
+   ],
+   [
+    "Slam",
+    0.08
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_070.wav": {
+  "top": [
+   [
+    "Music",
+    0.19
+   ],
+   [
+    "Bang",
+    0.06
+   ],
+   [
+    "Slam",
+    0.04
+   ],
+   [
+    "Knock",
+    0.03
+   ]
+  ],
+  "music": 0.19
+ },
+ "step_071.wav": {
+  "top": [
+   [
+    "Fireworks",
+    0.15
+   ],
+   [
+    "Explosion",
+    0.12
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ],
+   [
+    "Firecracker",
+    0.07
+   ]
+  ],
+  "music": 0.04
+ },
+ "step_072.wav": {
+  "top": [
+   [
+    "Slam",
+    0.17
+   ],
+   [
+    "Explosion",
+    0.13
+   ],
+   [
+    "Burst, pop",
+    0.12
+   ],
+   [
+    "Bang",
+    0.08
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_073.wav": {
+  "top": [
+   [
+    "Music",
+    0.29
+   ],
+   [
+    "Bang",
+    0.05
+   ],
+   [
+    "Musical instrument",
+    0.03
+   ],
+   [
+    "Vehicle",
+    0.03
+   ]
+  ],
+  "music": 0.29
+ },
+ "step_074.wav": {
+  "top": [
+   [
+    "Music",
+    0.18
+   ],
+   [
+    "Bang",
+    0.08
+   ],
+   [
+    "Slam",
+    0.04
+   ],
+   [
+    "Explosion",
+    0.04
+   ]
+  ],
+  "music": 0.18
+ },
+ "step_075.wav": {
+  "top": [
+   [
+    "Music",
+    0.12
+   ],
+   [
+    "Knock",
+    0.12
+   ],
+   [
+    "Fireworks",
+    0.07
+   ],
+   [
+    "Percussion",
+    0.03
+   ]
+  ],
+  "music": 0.12
+ },
+ "step_076.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.15
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.08
+   ],
+   [
+    "Burst, pop",
+    0.07
+   ],
+   [
+    "Music",
+    0.06
+   ]
+  ],
+  "music": 0.06
+ },
+ "step_077.wav": {
+  "top": [
+   [
+    "Music",
+    0.21
+   ],
+   [
+    "Bang",
+    0.11
+   ],
+   [
+    "Explosion",
+    0.09
+   ],
+   [
+    "Burst, pop",
+    0.05
+   ]
+  ],
+  "music": 0.21
+ },
+ "step_078.wav": {
+  "top": [
+   [
+    "Music",
+    0.24
+   ],
+   [
+    "Bang",
+    0.14
+   ],
+   [
+    "Knock",
+    0.08
+   ],
+   [
+    "Slam",
+    0.06
+   ]
+  ],
+  "music": 0.24
+ },
+ "step_079.wav": {
+  "top": [
+   [
+    "Bang",
+    0.39
+   ],
+   [
+    "Explosion",
+    0.16
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ],
+   [
+    "Music",
+    0.09
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_080.wav": {
+  "top": [
+   [
+    "Throbbing",
+    0.46
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.3
+   ],
+   [
+    "Hum",
+    0.29
+   ],
+   [
+    "Heart murmur",
+    0.05
+   ]
+  ],
+  "music": 0.04
+ },
+ "step_081.wav": {
+  "top": [
+   [
+    "Hum",
+    0.29
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.27
+   ],
+   [
+    "Throbbing",
+    0.26
+   ],
+   [
+    "Explosion",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_082.wav": {
+  "top": [
+   [
+    "Car",
+    0.27
+   ],
+   [
+    "Vehicle",
+    0.26
+   ],
+   [
+    "Rumble",
+    0.15
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.11
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_083.wav": {
+  "top": [
+   [
+    "Throbbing",
+    0.84
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.8
+   ],
+   [
+    "Hum",
+    0.74
+   ],
+   [
+    "Heart murmur",
+    0.04
+   ]
+  ],
+  "music": 0.0
+ },
+ "step_084.wav": {
+  "top": [
+   [
+    "Throbbing",
+    0.49
+   ],
+   [
+    "Hum",
+    0.47
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.3
+   ],
+   [
+    "Heart murmur",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_085.wav": {
+  "top": [
+   [
+    "Rumble",
+    0.18
+   ],
+   [
+    "Car",
+    0.16
+   ],
+   [
+    "Vehicle",
+    0.16
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.07
+   ]
+  ],
+  "music": 0.06
+ },
+ "step_086.wav": {
+  "top": [
+   [
+    "Car",
+    0.22
+   ],
+   [
+    "Vehicle",
+    0.19
+   ],
+   [
+    "Rumble",
+    0.1
+   ],
+   [
+    "Explosion",
+    0.08
+   ]
+  ],
+  "music": 0.08
+ },
+ "step_087.wav": {
+  "top": [
+   [
+    "Music",
+    0.22
+   ],
+   [
+    "Car",
+    0.16
+   ],
+   [
+    "Vehicle",
+    0.16
+   ],
+   [
+    "Rumble",
+    0.07
+   ]
+  ],
+  "music": 0.22
+ },
+ "step_088.wav": {
+  "top": [
+   [
+    "Heart sounds, heartbeat",
+    0.15
+   ],
+   [
+    "Explosion",
+    0.15
+   ],
+   [
+    "Throbbing",
+    0.09
+   ],
+   [
+    "Burst, pop",
+    0.08
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_089.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.32
+   ],
+   [
+    "Burst, pop",
+    0.25
+   ],
+   [
+    "Bang",
+    0.22
+   ],
+   [
+    "Slam",
+    0.05
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_090.wav": {
+  "top": [
+   [
+    "Music",
+    0.27
+   ],
+   [
+    "Bang",
+    0.06
+   ],
+   [
+    "Vehicle",
+    0.04
+   ],
+   [
+    "Car",
+    0.03
+   ]
+  ],
+  "music": 0.27
+ },
+ "step_091.wav": {
+  "top": [
+   [
+    "Bang",
+    0.28
+   ],
+   [
+    "Explosion",
+    0.15
+   ],
+   [
+    "Music",
+    0.11
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ]
+  ],
+  "music": 0.11
+ },
+ "step_092.wav": {
+  "top": [
+   [
+    "Music",
+    0.14
+   ],
+   [
+    "Explosion",
+    0.13
+   ],
+   [
+    "Burst, pop",
+    0.08
+   ],
+   [
+    "Vehicle",
+    0.03
+   ]
+  ],
+  "music": 0.14
+ },
+ "step_093.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.12
+   ],
+   [
+    "Burst, pop",
+    0.09
+   ],
+   [
+    "Vehicle",
+    0.07
+   ],
+   [
+    "Music",
+    0.04
+   ]
+  ],
+  "music": 0.04
+ },
+ "step_094.wav": {
+  "top": [
+   [
+    "Music",
+    0.13
+   ],
+   [
+    "Bang",
+    0.07
+   ],
+   [
+    "Vehicle",
+    0.05
+   ],
+   [
+    "Explosion",
+    0.04
+   ]
+  ],
+  "music": 0.13
+ },
+ "step_095.wav": {
+  "top": [
+   [
+    "Bang",
+    0.31
+   ],
+   [
+    "Explosion",
+    0.14
+   ],
+   [
+    "Music",
+    0.13
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ]
+  ],
+  "music": 0.13
+ },
+ "step_096.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.15
+   ],
+   [
+    "Car",
+    0.12
+   ],
+   [
+    "Explosion",
+    0.08
+   ],
+   [
+    "Music",
+    0.05
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_097.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.17
+   ],
+   [
+    "Vehicle",
+    0.09
+   ],
+   [
+    "Music",
+    0.09
+   ],
+   [
+    "Burst, pop",
+    0.08
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_098.wav": {
+  "top": [
+   [
+    "Wind noise (microphone)",
+    0.22
+   ],
+   [
+    "Vehicle",
+    0.2
+   ],
+   [
+    "Wind",
+    0.13
+   ],
+   [
+    "Car",
+    0.08
+   ]
+  ],
+  "music": 0.01
+ },
+ "step_099.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.32
+   ],
+   [
+    "Car",
+    0.26
+   ],
+   [
+    "Rumble",
+    0.19
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.07
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_100.wav": {
+  "top": [
+   [
+    "Rumble",
+    0.42
+   ],
+   [
+    "Vehicle",
+    0.41
+   ],
+   [
+    "Car",
+    0.29
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.07
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_101.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.36
+   ],
+   [
+    "Car",
+    0.33
+   ],
+   [
+    "Rumble",
+    0.17
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.11
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_102.wav": {
+  "top": [
+   [
+    "Car",
+    0.23
+   ],
+   [
+    "Vehicle",
+    0.19
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.09
+   ],
+   [
+    "Rumble",
+    0.07
+   ]
+  ],
+  "music": 0.07
+ },
+ "step_103.wav": {
+  "top": [
+   [
+    "Rumble",
+    0.45
+   ],
+   [
+    "Car",
+    0.35
+   ],
+   [
+    "Vehicle",
+    0.35
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.08
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_104.wav": {
+  "top": [
+   [
+    "Music",
+    0.42
+   ],
+   [
+    "Drum",
+    0.1
+   ],
+   [
+    "Musical instrument",
+    0.09
+   ],
+   [
+    "Percussion",
+    0.07
+   ]
+  ],
+  "music": 0.42
+ },
+ "step_105.wav": {
+  "top": [
+   [
+    "Music",
+    0.37
+   ],
+   [
+    "Bang",
+    0.14
+   ],
+   [
+    "Explosion",
+    0.08
+   ],
+   [
+    "Electronic music",
+    0.06
+   ]
+  ],
+  "music": 0.37
+ },
+ "step_106.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.37
+   ],
+   [
+    "Burst, pop",
+    0.32
+   ],
+   [
+    "Bang",
+    0.17
+   ],
+   [
+    "Firecracker",
+    0.04
+   ]
+  ],
+  "music": 0.04
+ },
+ "step_107.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.45
+   ],
+   [
+    "Burst, pop",
+    0.39
+   ],
+   [
+    "Bang",
+    0.18
+   ],
+   [
+    "Eruption",
+    0.04
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_108.wav": {
+  "top": [
+   [
+    "Bang",
+    0.25
+   ],
+   [
+    "Music",
+    0.16
+   ],
+   [
+    "Slam",
+    0.08
+   ],
+   [
+    "Explosion",
+    0.08
+   ]
+  ],
+  "music": 0.16
+ },
+ "step_109.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.17
+   ],
+   [
+    "Burst, pop",
+    0.12
+   ],
+   [
+    "Eruption",
+    0.06
+   ],
+   [
+    "Fireworks",
+    0.05
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_110.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.21
+   ],
+   [
+    "Music",
+    0.16
+   ],
+   [
+    "Bang",
+    0.15
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ]
+  ],
+  "music": 0.16
+ },
+ "step_111.wav": {
+  "top": [
+   [
+    "Bang",
+    0.36
+   ],
+   [
+    "Explosion",
+    0.29
+   ],
+   [
+    "Music",
+    0.21
+   ],
+   [
+    "Burst, pop",
+    0.15
+   ]
+  ],
+  "music": 0.21
+ },
+ "step_112.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.41
+   ],
+   [
+    "Bang",
+    0.28
+   ],
+   [
+    "Burst, pop",
+    0.22
+   ],
+   [
+    "Music",
+    0.08
+   ]
+  ],
+  "music": 0.08
+ },
+ "step_113.wav": {
+  "top": [
+   [
+    "Music",
+    0.31
+   ],
+   [
+    "Bang",
+    0.13
+   ],
+   [
+    "Drum",
+    0.08
+   ],
+   [
+    "Percussion",
+    0.05
+   ]
+  ],
+  "music": 0.31
+ },
+ "step_114.wav": {
+  "top": [
+   [
+    "Car",
+    0.36
+   ],
+   [
+    "Vehicle",
+    0.34
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.1
+   ],
+   [
+    "Engine",
+    0.06
+   ]
+  ],
+  "music": 0.03
+ },
+ "step_115.wav": {
+  "top": [
+   [
+    "Bang",
+    0.17
+   ],
+   [
+    "Music",
+    0.16
+   ],
+   [
+    "Explosion",
+    0.16
+   ],
+   [
+    "Burst, pop",
+    0.09
+   ]
+  ],
+  "music": 0.16
+ },
+ "step_116.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.18
+   ],
+   [
+    "Car",
+    0.11
+   ],
+   [
+    "Burst, pop",
+    0.1
+   ],
+   [
+    "Vehicle",
+    0.09
+   ]
+  ],
+  "music": 0.05
+ },
+ "step_117.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.25
+   ],
+   [
+    "Bang",
+    0.21
+   ],
+   [
+    "Burst, pop",
+    0.14
+   ],
+   [
+    "Music",
+    0.09
+   ]
+  ],
+  "music": 0.09
+ },
+ "step_118.wav": {
+  "top": [
+   [
+    "Music",
+    0.42
+   ],
+   [
+    "Musical instrument",
+    0.07
+   ],
+   [
+    "Drum",
+    0.05
+   ],
+   [
+    "Percussion",
+    0.03
+   ]
+  ],
+  "music": 0.42
+ },
+ "step_119.wav": {
+  "top": [
+   [
+    "Music",
+    0.24
+   ],
+   [
+    "Bang",
+    0.06
+   ],
+   [
+    "Rumble",
+    0.03
+   ],
+   [
+    "Vehicle",
+    0.03
+   ]
+  ],
+  "music": 0.24
+ },
+ "step_120.wav": {
+  "top": [
+   [
+    "Music",
+    0.28
+   ],
+   [
+    "Bang",
+    0.09
+   ],
+   [
+    "Drum",
+    0.04
+   ],
+   [
+    "Musical instrument",
+    0.03
+   ]
+  ],
+  "music": 0.28
+ },
+ "step_121.wav": {
+  "top": [
+   [
+    "Knock",
+    0.28
+   ],
+   [
+    "Music",
+    0.13
+   ],
+   [
+    "Bang",
+    0.04
+   ],
+   [
+    "Slam",
+    0.03
+   ]
+  ],
+  "music": 0.13
+ },
+ "step_122.wav": {
+  "top": [
+   [
+    "Music",
+    0.1
+   ],
+   [
+    "Bang",
+    0.04
+   ],
+   [
+    "Grunt",
+    0.03
+   ],
+   [
+    "Vehicle",
+    0.03
+   ]
+  ],
+  "music": 0.1
+ },
+ "step_123.wav": {
+  "top": [
+   [
+    "Bang",
+    0.1
+   ],
+   [
+    "Music",
+    0.07
+   ],
+   [
+    "Explosion",
+    0.03
+   ],
+   [
+    "Burst, pop",
+    0.03
+   ]
+  ],
+  "music": 0.07
+ },
+ "step_124.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.5
+   ],
+   [
+    "Car",
+    0.49
+   ],
+   [
+    "Rumble",
+    0.48
+   ],
+   [
+    "Motor vehicle (road)",
+    0.09
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_125.wav": {
+  "top": [
+   [
+    "Car",
+    0.41
+   ],
+   [
+    "Vehicle",
+    0.4
+   ],
+   [
+    "Rumble",
+    0.33
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.11
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_126.wav": {
+  "top": [
+   [
+    "Rumble",
+    0.36
+   ],
+   [
+    "Vehicle",
+    0.35
+   ],
+   [
+    "Car",
+    0.32
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.12
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_127.wav": {
+  "top": [
+   [
+    "Music",
+    0.12
+   ],
+   [
+    "Vehicle",
+    0.11
+   ],
+   [
+    "Car",
+    0.11
+   ],
+   [
+    "Bang",
+    0.09
+   ]
+  ],
+  "music": 0.12
+ },
+ "step_128.wav": {
+  "top": [
+   [
+    "Car",
+    0.32
+   ],
+   [
+    "Vehicle",
+    0.24
+   ],
+   [
+    "Accelerating, revving, vroom",
+    0.09
+   ],
+   [
+    "Rumble",
+    0.07
+   ]
+  ],
+  "music": 0.02
+ },
+ "step_129.wav": {
+  "top": [
+   [
+    "Music",
+    0.31
+   ],
+   [
+    "Bang",
+    0.06
+   ],
+   [
+    "Drum",
+    0.06
+   ],
+   [
+    "Percussion",
+    0.05
+   ]
+  ],
+  "music": 0.31
+ }
+}

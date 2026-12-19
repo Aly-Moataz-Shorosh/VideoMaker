@@ -1,0 +1,49 @@
+{
+ "source": "_raw/stems/M10_fx.mp3",
+ "threshold_db": -41.9,
+ "noise_db": -120.0,
+ "items": [
+  {
+   "file": "cartoon_001.wav",
+   "src_s": 2.045,
+   "dur": 2.105,
+   "peak_db": -19.8
+  },
+  {
+   "file": "cartoon_002.wav",
+   "src_s": 4.225,
+   "dur": 2.095,
+   "peak_db": -20.4
+  },
+  {
+   "file": "cartoon_003.wav",
+   "src_s": 17.145,
+   "dur": 0.685,
+   "peak_db": -23.7
+  },
+  {
+   "file": "cartoon_004.wav",
+   "src_s": 32.215,
+   "dur": 2.995,
+   "peak_db": -11.9
+  },
+  {
+   "file": "cartoon_005.wav",
+   "src_s": 54.315,
+   "dur": 0.675,
+   "peak_db": -20.4
+  },
+  {
+   "file": "cartoon_006.wav",
+   "src_s": 58.655,
+   "dur": 0.715,
+   "peak_db": -20.2
+  },
+  {
+   "file": "cartoon_007.wav",
+   "src_s": 63.075,
+   "dur": 0.835,
+   "peak_db": -20.7
+  }
+ ]
+}

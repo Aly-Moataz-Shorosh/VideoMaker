@@ -1,0 +1,3079 @@
+{
+ "sfx": [
+  {
+   "cat": "applause",
+   "ar": "تصفيق",
+   "groups": [
+    {
+     "dir": "sfx/applause",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "applause_full.wav",
+       "dur": 89.64,
+       "label": null
+      },
+      {
+       "file": "applause_loop01.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "applause_loop02.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "applause_loop03.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "applause_loop04.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "applause_loop05.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "applause_loop06.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "applause_loop07.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "applause_loop08.wav",
+       "dur": 10.0,
+       "label": null
+      }
+     ]
+    },
+    {
+     "dir": "sfx/applause/shots",
+     "name": "لقطات قصيرة",
+     "files": [
+      {
+       "file": "applause_001.wav",
+       "dur": 4.0,
+       "label": "Applause"
+      },
+      {
+       "file": "applause_002.wav",
+       "dur": 4.0,
+       "label": "Clapping"
+      },
+      {
+       "file": "applause_003.wav",
+       "dur": 4.0,
+       "label": "Music"
+      },
+      {
+       "file": "applause_004.wav",
+       "dur": 4.0,
+       "label": "Applause"
+      },
+      {
+       "file": "applause_005.wav",
+       "dur": 4.0,
+       "label": "Clapping"
+      },
+      {
+       "file": "applause_006.wav",
+       "dur": 4.0,
+       "label": "Clapping"
+      },
+      {
+       "file": "applause_007.wav",
+       "dur": 4.0,
+       "label": "Music"
+      },
+      {
+       "file": "applause_008.wav",
+       "dur": 4.0,
+       "label": "Clapping"
+      },
+      {
+       "file": "applause_009.wav",
+       "dur": 4.0,
+       "label": "Music"
+      },
+      {
+       "file": "applause_010.wav",
+       "dur": 4.0,
+       "label": "Chopping (food)"
+      },
+      {
+       "file": "applause_011.wav",
+       "dur": 4.0,
+       "label": "Music"
+      },
+      {
+       "file": "applause_012.wav",
+       "dur": 1.61,
+       "label": "Chopping (food)"
+      }
+     ]
+    }
+   ],
+   "count": 21
+  },
+  {
+   "cat": "cartoon_fx",
+   "ar": "مؤثرات كرتون",
+   "groups": [
+    {
+     "dir": "sfx/cartoon_fx",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "cartoon_001.wav",
+       "dur": 2.1,
+       "label": "Ringtone"
+      },
+      {
+       "file": "cartoon_002.wav",
+       "dur": 2.1,
+       "label": "Ringtone"
+      },
+      {
+       "file": "cartoon_003.wav",
+       "dur": 0.69,
+       "label": "Static"
+      },
+      {
+       "file": "cartoon_004.wav",
+       "dur": 3.0,
+       "label": "Music"
+      },
+      {
+       "file": "cartoon_005.wav",
+       "dur": 0.68,
+       "label": "Music"
+      },
+      {
+       "file": "cartoon_006.wav",
+       "dur": 0.71,
+       "label": "Music"
+      },
+      {
+       "file": "cartoon_007.wav",
+       "dur": 0.83,
+       "label": "Fart"
+      }
+     ]
+    }
+   ],
+   "count": 7
+  },
+  {
+   "cat": "doc_fx",
+   "ar": "مؤثرات وثائقي",
+   "groups": [
+    {
+     "dir": "sfx/doc_fx",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "docfx_001.wav",
+       "dur": 3.25,
+       "label": "Rumble"
+      },
+      {
+       "file": "docfx_002.wav",
+       "dur": 2.15,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "docfx_003.wav",
+       "dur": 2.33,
+       "label": "Whistle"
+      },
+      {
+       "file": "docfx_004.wav",
+       "dur": 1.85,
+       "label": "Snort"
+      },
+      {
+       "file": "docfx_005.wav",
+       "dur": 4.07,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "docfx_006.wav",
+       "dur": 3.17,
+       "label": "Whoosh, swoosh, swish"
+      }
+     ]
+    }
+   ],
+   "count": 6
+  },
+  {
+   "cat": "footsteps",
+   "ar": "خطوات",
+   "groups": [
+    {
+     "dir": "sfx/footsteps",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "footsteps_full.wav",
+       "dur": 117.6,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop01.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop02.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop03.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop04.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop05.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop06.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop07.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop08.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop09.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop10.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "footsteps_loop11.wav",
+       "dur": 10.0,
+       "label": null
+      }
+     ]
+    },
+    {
+     "dir": "sfx/footsteps/steps",
+     "name": "خطوة خطوة",
+     "files": [
+      {
+       "file": "step_001.wav",
+       "dur": 0.39,
+       "label": "Wind noise (microphone)"
+      },
+      {
+       "file": "step_002.wav",
+       "dur": 0.2,
+       "label": "Wind noise (microphone)"
+      },
+      {
+       "file": "step_003.wav",
+       "dur": 0.17,
+       "label": "Wind noise (microphone)"
+      },
+      {
+       "file": "step_004.wav",
+       "dur": 0.1,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_005.wav",
+       "dur": 0.14,
+       "label": "Bang"
+      },
+      {
+       "file": "step_006.wav",
+       "dur": 0.12,
+       "label": "Bang"
+      },
+      {
+       "file": "step_007.wav",
+       "dur": 0.12,
+       "label": "Knock"
+      },
+      {
+       "file": "step_008.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_009.wav",
+       "dur": 0.34,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_010.wav",
+       "dur": 1.68,
+       "label": "Heart sounds, heartbeat"
+      },
+      {
+       "file": "step_011.wav",
+       "dur": 3.54,
+       "label": "Throbbing"
+      },
+      {
+       "file": "step_012.wav",
+       "dur": 0.47,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_013.wav",
+       "dur": 0.17,
+       "label": "Slam"
+      },
+      {
+       "file": "step_014.wav",
+       "dur": 0.21,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_015.wav",
+       "dur": 0.23,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_016.wav",
+       "dur": 0.94,
+       "label": "Knock"
+      },
+      {
+       "file": "step_017.wav",
+       "dur": 0.51,
+       "label": "Knock"
+      },
+      {
+       "file": "step_018.wav",
+       "dur": 2.37,
+       "label": "Knock"
+      },
+      {
+       "file": "step_019.wav",
+       "dur": 0.23,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_020.wav",
+       "dur": 0.17,
+       "label": "Music"
+      },
+      {
+       "file": "step_021.wav",
+       "dur": 0.12,
+       "label": "Bang"
+      },
+      {
+       "file": "step_022.wav",
+       "dur": 0.15,
+       "label": "Bang"
+      },
+      {
+       "file": "step_023.wav",
+       "dur": 0.1,
+       "label": "Knock"
+      },
+      {
+       "file": "step_024.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_025.wav",
+       "dur": 0.33,
+       "label": "Wind noise (microphone)"
+      },
+      {
+       "file": "step_026.wav",
+       "dur": 4.57,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_027.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_028.wav",
+       "dur": 0.21,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_029.wav",
+       "dur": 0.17,
+       "label": "Knock"
+      },
+      {
+       "file": "step_030.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_031.wav",
+       "dur": 0.14,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_032.wav",
+       "dur": 1.55,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_033.wav",
+       "dur": 2.83,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_034.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_035.wav",
+       "dur": 0.26,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_036.wav",
+       "dur": 0.23,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_037.wav",
+       "dur": 0.17,
+       "label": "Music"
+      },
+      {
+       "file": "step_038.wav",
+       "dur": 0.29,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_039.wav",
+       "dur": 0.14,
+       "label": "Music"
+      },
+      {
+       "file": "step_040.wav",
+       "dur": 4.67,
+       "label": "Throbbing"
+      },
+      {
+       "file": "step_041.wav",
+       "dur": 0.54,
+       "label": "Throbbing"
+      },
+      {
+       "file": "step_042.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_043.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_044.wav",
+       "dur": 0.14,
+       "label": "Music"
+      },
+      {
+       "file": "step_045.wav",
+       "dur": 0.14,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_046.wav",
+       "dur": 0.14,
+       "label": "Bang"
+      },
+      {
+       "file": "step_047.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_048.wav",
+       "dur": 0.24,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_049.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_050.wav",
+       "dur": 0.17,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_051.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_052.wav",
+       "dur": 0.12,
+       "label": "Bang"
+      },
+      {
+       "file": "step_053.wav",
+       "dur": 0.28,
+       "label": "Car"
+      },
+      {
+       "file": "step_054.wav",
+       "dur": 0.17,
+       "label": "Music"
+      },
+      {
+       "file": "step_055.wav",
+       "dur": 0.39,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_056.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_057.wav",
+       "dur": 0.28,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_058.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_059.wav",
+       "dur": 0.51,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_060.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_061.wav",
+       "dur": 0.23,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_062.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_063.wav",
+       "dur": 0.17,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_064.wav",
+       "dur": 0.14,
+       "label": "Bang"
+      },
+      {
+       "file": "step_065.wav",
+       "dur": 0.12,
+       "label": "Bang"
+      },
+      {
+       "file": "step_066.wav",
+       "dur": 0.14,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_067.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_068.wav",
+       "dur": 0.21,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_069.wav",
+       "dur": 0.12,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_070.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_071.wav",
+       "dur": 0.12,
+       "label": "Fireworks"
+      },
+      {
+       "file": "step_072.wav",
+       "dur": 0.17,
+       "label": "Slam"
+      },
+      {
+       "file": "step_073.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_074.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_075.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_076.wav",
+       "dur": 0.2,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_077.wav",
+       "dur": 0.17,
+       "label": "Music"
+      },
+      {
+       "file": "step_078.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_079.wav",
+       "dur": 0.15,
+       "label": "Bang"
+      },
+      {
+       "file": "step_080.wav",
+       "dur": 0.32,
+       "label": "Throbbing"
+      },
+      {
+       "file": "step_081.wav",
+       "dur": 0.39,
+       "label": "Hum"
+      },
+      {
+       "file": "step_082.wav",
+       "dur": 0.32,
+       "label": "Car"
+      },
+      {
+       "file": "step_083.wav",
+       "dur": 3.4,
+       "label": "Throbbing"
+      },
+      {
+       "file": "step_084.wav",
+       "dur": 0.9,
+       "label": "Throbbing"
+      },
+      {
+       "file": "step_085.wav",
+       "dur": 0.26,
+       "label": "Rumble"
+      },
+      {
+       "file": "step_086.wav",
+       "dur": 0.3,
+       "label": "Car"
+      },
+      {
+       "file": "step_087.wav",
+       "dur": 0.2,
+       "label": "Music"
+      },
+      {
+       "file": "step_088.wav",
+       "dur": 0.32,
+       "label": "Heart sounds, heartbeat"
+      },
+      {
+       "file": "step_089.wav",
+       "dur": 0.14,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_090.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_091.wav",
+       "dur": 0.14,
+       "label": "Bang"
+      },
+      {
+       "file": "step_092.wav",
+       "dur": 0.32,
+       "label": "Music"
+      },
+      {
+       "file": "step_093.wav",
+       "dur": 0.4,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_094.wav",
+       "dur": 0.23,
+       "label": "Music"
+      },
+      {
+       "file": "step_095.wav",
+       "dur": 0.15,
+       "label": "Bang"
+      },
+      {
+       "file": "step_096.wav",
+       "dur": 0.29,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_097.wav",
+       "dur": 0.23,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_098.wav",
+       "dur": 0.65,
+       "label": "Wind noise (microphone)"
+      },
+      {
+       "file": "step_099.wav",
+       "dur": 1.88,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_100.wav",
+       "dur": 2.92,
+       "label": "Rumble"
+      },
+      {
+       "file": "step_101.wav",
+       "dur": 1.16,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_102.wav",
+       "dur": 0.29,
+       "label": "Car"
+      },
+      {
+       "file": "step_103.wav",
+       "dur": 0.58,
+       "label": "Rumble"
+      },
+      {
+       "file": "step_104.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_105.wav",
+       "dur": 0.17,
+       "label": "Music"
+      },
+      {
+       "file": "step_106.wav",
+       "dur": 0.15,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_107.wav",
+       "dur": 0.23,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_108.wav",
+       "dur": 0.12,
+       "label": "Bang"
+      },
+      {
+       "file": "step_109.wav",
+       "dur": 0.45,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_110.wav",
+       "dur": 0.18,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_111.wav",
+       "dur": 0.15,
+       "label": "Bang"
+      },
+      {
+       "file": "step_112.wav",
+       "dur": 0.14,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_113.wav",
+       "dur": 0.12,
+       "label": "Music"
+      },
+      {
+       "file": "step_114.wav",
+       "dur": 0.39,
+       "label": "Car"
+      },
+      {
+       "file": "step_115.wav",
+       "dur": 0.18,
+       "label": "Bang"
+      },
+      {
+       "file": "step_116.wav",
+       "dur": 0.28,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_117.wav",
+       "dur": 0.18,
+       "label": "Explosion"
+      },
+      {
+       "file": "step_118.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_119.wav",
+       "dur": 0.2,
+       "label": "Music"
+      },
+      {
+       "file": "step_120.wav",
+       "dur": 0.1,
+       "label": "Music"
+      },
+      {
+       "file": "step_121.wav",
+       "dur": 0.12,
+       "label": "Knock"
+      },
+      {
+       "file": "step_122.wav",
+       "dur": 0.14,
+       "label": "Music"
+      },
+      {
+       "file": "step_123.wav",
+       "dur": 0.15,
+       "label": "Bang"
+      },
+      {
+       "file": "step_124.wav",
+       "dur": 2.56,
+       "label": "Vehicle"
+      },
+      {
+       "file": "step_125.wav",
+       "dur": 0.64,
+       "label": "Car"
+      },
+      {
+       "file": "step_126.wav",
+       "dur": 0.71,
+       "label": "Rumble"
+      },
+      {
+       "file": "step_127.wav",
+       "dur": 0.23,
+       "label": "Music"
+      },
+      {
+       "file": "step_128.wav",
+       "dur": 0.52,
+       "label": "Car"
+      },
+      {
+       "file": "step_129.wav",
+       "dur": 0.12,
+       "label": "Music"
+      }
+     ]
+    }
+   ],
+   "count": 141
+  },
+  {
+   "cat": "hijaz_fx",
+   "ar": "مؤثرات شرقية",
+   "groups": [
+    {
+     "dir": "sfx/hijaz_fx",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "hijazfx_001.wav",
+       "dur": 3.75,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "hijazfx_002.wav",
+       "dur": 2.31,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "hijazfx_003.wav",
+       "dur": 2.56,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "hijazfx_004.wav",
+       "dur": 2.21,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "hijazfx_005.wav",
+       "dur": 4.12,
+       "label": "Music"
+      },
+      {
+       "file": "hijazfx_006.wav",
+       "dur": 4.21,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "hijazfx_007.wav",
+       "dur": 4.0,
+       "label": "Foghorn"
+      }
+     ]
+    }
+   ],
+   "count": 7
+  },
+  {
+   "cat": "kids_cheering",
+   "ar": "أطفال بيضحكوا ويهيّصوا",
+   "groups": [
+    {
+     "dir": "sfx/kids_cheering",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "kids_full.wav",
+       "dur": 59.8,
+       "label": null
+      },
+      {
+       "file": "kids_loop01.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "kids_loop02.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "kids_loop03.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "kids_loop04.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "kids_loop05.wav",
+       "dur": 10.0,
+       "label": null
+      }
+     ]
+    },
+    {
+     "dir": "sfx/kids_cheering/shots",
+     "name": "لقطات قصيرة",
+     "files": [
+      {
+       "file": "kids_001.wav",
+       "dur": 3.0,
+       "label": "Giggle"
+      },
+      {
+       "file": "kids_002.wav",
+       "dur": 3.0,
+       "label": "Laughter"
+      },
+      {
+       "file": "kids_003.wav",
+       "dur": 3.0,
+       "label": "Baby laughter"
+      },
+      {
+       "file": "kids_004.wav",
+       "dur": 3.0,
+       "label": "Giggle"
+      },
+      {
+       "file": "kids_005.wav",
+       "dur": 3.0,
+       "label": "Snort"
+      },
+      {
+       "file": "kids_006.wav",
+       "dur": 3.0,
+       "label": "Giggle"
+      },
+      {
+       "file": "kids_007.wav",
+       "dur": 3.0,
+       "label": "Giggle"
+      },
+      {
+       "file": "kids_008.wav",
+       "dur": 3.0,
+       "label": "Giggle"
+      },
+      {
+       "file": "kids_009.wav",
+       "dur": 3.0,
+       "label": "Fowl"
+      },
+      {
+       "file": "kids_010.wav",
+       "dur": 1.21,
+       "label": "Spray"
+      }
+     ]
+    }
+   ],
+   "count": 16
+  },
+  {
+   "cat": "laughter",
+   "ar": "ضحك جمهور",
+   "groups": [
+    {
+     "dir": "sfx/laughter",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "laughter_full.wav",
+       "dur": 59.6,
+       "label": null
+      },
+      {
+       "file": "laughter_loop01.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "laughter_loop02.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "laughter_loop03.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "laughter_loop04.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "laughter_loop05.wav",
+       "dur": 10.0,
+       "label": null
+      }
+     ]
+    },
+    {
+     "dir": "sfx/laughter/shots",
+     "name": "لقطات قصيرة",
+     "files": [
+      {
+       "file": "laugh_001.wav",
+       "dur": 3.0,
+       "label": "Hair dryer"
+      },
+      {
+       "file": "laugh_002.wav",
+       "dur": 3.0,
+       "label": "Hair dryer"
+      },
+      {
+       "file": "laugh_003.wav",
+       "dur": 3.0,
+       "label": "Hair dryer"
+      },
+      {
+       "file": "laugh_004.wav",
+       "dur": 3.0,
+       "label": "Hair dryer"
+      },
+      {
+       "file": "laugh_005.wav",
+       "dur": 3.0,
+       "label": "Hair dryer"
+      },
+      {
+       "file": "laugh_006.wav",
+       "dur": 3.0,
+       "label": "Hair dryer"
+      },
+      {
+       "file": "laugh_007.wav",
+       "dur": 3.0,
+       "label": "Hair dryer"
+      },
+      {
+       "file": "laugh_008.wav",
+       "dur": 3.0,
+       "label": "Static"
+      },
+      {
+       "file": "laugh_009.wav",
+       "dur": 1.21,
+       "label": "Static"
+      }
+     ]
+    }
+   ],
+   "count": 15
+  },
+  {
+   "cat": "night_countryside",
+   "ar": "ليل في الريف",
+   "groups": [
+    {
+     "dir": "sfx/night_countryside",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "night_full.wav",
+       "dur": 179.8,
+       "label": null
+      },
+      {
+       "file": "night_loop01.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "night_loop02.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "night_loop03.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "night_loop04.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "night_loop05.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "night_loop06.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "night_loop07.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "night_loop08.wav",
+       "dur": 20.0,
+       "label": null
+      }
+     ]
+    }
+   ],
+   "count": 9
+  },
+  {
+   "cat": "ocean_waves",
+   "ar": "موج بحر",
+   "groups": [
+    {
+     "dir": "sfx/ocean_waves",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "ocean_full.wav",
+       "dur": 119.92,
+       "label": null
+      },
+      {
+       "file": "ocean_loop01.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "ocean_loop02.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "ocean_loop03.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "ocean_loop04.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "ocean_loop05.wav",
+       "dur": 20.0,
+       "label": null
+      }
+     ]
+    }
+   ],
+   "count": 6
+  },
+  {
+   "cat": "paper",
+   "ar": "ورق: تقليب وكرمشة وكتابة",
+   "groups": [
+    {
+     "dir": "sfx/paper",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "paper_001.wav",
+       "dur": 1.25,
+       "label": "Vehicle"
+      },
+      {
+       "file": "paper_002.wav",
+       "dur": 1.51,
+       "label": "Train"
+      },
+      {
+       "file": "paper_003.wav",
+       "dur": 0.48,
+       "label": "Vehicle"
+      },
+      {
+       "file": "paper_004.wav",
+       "dur": 0.49,
+       "label": "Vehicle"
+      },
+      {
+       "file": "paper_005.wav",
+       "dur": 0.41,
+       "label": "Music"
+      },
+      {
+       "file": "paper_006.wav",
+       "dur": 2.27,
+       "label": "Knock"
+      },
+      {
+       "file": "paper_007.wav",
+       "dur": 5.47,
+       "label": "Knock"
+      },
+      {
+       "file": "paper_008.wav",
+       "dur": 3.67,
+       "label": "Vehicle"
+      },
+      {
+       "file": "paper_009.wav",
+       "dur": 2.65,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "paper_010.wav",
+       "dur": 0.41,
+       "label": "Vehicle"
+      },
+      {
+       "file": "paper_011.wav",
+       "dur": 4.59,
+       "label": "Knock"
+      },
+      {
+       "file": "paper_012.wav",
+       "dur": 5.04,
+       "label": "Vehicle"
+      },
+      {
+       "file": "paper_013.wav",
+       "dur": 3.1,
+       "label": "Rattle"
+      },
+      {
+       "file": "paper_014.wav",
+       "dur": 0.94,
+       "label": "Scrape"
+      },
+      {
+       "file": "paper_015.wav",
+       "dur": 1.55,
+       "label": "Knock"
+      },
+      {
+       "file": "paper_016.wav",
+       "dur": 1.55,
+       "label": "Knock"
+      },
+      {
+       "file": "paper_017.wav",
+       "dur": 1.56,
+       "label": "Knock"
+      },
+      {
+       "file": "paper_018.wav",
+       "dur": 1.83,
+       "label": "Knock"
+      },
+      {
+       "file": "paper_019.wav",
+       "dur": 0.59,
+       "label": "Knock"
+      },
+      {
+       "file": "paper_020.wav",
+       "dur": 1.8,
+       "label": "Power windows, electric windows"
+      },
+      {
+       "file": "paper_021.wav",
+       "dur": 2.31,
+       "label": "White noise"
+      },
+      {
+       "file": "paper_022.wav",
+       "dur": 1.56,
+       "label": "Static"
+      },
+      {
+       "file": "paper_023.wav",
+       "dur": 4.64,
+       "label": "Music"
+      },
+      {
+       "file": "paper_024.wav",
+       "dur": 0.79,
+       "label": "Static"
+      },
+      {
+       "file": "paper_025.wav",
+       "dur": 2.73,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "paper_026.wav",
+       "dur": 0.53,
+       "label": "Knock"
+      }
+     ]
+    },
+    {
+     "dir": "sfx/paper/beds",
+     "name": "خلفيات",
+     "files": [
+      {
+       "file": "paper_full.wav",
+       "dur": 237.6,
+       "label": null
+      },
+      {
+       "file": "paper_loop01.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop02.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop03.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop04.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop05.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop06.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop07.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop08.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop09.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop10.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop11.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop12.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop13.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop14.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop15.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop16.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop17.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop18.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop19.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop20.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop21.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop22.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "paper_loop23.wav",
+       "dur": 10.0,
+       "label": null
+      }
+     ]
+    }
+   ],
+   "count": 50
+  },
+  {
+   "cat": "rain_city_street",
+   "ar": "مطر في شارع",
+   "groups": [
+    {
+     "dir": "sfx/rain_city_street",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "rain_street_full.wav",
+       "dur": 127.16,
+       "label": null
+      },
+      {
+       "file": "rain_street_loop01.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_street_loop02.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_street_loop03.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_street_loop04.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_street_loop05.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_street_loop06.wav",
+       "dur": 20.0,
+       "label": null
+      }
+     ]
+    }
+   ],
+   "count": 7
+  },
+  {
+   "cat": "rain_thunder",
+   "ar": "مطر ورعد",
+   "groups": [
+    {
+     "dir": "sfx/rain_thunder",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "rain_full.wav",
+       "dur": 174.96,
+       "label": null
+      },
+      {
+       "file": "rain_loop01.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_loop02.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_loop03.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_loop04.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_loop05.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_loop06.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_loop07.wav",
+       "dur": 20.0,
+       "label": null
+      },
+      {
+       "file": "rain_loop08.wav",
+       "dur": 20.0,
+       "label": null
+      }
+     ]
+    },
+    {
+     "dir": "sfx/rain_thunder/thunder",
+     "name": "رعد لوحده",
+     "files": [
+      {
+       "file": "thunder_001.wav",
+       "dur": 6.0,
+       "label": "Explosion"
+      },
+      {
+       "file": "thunder_002.wav",
+       "dur": 6.0,
+       "label": "Rumble"
+      },
+      {
+       "file": "thunder_003.wav",
+       "dur": 6.0,
+       "label": "Vehicle"
+      },
+      {
+       "file": "thunder_004.wav",
+       "dur": 6.0,
+       "label": "Rumble"
+      },
+      {
+       "file": "thunder_005.wav",
+       "dur": 6.0,
+       "label": "Hum"
+      },
+      {
+       "file": "thunder_006.wav",
+       "dur": 6.0,
+       "label": "Vehicle"
+      },
+      {
+       "file": "thunder_007.wav",
+       "dur": 6.0,
+       "label": "Microwave oven"
+      },
+      {
+       "file": "thunder_008.wav",
+       "dur": 6.0,
+       "label": "Hum"
+      },
+      {
+       "file": "thunder_009.wav",
+       "dur": 6.0,
+       "label": "Hum"
+      },
+      {
+       "file": "thunder_010.wav",
+       "dur": 6.0,
+       "label": "Heart sounds, heartbeat"
+      },
+      {
+       "file": "thunder_011.wav",
+       "dur": 6.0,
+       "label": "Heart sounds, heartbeat"
+      },
+      {
+       "file": "thunder_012.wav",
+       "dur": 6.0,
+       "label": "Heart sounds, heartbeat"
+      }
+     ]
+    }
+   ],
+   "count": 21
+  },
+  {
+   "cat": "stadium_crowd",
+   "ar": "جمهور استاد (هتاف بس)",
+   "groups": [
+    {
+     "dir": "sfx/stadium_crowd",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "stadium_full.wav",
+       "dur": 89.84,
+       "label": null
+      },
+      {
+       "file": "stadium_loop01.wav",
+       "dur": 15.0,
+       "label": null
+      },
+      {
+       "file": "stadium_loop02.wav",
+       "dur": 15.0,
+       "label": null
+      },
+      {
+       "file": "stadium_loop03.wav",
+       "dur": 15.0,
+       "label": null
+      },
+      {
+       "file": "stadium_loop04.wav",
+       "dur": 15.0,
+       "label": null
+      },
+      {
+       "file": "stadium_loop05.wav",
+       "dur": 15.0,
+       "label": null
+      }
+     ]
+    },
+    {
+     "dir": "sfx/stadium_crowd/shots",
+     "name": "لقطات قصيرة",
+     "files": [
+      {
+       "file": "cheer_001.wav",
+       "dur": 4.0,
+       "label": "Battle cry"
+      },
+      {
+       "file": "cheer_002.wav",
+       "dur": 4.0,
+       "label": "Battle cry"
+      },
+      {
+       "file": "cheer_003.wav",
+       "dur": 4.0,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "cheer_004.wav",
+       "dur": 4.0,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "cheer_005.wav",
+       "dur": 4.0,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "cheer_006.wav",
+       "dur": 4.0,
+       "label": "Music"
+      },
+      {
+       "file": "cheer_007.wav",
+       "dur": 4.0,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "cheer_008.wav",
+       "dur": 4.0,
+       "label": "Steam whistle"
+      },
+      {
+       "file": "cheer_009.wav",
+       "dur": 4.0,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "cheer_010.wav",
+       "dur": 2.93,
+       "label": "Steam whistle"
+      }
+     ]
+    }
+   ],
+   "count": 16
+  },
+  {
+   "cat": "stadium_drums",
+   "ar": "طبول استاد (ألتراس)",
+   "groups": [
+    {
+     "dir": "sfx/stadium_drums",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "drums_full.wav",
+       "dur": 89.84,
+       "label": null
+      },
+      {
+       "file": "drums_loop01.wav",
+       "dur": 15.0,
+       "label": null
+      },
+      {
+       "file": "drums_loop02.wav",
+       "dur": 15.0,
+       "label": null
+      },
+      {
+       "file": "drums_loop03.wav",
+       "dur": 15.0,
+       "label": null
+      },
+      {
+       "file": "drums_loop04.wav",
+       "dur": 15.0,
+       "label": null
+      },
+      {
+       "file": "drums_loop05.wav",
+       "dur": 15.0,
+       "label": null
+      }
+     ]
+    }
+   ],
+   "count": 6
+  },
+  {
+   "cat": "tech_blips",
+   "ar": "أصوات تقنية قصيرة",
+   "groups": [
+    {
+     "dir": "sfx/tech_blips",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "tech_001.wav",
+       "dur": 0.6,
+       "label": "Static"
+      },
+      {
+       "file": "tech_002.wav",
+       "dur": 1.91,
+       "label": "Train"
+      },
+      {
+       "file": "tech_003.wav",
+       "dur": 0.7,
+       "label": "Static"
+      },
+      {
+       "file": "tech_004.wav",
+       "dur": 5.18,
+       "label": "Music"
+      },
+      {
+       "file": "tech_005.wav",
+       "dur": 2.4,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "tech_006.wav",
+       "dur": 0.45,
+       "label": "Static"
+      }
+     ]
+    }
+   ],
+   "count": 6
+  },
+  {
+   "cat": "trailer_hits",
+   "ar": "ضربات تريلر",
+   "groups": [
+    {
+     "dir": "sfx/trailer_hits",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "trailer_001.wav",
+       "dur": 3.29,
+       "label": "Music"
+      },
+      {
+       "file": "trailer_002.wav",
+       "dur": 3.04,
+       "label": "Bang"
+      },
+      {
+       "file": "trailer_003.wav",
+       "dur": 3.4,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_004.wav",
+       "dur": 3.27,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_005.wav",
+       "dur": 3.04,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_006.wav",
+       "dur": 5.37,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_007.wav",
+       "dur": 4.63,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_008.wav",
+       "dur": 2.58,
+       "label": "Mosquito"
+      },
+      {
+       "file": "trailer_009.wav",
+       "dur": 1.69,
+       "label": "Hiss"
+      },
+      {
+       "file": "trailer_010.wav",
+       "dur": 2.48,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_011.wav",
+       "dur": 2.27,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_012.wav",
+       "dur": 1.95,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_013.wav",
+       "dur": 5.71,
+       "label": "Static"
+      },
+      {
+       "file": "trailer_014.wav",
+       "dur": 1.84,
+       "label": "Hiss"
+      },
+      {
+       "file": "trailer_015.wav",
+       "dur": 2.56,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_016.wav",
+       "dur": 2.71,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_017.wav",
+       "dur": 2.75,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "trailer_018.wav",
+       "dur": 3.69,
+       "label": "Explosion"
+      }
+     ]
+    }
+   ],
+   "count": 18
+  },
+  {
+   "cat": "typing_keyboard",
+   "ar": "كيبورد بيكتب",
+   "groups": [
+    {
+     "dir": "sfx/typing_keyboard",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "typing_full.wav",
+       "dur": 97.56,
+       "label": null
+      },
+      {
+       "file": "typing_loop01.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "typing_loop02.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "typing_loop03.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "typing_loop04.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "typing_loop05.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "typing_loop06.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "typing_loop07.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "typing_loop08.wav",
+       "dur": 10.0,
+       "label": null
+      },
+      {
+       "file": "typing_loop09.wav",
+       "dur": 10.0,
+       "label": null
+      }
+     ]
+    },
+    {
+     "dir": "sfx/typing_keyboard/bursts",
+     "name": "دفعات قصيرة",
+     "files": [
+      {
+       "file": "typing_burst_001.wav",
+       "dur": 0.54,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_002.wav",
+       "dur": 3.92,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_003.wav",
+       "dur": 1.75,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_004.wav",
+       "dur": 0.59,
+       "label": "Coin (dropping)"
+      },
+      {
+       "file": "typing_burst_005.wav",
+       "dur": 0.94,
+       "label": "Knock"
+      },
+      {
+       "file": "typing_burst_006.wav",
+       "dur": 0.47,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_007.wav",
+       "dur": 0.35,
+       "label": "Coin (dropping)"
+      },
+      {
+       "file": "typing_burst_008.wav",
+       "dur": 0.53,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_009.wav",
+       "dur": 0.39,
+       "label": "Chopping (food)"
+      },
+      {
+       "file": "typing_burst_010.wav",
+       "dur": 0.17,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_011.wav",
+       "dur": 0.4,
+       "label": "Coin (dropping)"
+      },
+      {
+       "file": "typing_burst_012.wav",
+       "dur": 0.62,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_013.wav",
+       "dur": 0.36,
+       "label": "Chopping (food)"
+      },
+      {
+       "file": "typing_burst_014.wav",
+       "dur": 0.89,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_015.wav",
+       "dur": 0.36,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_016.wav",
+       "dur": 0.4,
+       "label": "Wood block"
+      },
+      {
+       "file": "typing_burst_017.wav",
+       "dur": 0.72,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_018.wav",
+       "dur": 0.38,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_019.wav",
+       "dur": 0.26,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_020.wav",
+       "dur": 1.3,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_021.wav",
+       "dur": 0.42,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_022.wav",
+       "dur": 0.86,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_023.wav",
+       "dur": 0.48,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_024.wav",
+       "dur": 0.56,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_025.wav",
+       "dur": 0.34,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_026.wav",
+       "dur": 0.27,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_027.wav",
+       "dur": 0.27,
+       "label": "Coin (dropping)"
+      },
+      {
+       "file": "typing_burst_028.wav",
+       "dur": 0.3,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_029.wav",
+       "dur": 0.68,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_030.wav",
+       "dur": 0.2,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_031.wav",
+       "dur": 2.4,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_032.wav",
+       "dur": 1.89,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_033.wav",
+       "dur": 1.02,
+       "label": "Music"
+      },
+      {
+       "file": "typing_burst_034.wav",
+       "dur": 0.17,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_035.wav",
+       "dur": 2.15,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_036.wav",
+       "dur": 3.81,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_037.wav",
+       "dur": 1.45,
+       "label": "Wood block"
+      },
+      {
+       "file": "typing_burst_038.wav",
+       "dur": 0.28,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_039.wav",
+       "dur": 1.06,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_040.wav",
+       "dur": 0.39,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_041.wav",
+       "dur": 0.2,
+       "label": "Grunt"
+      },
+      {
+       "file": "typing_burst_042.wav",
+       "dur": 0.3,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_043.wav",
+       "dur": 0.53,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_044.wav",
+       "dur": 0.89,
+       "label": "Music"
+      },
+      {
+       "file": "typing_burst_045.wav",
+       "dur": 0.18,
+       "label": "Grunt"
+      },
+      {
+       "file": "typing_burst_046.wav",
+       "dur": 0.57,
+       "label": "Chopping (food)"
+      },
+      {
+       "file": "typing_burst_047.wav",
+       "dur": 0.23,
+       "label": "Grunt"
+      },
+      {
+       "file": "typing_burst_048.wav",
+       "dur": 2.04,
+       "label": "Music"
+      },
+      {
+       "file": "typing_burst_049.wav",
+       "dur": 0.93,
+       "label": "Wood block"
+      },
+      {
+       "file": "typing_burst_050.wav",
+       "dur": 0.28,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_051.wav",
+       "dur": 0.17,
+       "label": "Music"
+      },
+      {
+       "file": "typing_burst_052.wav",
+       "dur": 0.17,
+       "label": "Music"
+      },
+      {
+       "file": "typing_burst_053.wav",
+       "dur": 0.53,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_054.wav",
+       "dur": 0.33,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_055.wav",
+       "dur": 0.56,
+       "label": "Computer keyboard"
+      },
+      {
+       "file": "typing_burst_056.wav",
+       "dur": 0.28,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_057.wav",
+       "dur": 0.34,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_058.wav",
+       "dur": 1.51,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_059.wav",
+       "dur": 0.4,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_060.wav",
+       "dur": 0.35,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_061.wav",
+       "dur": 0.45,
+       "label": "Creak"
+      },
+      {
+       "file": "typing_burst_062.wav",
+       "dur": 0.34,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_063.wav",
+       "dur": 0.24,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_064.wav",
+       "dur": 0.4,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_065.wav",
+       "dur": 0.34,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_066.wav",
+       "dur": 0.4,
+       "label": "Music"
+      },
+      {
+       "file": "typing_burst_067.wav",
+       "dur": 0.38,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_068.wav",
+       "dur": 0.32,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_069.wav",
+       "dur": 0.27,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_070.wav",
+       "dur": 0.26,
+       "label": "Grunt"
+      },
+      {
+       "file": "typing_burst_071.wav",
+       "dur": 0.42,
+       "label": "Coin (dropping)"
+      },
+      {
+       "file": "typing_burst_072.wav",
+       "dur": 0.97,
+       "label": "Wood block"
+      },
+      {
+       "file": "typing_burst_073.wav",
+       "dur": 2.77,
+       "label": "Wood block"
+      },
+      {
+       "file": "typing_burst_074.wav",
+       "dur": 0.53,
+       "label": "Beep, bleep"
+      },
+      {
+       "file": "typing_burst_075.wav",
+       "dur": 1.81,
+       "label": "Wood block"
+      },
+      {
+       "file": "typing_burst_076.wav",
+       "dur": 1.6,
+       "label": "Plop"
+      },
+      {
+       "file": "typing_burst_077.wav",
+       "dur": 1.59,
+       "label": "Wood block"
+      },
+      {
+       "file": "typing_burst_078.wav",
+       "dur": 2.04,
+       "label": "Wood block"
+      },
+      {
+       "file": "typing_burst_079.wav",
+       "dur": 1.59,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_080.wav",
+       "dur": 1.59,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_081.wav",
+       "dur": 1.91,
+       "label": "Knock"
+      },
+      {
+       "file": "typing_burst_082.wav",
+       "dur": 1.6,
+       "label": "Tick"
+      },
+      {
+       "file": "typing_burst_083.wav",
+       "dur": 0.89,
+       "label": "Beep, bleep"
+      }
+     ]
+    }
+   ],
+   "count": 93
+  },
+  {
+   "cat": "whoosh",
+   "ar": "ووش (حركة سريعة)",
+   "groups": [
+    {
+     "dir": "sfx/whoosh",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "whoosh_001.wav",
+       "dur": 0.57,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "whoosh_002.wav",
+       "dur": 0.57,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "whoosh_003.wav",
+       "dur": 2.9,
+       "label": "Knock"
+      },
+      {
+       "file": "whoosh_004.wav",
+       "dur": 0.69,
+       "label": "Bang"
+      },
+      {
+       "file": "whoosh_005.wav",
+       "dur": 0.7,
+       "label": "Slam"
+      },
+      {
+       "file": "whoosh_006.wav",
+       "dur": 0.56,
+       "label": "Slam"
+      },
+      {
+       "file": "whoosh_007.wav",
+       "dur": 0.41,
+       "label": "Slam"
+      },
+      {
+       "file": "whoosh_008.wav",
+       "dur": 0.56,
+       "label": "Slam"
+      },
+      {
+       "file": "whoosh_009.wav",
+       "dur": 0.33,
+       "label": "Slam"
+      },
+      {
+       "file": "whoosh_010.wav",
+       "dur": 0.6,
+       "label": "Bang"
+      },
+      {
+       "file": "whoosh_011.wav",
+       "dur": 3.87,
+       "label": "Helicopter"
+      },
+      {
+       "file": "whoosh_012.wav",
+       "dur": 0.62,
+       "label": "Bang"
+      },
+      {
+       "file": "whoosh_013.wav",
+       "dur": 2.12,
+       "label": "Tap"
+      },
+      {
+       "file": "whoosh_014.wav",
+       "dur": 0.51,
+       "label": "Bang"
+      },
+      {
+       "file": "whoosh_015.wav",
+       "dur": 0.6,
+       "label": "Slam"
+      },
+      {
+       "file": "whoosh_016.wav",
+       "dur": 0.49,
+       "label": "Explosion"
+      },
+      {
+       "file": "whoosh_017.wav",
+       "dur": 0.6,
+       "label": "Explosion"
+      },
+      {
+       "file": "whoosh_018.wav",
+       "dur": 0.51,
+       "label": "Single-lens reflex camera"
+      },
+      {
+       "file": "whoosh_019.wav",
+       "dur": 2.85,
+       "label": "Knock"
+      },
+      {
+       "file": "whoosh_020.wav",
+       "dur": 1.56,
+       "label": "Explosion"
+      },
+      {
+       "file": "whoosh_021.wav",
+       "dur": 1.51,
+       "label": "Scrape"
+      },
+      {
+       "file": "whoosh_022.wav",
+       "dur": 0.42,
+       "label": "Fireworks"
+      },
+      {
+       "file": "whoosh_023.wav",
+       "dur": 0.81,
+       "label": "Explosion"
+      },
+      {
+       "file": "whoosh_024.wav",
+       "dur": 2.0,
+       "label": "Clatter"
+      },
+      {
+       "file": "whoosh_025.wav",
+       "dur": 0.45,
+       "label": "Bang"
+      },
+      {
+       "file": "whoosh_026.wav",
+       "dur": 0.34,
+       "label": "Fireworks"
+      },
+      {
+       "file": "whoosh_027.wav",
+       "dur": 0.26,
+       "label": "Slam"
+      },
+      {
+       "file": "whoosh_028.wav",
+       "dur": 1.96,
+       "label": "Chopping (food)"
+      },
+      {
+       "file": "whoosh_029.wav",
+       "dur": 4.0,
+       "label": "Machine gun"
+      },
+      {
+       "file": "whoosh_030.wav",
+       "dur": 0.62,
+       "label": "Bang"
+      },
+      {
+       "file": "whoosh_031.wav",
+       "dur": 0.27,
+       "label": "Fireworks"
+      },
+      {
+       "file": "whoosh_032.wav",
+       "dur": 2.87,
+       "label": "Knock"
+      },
+      {
+       "file": "whoosh_033.wav",
+       "dur": 5.91,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "whoosh_034.wav",
+       "dur": 0.88,
+       "label": "Whip"
+      },
+      {
+       "file": "whoosh_035.wav",
+       "dur": 0.66,
+       "label": "Whip"
+      },
+      {
+       "file": "whoosh_036.wav",
+       "dur": 3.29,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "whoosh_037.wav",
+       "dur": 0.28,
+       "label": "Whack, thwack"
+      },
+      {
+       "file": "whoosh_038.wav",
+       "dur": 0.56,
+       "label": "Clip-clop"
+      },
+      {
+       "file": "whoosh_039.wav",
+       "dur": 0.56,
+       "label": "Whip"
+      },
+      {
+       "file": "whoosh_040.wav",
+       "dur": 2.38,
+       "label": "Clapping"
+      },
+      {
+       "file": "whoosh_041.wav",
+       "dur": 3.13,
+       "label": "Purr"
+      },
+      {
+       "file": "whoosh_042.wav",
+       "dur": 0.78,
+       "label": "Whip"
+      },
+      {
+       "file": "whoosh_043.wav",
+       "dur": 1.14,
+       "label": "Whip"
+      },
+      {
+       "file": "whoosh_044.wav",
+       "dur": 5.32,
+       "label": "Clatter"
+      },
+      {
+       "file": "whoosh_045.wav",
+       "dur": 0.69,
+       "label": "Burst, pop"
+      },
+      {
+       "file": "whoosh_046.wav",
+       "dur": 2.13,
+       "label": "Purr"
+      },
+      {
+       "file": "whoosh_047.wav",
+       "dur": 0.29,
+       "label": "Scrape"
+      },
+      {
+       "file": "whoosh_048.wav",
+       "dur": 0.41,
+       "label": "Vehicle"
+      },
+      {
+       "file": "whoosh_049.wav",
+       "dur": 3.56,
+       "label": "Gunshot, gunfire"
+      },
+      {
+       "file": "whoosh_050.wav",
+       "dur": 0.47,
+       "label": "Slam"
+      },
+      {
+       "file": "whoosh_051.wav",
+       "dur": 0.39,
+       "label": "Vehicle"
+      },
+      {
+       "file": "whoosh_052.wav",
+       "dur": 0.34,
+       "label": "Rattle"
+      },
+      {
+       "file": "whoosh_053.wav",
+       "dur": 0.78,
+       "label": "Vehicle"
+      },
+      {
+       "file": "whoosh_054.wav",
+       "dur": 0.45,
+       "label": "Scrape"
+      },
+      {
+       "file": "whoosh_055.wav",
+       "dur": 1.47,
+       "label": "Vibration"
+      },
+      {
+       "file": "whoosh_056.wav",
+       "dur": 3.33,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "whoosh_057.wav",
+       "dur": 5.12,
+       "label": "Clatter"
+      },
+      {
+       "file": "whoosh_058.wav",
+       "dur": 0.41,
+       "label": "Scrape"
+      },
+      {
+       "file": "whoosh_059.wav",
+       "dur": 3.0,
+       "label": "Music"
+      },
+      {
+       "file": "whoosh_060.wav",
+       "dur": 0.3,
+       "label": "Music"
+      },
+      {
+       "file": "whoosh_061.wav",
+       "dur": 5.04,
+       "label": "Music"
+      },
+      {
+       "file": "whoosh_062.wav",
+       "dur": 1.11,
+       "label": "Scrape"
+      },
+      {
+       "file": "whoosh_063.wav",
+       "dur": 0.38,
+       "label": "Crackle"
+      },
+      {
+       "file": "whoosh_064.wav",
+       "dur": 0.67,
+       "label": "Music"
+      },
+      {
+       "file": "whoosh_065.wav",
+       "dur": 2.25,
+       "label": "Mechanisms"
+      },
+      {
+       "file": "whoosh_066.wav",
+       "dur": 3.81,
+       "label": "Rattle"
+      },
+      {
+       "file": "whoosh_067.wav",
+       "dur": 0.34,
+       "label": "Music"
+      },
+      {
+       "file": "whoosh_068.wav",
+       "dur": 5.17,
+       "label": "Whoosh, swoosh, swish"
+      },
+      {
+       "file": "whoosh_069.wav",
+       "dur": 5.28,
+       "label": "Whip"
+      }
+     ]
+    }
+   ],
+   "count": 69
+  }
+ ],
+ "music": [
+  {
+   "code": "M01",
+   "slug": "cairo_rooftop_lofi",
+   "title": "Cairo Rooftop Lo-fi",
+   "ar": "لو-فاي هادي (سطوح القاهرة)",
+   "use": "شرح، تيوتوريال، كلام هادي",
+   "dur": 159.8,
+   "full": "cairo_rooftop_lofi_full.wav",
+   "cuts": [
+    "cairo_rooftop_lofi_reel30.wav",
+    "cairo_rooftop_lofi_reel60.wav"
+   ],
+   "stems": [
+    "cairo_rooftop_lofi_bass.mp3",
+    "cairo_rooftop_lofi_drums.mp3",
+    "cairo_rooftop_lofi_fx.mp3",
+    "cairo_rooftop_lofi_keyboard.mp3",
+    "cairo_rooftop_lofi_synth.mp3"
+   ],
+   "folder": "M01_cairo_rooftop_lofi"
+  },
+  {
+   "code": "M02",
+   "slug": "nile_documentary",
+   "title": "Nile Documentary",
+   "ar": "وثائقي أوركسترا (النيل)",
+   "use": "تاريخ، جغرافيا، وثائقي",
+   "dur": 202.56,
+   "full": "nile_documentary_full.wav",
+   "cuts": [
+    "nile_documentary_reel30.wav",
+    "nile_documentary_reel60.wav"
+   ],
+   "stems": [
+    "nile_documentary_fx.mp3",
+    "nile_documentary_keyboard.mp3",
+    "nile_documentary_percussion.mp3",
+    "nile_documentary_strings.mp3"
+   ],
+   "folder": "M02_nile_documentary"
+  },
+  {
+   "code": "M03",
+   "slug": "curious_machines",
+   "title": "Curious Machines",
+   "ar": "إلكتروني خفيف فضولي",
+   "use": "شرح تقني، AI، برمجة",
+   "dur": 132.8,
+   "full": "curious_machines_full.wav",
+   "cuts": [
+    "curious_machines_reel30.wav",
+    "curious_machines_reel60.wav"
+   ],
+   "stems": [
+    "curious_machines_bass.mp3",
+    "curious_machines_drums.mp3",
+    "curious_machines_fx.mp3",
+    "curious_machines_keyboard.mp3",
+    "curious_machines_synth.mp3"
+   ],
+   "folder": "M03_curious_machines"
+  },
+  {
+   "code": "M04",
+   "slug": "drawn_memories",
+   "title": "Drawn Memories",
+   "ar": "بيانو حنين (ذكريات مرسومة)",
+   "use": "حكايات، ذكريات، ستايل 33",
+   "dur": 137.64,
+   "full": "drawn_memories_full.wav",
+   "cuts": [
+    "drawn_memories_reel30.wav",
+    "drawn_memories_reel60.wav"
+   ],
+   "stems": [
+    "drawn_memories_keyboard.mp3",
+    "drawn_memories_synth.mp3"
+   ],
+   "folder": "M04_drawn_memories"
+  },
+  {
+   "code": "M05",
+   "slug": "hijaz_mystery",
+   "title": "Hijaz Mystery",
+   "ar": "مقام حجاز غامض",
+   "use": "تاريخ، دين، غموض، أسرار",
+   "dur": 196.44,
+   "full": "hijaz_mystery_full.wav",
+   "cuts": [
+    "hijaz_mystery_reel30.wav",
+    "hijaz_mystery_reel60.wav"
+   ],
+   "stems": [
+    "hijaz_mystery_drums.mp3",
+    "hijaz_mystery_fx.mp3",
+    "hijaz_mystery_percussion.mp3",
+    "hijaz_mystery_strings.mp3",
+    "hijaz_mystery_synth.mp3"
+   ],
+   "folder": "M05_hijaz_mystery"
+  },
+  {
+   "code": "M06",
+   "slug": "electro_chaabi",
+   "title": "Electro Chaabi Fun",
+   "ar": "إلكترو شعبي مرح",
+   "use": "ريلز مرحة، ترند، رياضة",
+   "dur": 209.56,
+   "full": "electro_chaabi_full.wav",
+   "cuts": [
+    "electro_chaabi_reel30.wav",
+    "electro_chaabi_reel60.wav"
+   ],
+   "stems": [
+    "electro_chaabi_bass.mp3",
+    "electro_chaabi_drums.mp3",
+    "electro_chaabi_fx.mp3",
+    "electro_chaabi_percussion.mp3",
+    "electro_chaabi_synth.mp3"
+   ],
+   "folder": "M06_electro_chaabi"
+  },
+  {
+   "code": "M07",
+   "slug": "vhs_dreams",
+   "title": "VHS Dreams",
+   "ar": "سينث ويف ريترو",
+   "use": "تكنولوجيا قديمة، نوستالجيا",
+   "dur": 173.48,
+   "full": "vhs_dreams_full.wav",
+   "cuts": [
+    "vhs_dreams_reel30.wav",
+    "vhs_dreams_reel60.wav"
+   ],
+   "stems": [
+    "vhs_dreams_bass.mp3",
+    "vhs_dreams_drums.mp3",
+    "vhs_dreams_synth.mp3"
+   ],
+   "folder": "M07_vhs_dreams"
+  },
+  {
+   "code": "M08",
+   "slug": "weekly_pulse",
+   "title": "Weekly Pulse",
+   "ar": "خلفية نشرة أخبار سريعة",
+   "use": "فاتك إيه، أخبار، قوائم",
+   "dur": 63.64,
+   "full": "weekly_pulse_full.wav",
+   "cuts": [
+    "weekly_pulse_reel30.wav"
+   ],
+   "stems": [
+    "weekly_pulse_bass.mp3",
+    "weekly_pulse_drums.mp3",
+    "weekly_pulse_fx.mp3",
+    "weekly_pulse_synth.mp3"
+   ],
+   "folder": "M08_weekly_pulse"
+  },
+  {
+   "code": "M09",
+   "slug": "rise_of_legends",
+   "title": "Rise of Legends",
+   "ar": "تريلر ملحمي",
+   "use": "هوك قوي، افتتاحية، إعلان",
+   "dur": 155.72,
+   "full": "rise_of_legends_full.wav",
+   "cuts": [
+    "rise_of_legends_reel30.wav",
+    "rise_of_legends_reel60.wav"
+   ],
+   "stems": [
+    "rise_of_legends_brass.mp3",
+    "rise_of_legends_drums.mp3",
+    "rise_of_legends_fx.mp3",
+    "rise_of_legends_percussion.mp3",
+    "rise_of_legends_strings.mp3",
+    "rise_of_legends_synth.mp3"
+   ],
+   "folder": "M09_rise_of_legends"
+  },
+  {
+   "code": "M10",
+   "slug": "pizzicato_mischief",
+   "title": "Pizzicato Mischief",
+   "ar": "كوميدي شقي (بيتزيكاتو)",
+   "use": "مواقف مضحكة، مقالب",
+   "dur": 153.6,
+   "full": "pizzicato_mischief_full.wav",
+   "cuts": [
+    "pizzicato_mischief_reel30.wav",
+    "pizzicato_mischief_reel60.wav"
+   ],
+   "stems": [
+    "pizzicato_mischief_fx.mp3",
+    "pizzicato_mischief_percussion.mp3",
+    "pizzicato_mischief_strings.mp3",
+    "pizzicato_mischief_woodwinds.mp3"
+   ],
+   "folder": "M10_pizzicato_mischief"
+  },
+  {
+   "code": "M11",
+   "slug": "deep_thoughts",
+   "title": "Deep Thoughts",
+   "ar": "تأمل هادي (عود + بيانو)",
+   "use": "فلسفة، تنمية ذاتية، علاقات",
+   "dur": 198.4,
+   "full": "deep_thoughts_full.wav",
+   "cuts": [
+    "deep_thoughts_reel30.wav",
+    "deep_thoughts_reel60.wav"
+   ],
+   "stems": [
+    "deep_thoughts_guitar.mp3",
+    "deep_thoughts_keyboard.mp3",
+    "deep_thoughts_synth.mp3"
+   ],
+   "folder": "M11_deep_thoughts"
+  }
+ ]
+}

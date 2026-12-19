@@ -1,0 +1,43 @@
+{
+ "source": "_raw/stems/M08_fx.mp3",
+ "threshold_db": -41.9,
+ "noise_db": -120.0,
+ "items": [
+  {
+   "file": "tech_001.wav",
+   "src_s": 1.855,
+   "dur": 0.605,
+   "peak_db": -28.5
+  },
+  {
+   "file": "tech_002.wav",
+   "src_s": 16.965,
+   "dur": 1.905,
+   "peak_db": -27.4
+  },
+  {
+   "file": "tech_003.wav",
+   "src_s": 20.335,
+   "dur": 0.705,
+   "peak_db": -11.9
+  },
+  {
+   "file": "tech_004.wav",
+   "src_s": 35.645,
+   "dur": 5.185,
+   "peak_db": -15.5
+  },
+  {
+   "file": "tech_005.wav",
+   "src_s": 40.445,
+   "dur": 2.395,
+   "peak_db": -15.8
+  },
+  {
+   "file": "tech_006.wav",
+   "src_s": 53.165,
+   "dur": 0.445,
+   "peak_db": -26.0
+  }
+ ]
+}

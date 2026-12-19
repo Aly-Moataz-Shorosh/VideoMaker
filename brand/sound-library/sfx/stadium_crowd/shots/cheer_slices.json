@@ -1,0 +1,55 @@
+{
+ "source": "_raw/clean/stadium_crowd_voices.wav",
+ "items": [
+  {
+   "file": "cheer_001.wav",
+   "src_s": 0.0,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_002.wav",
+   "src_s": 8.87,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_003.wav",
+   "src_s": 15.31,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_004.wav",
+   "src_s": 28.76,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_005.wav",
+   "src_s": 35.66,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_006.wav",
+   "src_s": 43.76,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_007.wav",
+   "src_s": 51.83,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_008.wav",
+   "src_s": 62.84,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_009.wav",
+   "src_s": 76.26,
+   "dur": 4.0
+  },
+  {
+   "file": "cheer_010.wav",
+   "src_s": 86.91,
+   "dur": 2.93
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "source": "_raw/S15_ocean_c7c81194.wav",
+ "items": [
+  {
+   "file": "ocean_full.wav",
+   "dur": 119.92
+  },
+  {
+   "file": "ocean_loop01.wav",
+   "src_s": 2.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "ocean_loop02.wav",
+   "src_s": 22.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "ocean_loop03.wav",
+   "src_s": 42.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "ocean_loop04.wav",
+   "src_s": 62.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "ocean_loop05.wav",
+   "src_s": 82.0,
+   "dur": 20.0,
+   "loop": true
+  }
+ ]
+}

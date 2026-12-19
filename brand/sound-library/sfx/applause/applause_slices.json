@@ -1,0 +1,57 @@
+{
+ "source": "brand/sound-library/_raw/S06_applause_8054fb40.wav",
+ "items": [
+  {
+   "file": "applause_full.wav",
+   "dur": 89.64
+  },
+  {
+   "file": "applause_loop01.wav",
+   "src_s": 2.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "applause_loop02.wav",
+   "src_s": 12.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "applause_loop03.wav",
+   "src_s": 22.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "applause_loop04.wav",
+   "src_s": 32.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "applause_loop05.wav",
+   "src_s": 42.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "applause_loop06.wav",
+   "src_s": 52.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "applause_loop07.wav",
+   "src_s": 62.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "applause_loop08.wav",
+   "src_s": 72.0,
+   "dur": 10.0,
+   "loop": true
+  }
+ ]
+}

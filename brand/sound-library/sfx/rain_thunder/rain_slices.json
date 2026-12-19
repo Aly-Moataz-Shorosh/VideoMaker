@@ -1,0 +1,57 @@
+{
+ "source": "brand/sound-library/_raw/S04_rain_thunder_c0700858.wav",
+ "items": [
+  {
+   "file": "rain_full.wav",
+   "dur": 174.96
+  },
+  {
+   "file": "rain_loop01.wav",
+   "src_s": 2.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_loop02.wav",
+   "src_s": 22.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_loop03.wav",
+   "src_s": 42.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_loop04.wav",
+   "src_s": 62.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_loop05.wav",
+   "src_s": 82.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_loop06.wav",
+   "src_s": 102.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_loop07.wav",
+   "src_s": 122.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_loop08.wav",
+   "src_s": 142.0,
+   "dur": 20.0,
+   "loop": true
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "source": "_raw/clean/stadium_crowd_voices.wav",
+ "items": [
+  {
+   "file": "stadium_full.wav",
+   "dur": 89.84
+  },
+  {
+   "file": "stadium_loop01.wav",
+   "src_s": 2.0,
+   "dur": 15.0,
+   "loop": true
+  },
+  {
+   "file": "stadium_loop02.wav",
+   "src_s": 17.0,
+   "dur": 15.0,
+   "loop": true
+  },
+  {
+   "file": "stadium_loop03.wav",
+   "src_s": 32.0,
+   "dur": 15.0,
+   "loop": true
+  },
+  {
+   "file": "stadium_loop04.wav",
+   "src_s": 47.0,
+   "dur": 15.0,
+   "loop": true
+  },
+  {
+   "file": "stadium_loop05.wav",
+   "src_s": 62.0,
+   "dur": 15.0,
+   "loop": true
+  }
+ ]
+}

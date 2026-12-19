@@ -1,0 +1,212 @@
+{
+ "cheer_001.wav": {
+  "top": [
+   [
+    "Battle cry",
+    0.06
+   ],
+   [
+    "Crowd",
+    0.04
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Bellow",
+    0.03
+   ]
+  ],
+  "music": 0.03
+ },
+ "cheer_002.wav": {
+  "top": [
+   [
+    "Battle cry",
+    0.25
+   ],
+   [
+    "Crowd",
+    0.16
+   ],
+   [
+    "Bellow",
+    0.03
+   ],
+   [
+    "Music",
+    0.03
+   ]
+  ],
+  "music": 0.03
+ },
+ "cheer_003.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.25
+   ],
+   [
+    "Sigh",
+    0.08
+   ],
+   [
+    "Music",
+    0.05
+   ],
+   [
+    "Hiss",
+    0.04
+   ]
+  ],
+  "music": 0.05
+ },
+ "cheer_004.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.32
+   ],
+   [
+    "Music",
+    0.15
+   ],
+   [
+    "Echo",
+    0.06
+   ],
+   [
+    "Steam whistle",
+    0.02
+   ]
+  ],
+  "music": 0.15
+ },
+ "cheer_005.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.09
+   ],
+   [
+    "Snort",
+    0.04
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Hiss",
+    0.02
+   ]
+  ],
+  "music": 0.04
+ },
+ "cheer_006.wav": {
+  "top": [
+   [
+    "Music",
+    0.1
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.08
+   ],
+   [
+    "Echo",
+    0.03
+   ],
+   [
+    "Bellow",
+    0.02
+   ]
+  ],
+  "music": 0.1
+ },
+ "cheer_007.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.07
+   ],
+   [
+    "Sigh",
+    0.04
+   ],
+   [
+    "Echo",
+    0.03
+   ],
+   [
+    "Snort",
+    0.03
+   ]
+  ],
+  "music": 0.03
+ },
+ "cheer_008.wav": {
+  "top": [
+   [
+    "Steam whistle",
+    0.03
+   ],
+   [
+    "Vehicle horn, car horn, honking",
+    0.02
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.02
+   ],
+   [
+    "Whistle",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "cheer_009.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.2
+   ],
+   [
+    "Snort",
+    0.06
+   ],
+   [
+    "Sigh",
+    0.04
+   ],
+   [
+    "Caw",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "cheer_010.wav": {
+  "top": [
+   [
+    "Steam whistle",
+    0.03
+   ],
+   [
+    "Hiss",
+    0.03
+   ],
+   [
+    "Snort",
+    0.03
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.03
+   ]
+  ],
+  "music": 0.03
+ }
+}

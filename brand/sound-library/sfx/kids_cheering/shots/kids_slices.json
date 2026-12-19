@@ -1,0 +1,55 @@
+{
+ "source": "_raw/clean/kids_voices.wav",
+ "items": [
+  {
+   "file": "kids_001.wav",
+   "src_s": 0.0,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_002.wav",
+   "src_s": 3.36,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_003.wav",
+   "src_s": 8.97,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_004.wav",
+   "src_s": 15.08,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_005.wav",
+   "src_s": 19.08,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_006.wav",
+   "src_s": 23.08,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_007.wav",
+   "src_s": 37.46,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_008.wav",
+   "src_s": 46.38,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_009.wav",
+   "src_s": 52.29,
+   "dur": 3.0
+  },
+  {
+   "file": "kids_010.wav",
+   "src_s": 58.59,
+   "dur": 1.21
+  }
+ ]
+}

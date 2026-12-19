@@ -1,0 +1,254 @@
+{
+ "thunder_001.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.28
+   ],
+   [
+    "Eruption",
+    0.21
+   ],
+   [
+    "Thunderstorm",
+    0.1
+   ],
+   [
+    "Thunder",
+    0.1
+   ]
+  ],
+  "music": 0.0
+ },
+ "thunder_002.wav": {
+  "top": [
+   [
+    "Rumble",
+    0.33
+   ],
+   [
+    "Field recording",
+    0.19
+   ],
+   [
+    "Vehicle",
+    0.17
+   ],
+   [
+    "Explosion",
+    0.12
+   ]
+  ],
+  "music": 0.03
+ },
+ "thunder_003.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.36
+   ],
+   [
+    "Field recording",
+    0.21
+   ],
+   [
+    "Car",
+    0.1
+   ],
+   [
+    "Wind noise (microphone)",
+    0.09
+   ]
+  ],
+  "music": 0.01
+ },
+ "thunder_004.wav": {
+  "top": [
+   [
+    "Rumble",
+    0.23
+   ],
+   [
+    "Vehicle",
+    0.13
+   ],
+   [
+    "Field recording",
+    0.08
+   ],
+   [
+    "Hum",
+    0.05
+   ]
+  ],
+  "music": 0.01
+ },
+ "thunder_005.wav": {
+  "top": [
+   [
+    "Hum",
+    0.38
+   ],
+   [
+    "Throbbing",
+    0.21
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.13
+   ],
+   [
+    "Rumble",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "thunder_006.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.12
+   ],
+   [
+    "Microwave oven",
+    0.11
+   ],
+   [
+    "Rumble",
+    0.06
+   ],
+   [
+    "Boat, Water vehicle",
+    0.05
+   ]
+  ],
+  "music": 0.0
+ },
+ "thunder_007.wav": {
+  "top": [
+   [
+    "Microwave oven",
+    0.09
+   ],
+   [
+    "Hum",
+    0.08
+   ],
+   [
+    "Vehicle",
+    0.08
+   ],
+   [
+    "Vibration",
+    0.04
+   ]
+  ],
+  "music": 0.0
+ },
+ "thunder_008.wav": {
+  "top": [
+   [
+    "Hum",
+    0.08
+   ],
+   [
+    "Rumble",
+    0.06
+   ],
+   [
+    "Microwave oven",
+    0.05
+   ],
+   [
+    "Vibration",
+    0.05
+   ]
+  ],
+  "music": 0.0
+ },
+ "thunder_009.wav": {
+  "top": [
+   [
+    "Hum",
+    0.41
+   ],
+   [
+    "Heart sounds, heartbeat",
+    0.29
+   ],
+   [
+    "Throbbing",
+    0.24
+   ],
+   [
+    "Heart murmur",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "thunder_010.wav": {
+  "top": [
+   [
+    "Heart sounds, heartbeat",
+    0.51
+   ],
+   [
+    "Hum",
+    0.37
+   ],
+   [
+    "Throbbing",
+    0.34
+   ],
+   [
+    "Heart murmur",
+    0.06
+   ]
+  ],
+  "music": 0.01
+ },
+ "thunder_011.wav": {
+  "top": [
+   [
+    "Heart sounds, heartbeat",
+    0.6
+   ],
+   [
+    "Hum",
+    0.43
+   ],
+   [
+    "Throbbing",
+    0.36
+   ],
+   [
+    "Heart murmur",
+    0.1
+   ]
+  ],
+  "music": 0.01
+ },
+ "thunder_012.wav": {
+  "top": [
+   [
+    "Heart sounds, heartbeat",
+    0.47
+   ],
+   [
+    "Hum",
+    0.38
+   ],
+   [
+    "Throbbing",
+    0.36
+   ],
+   [
+    "Heart murmur",
+    0.07
+   ]
+  ],
+  "music": 0.02
+ }
+}

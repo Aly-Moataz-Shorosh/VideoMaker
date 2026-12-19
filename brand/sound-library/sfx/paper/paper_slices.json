@@ -1,0 +1,163 @@
+{
+ "source": "_raw/clean/paper_fx.wav",
+ "threshold_db": -38.4,
+ "noise_db": -52.2,
+ "items": [
+  {
+   "file": "paper_001.wav",
+   "src_s": 46.655,
+   "dur": 1.255,
+   "peak_db": -30.0
+  },
+  {
+   "file": "paper_002.wav",
+   "src_s": 64.045,
+   "dur": 1.515,
+   "peak_db": -35.2
+  },
+  {
+   "file": "paper_003.wav",
+   "src_s": 65.595,
+   "dur": 0.485,
+   "peak_db": -35.3
+  },
+  {
+   "file": "paper_004.wav",
+   "src_s": 66.375,
+   "dur": 0.495,
+   "peak_db": -31.6
+  },
+  {
+   "file": "paper_005.wav",
+   "src_s": 67.235,
+   "dur": 0.415,
+   "peak_db": -32.6
+  },
+  {
+   "file": "paper_006.wav",
+   "src_s": 67.985,
+   "dur": 2.265,
+   "peak_db": -19.1
+  },
+  {
+   "file": "paper_007.wav",
+   "src_s": 73.015,
+   "dur": 5.475,
+   "peak_db": -8.9
+  },
+  {
+   "file": "paper_008.wav",
+   "src_s": 78.785,
+   "dur": 3.675,
+   "peak_db": -21.6
+  },
+  {
+   "file": "paper_009.wav",
+   "src_s": 88.445,
+   "dur": 2.645,
+   "peak_db": -10.3
+  },
+  {
+   "file": "paper_010.wav",
+   "src_s": 96.045,
+   "dur": 0.415,
+   "peak_db": -35.0
+  },
+  {
+   "file": "paper_011.wav",
+   "src_s": 97.185,
+   "dur": 4.595,
+   "peak_db": -15.5
+  },
+  {
+   "file": "paper_012.wav",
+   "src_s": 104.415,
+   "dur": 5.045,
+   "peak_db": -15.4
+  },
+  {
+   "file": "paper_013.wav",
+   "src_s": 113.815,
+   "dur": 3.095,
+   "peak_db": -14.5
+  },
+  {
+   "file": "paper_014.wav",
+   "src_s": 119.635,
+   "dur": 0.945,
+   "peak_db": -8.9
+  },
+  {
+   "file": "paper_015.wav",
+   "src_s": 136.955,
+   "dur": 1.555,
+   "peak_db": -35.0
+  },
+  {
+   "file": "paper_016.wav",
+   "src_s": 137.315,
+   "dur": 1.555,
+   "peak_db": -36.1
+  },
+  {
+   "file": "paper_017.wav",
+   "src_s": 137.715,
+   "dur": 1.565,
+   "peak_db": -31.0
+  },
+  {
+   "file": "paper_018.wav",
+   "src_s": 138.105,
+   "dur": 1.835,
+   "peak_db": -26.4
+  },
+  {
+   "file": "paper_019.wav",
+   "src_s": 139.345,
+   "dur": 0.595,
+   "peak_db": -25.3
+  },
+  {
+   "file": "paper_020.wav",
+   "src_s": 139.805,
+   "dur": 1.805,
+   "peak_db": -32.8
+  },
+  {
+   "file": "paper_021.wav",
+   "src_s": 140.705,
+   "dur": 2.305,
+   "peak_db": -35.7
+  },
+  {
+   "file": "paper_022.wav",
+   "src_s": 141.985,
+   "dur": 1.565,
+   "peak_db": -35.7
+  },
+  {
+   "file": "paper_023.wav",
+   "src_s": 142.535,
+   "dur": 4.645,
+   "peak_db": -12.3
+  },
+  {
+   "file": "paper_024.wav",
+   "src_s": 147.575,
+   "dur": 0.785,
+   "peak_db": -32.0
+  },
+  {
+   "file": "paper_025.wav",
+   "src_s": 164.285,
+   "dur": 2.725,
+   "peak_db": -12.0
+  },
+  {
+   "file": "paper_026.wav",
+   "src_s": 172.585,
+   "dur": 0.525,
+   "peak_db": -27.6
+  }
+ ]
+}

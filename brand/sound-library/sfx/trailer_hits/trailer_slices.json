@@ -1,0 +1,115 @@
+{
+ "source": "_raw/stems/M09_fx.mp3",
+ "threshold_db": -37.0,
+ "noise_db": -92.6,
+ "items": [
+  {
+   "file": "trailer_001.wav",
+   "src_s": 0.105,
+   "dur": 3.295,
+   "peak_db": -14.4
+  },
+  {
+   "file": "trailer_002.wav",
+   "src_s": 3.585,
+   "dur": 3.045,
+   "peak_db": -14.6
+  },
+  {
+   "file": "trailer_003.wav",
+   "src_s": 6.825,
+   "dur": 3.395,
+   "peak_db": -13.7
+  },
+  {
+   "file": "trailer_004.wav",
+   "src_s": 10.245,
+   "dur": 3.275,
+   "peak_db": -12.9
+  },
+  {
+   "file": "trailer_005.wav",
+   "src_s": 13.675,
+   "dur": 3.035,
+   "peak_db": -12.6
+  },
+  {
+   "file": "trailer_006.wav",
+   "src_s": 29.615,
+   "dur": 5.365,
+   "peak_db": -17.3
+  },
+  {
+   "file": "trailer_007.wav",
+   "src_s": 37.365,
+   "dur": 4.635,
+   "peak_db": -12.2
+  },
+  {
+   "file": "trailer_008.wav",
+   "src_s": 40.885,
+   "dur": 2.585,
+   "peak_db": -19.6
+  },
+  {
+   "file": "trailer_009.wav",
+   "src_s": 54.995,
+   "dur": 1.685,
+   "peak_db": -31.4
+  },
+  {
+   "file": "trailer_010.wav",
+   "src_s": 58.115,
+   "dur": 2.475,
+   "peak_db": -17.2
+  },
+  {
+   "file": "trailer_011.wav",
+   "src_s": 61.585,
+   "dur": 2.275,
+   "peak_db": -16.8
+  },
+  {
+   "file": "trailer_012.wav",
+   "src_s": 65.175,
+   "dur": 1.945,
+   "peak_db": -18.2
+  },
+  {
+   "file": "trailer_013.wav",
+   "src_s": 66.955,
+   "dur": 5.705,
+   "peak_db": -9.6
+  },
+  {
+   "file": "trailer_014.wav",
+   "src_s": 87.505,
+   "dur": 1.845,
+   "peak_db": -23.4
+  },
+  {
+   "file": "trailer_015.wav",
+   "src_s": 94.315,
+   "dur": 2.555,
+   "peak_db": -16.0
+  },
+  {
+   "file": "trailer_016.wav",
+   "src_s": 97.735,
+   "dur": 2.715,
+   "peak_db": -15.4
+  },
+  {
+   "file": "trailer_017.wav",
+   "src_s": 100.755,
+   "dur": 2.745,
+   "peak_db": -15.1
+  },
+  {
+   "file": "trailer_018.wav",
+   "src_s": 135.605,
+   "dur": 3.685,
+   "peak_db": -11.7
+  }
+ ]
+}

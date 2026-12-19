@@ -1,0 +1,43 @@
+{
+ "source": "_raw/stems/M02_fx.mp3",
+ "threshold_db": -43.4,
+ "noise_db": -120.0,
+ "items": [
+  {
+   "file": "docfx_001.wav",
+   "src_s": 13.435,
+   "dur": 3.255,
+   "peak_db": -13.4
+  },
+  {
+   "file": "docfx_002.wav",
+   "src_s": 27.175,
+   "dur": 2.155,
+   "peak_db": -29.7
+  },
+  {
+   "file": "docfx_003.wav",
+   "src_s": 82.475,
+   "dur": 2.335,
+   "peak_db": -37.6
+  },
+  {
+   "file": "docfx_004.wav",
+   "src_s": 109.545,
+   "dur": 1.855,
+   "peak_db": -36.8
+  },
+  {
+   "file": "docfx_005.wav",
+   "src_s": 149.865,
+   "dur": 4.065,
+   "peak_db": -17.0
+  },
+  {
+   "file": "docfx_006.wav",
+   "src_s": 164.255,
+   "dur": 3.175,
+   "peak_db": -17.6
+  }
+ ]
+}

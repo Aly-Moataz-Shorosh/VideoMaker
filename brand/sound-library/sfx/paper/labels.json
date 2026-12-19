@@ -1,0 +1,548 @@
+{
+ "paper_001.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.2
+   ],
+   [
+    "Car",
+    0.09
+   ],
+   [
+    "Power windows, electric windows",
+    0.04
+   ],
+   [
+    "Sliding door",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "paper_002.wav": {
+  "top": [
+   [
+    "Train",
+    0.33
+   ],
+   [
+    "Vehicle",
+    0.27
+   ],
+   [
+    "Rail transport",
+    0.22
+   ],
+   [
+    "Railroad car, train wagon",
+    0.15
+   ]
+  ],
+  "music": 0.01
+ },
+ "paper_003.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.1
+   ],
+   [
+    "Car",
+    0.08
+   ],
+   [
+    "White noise",
+    0.03
+   ],
+   [
+    "Engine",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_004.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.08
+   ],
+   [
+    "Throbbing",
+    0.05
+   ],
+   [
+    "Music",
+    0.05
+   ],
+   [
+    "Car",
+    0.03
+   ]
+  ],
+  "music": 0.05
+ },
+ "paper_005.wav": {
+  "top": [
+   [
+    "Music",
+    0.28
+   ],
+   [
+    "Static",
+    0.04
+   ],
+   [
+    "Throbbing",
+    0.03
+   ],
+   [
+    "Musical instrument",
+    0.02
+   ]
+  ],
+  "music": 0.28
+ },
+ "paper_006.wav": {
+  "top": [
+   [
+    "Knock",
+    0.25
+   ],
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Throbbing",
+    0.07
+   ],
+   [
+    "Heart murmur",
+    0.05
+   ]
+  ],
+  "music": 0.08
+ },
+ "paper_007.wav": {
+  "top": [
+   [
+    "Knock",
+    0.1
+   ],
+   [
+    "Clatter",
+    0.1
+   ],
+   [
+    "Car",
+    0.07
+   ],
+   [
+    "Vehicle",
+    0.06
+   ]
+  ],
+  "music": 0.03
+ },
+ "paper_008.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.31
+   ],
+   [
+    "Engine",
+    0.21
+   ],
+   [
+    "Vibration",
+    0.12
+   ],
+   [
+    "Medium engine (mid frequency)",
+    0.11
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_009.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.07
+   ],
+   [
+    "Clatter",
+    0.06
+   ],
+   [
+    "Vehicle",
+    0.06
+   ],
+   [
+    "Rattle",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_010.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.08
+   ],
+   [
+    "White noise",
+    0.06
+   ],
+   [
+    "Hiss",
+    0.05
+   ],
+   [
+    "Car",
+    0.04
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_011.wav": {
+  "top": [
+   [
+    "Knock",
+    0.2
+   ],
+   [
+    "White noise",
+    0.07
+   ],
+   [
+    "Throbbing",
+    0.03
+   ],
+   [
+    "Heart murmur",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_012.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.22
+   ],
+   [
+    "Rattle",
+    0.12
+   ],
+   [
+    "Helicopter",
+    0.1
+   ],
+   [
+    "Engine",
+    0.09
+   ]
+  ],
+  "music": 0.01
+ },
+ "paper_013.wav": {
+  "top": [
+   [
+    "Rattle",
+    0.06
+   ],
+   [
+    "Vehicle",
+    0.06
+   ],
+   [
+    "Machine gun",
+    0.05
+   ],
+   [
+    "Music",
+    0.05
+   ]
+  ],
+  "music": 0.05
+ },
+ "paper_014.wav": {
+  "top": [
+   [
+    "Scrape",
+    0.07
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.05
+   ],
+   [
+    "Sliding door",
+    0.02
+   ],
+   [
+    "Door",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "paper_015.wav": {
+  "top": [
+   [
+    "Knock",
+    0.35
+   ],
+   [
+    "Chop",
+    0.1
+   ],
+   [
+    "White noise",
+    0.03
+   ],
+   [
+    "Music",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_016.wav": {
+  "top": [
+   [
+    "Knock",
+    0.54
+   ],
+   [
+    "Chop",
+    0.05
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "White noise",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "paper_017.wav": {
+  "top": [
+   [
+    "Knock",
+    0.45
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Chop",
+    0.03
+   ],
+   [
+    "White noise",
+    0.03
+   ]
+  ],
+  "music": 0.04
+ },
+ "paper_018.wav": {
+  "top": [
+   [
+    "Knock",
+    0.6
+   ],
+   [
+    "Music",
+    0.07
+   ],
+   [
+    "Chop",
+    0.06
+   ],
+   [
+    "Tap",
+    0.02
+   ]
+  ],
+  "music": 0.07
+ },
+ "paper_019.wav": {
+  "top": [
+   [
+    "Knock",
+    0.27
+   ],
+   [
+    "Power windows, electric windows",
+    0.04
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Tap",
+    0.02
+   ]
+  ],
+  "music": 0.04
+ },
+ "paper_020.wav": {
+  "top": [
+   [
+    "Power windows, electric windows",
+    0.05
+   ],
+   [
+    "White noise",
+    0.04
+   ],
+   [
+    "Vehicle",
+    0.04
+   ],
+   [
+    "Car",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_021.wav": {
+  "top": [
+   [
+    "White noise",
+    0.03
+   ],
+   [
+    "Car",
+    0.02
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Vehicle",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_022.wav": {
+  "top": [
+   [
+    "Static",
+    0.11
+   ],
+   [
+    "White noise",
+    0.07
+   ],
+   [
+    "Hiss",
+    0.04
+   ],
+   [
+    "Music",
+    0.03
+   ]
+  ],
+  "music": 0.03
+ },
+ "paper_023.wav": {
+  "top": [
+   [
+    "Music",
+    0.17
+   ],
+   [
+    "Percussion",
+    0.12
+   ],
+   [
+    "Drum",
+    0.07
+   ],
+   [
+    "Vehicle",
+    0.05
+   ]
+  ],
+  "music": 0.17
+ },
+ "paper_024.wav": {
+  "top": [
+   [
+    "Static",
+    0.08
+   ],
+   [
+    "White noise",
+    0.04
+   ],
+   [
+    "Spray",
+    0.02
+   ],
+   [
+    "Hum",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "paper_025.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.05
+   ],
+   [
+    "Rumble",
+    0.03
+   ],
+   [
+    "Scrape",
+    0.03
+   ],
+   [
+    "Microwave oven",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "paper_026.wav": {
+  "top": [
+   [
+    "Knock",
+    0.11
+   ],
+   [
+    "Hum",
+    0.02
+   ],
+   [
+    "Power windows, electric windows",
+    0.02
+   ],
+   [
+    "Door",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ }
+}

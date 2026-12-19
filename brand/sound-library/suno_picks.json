@@ -1,0 +1,259 @@
+{
+ "music": {
+  "M01_cairo_rooftop_lofi": {
+   "id": "90e6456b-2d03-473a-9b3b-97d4a3225fea",
+   "dur": 159.8,
+   "stems_group": "stemgrp_0bfaf9fd-dc55-4d0a-80e0-a3b4216837e1",
+   "stems_take1": {
+    "drums": "52a36aa1-6291-40fb-b7dd-fde21dff49a7",
+    "bass": "a2bc4547-2909-48f8-9f3f-0dfbc08be194",
+    "guitar": "ebc6d601-dfbb-4a50-a611-e65d7a5839fb",
+    "keyboard": "9366d6ca-4c86-4766-9b83-3d54a3ff18a5",
+    "percussion": "f8877064-d57b-49a8-b323-de03b14df9db",
+    "strings": "ed4451c7-7c83-4ced-8916-3e7ac711b5be",
+    "synth": "c41d278f-aa44-47f5-8364-7eaa46e695fc",
+    "fx": "4a68a598-79fe-43a2-9274-544d8465d808",
+    "brass": "9fcfde16-84d5-46ed-82eb-60d0d2e82b8b",
+    "woodwinds": "00d1d60a-4f53-4147-933d-874eeed65261",
+    "vocals": "6a6794ec-00fd-4d54-9c37-7e0f2a1c5040",
+    "backing_vocals": "9cfc2841-c5ba-4233-940d-85fdf2fb9bf7"
+   }
+  },
+  "M02_nile_documentary": {
+   "id": "d28d1234-02a5-46d6-ae9e-e93503b7670b",
+   "dur": 202.56,
+   "stems_group": "stemgrp_87ec300c-4a39-4737-997a-e427bf816dc0",
+   "stems_take1": {
+    "drums": "dd058014-6c1f-48df-ae68-39d4487970f1",
+    "bass": "ca7d1712-fdc7-4ffc-9584-798a38341852",
+    "guitar": "5c2b4338-0f0b-4386-ad6c-5cc3bc45443b",
+    "keyboard": "42b38f58-7ce4-47b2-8623-81df8ab326f2",
+    "percussion": "ffec5a24-0765-491d-be31-dc0253dea1e6",
+    "strings": "d57db4f7-d42c-4175-bd9f-35c85a50b855",
+    "synth": "d910a599-3a86-4e46-8078-acd52c8829a5",
+    "fx": "005274af-db2c-4e63-b4d0-e00e92730d98",
+    "brass": "d216154b-2752-47db-8f6f-a51b0b6a23bd",
+    "woodwinds": "7ed04fb6-84a9-4747-bc20-d3c7d03a8a1f",
+    "vocals": "03b48b14-1115-45e3-a963-430b81393cba",
+    "backing_vocals": "9659db85-3f8d-43ea-9d05-23d5d840344f"
+   }
+  },
+  "M04_drawn_memories": {
+   "id": "acf3c241-2aa3-42b3-bc9e-88cecf30c96c",
+   "dur": 137.64,
+   "stems_group": "stemgrp_d4268dfb-fe4b-4f93-8cda-cc03a07b9de3",
+   "stems_take1": {
+    "vocals": "9591f62a-096c-4e84-a155-830bafb17379",
+    "backing_vocals": "e2327942-764b-40c6-b472-b2febeda6741",
+    "drums": "b6416f9e-4f0a-4e12-9d6d-2209ac964a0f",
+    "bass": "caee28e4-0ee7-49cb-9bf6-c44de4773188",
+    "guitar": "910e9cd5-11ea-4623-9f40-8d8f45d32ece",
+    "keyboard": "0ab095b4-72e6-45e3-abf8-d0ef114fa079",
+    "percussion": "fbac2c59-8de5-4d34-b4d6-ef42f445eeff",
+    "strings": "d76a9171-52cb-46d5-9700-7afec96a97b3",
+    "synth": "66ca844a-eb6a-4b9c-b938-5151e7be1b7d",
+    "fx": "35f6670a-a11f-448f-8ccb-18d45281756e",
+    "brass": "dd6f6051-f1f1-4d12-a2ef-b2afdfe93fc8",
+    "woodwinds": "20a1ef2f-ae2b-4441-a6ed-93f6f767d7b3"
+   }
+  },
+  "M05_hijaz_mystery": {
+   "id": "69d78f94-e28d-40f5-9b75-f430515728f6",
+   "dur": 196.44,
+   "stems_group": "stemgrp_a3644c1c-294c-4448-9d09-ffa9add27dc8",
+   "stems_take1": {
+    "vocals": "ac42b0d5-cf13-4111-82d6-1239d51db03c",
+    "backing_vocals": "d253bbdf-4dae-42b3-979c-3cbb3fa056cb",
+    "drums": "1ee532c3-4e82-4b90-beb7-521156af472c",
+    "bass": "14c93e48-4202-4e54-9608-86ee60388e84",
+    "guitar": "37b5438c-d74e-4622-82a8-efba469cf702",
+    "keyboard": "9ef46b11-7d92-476f-a778-2c5b8b896e5b",
+    "percussion": "4709585e-1241-491b-9908-e9060b5346cc",
+    "strings": "46c26caa-0f8d-4616-85e5-a69fae1a2ba6",
+    "synth": "363b567e-8c57-4186-9370-1ecb26701339",
+    "fx": "1215a4f8-6b95-497d-ac67-dbadf2bd8446",
+    "brass": "905abf1e-4839-46b4-b46c-90b43acfd884",
+    "woodwinds": "a10f208e-b910-4283-a6cd-b5720385bb61"
+   }
+  },
+  "M06_electro_chaabi": {
+   "id": "a0d0f681-62c3-4262-b9ea-2e11f5f5e85e",
+   "dur": 209.56,
+   "stems_group": "stemgrp_d55f3ff0-2a6b-4825-985c-2337468d356d",
+   "stems_take1": {
+    "vocals": "67f72ca5-c96d-4e3a-b0de-29ba1ab49f02",
+    "backing_vocals": "03869e91-8ba2-408c-b407-4f20132ddbd2",
+    "drums": "30a17fa4-efc2-4cde-a487-806be20444a9",
+    "bass": "fcf1c292-bf2b-4729-9ce1-4d57ee487e7e",
+    "guitar": "f92eb8d4-c20d-4521-a477-f51471e2d389",
+    "keyboard": "468fc847-65a1-451d-9e49-be1d55abb824",
+    "percussion": "def3628d-4dd6-4fb4-847a-6a9c6efa87bb",
+    "strings": "d27095fd-d718-42b6-928a-e0f5a983b674",
+    "synth": "8596a839-374e-49c1-b7be-749e6b17f0ec",
+    "fx": "2d944c12-c49f-4a50-a57f-c1767c57e59d",
+    "brass": "3faf7e0b-3767-49ce-aa7c-7107390181e9",
+    "woodwinds": "9099301e-90e1-44b4-8e16-66e589a6b587"
+   }
+  },
+  "M07_vhs_dreams": {
+   "id": "3ece5d4c-90d5-486b-a205-97fd8d107db5",
+   "duration": 173.48,
+   "listen": "9/10 smooth fade, synthwave retro",
+   "stems_group": "stemgrp_8523e3aa-585a-4287-84b2-133e1eda9e2a",
+   "stems_take1": {
+    "vocals": "047dacbb-d2c5-4bdd-bdea-117f52dd3991",
+    "backing_vocals": "cd7caf16-4569-4d7a-9ee4-a6e3505811be",
+    "drums": "7df01403-99c7-4375-bf65-7f6cdf198dc1",
+    "bass": "95dd56c0-207d-43ce-a223-a7f5ee42e0f8",
+    "guitar": "938df3e4-eb15-47ad-ae19-3a5aac73a1f0",
+    "keyboard": "9d0ccc0f-b6c5-4a2a-9792-eb5ebd293d9d",
+    "percussion": "6bea4a1f-e222-4f36-a6c9-e4900098b5ae",
+    "strings": "1961f440-a3f0-4a9c-9e62-7a1e80118784",
+    "synth": "e165338a-b3ff-4c45-bd56-12960c26aa51",
+    "fx": "98f39182-dacb-4bbe-adc0-286cf158ca67",
+    "brass": "6e1f9bc1-4401-4178-8a2a-821cba413cca",
+    "woodwinds": "88b4c63b-4cab-4f23-94ec-baabf4fb2f83"
+   }
+  },
+  "M09_rise_of_legends": {
+   "id": "ec588c5e-32eb-45a6-bd9f-73fd2a11ef2c",
+   "duration": 155.72,
+   "listen": "8/10 epic trailer, final impact + reverb tail, wordless choir layer",
+   "stems_group": "stemgrp_9dfe09a5-17e5-4fc0-b823-48288f81291a",
+   "stems_take1": {
+    "vocals": "8cb5f570-9e6e-45be-af46-d939eefe6396",
+    "backing_vocals": "8c51cabf-7932-4cda-9c6e-0ff8511d113e",
+    "drums": "bab38e2f-f3da-40e6-981f-0c7fdb87feb1",
+    "bass": "b6a7008e-7f1a-4f22-a2e1-3b3ec5aa0345",
+    "guitar": "bf00cd68-1e5c-4496-bbf5-46f9dae96758",
+    "keyboard": "bf236647-1119-460e-a8e9-06bd85213c47",
+    "percussion": "ac05c5cf-3ba6-40f1-9bcf-59f25e3f827f",
+    "strings": "40c798d4-803b-44ea-84d8-d56a543e5bfe",
+    "synth": "7801668f-2fde-4bd0-ab03-db8145e6669d",
+    "fx": "8b0afef1-961b-4c97-abb0-8c6f980196e4",
+    "brass": "2d3f3169-b1a7-4aa9-9a27-09ea1fe30710",
+    "woodwinds": "e9d8a943-59a8-4a55-ba7e-8c8400d9807d"
+   }
+  },
+  "M10_pizzicato_mischief": {
+   "id": "8ccd132d-500a-4d41-ad14-8e0be79dcb2d",
+   "duration": 153.6,
+   "listen": "9/10 sneaky cartoon comedy, resolved ending",
+   "stems_group": "stemgrp_629b0ab8-8452-493d-a774-11d673ca170e",
+   "stems_take1": {
+    "vocals": "dcbe4731-abea-4531-ae49-053db8cc9c44",
+    "backing_vocals": "52e649f0-a022-4201-98c7-e396c53fea6f",
+    "drums": "24a60d62-e1e1-4eb4-a1a5-052a35671f98",
+    "bass": "26dc8373-361c-4427-9437-a09ee1acefb3",
+    "guitar": "bd801bff-3d74-41f8-b7f6-f6092aa979db",
+    "keyboard": "35f723a8-0c34-45fa-b122-920a177cbd04",
+    "percussion": "2d0f9f51-5ac0-46c5-98d3-c0538779820e",
+    "strings": "3b1e3820-9f60-48da-84a5-ddaadfe714a0",
+    "synth": "b3aa2104-cf91-4916-aa8e-fc8cac42e4c8",
+    "fx": "9dee4af8-98b1-4bd0-bfda-1c1176d12b4d",
+    "brass": "61aea37c-e7a1-4da3-8abe-a18b29bbd78c",
+    "woodwinds": "5e8668c7-87e0-461c-8aaf-1df7d24639ec"
+   }
+  },
+  "M11_deep_thoughts": {
+   "id": "d403abf4-a125-4974-8e46-a45d2fa326e7",
+   "duration": 198.4,
+   "listen": "9/10 calm ambient, oud-like drone, piano, gentle fade",
+   "stems_group": "stemgrp_3ac81da1-d81b-4753-aab3-c77c0f7a2feb",
+   "stems_take1": {
+    "vocals": "9d5f8a1a-df97-43f8-8451-22204fe5b136",
+    "backing_vocals": "3536bdd6-cd67-49a1-b994-2a462647b808",
+    "drums": "907f2d59-abee-47e3-8565-e01d97c88547",
+    "bass": "88503c66-8bc4-4215-b7d3-74f224030279",
+    "guitar": "13f38a6e-7518-4d11-94d8-3475856d2bfc",
+    "keyboard": "0bc92c0e-b1b6-4675-9142-b45751eee4bf",
+    "percussion": "5649806c-6903-41fb-b875-038a0414e2ef",
+    "strings": "cfe4f108-895f-41a1-b4f0-23818ac465f9",
+    "synth": "93e513fc-abeb-4b33-953f-ddf05b84333e",
+    "fx": "9939c33f-47af-4875-ac66-36a898140c10",
+    "brass": "3511fcfe-d893-49fd-93a5-33fc4b1038cb",
+    "woodwinds": "ac65e032-d654-4c4e-833c-dac9b9759496"
+   }
+  },
+  "M03_curious_machines": {
+   "id": "88316aa7-9b22-4c99-ae69-355e31015d20",
+   "duration": 132.8,
+   "listen": "9/10 tech explainer, resolved fade",
+   "stems_group": "stemgrp_d72774f2-4ade-4b68-acc6-f0b48907a208"
+  },
+  "M08_weekly_pulse": {
+   "id": "a992f5ef-2ce8-4a35-af11-29a533f7c299",
+   "duration": 63.64,
+   "listen": "8/10 news bed, clean resolution",
+   "stems_group": "stemgrp_8230ff40-23ca-48cf-af2e-9eac88308b91"
+  }
+ },
+ "sfx": {
+  "S02_typing": {
+   "id": "e0366ad2-0da6-47ff-9f5e-b415c212c86c",
+   "dur": 97.56,
+   "downloaded": "_raw/S02_typing_e0366ad2.wav"
+  },
+  "S03_whoosh": {
+   "id": "1af2f15a-fdd7-4ceb-bd2a-360edf627120",
+   "chain": [
+    "7a7f8644-d870-45f4-98d6-440f454fe690",
+    "85193f21-b80d-48ad-8d6f-5d7d3bc1fd53"
+   ],
+   "duration": 237.76
+  },
+  "S05_paper": {
+   "id": "a87913c5-d501-4803-92b4-b01645f48e88",
+   "chain": [
+    "82fac825-6fff-4e8f-8f65-09ea64bcccf8",
+    "6afb6f2d-f50b-4f26-81b3-6d0751e17ddb"
+   ],
+   "duration": 237.6
+  },
+  "S08_footsteps": {
+   "id": "44f3db67-7f1b-4769-9d1c-a1253db5b814",
+   "chain": [
+    "9afc835c-cfec-423c-869f-a1aea64f67c3",
+    "be92ec28-122c-46b6-88b9-6821ee0cd4fa"
+   ],
+   "duration": 117.6
+  },
+  "S15_ocean": {
+   "id": "c7c81194-d4f7-487c-9ecd-5dbd06ebb0e3",
+   "duration": 119.92,
+   "listen": "10/10"
+  },
+  "S16_kids": {
+   "id": "04fd12a9-deda-4690-bf5b-5492a548ff90",
+   "duration": 59.8,
+   "listen": "10/10"
+  }
+ },
+ "account_end": {
+  "credits_left": 1327,
+  "download_credits_left": 0,
+  "note": "all 23 download credits used; song credits left unused because nothing more can be downloaded"
+ },
+ "clean_stems": {
+  "kids_voices": {
+   "from": "04fd12a9-deda-4690-bf5b-5492a548ff90",
+   "stem": "5e0b5284-85cc-40ea-94b4-de4f203e1946",
+   "why": "glockenspiel layer removed (two-stem vocals)"
+  },
+  "stadium_crowd_voices": {
+   "from": "7cf86023-28ee-48a4-8682-bae4460dacc5",
+   "stem": "5c166d08-64b1-4c3c-a99a-a82579284769",
+   "why": "drum beat removed"
+  },
+  "stadium_drums": {
+   "from": "7cf86023-28ee-48a4-8682-bae4460dacc5",
+   "stem": "c05eec0c-43ee-41d3-baf9-ea33a16569f6",
+   "why": "ultras drums alone"
+  },
+  "paper_fx": {
+   "from": "a87913c5-d501-4803-92b4-b01645f48e88",
+   "stem": "bffef56c-f936-40ad-b198-84982ef38852",
+   "why": "music-like hum removed (twelve-stem fx)"
+  }
+ }
+}

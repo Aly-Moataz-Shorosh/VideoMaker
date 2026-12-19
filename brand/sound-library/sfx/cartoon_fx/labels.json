@@ -1,0 +1,149 @@
+{
+ "cartoon_001.wav": {
+  "top": [
+   [
+    "Ringtone",
+    0.22
+   ],
+   [
+    "Music",
+    0.16
+   ],
+   [
+    "Ding",
+    0.07
+   ],
+   [
+    "Ding-dong",
+    0.04
+   ]
+  ],
+  "music": 0.16
+ },
+ "cartoon_002.wav": {
+  "top": [
+   [
+    "Ringtone",
+    0.16
+   ],
+   [
+    "Music",
+    0.07
+   ],
+   [
+    "Boing",
+    0.07
+   ],
+   [
+    "Telephone bell ringing",
+    0.02
+   ]
+  ],
+  "music": 0.07
+ },
+ "cartoon_003.wav": {
+  "top": [
+   [
+    "Static",
+    0.09
+   ],
+   [
+    "Scrape",
+    0.04
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.03
+   ],
+   [
+    "Burst, pop",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "cartoon_004.wav": {
+  "top": [
+   [
+    "Music",
+    0.18
+   ],
+   [
+    "Bang",
+    0.16
+   ],
+   [
+    "Explosion",
+    0.08
+   ],
+   [
+    "Burst, pop",
+    0.04
+   ]
+  ],
+  "music": 0.18
+ },
+ "cartoon_005.wav": {
+  "top": [
+   [
+    "Music",
+    0.07
+   ],
+   [
+    "Echo",
+    0.02
+   ],
+   [
+    "Effects unit",
+    0.02
+   ],
+   [
+    "Musical instrument",
+    0.02
+   ]
+  ],
+  "music": 0.07
+ },
+ "cartoon_006.wav": {
+  "top": [
+   [
+    "Music",
+    0.09
+   ],
+   [
+    "Echo",
+    0.02
+   ],
+   [
+    "Microwave oven",
+    0.02
+   ],
+   [
+    "Grunt",
+    0.02
+   ]
+  ],
+  "music": 0.09
+ },
+ "cartoon_007.wav": {
+  "top": [
+   [
+    "Fart",
+    0.39
+   ],
+   [
+    "Frog",
+    0.03
+   ],
+   [
+    "Oink",
+    0.03
+   ],
+   [
+    "Grunt",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ }
+}

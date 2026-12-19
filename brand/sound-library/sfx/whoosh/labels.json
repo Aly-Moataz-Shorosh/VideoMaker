@@ -1,0 +1,1451 @@
+{
+ "whoosh_001.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.17
+   ],
+   [
+    "Bang",
+    0.06
+   ],
+   [
+    "Explosion",
+    0.03
+   ],
+   [
+    "Burst, pop",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_002.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.05
+   ],
+   [
+    "Slam",
+    0.04
+   ],
+   [
+    "Door",
+    0.03
+   ],
+   [
+    "Sliding door",
+    0.03
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_003.wav": {
+  "top": [
+   [
+    "Knock",
+    0.11
+   ],
+   [
+    "Rattle",
+    0.07
+   ],
+   [
+    "Animal",
+    0.04
+   ],
+   [
+    "Horse",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_004.wav": {
+  "top": [
+   [
+    "Bang",
+    0.14
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.09
+   ],
+   [
+    "Scrape",
+    0.06
+   ],
+   [
+    "Explosion",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_005.wav": {
+  "top": [
+   [
+    "Slam",
+    0.1
+   ],
+   [
+    "Door",
+    0.04
+   ],
+   [
+    "Crack",
+    0.04
+   ],
+   [
+    "Breaking",
+    0.03
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_006.wav": {
+  "top": [
+   [
+    "Slam",
+    0.06
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.03
+   ],
+   [
+    "Bang",
+    0.03
+   ],
+   [
+    "Explosion",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_007.wav": {
+  "top": [
+   [
+    "Slam",
+    0.09
+   ],
+   [
+    "Explosion",
+    0.04
+   ],
+   [
+    "Burst, pop",
+    0.04
+   ],
+   [
+    "Door",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_008.wav": {
+  "top": [
+   [
+    "Slam",
+    0.05
+   ],
+   [
+    "Door",
+    0.03
+   ],
+   [
+    "Crackle",
+    0.02
+   ],
+   [
+    "Burst, pop",
+    0.01
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_009.wav": {
+  "top": [
+   [
+    "Slam",
+    0.09
+   ],
+   [
+    "Bang",
+    0.04
+   ],
+   [
+    "Thunk",
+    0.04
+   ],
+   [
+    "Knock",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_010.wav": {
+  "top": [
+   [
+    "Bang",
+    0.07
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.06
+   ],
+   [
+    "Slam",
+    0.04
+   ],
+   [
+    "Explosion",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_011.wav": {
+  "top": [
+   [
+    "Helicopter",
+    0.15
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.03
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Vehicle",
+    0.02
+   ]
+  ],
+  "music": 0.03
+ },
+ "whoosh_012.wav": {
+  "top": [
+   [
+    "Bang",
+    0.13
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.06
+   ],
+   [
+    "Scrape",
+    0.06
+   ],
+   [
+    "Explosion",
+    0.05
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_013.wav": {
+  "top": [
+   [
+    "Tap",
+    0.03
+   ],
+   [
+    "Animal",
+    0.02
+   ],
+   [
+    "Mechanisms",
+    0.02
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_014.wav": {
+  "top": [
+   [
+    "Bang",
+    0.1
+   ],
+   [
+    "Slam",
+    0.08
+   ],
+   [
+    "Door",
+    0.04
+   ],
+   [
+    "Burst, pop",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_015.wav": {
+  "top": [
+   [
+    "Slam",
+    0.11
+   ],
+   [
+    "Bang",
+    0.09
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.06
+   ],
+   [
+    "Door",
+    0.05
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_016.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.13
+   ],
+   [
+    "Burst, pop",
+    0.11
+   ],
+   [
+    "Bang",
+    0.05
+   ],
+   [
+    "Crackle",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_017.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.09
+   ],
+   [
+    "Burst, pop",
+    0.09
+   ],
+   [
+    "Bang",
+    0.07
+   ],
+   [
+    "Crackle",
+    0.04
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_018.wav": {
+  "top": [
+   [
+    "Single-lens reflex camera",
+    0.02
+   ],
+   [
+    "Animal",
+    0.02
+   ],
+   [
+    "Clip-clop",
+    0.02
+   ],
+   [
+    "Horse",
+    0.01
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_019.wav": {
+  "top": [
+   [
+    "Knock",
+    0.16
+   ],
+   [
+    "Rattle",
+    0.08
+   ],
+   [
+    "Tap",
+    0.05
+   ],
+   [
+    "Animal",
+    0.03
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_020.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.16
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.14
+   ],
+   [
+    "Burst, pop",
+    0.09
+   ],
+   [
+    "Eruption",
+    0.03
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_021.wav": {
+  "top": [
+   [
+    "Scrape",
+    0.16
+   ],
+   [
+    "Crackle",
+    0.09
+   ],
+   [
+    "Flap",
+    0.08
+   ],
+   [
+    "Explosion",
+    0.03
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_022.wav": {
+  "top": [
+   [
+    "Fireworks",
+    0.11
+   ],
+   [
+    "Explosion",
+    0.09
+   ],
+   [
+    "Burst, pop",
+    0.06
+   ],
+   [
+    "Firecracker",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_023.wav": {
+  "top": [
+   [
+    "Explosion",
+    0.28
+   ],
+   [
+    "Burst, pop",
+    0.17
+   ],
+   [
+    "Fireworks",
+    0.09
+   ],
+   [
+    "Eruption",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_024.wav": {
+  "top": [
+   [
+    "Clatter",
+    0.06
+   ],
+   [
+    "Zipper (clothing)",
+    0.04
+   ],
+   [
+    "Scrape",
+    0.04
+   ],
+   [
+    "Rattle",
+    0.04
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_025.wav": {
+  "top": [
+   [
+    "Bang",
+    0.07
+   ],
+   [
+    "Fireworks",
+    0.05
+   ],
+   [
+    "Slam",
+    0.03
+   ],
+   [
+    "Explosion",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_026.wav": {
+  "top": [
+   [
+    "Fireworks",
+    0.08
+   ],
+   [
+    "Slam",
+    0.04
+   ],
+   [
+    "Chop",
+    0.04
+   ],
+   [
+    "Firecracker",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_027.wav": {
+  "top": [
+   [
+    "Slam",
+    0.04
+   ],
+   [
+    "Whack, thwack",
+    0.04
+   ],
+   [
+    "Knock",
+    0.03
+   ],
+   [
+    "Door",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_028.wav": {
+  "top": [
+   [
+    "Chopping (food)",
+    0.38
+   ],
+   [
+    "Knock",
+    0.29
+   ],
+   [
+    "Chop",
+    0.05
+   ],
+   [
+    "Tap",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_029.wav": {
+  "top": [
+   [
+    "Machine gun",
+    0.24
+   ],
+   [
+    "Rattle",
+    0.09
+   ],
+   [
+    "Gunshot, gunfire",
+    0.08
+   ],
+   [
+    "Clatter",
+    0.07
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_030.wav": {
+  "top": [
+   [
+    "Bang",
+    0.18
+   ],
+   [
+    "Explosion",
+    0.14
+   ],
+   [
+    "Burst, pop",
+    0.13
+   ],
+   [
+    "Crackle",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_031.wav": {
+  "top": [
+   [
+    "Fireworks",
+    0.13
+   ],
+   [
+    "Knock",
+    0.05
+   ],
+   [
+    "Firecracker",
+    0.04
+   ],
+   [
+    "Burst, pop",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_032.wav": {
+  "top": [
+   [
+    "Knock",
+    0.09
+   ],
+   [
+    "Chopping (food)",
+    0.07
+   ],
+   [
+    "Rattle",
+    0.06
+   ],
+   [
+    "Clatter",
+    0.05
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_033.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.1
+   ],
+   [
+    "Rattle",
+    0.1
+   ],
+   [
+    "Clatter",
+    0.09
+   ],
+   [
+    "Machine gun",
+    0.06
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_034.wav": {
+  "top": [
+   [
+    "Whip",
+    0.22
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.09
+   ],
+   [
+    "Bang",
+    0.05
+   ],
+   [
+    "Whack, thwack",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_035.wav": {
+  "top": [
+   [
+    "Whip",
+    0.21
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.07
+   ],
+   [
+    "Bang",
+    0.05
+   ],
+   [
+    "Whack, thwack",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_036.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.08
+   ],
+   [
+    "Burst, pop",
+    0.07
+   ],
+   [
+    "Creak",
+    0.07
+   ],
+   [
+    "Bang",
+    0.05
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_037.wav": {
+  "top": [
+   [
+    "Whack, thwack",
+    0.06
+   ],
+   [
+    "Slam",
+    0.03
+   ],
+   [
+    "Slap, smack",
+    0.03
+   ],
+   [
+    "Tap",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_038.wav": {
+  "top": [
+   [
+    "Clip-clop",
+    0.21
+   ],
+   [
+    "Horse",
+    0.14
+   ],
+   [
+    "Animal",
+    0.13
+   ],
+   [
+    "Tap",
+    0.08
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_039.wav": {
+  "top": [
+   [
+    "Whip",
+    0.17
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.08
+   ],
+   [
+    "Bang",
+    0.05
+   ],
+   [
+    "Slap, smack",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_040.wav": {
+  "top": [
+   [
+    "Clapping",
+    0.16
+   ],
+   [
+    "Tap",
+    0.11
+   ],
+   [
+    "Chop",
+    0.07
+   ],
+   [
+    "Ping",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_041.wav": {
+  "top": [
+   [
+    "Purr",
+    0.2
+   ],
+   [
+    "Clatter",
+    0.05
+   ],
+   [
+    "Rattle",
+    0.04
+   ],
+   [
+    "Animal",
+    0.04
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_042.wav": {
+  "top": [
+   [
+    "Whip",
+    0.34
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.09
+   ],
+   [
+    "Bang",
+    0.05
+   ],
+   [
+    "Slap, smack",
+    0.04
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_043.wav": {
+  "top": [
+   [
+    "Whip",
+    0.36
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.08
+   ],
+   [
+    "Slap, smack",
+    0.06
+   ],
+   [
+    "Bang",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_044.wav": {
+  "top": [
+   [
+    "Clatter",
+    0.27
+   ],
+   [
+    "Rattle",
+    0.15
+   ],
+   [
+    "Vehicle",
+    0.09
+   ],
+   [
+    "Engine",
+    0.05
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_045.wav": {
+  "top": [
+   [
+    "Burst, pop",
+    0.1
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.09
+   ],
+   [
+    "Bang",
+    0.06
+   ],
+   [
+    "Scrape",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_046.wav": {
+  "top": [
+   [
+    "Purr",
+    0.08
+   ],
+   [
+    "Fart",
+    0.06
+   ],
+   [
+    "Clatter",
+    0.05
+   ],
+   [
+    "Animal",
+    0.04
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_047.wav": {
+  "top": [
+   [
+    "Scrape",
+    0.05
+   ],
+   [
+    "Clapping",
+    0.05
+   ],
+   [
+    "Crack",
+    0.02
+   ],
+   [
+    "Crackle",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_048.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.12
+   ],
+   [
+    "Car",
+    0.07
+   ],
+   [
+    "Scrape",
+    0.05
+   ],
+   [
+    "Crackle",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_049.wav": {
+  "top": [
+   [
+    "Gunshot, gunfire",
+    0.04
+   ],
+   [
+    "Musical instrument",
+    0.03
+   ],
+   [
+    "Synthesizer",
+    0.03
+   ],
+   [
+    "Clatter",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_050.wav": {
+  "top": [
+   [
+    "Slam",
+    0.08
+   ],
+   [
+    "Scrape",
+    0.05
+   ],
+   [
+    "Bang",
+    0.04
+   ],
+   [
+    "Slap, smack",
+    0.03
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_051.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.14
+   ],
+   [
+    "Motorcycle",
+    0.08
+   ],
+   [
+    "Rattle",
+    0.08
+   ],
+   [
+    "Clatter",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_052.wav": {
+  "top": [
+   [
+    "Rattle",
+    0.06
+   ],
+   [
+    "Vehicle",
+    0.05
+   ],
+   [
+    "Mechanisms",
+    0.03
+   ],
+   [
+    "Pulleys",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_053.wav": {
+  "top": [
+   [
+    "Vehicle",
+    0.17
+   ],
+   [
+    "Motorcycle",
+    0.1
+   ],
+   [
+    "Engine",
+    0.07
+   ],
+   [
+    "Rattle",
+    0.06
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_054.wav": {
+  "top": [
+   [
+    "Scrape",
+    0.1
+   ],
+   [
+    "Crack",
+    0.05
+   ],
+   [
+    "Crackle",
+    0.03
+   ],
+   [
+    "Bang",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_055.wav": {
+  "top": [
+   [
+    "Vibration",
+    0.04
+   ],
+   [
+    "Hum",
+    0.03
+   ],
+   [
+    "Clatter",
+    0.03
+   ],
+   [
+    "Vehicle",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "whoosh_056.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.18
+   ],
+   [
+    "Creak",
+    0.05
+   ],
+   [
+    "Clatter",
+    0.04
+   ],
+   [
+    "Whip",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "whoosh_057.wav": {
+  "top": [
+   [
+    "Clatter",
+    0.11
+   ],
+   [
+    "Engine",
+    0.08
+   ],
+   [
+    "Medium engine (mid frequency)",
+    0.07
+   ],
+   [
+    "Rattle",
+    0.07
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_058.wav": {
+  "top": [
+   [
+    "Scrape",
+    0.28
+   ],
+   [
+    "Crack",
+    0.12
+   ],
+   [
+    "Crackle",
+    0.06
+   ],
+   [
+    "Whip",
+    0.06
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_059.wav": {
+  "top": [
+   [
+    "Music",
+    0.06
+   ],
+   [
+    "Rattle",
+    0.04
+   ],
+   [
+    "Whir",
+    0.04
+   ],
+   [
+    "Clatter",
+    0.03
+   ]
+  ],
+  "music": 0.06
+ },
+ "whoosh_060.wav": {
+  "top": [
+   [
+    "Music",
+    0.16
+   ],
+   [
+    "Static",
+    0.02
+   ],
+   [
+    "Scrape",
+    0.01
+   ],
+   [
+    "Musical instrument",
+    0.01
+   ]
+  ],
+  "music": 0.16
+ },
+ "whoosh_061.wav": {
+  "top": [
+   [
+    "Music",
+    0.15
+   ],
+   [
+    "Musical instrument",
+    0.09
+   ],
+   [
+    "Synthesizer",
+    0.07
+   ],
+   [
+    "Percussion",
+    0.07
+   ]
+  ],
+  "music": 0.15
+ },
+ "whoosh_062.wav": {
+  "top": [
+   [
+    "Scrape",
+    0.07
+   ],
+   [
+    "Whip",
+    0.05
+   ],
+   [
+    "Crackle",
+    0.04
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.04
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_063.wav": {
+  "top": [
+   [
+    "Crackle",
+    0.03
+   ],
+   [
+    "Shuffling cards",
+    0.02
+   ],
+   [
+    "Scrape",
+    0.01
+   ],
+   [
+    "Crushing",
+    0.01
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_064.wav": {
+  "top": [
+   [
+    "Music",
+    0.25
+   ],
+   [
+    "Chop",
+    0.09
+   ],
+   [
+    "Tap",
+    0.07
+   ],
+   [
+    "Knock",
+    0.04
+   ]
+  ],
+  "music": 0.25
+ },
+ "whoosh_065.wav": {
+  "top": [
+   [
+    "Mechanisms",
+    0.07
+   ],
+   [
+    "Creak",
+    0.07
+   ],
+   [
+    "Percussion",
+    0.06
+   ],
+   [
+    "Clatter",
+    0.05
+   ]
+  ],
+  "music": 0.03
+ },
+ "whoosh_066.wav": {
+  "top": [
+   [
+    "Rattle",
+    0.18
+   ],
+   [
+    "Clatter",
+    0.1
+   ],
+   [
+    "Musical instrument",
+    0.09
+   ],
+   [
+    "Music",
+    0.09
+   ]
+  ],
+  "music": 0.09
+ },
+ "whoosh_067.wav": {
+  "top": [
+   [
+    "Music",
+    0.13
+   ],
+   [
+    "Single-lens reflex camera",
+    0.03
+   ],
+   [
+    "Scrape",
+    0.03
+   ],
+   [
+    "Guitar",
+    0.02
+   ]
+  ],
+  "music": 0.13
+ },
+ "whoosh_068.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.08
+   ],
+   [
+    "Clatter",
+    0.04
+   ],
+   [
+    "Whip",
+    0.04
+   ],
+   [
+    "Gunshot, gunfire",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "whoosh_069.wav": {
+  "top": [
+   [
+    "Whip",
+    0.21
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.16
+   ],
+   [
+    "Gunshot, gunfire",
+    0.03
+   ],
+   [
+    "Mechanisms",
+    0.02
+   ]
+  ],
+  "music": 0.01
+ }
+}

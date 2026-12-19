@@ -1,0 +1,212 @@
+{
+ "kids_001.wav": {
+  "top": [
+   [
+    "Giggle",
+    0.29
+   ],
+   [
+    "Baby laughter",
+    0.2
+   ],
+   [
+    "Laughter",
+    0.14
+   ],
+   [
+    "Belly laugh",
+    0.09
+   ]
+  ],
+  "music": 0.01
+ },
+ "kids_002.wav": {
+  "top": [
+   [
+    "Laughter",
+    0.09
+   ],
+   [
+    "Baby cry, infant cry",
+    0.07
+   ],
+   [
+    "Baby laughter",
+    0.06
+   ],
+   [
+    "Giggle",
+    0.05
+   ]
+  ],
+  "music": 0.01
+ },
+ "kids_003.wav": {
+  "top": [
+   [
+    "Baby laughter",
+    0.43
+   ],
+   [
+    "Laughter",
+    0.28
+   ],
+   [
+    "Giggle",
+    0.25
+   ],
+   [
+    "Belly laugh",
+    0.18
+   ]
+  ],
+  "music": 0.01
+ },
+ "kids_004.wav": {
+  "top": [
+   [
+    "Giggle",
+    0.52
+   ],
+   [
+    "Laughter",
+    0.14
+   ],
+   [
+    "Baby laughter",
+    0.13
+   ],
+   [
+    "Snicker",
+    0.09
+   ]
+  ],
+  "music": 0.01
+ },
+ "kids_005.wav": {
+  "top": [
+   [
+    "Snort",
+    0.15
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.11
+   ],
+   [
+    "Breathing",
+    0.11
+   ],
+   [
+    "Sigh",
+    0.06
+   ]
+  ],
+  "music": 0.01
+ },
+ "kids_006.wav": {
+  "top": [
+   [
+    "Giggle",
+    0.26
+   ],
+   [
+    "Laughter",
+    0.11
+   ],
+   [
+    "Baby laughter",
+    0.1
+   ],
+   [
+    "Snicker",
+    0.05
+   ]
+  ],
+  "music": 0.02
+ },
+ "kids_007.wav": {
+  "top": [
+   [
+    "Giggle",
+    0.45
+   ],
+   [
+    "Laughter",
+    0.13
+   ],
+   [
+    "Baby laughter",
+    0.12
+   ],
+   [
+    "Snicker",
+    0.06
+   ]
+  ],
+  "music": 0.0
+ },
+ "kids_008.wav": {
+  "top": [
+   [
+    "Giggle",
+    0.3
+   ],
+   [
+    "Laughter",
+    0.11
+   ],
+   [
+    "Baby laughter",
+    0.07
+   ],
+   [
+    "Snicker",
+    0.06
+   ]
+  ],
+  "music": 0.01
+ },
+ "kids_009.wav": {
+  "top": [
+   [
+    "Fowl",
+    0.13
+   ],
+   [
+    "Giggle",
+    0.07
+   ],
+   [
+    "Laughter",
+    0.05
+   ],
+   [
+    "Snicker",
+    0.04
+   ]
+  ],
+  "music": 0.02
+ },
+ "kids_010.wav": {
+  "top": [
+   [
+    "Spray",
+    0.05
+   ],
+   [
+    "Music",
+    0.02
+   ],
+   [
+    "Zipper (clothing)",
+    0.02
+   ],
+   [
+    "Sigh",
+    0.01
+   ]
+  ],
+  "music": 0.02
+ }
+}

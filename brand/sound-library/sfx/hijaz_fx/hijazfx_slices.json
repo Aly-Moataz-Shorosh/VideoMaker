@@ -1,0 +1,49 @@
+{
+ "source": "_raw/stems/M05_fx.mp3",
+ "threshold_db": -41.6,
+ "noise_db": -120.0,
+ "items": [
+  {
+   "file": "hijazfx_001.wav",
+   "src_s": 20.545,
+   "dur": 3.755,
+   "peak_db": -15.8
+  },
+  {
+   "file": "hijazfx_002.wav",
+   "src_s": 42.485,
+   "dur": 2.315,
+   "peak_db": -19.2
+  },
+  {
+   "file": "hijazfx_003.wav",
+   "src_s": 63.945,
+   "dur": 2.555,
+   "peak_db": -22.0
+  },
+  {
+   "file": "hijazfx_004.wav",
+   "src_s": 74.565,
+   "dur": 2.215,
+   "peak_db": -22.2
+  },
+  {
+   "file": "hijazfx_005.wav",
+   "src_s": 111.895,
+   "dur": 4.115,
+   "peak_db": -23.3
+  },
+  {
+   "file": "hijazfx_006.wav",
+   "src_s": 142.825,
+   "dur": 4.205,
+   "peak_db": -20.2
+  },
+  {
+   "file": "hijazfx_007.wav",
+   "src_s": 153.165,
+   "dur": 3.995,
+   "peak_db": -11.6
+  }
+ ]
+}

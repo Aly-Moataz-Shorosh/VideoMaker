@@ -1,0 +1,128 @@
+{
+ "docfx_001.wav": {
+  "top": [
+   [
+    "Rumble",
+    0.22
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.2
+   ],
+   [
+    "Explosion",
+    0.05
+   ],
+   [
+    "Music",
+    0.04
+   ]
+  ],
+  "music": 0.04
+ },
+ "docfx_002.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.3
+   ],
+   [
+    "Hiss",
+    0.1
+   ],
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Steam",
+    0.03
+   ]
+  ],
+  "music": 0.08
+ },
+ "docfx_003.wav": {
+  "top": [
+   [
+    "Whistle",
+    0.51
+   ],
+   [
+    "Music",
+    0.22
+   ],
+   [
+    "Flute",
+    0.04
+   ],
+   [
+    "Whistling",
+    0.02
+   ]
+  ],
+  "music": 0.22
+ },
+ "docfx_004.wav": {
+  "top": [
+   [
+    "Snort",
+    0.1
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.07
+   ],
+   [
+    "Sigh",
+    0.06
+   ],
+   [
+    "Gasp",
+    0.06
+   ]
+  ],
+  "music": 0.01
+ },
+ "docfx_005.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.73
+   ],
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Bang",
+    0.03
+   ],
+   [
+    "Explosion",
+    0.02
+   ]
+  ],
+  "music": 0.08
+ },
+ "docfx_006.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.54
+   ],
+   [
+    "Explosion",
+    0.06
+   ],
+   [
+    "Burst, pop",
+    0.02
+   ],
+   [
+    "Music",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ }
+}

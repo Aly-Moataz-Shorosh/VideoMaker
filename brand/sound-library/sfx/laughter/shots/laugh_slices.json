@@ -1,0 +1,50 @@
+{
+ "source": "_raw/S07_laughter_2eff606f.wav",
+ "items": [
+  {
+   "file": "laugh_001.wav",
+   "src_s": 0.0,
+   "dur": 3.0
+  },
+  {
+   "file": "laugh_002.wav",
+   "src_s": 4.15,
+   "dur": 3.0
+  },
+  {
+   "file": "laugh_003.wav",
+   "src_s": 11.49,
+   "dur": 3.0
+  },
+  {
+   "file": "laugh_004.wav",
+   "src_s": 17.45,
+   "dur": 3.0
+  },
+  {
+   "file": "laugh_005.wav",
+   "src_s": 21.48,
+   "dur": 3.0
+  },
+  {
+   "file": "laugh_006.wav",
+   "src_s": 26.53,
+   "dur": 3.0
+  },
+  {
+   "file": "laugh_007.wav",
+   "src_s": 33.39,
+   "dur": 3.0
+  },
+  {
+   "file": "laugh_008.wav",
+   "src_s": 37.75,
+   "dur": 3.0
+  },
+  {
+   "file": "laugh_009.wav",
+   "src_s": 58.39,
+   "dur": 1.21
+  }
+ ]
+}

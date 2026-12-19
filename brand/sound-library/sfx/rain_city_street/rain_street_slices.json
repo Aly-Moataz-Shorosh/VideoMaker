@@ -1,0 +1,45 @@
+{
+ "source": "brand/sound-library/_raw/S04b_rain_street_67f72163.wav",
+ "items": [
+  {
+   "file": "rain_street_full.wav",
+   "dur": 127.16
+  },
+  {
+   "file": "rain_street_loop01.wav",
+   "src_s": 2.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_street_loop02.wav",
+   "src_s": 22.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_street_loop03.wav",
+   "src_s": 42.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_street_loop04.wav",
+   "src_s": 62.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_street_loop05.wav",
+   "src_s": 82.0,
+   "dur": 20.0,
+   "loop": true
+  },
+  {
+   "file": "rain_street_loop06.wav",
+   "src_s": 102.0,
+   "dur": 20.0,
+   "loop": true
+  }
+ ]
+}

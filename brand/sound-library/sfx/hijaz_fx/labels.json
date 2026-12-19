@@ -1,0 +1,149 @@
+{
+ "hijazfx_001.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.3
+   ],
+   [
+    "Music",
+    0.24
+   ],
+   [
+    "Bang",
+    0.02
+   ],
+   [
+    "Car",
+    0.01
+   ]
+  ],
+  "music": 0.24
+ },
+ "hijazfx_002.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.42
+   ],
+   [
+    "Zipper (clothing)",
+    0.04
+   ],
+   [
+    "Clatter",
+    0.02
+   ],
+   [
+    "Scrape",
+    0.02
+   ]
+  ],
+  "music": 0.0
+ },
+ "hijazfx_003.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.16
+   ],
+   [
+    "Snort",
+    0.11
+   ],
+   [
+    "Sigh",
+    0.08
+   ],
+   [
+    "Breathing",
+    0.03
+   ]
+  ],
+  "music": 0.0
+ },
+ "hijazfx_004.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.48
+   ],
+   [
+    "Crackle",
+    0.02
+   ],
+   [
+    "Scrape",
+    0.02
+   ],
+   [
+    "Whip",
+    0.02
+   ]
+  ],
+  "music": 0.02
+ },
+ "hijazfx_005.wav": {
+  "top": [
+   [
+    "Music",
+    0.17
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.15
+   ],
+   [
+    "Echo",
+    0.04
+   ],
+   [
+    "Snort",
+    0.03
+   ]
+  ],
+  "music": 0.17
+ },
+ "hijazfx_006.wav": {
+  "top": [
+   [
+    "Whoosh, swoosh, swish",
+    0.58
+   ],
+   [
+    "Music",
+    0.2
+   ],
+   [
+    "Bang",
+    0.08
+   ],
+   [
+    "Explosion",
+    0.03
+   ]
+  ],
+  "music": 0.2
+ },
+ "hijazfx_007.wav": {
+  "top": [
+   [
+    "Foghorn",
+    0.38
+   ],
+   [
+    "Music",
+    0.11
+   ],
+   [
+    "Whoosh, swoosh, swish",
+    0.01
+   ],
+   [
+    "Vehicle",
+    0.01
+   ]
+  ],
+  "music": 0.11
+ }
+}

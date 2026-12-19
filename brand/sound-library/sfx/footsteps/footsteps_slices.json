@@ -1,0 +1,75 @@
+{
+ "source": "_raw/S08_footsteps_44f3db67.wav",
+ "items": [
+  {
+   "file": "footsteps_full.wav",
+   "dur": 117.6
+  },
+  {
+   "file": "footsteps_loop01.wav",
+   "src_s": 2.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop02.wav",
+   "src_s": 12.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop03.wav",
+   "src_s": 22.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop04.wav",
+   "src_s": 32.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop05.wav",
+   "src_s": 42.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop06.wav",
+   "src_s": 52.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop07.wav",
+   "src_s": 62.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop08.wav",
+   "src_s": 72.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop09.wav",
+   "src_s": 82.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop10.wav",
+   "src_s": 92.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "footsteps_loop11.wav",
+   "src_s": 102.0,
+   "dur": 10.0,
+   "loop": true
+  }
+ ]
+}

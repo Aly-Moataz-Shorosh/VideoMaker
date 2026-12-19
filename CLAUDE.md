@@ -40,6 +40,8 @@ Full context: `docs/01-about-aly.md`.
 6f. AI SHORT FILM / cinematic AI scene (one-shot generated film, Egyptian characters, VFX, dialogue): `docs/43-recipe-ai-short-film-prompt.md`
    (prompt skeleton + model weak spots + the two prompts Aly liked, Higgsfield Arena 2026-12-14).
 6c. Vertical SHORTS from an AI long video with his talking twin (mind maps, circle/full-frame twin, CTA sync, face + name lessons): `docs/39-recipe-ai-shorts-v3.md`.
+6g. MUSIC beds + SOUND EFFECTS for any job: his own library `brand/sound-library/` (Suno, 2026-12-19): `docs/45-sound-library.md`,
+   pick from `index.json` (Aly's page `المكتبة.html`), copy only the needed files into public/.
 7. Only if needed: `docs/02-current-workflow.md`, `docs/04-pipeline-plan.md`, `docs/08-token-rules.md`,
    `docs/09-chat-history.md`.
 
@@ -535,3 +537,9 @@ Done (2026-10-06):
   APPROVED -> **style 33 drawn-story-reel** (styles/33, recipe `docs/44-recipe-drawn-story-reel.md`, scripts `tools/recipes/mylife/`, sound `brand/story/`).
   Render parts D:/Temp/ml_chunks_v1/_v2/_v3 + ml_chunks (v4) kept (ask before deleting). His project folder `E:/root/output/_claude/Aly/My life in messages` = READ ONLY.
 
+- 2026-12-19 SOUND LIBRARY from Suno (Aly: spend the last Suno credits on a stored sfx library + unique reel music, Pro plan ended 2026-12-20):
+  `brand/sound-library/` = 11 music tracks M01–M11 (full wav + 30/60 s reel cuts + instrument stems mp3, `music/music.json`) and sfx
+  categories (typing, rain/thunder, rain street, applause, laughter, stadium crowd + stadium drums, night countryside, whoosh, paper, footsteps, ocean, kids,
+  trailer hits + short fx cut from the music FX stems): loops + one-shots + AudioSet labels. Aly's page `المكتبة.html`, data `index.json`.
+  Tools `tools/sound_library.py` (hits/beds/peaks/label/index) + `tools/recipes/soundlib/build_music.py`; recipe docs/45; Suno lessons +
+  every id in `suno_jobs.md` / `suno_picks.json`. Limit was 23 DOWNLOAD credits (all used); 1,327 song credits could not be saved.

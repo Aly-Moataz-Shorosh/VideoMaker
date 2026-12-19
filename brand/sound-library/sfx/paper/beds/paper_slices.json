@@ -1,0 +1,147 @@
+{
+ "source": "_raw/clean/paper_fx.wav",
+ "items": [
+  {
+   "file": "paper_full.wav",
+   "dur": 237.6
+  },
+  {
+   "file": "paper_loop01.wav",
+   "src_s": 2.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop02.wav",
+   "src_s": 12.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop03.wav",
+   "src_s": 22.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop04.wav",
+   "src_s": 32.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop05.wav",
+   "src_s": 42.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop06.wav",
+   "src_s": 52.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop07.wav",
+   "src_s": 62.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop08.wav",
+   "src_s": 72.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop09.wav",
+   "src_s": 82.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop10.wav",
+   "src_s": 92.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop11.wav",
+   "src_s": 102.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop12.wav",
+   "src_s": 112.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop13.wav",
+   "src_s": 122.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop14.wav",
+   "src_s": 132.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop15.wav",
+   "src_s": 142.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop16.wav",
+   "src_s": 152.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop17.wav",
+   "src_s": 162.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop18.wav",
+   "src_s": 172.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop19.wav",
+   "src_s": 182.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop20.wav",
+   "src_s": 192.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop21.wav",
+   "src_s": 202.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop22.wav",
+   "src_s": 212.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "paper_loop23.wav",
+   "src_s": 222.0,
+   "dur": 10.0,
+   "loop": true
+  }
+ ]
+}

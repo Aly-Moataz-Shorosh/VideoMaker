@@ -1,0 +1,212 @@
+{
+ "M01": {
+  "slug": "cairo_rooftop_lofi",
+  "title": "Cairo Rooftop Lo-fi",
+  "ar": "لو-فاي هادي (سطوح القاهرة)",
+  "use": "شرح، تيوتوريال، كلام هادي",
+  "dur": 159.8,
+  "full": "cairo_rooftop_lofi_full.wav",
+  "cuts": [
+   "cairo_rooftop_lofi_reel30.wav",
+   "cairo_rooftop_lofi_reel60.wav"
+  ],
+  "stems": [
+   "cairo_rooftop_lofi_bass.mp3",
+   "cairo_rooftop_lofi_drums.mp3",
+   "cairo_rooftop_lofi_fx.mp3",
+   "cairo_rooftop_lofi_keyboard.mp3",
+   "cairo_rooftop_lofi_synth.mp3"
+  ],
+  "folder": "M01_cairo_rooftop_lofi"
+ },
+ "M02": {
+  "slug": "nile_documentary",
+  "title": "Nile Documentary",
+  "ar": "وثائقي أوركسترا (النيل)",
+  "use": "تاريخ، جغرافيا، وثائقي",
+  "dur": 202.56,
+  "full": "nile_documentary_full.wav",
+  "cuts": [
+   "nile_documentary_reel30.wav",
+   "nile_documentary_reel60.wav"
+  ],
+  "stems": [
+   "nile_documentary_fx.mp3",
+   "nile_documentary_keyboard.mp3",
+   "nile_documentary_percussion.mp3",
+   "nile_documentary_strings.mp3"
+  ],
+  "folder": "M02_nile_documentary"
+ },
+ "M03": {
+  "slug": "curious_machines",
+  "title": "Curious Machines",
+  "ar": "إلكتروني خفيف فضولي",
+  "use": "شرح تقني، AI، برمجة",
+  "dur": 132.8,
+  "full": "curious_machines_full.wav",
+  "cuts": [
+   "curious_machines_reel30.wav",
+   "curious_machines_reel60.wav"
+  ],
+  "stems": [
+   "curious_machines_bass.mp3",
+   "curious_machines_drums.mp3",
+   "curious_machines_fx.mp3",
+   "curious_machines_keyboard.mp3",
+   "curious_machines_synth.mp3"
+  ],
+  "folder": "M03_curious_machines"
+ },
+ "M04": {
+  "slug": "drawn_memories",
+  "title": "Drawn Memories",
+  "ar": "بيانو حنين (ذكريات مرسومة)",
+  "use": "حكايات، ذكريات، ستايل 33",
+  "dur": 137.64,
+  "full": "drawn_memories_full.wav",
+  "cuts": [
+   "drawn_memories_reel30.wav",
+   "drawn_memories_reel60.wav"
+  ],
+  "stems": [
+   "drawn_memories_keyboard.mp3",
+   "drawn_memories_synth.mp3"
+  ],
+  "folder": "M04_drawn_memories"
+ },
+ "M05": {
+  "slug": "hijaz_mystery",
+  "title": "Hijaz Mystery",
+  "ar": "مقام حجاز غامض",
+  "use": "تاريخ، دين، غموض، أسرار",
+  "dur": 196.44,
+  "full": "hijaz_mystery_full.wav",
+  "cuts": [
+   "hijaz_mystery_reel30.wav",
+   "hijaz_mystery_reel60.wav"
+  ],
+  "stems": [
+   "hijaz_mystery_drums.mp3",
+   "hijaz_mystery_fx.mp3",
+   "hijaz_mystery_percussion.mp3",
+   "hijaz_mystery_strings.mp3",
+   "hijaz_mystery_synth.mp3"
+  ],
+  "folder": "M05_hijaz_mystery"
+ },
+ "M06": {
+  "slug": "electro_chaabi",
+  "title": "Electro Chaabi Fun",
+  "ar": "إلكترو شعبي مرح",
+  "use": "ريلز مرحة، ترند، رياضة",
+  "dur": 209.56,
+  "full": "electro_chaabi_full.wav",
+  "cuts": [
+   "electro_chaabi_reel30.wav",
+   "electro_chaabi_reel60.wav"
+  ],
+  "stems": [
+   "electro_chaabi_bass.mp3",
+   "electro_chaabi_drums.mp3",
+   "electro_chaabi_fx.mp3",
+   "electro_chaabi_percussion.mp3",
+   "electro_chaabi_synth.mp3"
+  ],
+  "folder": "M06_electro_chaabi"
+ },
+ "M07": {
+  "slug": "vhs_dreams",
+  "title": "VHS Dreams",
+  "ar": "سينث ويف ريترو",
+  "use": "تكنولوجيا قديمة، نوستالجيا",
+  "dur": 173.48,
+  "full": "vhs_dreams_full.wav",
+  "cuts": [
+   "vhs_dreams_reel30.wav",
+   "vhs_dreams_reel60.wav"
+  ],
+  "stems": [
+   "vhs_dreams_bass.mp3",
+   "vhs_dreams_drums.mp3",
+   "vhs_dreams_synth.mp3"
+  ],
+  "folder": "M07_vhs_dreams"
+ },
+ "M08": {
+  "slug": "weekly_pulse",
+  "title": "Weekly Pulse",
+  "ar": "خلفية نشرة أخبار سريعة",
+  "use": "فاتك إيه، أخبار، قوائم",
+  "dur": 63.64,
+  "full": "weekly_pulse_full.wav",
+  "cuts": [
+   "weekly_pulse_reel30.wav"
+  ],
+  "stems": [
+   "weekly_pulse_bass.mp3",
+   "weekly_pulse_drums.mp3",
+   "weekly_pulse_fx.mp3",
+   "weekly_pulse_synth.mp3"
+  ],
+  "folder": "M08_weekly_pulse"
+ },
+ "M09": {
+  "slug": "rise_of_legends",
+  "title": "Rise of Legends",
+  "ar": "تريلر ملحمي",
+  "use": "هوك قوي، افتتاحية، إعلان",
+  "dur": 155.72,
+  "full": "rise_of_legends_full.wav",
+  "cuts": [
+   "rise_of_legends_reel30.wav",
+   "rise_of_legends_reel60.wav"
+  ],
+  "stems": [
+   "rise_of_legends_brass.mp3",
+   "rise_of_legends_drums.mp3",
+   "rise_of_legends_fx.mp3",
+   "rise_of_legends_percussion.mp3",
+   "rise_of_legends_strings.mp3",
+   "rise_of_legends_synth.mp3"
+  ],
+  "folder": "M09_rise_of_legends"
+ },
+ "M10": {
+  "slug": "pizzicato_mischief",
+  "title": "Pizzicato Mischief",
+  "ar": "كوميدي شقي (بيتزيكاتو)",
+  "use": "مواقف مضحكة، مقالب",
+  "dur": 153.6,
+  "full": "pizzicato_mischief_full.wav",
+  "cuts": [
+   "pizzicato_mischief_reel30.wav",
+   "pizzicato_mischief_reel60.wav"
+  ],
+  "stems": [
+   "pizzicato_mischief_fx.mp3",
+   "pizzicato_mischief_percussion.mp3",
+   "pizzicato_mischief_strings.mp3",
+   "pizzicato_mischief_woodwinds.mp3"
+  ],
+  "folder": "M10_pizzicato_mischief"
+ },
+ "M11": {
+  "slug": "deep_thoughts",
+  "title": "Deep Thoughts",
+  "ar": "تأمل هادي (عود + بيانو)",
+  "use": "فلسفة، تنمية ذاتية، علاقات",
+  "dur": 198.4,
+  "full": "deep_thoughts_full.wav",
+  "cuts": [
+   "deep_thoughts_reel30.wav",
+   "deep_thoughts_reel60.wav"
+  ],
+  "stems": [
+   "deep_thoughts_guitar.mp3",
+   "deep_thoughts_keyboard.mp3",
+   "deep_thoughts_synth.mp3"
+  ],
+  "folder": "M11_deep_thoughts"
+ }
+}

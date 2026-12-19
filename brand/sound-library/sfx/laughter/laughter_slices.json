@@ -1,0 +1,39 @@
+{
+ "source": "brand/sound-library/_raw/S07_laughter_2eff606f.wav",
+ "items": [
+  {
+   "file": "laughter_full.wav",
+   "dur": 59.6
+  },
+  {
+   "file": "laughter_loop01.wav",
+   "src_s": 2.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "laughter_loop02.wav",
+   "src_s": 12.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "laughter_loop03.wav",
+   "src_s": 22.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "laughter_loop04.wav",
+   "src_s": 32.0,
+   "dur": 10.0,
+   "loop": true
+  },
+  {
+   "file": "laughter_loop05.wav",
+   "src_s": 42.0,
+   "dur": 10.0,
+   "loop": true
+  }
+ ]
+}

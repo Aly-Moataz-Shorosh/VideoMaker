@@ -1,0 +1,254 @@
+{
+ "applause_001.wav": {
+  "top": [
+   [
+    "Applause",
+    0.13
+   ],
+   [
+    "Cheering",
+    0.05
+   ],
+   [
+    "Breaking",
+    0.04
+   ],
+   [
+    "Ping",
+    0.03
+   ]
+  ],
+  "music": 0.01
+ },
+ "applause_002.wav": {
+  "top": [
+   [
+    "Clapping",
+    0.11
+   ],
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Applause",
+    0.07
+   ],
+   [
+    "Crowd",
+    0.07
+   ]
+  ],
+  "music": 0.08
+ },
+ "applause_003.wav": {
+  "top": [
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Crowd",
+    0.06
+   ],
+   [
+    "Clapping",
+    0.06
+   ],
+   [
+    "Shuffle",
+    0.03
+   ]
+  ],
+  "music": 0.08
+ },
+ "applause_004.wav": {
+  "top": [
+   [
+    "Applause",
+    0.28
+   ],
+   [
+    "Clapping",
+    0.13
+   ],
+   [
+    "Scrape",
+    0.03
+   ],
+   [
+    "Crackle",
+    0.03
+   ]
+  ],
+  "music": 0.02
+ },
+ "applause_005.wav": {
+  "top": [
+   [
+    "Clapping",
+    0.42
+   ],
+   [
+    "Applause",
+    0.41
+   ],
+   [
+    "Crowd",
+    0.03
+   ],
+   [
+    "Music",
+    0.03
+   ]
+  ],
+  "music": 0.03
+ },
+ "applause_006.wav": {
+  "top": [
+   [
+    "Clapping",
+    0.11
+   ],
+   [
+    "Cap gun",
+    0.04
+   ],
+   [
+    "Gunshot, gunfire",
+    0.04
+   ],
+   [
+    "Music",
+    0.03
+   ]
+  ],
+  "music": 0.03
+ },
+ "applause_007.wav": {
+  "top": [
+   [
+    "Music",
+    0.05
+   ],
+   [
+    "Percussion",
+    0.04
+   ],
+   [
+    "Clapping",
+    0.04
+   ],
+   [
+    "Wood block",
+    0.04
+   ]
+  ],
+  "music": 0.05
+ },
+ "applause_008.wav": {
+  "top": [
+   [
+    "Clapping",
+    0.05
+   ],
+   [
+    "Chopping (food)",
+    0.04
+   ],
+   [
+    "Music",
+    0.03
+   ],
+   [
+    "Cap gun",
+    0.03
+   ]
+  ],
+  "music": 0.03
+ },
+ "applause_009.wav": {
+  "top": [
+   [
+    "Music",
+    0.08
+   ],
+   [
+    "Chopping (food)",
+    0.08
+   ],
+   [
+    "Wood block",
+    0.04
+   ],
+   [
+    "Rattle",
+    0.04
+   ]
+  ],
+  "music": 0.08
+ },
+ "applause_010.wav": {
+  "top": [
+   [
+    "Chopping (food)",
+    0.1
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Wood block",
+    0.02
+   ],
+   [
+    "Cap gun",
+    0.02
+   ]
+  ],
+  "music": 0.04
+ },
+ "applause_011.wav": {
+  "top": [
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Chopping (food)",
+    0.03
+   ],
+   [
+    "Rattle",
+    0.03
+   ],
+   [
+    "Cap gun",
+    0.02
+   ]
+  ],
+  "music": 0.04
+ },
+ "applause_012.wav": {
+  "top": [
+   [
+    "Chopping (food)",
+    0.09
+   ],
+   [
+    "Music",
+    0.04
+   ],
+   [
+    "Single-lens reflex camera",
+    0.03
+   ],
+   [
+    "Coin (dropping)",
+    0.02
+   ]
+  ],
+  "music": 0.04
+ }
+}
