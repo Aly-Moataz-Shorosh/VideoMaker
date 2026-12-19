@@ -20,6 +20,10 @@ Download URLs (S3 signed, 1 h): one audio-download call at a time (2+ in paralle
   ALWAYS check the duration (audio-wait complete) before paying 50 for stems (lost 50 on a 21 s clip).
 - Stems: an instrument that is not in the song still comes as a near-silent stem (small file, mean < -55 dB) -> delete.
   The FX stem of a trailer track = good impacts/risers (sfx/trailer_hits).
+- Stems of an SFX recording: useful ONLY when a different layer hides under the sound (kids + bells, stadium + drums,
+  whoosh + synth tones, paper + hum): two-stem vocals = people, twelve-stem fx = the sound. For a STEADY ambience
+  (rain, rain street, night, ocean) or footsteps the separator moves the sound between parts over time (bass part 40 s,
+  then silent, then drums) -> no part is usable; keep the original. Suno's listener answers about the SOURCE, not the stem.
 
 ## Downloaded (23 of 23)
 Music: M01-M11 (ids + stem ids in suno_picks.json). SFX: typing, rain+thunder, rain street, applause, laughter, stadium,

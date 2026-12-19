@@ -254,6 +254,14 @@
    "from": "a87913c5-d501-4803-92b4-b01645f48e88",
    "stem": "bffef56c-f936-40ad-b198-84982ef38852",
    "why": "music-like hum removed (twelve-stem fx)"
+  },
+  "whoosh_fx": {
+   "from": "1af2f15a-fdd7-4ceb-bd2a-360edf627120",
+   "stem": "42b9d4c7-99a3-4dfd-b78f-13af46f8f62e",
+   "why": "synth tones removed (twelve-stem fx); sfx/whoosh re-sliced from it"
   }
+ },
+ "stems_not_used": {
+  "note": "2026-12-19 twelve-stem splits that did not help (sound jumps between parts over time): rain_thunder stemgrp_8de28443, rain_street stemgrp_1c5da95a, night stemgrp_400c9ce5, ocean stemgrp_273941c6, footsteps stemgrp_08ed86d7"
  }
 }

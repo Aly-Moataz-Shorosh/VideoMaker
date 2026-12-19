@@ -1,421 +1,463 @@
 {
- "source": "_raw/S03_whoosh_1af2f15a.wav",
- "threshold_db": -35.6,
- "noise_db": -52.5,
+ "source": "_raw/clean/whoosh_fx.wav",
+ "threshold_db": -37.0,
+ "noise_db": -120.0,
  "items": [
   {
    "file": "whoosh_001.wav",
-   "src_s": 0.245,
-   "dur": 0.575,
-   "peak_db": -7.8
+   "src_s": 0.235,
+   "dur": 2.065,
+   "peak_db": -8.7
   },
   {
    "file": "whoosh_002.wav",
-   "src_s": 1.495,
-   "dur": 0.575,
-   "peak_db": -7.7
+   "src_s": 1.295,
+   "dur": 5.455,
+   "peak_db": -8.5
   },
   {
    "file": "whoosh_003.wav",
-   "src_s": 2.385,
-   "dur": 2.895,
-   "peak_db": -9.3
+   "src_s": 5.585,
+   "dur": 1.585,
+   "peak_db": -15.9
   },
   {
    "file": "whoosh_004.wav",
-   "src_s": 6.125,
-   "dur": 0.685,
-   "peak_db": -8.5
+   "src_s": 6.045,
+   "dur": 2.185,
+   "peak_db": -8.8
   },
   {
    "file": "whoosh_005.wav",
    "src_s": 7.495,
-   "dur": 0.705,
-   "peak_db": -7.1
+   "dur": 2.105,
+   "peak_db": -7.4
   },
   {
    "file": "whoosh_006.wav",
    "src_s": 8.605,
-   "dur": 0.555,
-   "peak_db": -7.4
+   "dur": 2.015,
+   "peak_db": -8.0
   },
   {
    "file": "whoosh_007.wav",
-   "src_s": 9.435,
-   "dur": 0.405,
-   "peak_db": -8.2
+   "src_s": 9.425,
+   "dur": 1.845,
+   "peak_db": -9.1
   },
   {
    "file": "whoosh_008.wav",
    "src_s": 10.115,
-   "dur": 0.555,
-   "peak_db": -7.3
+   "dur": 2.045,
+   "peak_db": -8.3
   },
   {
    "file": "whoosh_009.wav",
    "src_s": 11.135,
-   "dur": 0.325,
-   "peak_db": -8.6
+   "dur": 1.775,
+   "peak_db": -9.2
   },
   {
    "file": "whoosh_010.wav",
-   "src_s": 11.945,
-   "dur": 0.605,
-   "peak_db": -8.2
-  },
-  {
-   "file": "whoosh_011.wav",
-   "src_s": 13.535,
-   "dur": 3.865,
-   "peak_db": -7.2
-  },
-  {
-   "file": "whoosh_012.wav",
-   "src_s": 18.375,
-   "dur": 0.625,
+   "src_s": 11.935,
+   "dur": 2.065,
    "peak_db": -8.7
   },
   {
-   "file": "whoosh_013.wav",
-   "src_s": 19.625,
-   "dur": 2.115,
-   "peak_db": -8.9
-  },
-  {
-   "file": "whoosh_014.wav",
-   "src_s": 22.195,
-   "dur": 0.505,
-   "peak_db": -7.3
-  },
-  {
-   "file": "whoosh_015.wav",
-   "src_s": 23.365,
-   "dur": 0.605,
-   "peak_db": -7.3
-  },
-  {
-   "file": "whoosh_016.wav",
-   "src_s": 24.685,
-   "dur": 0.495,
-   "peak_db": -6.9
-  },
-  {
-   "file": "whoosh_017.wav",
-   "src_s": 26.045,
-   "dur": 0.605,
-   "peak_db": -7.2
-  },
-  {
-   "file": "whoosh_018.wav",
-   "src_s": 27.135,
-   "dur": 0.505,
-   "peak_db": -10.1
-  },
-  {
-   "file": "whoosh_019.wav",
-   "src_s": 28.455,
-   "dur": 2.845,
-   "peak_db": -10.7
-  },
-  {
-   "file": "whoosh_020.wav",
-   "src_s": 31.535,
-   "dur": 1.565,
-   "peak_db": -27.3
-  },
-  {
-   "file": "whoosh_021.wav",
-   "src_s": 31.985,
-   "dur": 1.515,
-   "peak_db": -6.7
-  },
-  {
-   "file": "whoosh_022.wav",
-   "src_s": 34.245,
-   "dur": 0.425,
-   "peak_db": -10.0
-  },
-  {
-   "file": "whoosh_023.wav",
-   "src_s": 35.125,
-   "dur": 0.805,
-   "peak_db": -7.4
-  },
-  {
-   "file": "whoosh_024.wav",
-   "src_s": 36.855,
-   "dur": 1.995,
-   "peak_db": -8.6
-  },
-  {
-   "file": "whoosh_025.wav",
-   "src_s": 39.135,
-   "dur": 0.445,
-   "peak_db": -9.4
-  },
-  {
-   "file": "whoosh_026.wav",
-   "src_s": 39.835,
-   "dur": 0.335,
-   "peak_db": -10.8
-  },
-  {
-   "file": "whoosh_027.wav",
-   "src_s": 41.175,
-   "dur": 0.255,
-   "peak_db": -10.1
-  },
-  {
-   "file": "whoosh_028.wav",
-   "src_s": 42.205,
-   "dur": 1.955,
-   "peak_db": -11.3
-  },
-  {
-   "file": "whoosh_029.wav",
-   "src_s": 44.355,
-   "dur": 3.995,
-   "peak_db": -11.6
-  },
-  {
-   "file": "whoosh_030.wav",
-   "src_s": 51.215,
-   "dur": 0.625,
+   "file": "whoosh_011.wav",
+   "src_s": 13.325,
+   "dur": 5.445,
    "peak_db": -7.5
   },
   {
+   "file": "whoosh_012.wav",
+   "src_s": 18.355,
+   "dur": 2.105,
+   "peak_db": -9.5
+  },
+  {
+   "file": "whoosh_013.wav",
+   "src_s": 19.215,
+   "dur": 1.605,
+   "peak_db": -35.9
+  },
+  {
+   "file": "whoosh_014.wav",
+   "src_s": 19.625,
+   "dur": 3.505,
+   "peak_db": -9.7
+  },
+  {
+   "file": "whoosh_015.wav",
+   "src_s": 22.165,
+   "dur": 1.995,
+   "peak_db": -8.1
+  },
+  {
+   "file": "whoosh_016.wav",
+   "src_s": 23.345,
+   "dur": 2.015,
+   "peak_db": -7.8
+  },
+  {
+   "file": "whoosh_017.wav",
+   "src_s": 24.615,
+   "dur": 2.045,
+   "peak_db": -7.8
+  },
+  {
+   "file": "whoosh_018.wav",
+   "src_s": 26.015,
+   "dur": 2.025,
+   "peak_db": -7.8
+  },
+  {
+   "file": "whoosh_019.wav",
+   "src_s": 27.135,
+   "dur": 1.975,
+   "peak_db": -13.9
+  },
+  {
+   "file": "whoosh_020.wav",
+   "src_s": 28.535,
+   "dur": 4.245,
+   "peak_db": -13.9
+  },
+  {
+   "file": "whoosh_021.wav",
+   "src_s": 31.535,
+   "dur": 1.565,
+   "peak_db": -34.3
+  },
+  {
+   "file": "whoosh_022.wav",
+   "src_s": 31.985,
+   "dur": 2.915,
+   "peak_db": -8.7
+  },
+  {
+   "file": "whoosh_023.wav",
+   "src_s": 34.265,
+   "dur": 1.745,
+   "peak_db": -12.5
+  },
+  {
+   "file": "whoosh_024.wav",
+   "src_s": 35.125,
+   "dur": 0.915,
+   "peak_db": -10.4
+  },
+  {
+   "file": "whoosh_025.wav",
+   "src_s": 44.365,
+   "dur": 3.155,
+   "peak_db": -15.3
+  },
+  {
+   "file": "whoosh_026.wav",
+   "src_s": 51.245,
+   "dur": 0.535,
+   "peak_db": -9.7
+  },
+  {
+   "file": "whoosh_027.wav",
+   "src_s": 55.575,
+   "dur": 3.585,
+   "peak_db": -27.3
+  },
+  {
+   "file": "whoosh_028.wav",
+   "src_s": 58.115,
+   "dur": 1.555,
+   "peak_db": -35.0
+  },
+  {
+   "file": "whoosh_029.wav",
+   "src_s": 65.805,
+   "dur": 1.555,
+   "peak_db": -35.0
+  },
+  {
+   "file": "whoosh_030.wav",
+   "src_s": 66.715,
+   "dur": 1.825,
+   "peak_db": -10.5
+  },
+  {
    "file": "whoosh_031.wav",
-   "src_s": 52.865,
-   "dur": 0.265,
-   "peak_db": -11.0
+   "src_s": 67.915,
+   "dur": 1.825,
+   "peak_db": -10.6
   },
   {
    "file": "whoosh_032.wav",
-   "src_s": 54.845,
-   "dur": 2.865,
-   "peak_db": -13.6
+   "src_s": 69.185,
+   "dur": 4.365,
+   "peak_db": -11.2
   },
   {
    "file": "whoosh_033.wav",
-   "src_s": 59.155,
-   "dur": 5.905,
-   "peak_db": -7.6
+   "src_s": 72.835,
+   "dur": 1.635,
+   "peak_db": -13.2
   },
   {
    "file": "whoosh_034.wav",
-   "src_s": 66.705,
-   "dur": 0.875,
-   "peak_db": -7.6
+   "src_s": 74.135,
+   "dur": 1.635,
+   "peak_db": -16.1
   },
   {
    "file": "whoosh_035.wav",
-   "src_s": 67.885,
-   "dur": 0.655,
-   "peak_db": -7.2
+   "src_s": 74.605,
+   "dur": 1.645,
+   "peak_db": -15.3
   },
   {
    "file": "whoosh_036.wav",
-   "src_s": 69.045,
-   "dur": 3.295,
-   "peak_db": -6.5
+   "src_s": 75.735,
+   "dur": 1.635,
+   "peak_db": -16.2
   },
   {
    "file": "whoosh_037.wav",
-   "src_s": 72.835,
-   "dur": 0.275,
-   "peak_db": -8.8
+   "src_s": 76.225,
+   "dur": 1.605,
+   "peak_db": -17.2
   },
   {
    "file": "whoosh_038.wav",
    "src_s": 76.835,
-   "dur": 0.555,
-   "peak_db": -21.0
+   "dur": 1.675,
+   "peak_db": -32.5
   },
   {
    "file": "whoosh_039.wav",
-   "src_s": 87.755,
-   "dur": 0.565,
-   "peak_db": -7.3
+   "src_s": 84.705,
+   "dur": 1.555,
+   "peak_db": -35.0
   },
   {
    "file": "whoosh_040.wav",
-   "src_s": 89.115,
-   "dur": 2.375,
-   "peak_db": -13.0
+   "src_s": 85.045,
+   "dur": 1.555,
+   "peak_db": -34.4
   },
   {
    "file": "whoosh_041.wav",
-   "src_s": 103.265,
-   "dur": 3.135,
-   "peak_db": -9.9
+   "src_s": 85.485,
+   "dur": 1.555,
+   "peak_db": -33.4
   },
   {
    "file": "whoosh_042.wav",
-   "src_s": 113.115,
-   "dur": 0.775,
-   "peak_db": -6.9
+   "src_s": 85.855,
+   "dur": 1.565,
+   "peak_db": -27.3
   },
   {
    "file": "whoosh_043.wav",
-   "src_s": 114.475,
-   "dur": 1.135,
-   "peak_db": -5.6
+   "src_s": 86.205,
+   "dur": 1.555,
+   "peak_db": -34.3
   },
   {
    "file": "whoosh_044.wav",
-   "src_s": 126.345,
-   "dur": 5.315,
-   "peak_db": -12.1
+   "src_s": 86.565,
+   "dur": 1.555,
+   "peak_db": -36.9
   },
   {
    "file": "whoosh_045.wav",
-   "src_s": 137.215,
-   "dur": 0.685,
-   "peak_db": -8.4
+   "src_s": 86.965,
+   "dur": 1.565,
+   "peak_db": -30.9
   },
   {
    "file": "whoosh_046.wav",
-   "src_s": 139.445,
-   "dur": 2.135,
-   "peak_db": -15.3
+   "src_s": 87.395,
+   "dur": 1.565,
+   "peak_db": -35.5
   },
   {
    "file": "whoosh_047.wav",
-   "src_s": 144.065,
-   "dur": 0.295,
-   "peak_db": -10.1
+   "src_s": 87.795,
+   "dur": 1.785,
+   "peak_db": -9.2
   },
   {
    "file": "whoosh_048.wav",
-   "src_s": 146.385,
-   "dur": 0.405,
-   "peak_db": -25.9
+   "src_s": 89.115,
+   "dur": 3.845,
+   "peak_db": -16.5
   },
   {
    "file": "whoosh_049.wav",
-   "src_s": 148.035,
-   "dur": 3.565,
-   "peak_db": -15.4
+   "src_s": 91.725,
+   "dur": 1.555,
+   "peak_db": -24.0
   },
   {
    "file": "whoosh_050.wav",
-   "src_s": 153.255,
-   "dur": 0.465,
-   "peak_db": -8.8
-  },
-  {
-   "file": "whoosh_051.wav",
-   "src_s": 155.545,
-   "dur": 0.385,
-   "peak_db": -33.2
-  },
-  {
-   "file": "whoosh_052.wav",
-   "src_s": 156.225,
-   "dur": 0.345,
-   "peak_db": -32.8
-  },
-  {
-   "file": "whoosh_053.wav",
-   "src_s": 157.025,
-   "dur": 0.775,
-   "peak_db": -33.8
-  },
-  {
-   "file": "whoosh_054.wav",
-   "src_s": 159.075,
-   "dur": 0.445,
+   "src_s": 92.085,
+   "dur": 5.455,
    "peak_db": -9.0
   },
   {
+   "file": "whoosh_051.wav",
+   "src_s": 96.305,
+   "dur": 1.635,
+   "peak_db": -35.2
+  },
+  {
+   "file": "whoosh_052.wav",
+   "src_s": 96.695,
+   "dur": 1.555,
+   "peak_db": -34.8
+  },
+  {
+   "file": "whoosh_053.wav",
+   "src_s": 103.625,
+   "dur": 3.415,
+   "peak_db": -11.6
+  },
+  {
+   "file": "whoosh_054.wav",
+   "src_s": 113.115,
+   "dur": 1.935,
+   "peak_db": -9.4
+  },
+  {
    "file": "whoosh_055.wav",
-   "src_s": 167.875,
-   "dur": 1.465,
-   "peak_db": -32.0
+   "src_s": 114.465,
+   "dur": 1.575,
+   "peak_db": -8.7
   },
   {
    "file": "whoosh_056.wav",
-   "src_s": 169.715,
-   "dur": 3.335,
-   "peak_db": -10.3
+   "src_s": 118.025,
+   "dur": 1.285,
+   "peak_db": -14.5
   },
   {
    "file": "whoosh_057.wav",
-   "src_s": 176.155,
-   "dur": 5.115,
-   "peak_db": -16.3
+   "src_s": 127.025,
+   "dur": 3.905,
+   "peak_db": -13.5
   },
   {
    "file": "whoosh_058.wav",
-   "src_s": 183.975,
-   "dur": 0.415,
-   "peak_db": -8.4
+   "src_s": 137.205,
+   "dur": 1.965,
+   "peak_db": -10.0
   },
   {
    "file": "whoosh_059.wav",
-   "src_s": 194.465,
-   "dur": 2.995,
-   "peak_db": -24.7
+   "src_s": 139.465,
+   "dur": 3.325,
+   "peak_db": -17.0
   },
   {
    "file": "whoosh_060.wav",
-   "src_s": 198.405,
-   "dur": 0.305,
-   "peak_db": -26.5
+   "src_s": 144.065,
+   "dur": 1.375,
+   "peak_db": -13.2
   },
   {
    "file": "whoosh_061.wav",
-   "src_s": 199.155,
-   "dur": 5.035,
-   "peak_db": -13.7
+   "src_s": 144.565,
+   "dur": 0.875,
+   "peak_db": -18.9
   },
   {
    "file": "whoosh_062.wav",
-   "src_s": 204.095,
-   "dur": 1.115,
-   "peak_db": -7.2
+   "src_s": 148.185,
+   "dur": 3.425,
+   "peak_db": -17.9
   },
   {
    "file": "whoosh_063.wav",
-   "src_s": 206.375,
-   "dur": 0.375,
-   "peak_db": -18.3
+   "src_s": 153.255,
+   "dur": 0.615,
+   "peak_db": -10.4
   },
   {
    "file": "whoosh_064.wav",
-   "src_s": 207.605,
-   "dur": 0.665,
-   "peak_db": -23.2
+   "src_s": 159.075,
+   "dur": 0.905,
+   "peak_db": -11.4
   },
   {
    "file": "whoosh_065.wav",
-   "src_s": 208.905,
-   "dur": 2.245,
-   "peak_db": -15.8
+   "src_s": 161.025,
+   "dur": 5.835,
+   "peak_db": -18.2
   },
   {
    "file": "whoosh_066.wav",
-   "src_s": 213.065,
-   "dur": 3.805,
-   "peak_db": -14.4
+   "src_s": 169.725,
+   "dur": 2.595,
+   "peak_db": -11.8
   },
   {
    "file": "whoosh_067.wav",
-   "src_s": 219.175,
-   "dur": 0.345,
-   "peak_db": -23.3
+   "src_s": 176.155,
+   "dur": 4.455,
+   "peak_db": -18.9
   },
   {
    "file": "whoosh_068.wav",
-   "src_s": 222.385,
-   "dur": 5.175,
-   "peak_db": -7.3
+   "src_s": 183.975,
+   "dur": 1.235,
+   "peak_db": -10.3
   },
   {
    "file": "whoosh_069.wav",
-   "src_s": 231.475,
-   "dur": 5.275,
-   "peak_db": -5.7
+   "src_s": 199.155,
+   "dur": 5.025,
+   "peak_db": -16.0
+  },
+  {
+   "file": "whoosh_070.wav",
+   "src_s": 204.235,
+   "dur": 1.865,
+   "peak_db": -8.9
+  },
+  {
+   "file": "whoosh_071.wav",
+   "src_s": 206.375,
+   "dur": 1.145,
+   "peak_db": -22.0
+  },
+  {
+   "file": "whoosh_072.wav",
+   "src_s": 209.425,
+   "dur": 1.395,
+   "peak_db": -18.1
+  },
+  {
+   "file": "whoosh_073.wav",
+   "src_s": 213.105,
+   "dur": 3.645,
+   "peak_db": -16.4
+  },
+  {
+   "file": "whoosh_074.wav",
+   "src_s": 222.455,
+   "dur": 5.725,
+   "peak_db": -8.0
+  },
+  {
+   "file": "whoosh_075.wav",
+   "src_s": 231.525,
+   "dur": 1.855,
+   "peak_db": -7.0
+  },
+  {
+   "file": "whoosh_076.wav",
+   "src_s": 232.145,
+   "dur": 2.735,
+   "peak_db": -18.3
   }
  ]
 }

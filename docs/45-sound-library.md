@@ -10,7 +10,7 @@ Made on his Suno Pro plan the day before it ended. Everything is his (paid plan 
   `stems/<slug>_<instrument>.mp3` (only stems that have sound). `music/music.json` = title, Arabic name, use, length.
 - `sfx/<category>/` — `<name>_full.wav` (normalised -20 dB RMS) + `<name>_loopNN.wav` (seamless loops) and subfolders:
   `bursts/` `shots/` `steps/` `thunder/` (one-shots, peak -1 dBFS, fades) with `labels.json` (AudioSet labels).
-- `_raw/` — the SFX recordings as Suno gave them + `_raw/clean/` (stems without the music layer: kids, stadium crowd/drums, paper)
+- `_raw/` — the SFX recordings as Suno gave them + `_raw/clean/` (stems without the music layer: kids, stadium crowd/drums, paper, whoosh)
   = the source for re-slicing (music raws were deleted: the files in music/ are the same bytes). `suno_picks.json` = every Suno id.
 
 ## Music (11)
@@ -41,6 +41,7 @@ For those keep using `tools/make_sfx.py` (synth) or the old `brand/sfx/`.
 ## Check for hidden music
 Suno sometimes hides a music layer under a real sound (kids had a glockenspiel, stadium a drum beat). Check: AST labels in
 10 s windows (Music > 0.5) + Suno audio-listen with a direct question; fix = stems (two: vocals = the people; twelve: fx = the sound).
+Steady ambiences (rain, ocean, night) and footsteps do NOT split well (the sound jumps between parts): keep the originals.
 
 ## Rebuild / add
 - Slice: `python tools/sound_library.py hits|beds|peaks <raw> <out> <name>` (see the docstring), then `label <dir>`.
