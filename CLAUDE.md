@@ -36,9 +36,10 @@ Full context: `docs/01-about-aly.md`.
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
    ⭐⭐ GOAL before examples (Aly 2026-12-22): viewer has fun and discovers late they learned to think (7 skills + kinds of knowledge, never named on camera) = `knowledge/guide/goal.py`; examples may change, the goal not.
-   ⭐ 2026-12-22 (newest): simple proofs BY HAND with the tools he has (L0-6, 8, 11, 12), all the rest incl. the Adding Machine in the Digital SIMULATOR; viewer is told why (time + cost). Current guide = `knowledge/04_كومبيوتر_من_الصفر_الدليل_الشامل_v5.pdf` (81 p, `guide/build_guide.py`), waiting for review:
-   30 episodes RE-CUT (old «Level N» numbers are dead, map = `guide/episodes.py` MAP), script key points + minutes = `guide/script.py`, 65 sources each with its sentence + screenshot,
-   narrative = his 2020 «64 ليه؟ مش عارف» confession + a debt book, depth ladders, no lecture, no old names/dates in narration, VOICE + visuals. Next = his 2 decisions, hand tests, .dig files from `guide/machine.py`.
+   ⭐ 2026-12-22 (newest): simple proofs BY HAND with the tools he has (L0-6, 8, 11, 12), all the rest incl. the Adding Machine in the Digital SIMULATOR; viewer is told why (time + cost).
+   ⭐ He RECORDS from two SMALL PDFs (Aly 2026-12-22: the big guide is «ضخم و معقد»): `knowledge/05_دليل_التسجيل.pdf` = one easy page per episode + the reel moment, `knowledge/06_سكريبت_الحلقة_1.pdf` = full ep 1 script in his way of
+   talking (trial, waiting for his «شبهي ولا لأ» → then the other 29); data + build = `knowledge/record/` (`python build.py`). Big guide v6 (83 p, 82 sources) = our reference only, never grow it. Old «Level N» numbers are dead (`guide/episodes.py` MAP).
+   Series stands alone (no old video, no personal story), «أسئلة لبعدين», English terms after the idea, «هو إيه أصلا؟» bits, 30 × ~10 min + 30 reels (strongest moment, not a summary), no lecture, no old names/dates, VOICE + visuals. Next = his verdict, hand tests, .dig files from `guide/machine.py`.
    (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`; explainer VIDEO = `docs/42-recipe-cfs-explainer.md`).
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
 6f. AI SHORT FILM / cinematic AI scene (one-shot generated film, Egyptian characters, VFX, dialogue): `docs/43-recipe-ai-short-film-prompt.md`
