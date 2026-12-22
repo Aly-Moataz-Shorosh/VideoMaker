@@ -548,3 +548,11 @@ Done (2026-10-06):
   trailer hits + short fx cut from the music FX stems): loops + one-shots + AudioSet labels. Aly's page `المكتبة.html`, data `index.json`.
   Tools `tools/sound_library.py` (hits/beds/peaks/label/index) + `tools/recipes/soundlib/build_music.py`; recipe docs/45; Suno lessons +
   every id in `suno_jobs.md` / `suno_picks.json`. Limit was 23 DOWNLOAD credits (all used); 1,327 song credits could not be saved.
+
+- 2026-12-22 GAME «من الصفر» (first version, from the Ramadan series; Aly: journey map + a mode anyone replays, 3 languages, score, philosophical, future paths):
+  `projects/2026-12-22 game men elSefr/` (NOT in git, unpublished series content). Web game, no install: private claude.ai artifact
+  slug 7616cbc1-a12b-4e06-a5a5-23ff236a6ee6 (republish = publish_files with the live base_version; only changed files). Source `game/` (three.js map `world.js`,
+  30 hands-on levels `levels1-3.js`, texts of the 3 languages `content.js`, endless modes `merge.js` + `run.js`, sound `audio.js`), tests `work/`: `serve.py` (127.0.0.1:8791),
+  `play.py OUT job.json`, `solve.js` (SOLVE.go(n) wins a level, SOLVE.mist(n) finds its hidden mistake), `lv.py`, `perf.py`, `sheet.py`, `make_audio.py`.
+  Every level = one question + one «beautiful mistake» (3rd star); 5 dark runs between zones; notebook of open questions; daily challenge + emoji share text.
+  ⚠ IDM on his PC steals every .mp3 request (204) -> music ships as base64 in `game/data/s_*.json`: after make_audio.py rebuild those files. Waiting for his phone test.
