@@ -37,8 +37,10 @@ Full context: `docs/01-about-aly.md`.
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
    ⭐⭐ GOAL before examples (Aly 2026-12-22): viewer has fun and discovers late they learned to think (7 skills + kinds of knowledge, never named on camera) = `knowledge/guide/goal.py`; examples may change, the goal not.
    ⭐ 2026-12-22 (newest): simple proofs BY HAND with the tools he has (L0-6, 8, 11, 12), all the rest incl. the Adding Machine in the Digital SIMULATOR; viewer is told why (time + cost).
-   ⭐ He RECORDS from two SMALL PDFs (Aly 2026-12-22: the big guide is «ضخم و معقد»): `knowledge/05_دليل_التسجيل.pdf` = one easy page per episode + the reel moment, `knowledge/06_سكريبت_الحلقة_1.pdf` = full ep 1 script in his way of
-   talking (trial, waiting for his «شبهي ولا لأ» → then the other 29); data + build = `knowledge/record/` (`python build.py`). A new chat starts from the 🚩 section at the top of `knowledge/README.md` (state, next steps, script-writing rules, his decisions). Big guide v6 (83 p, 82 sources) = our reference only, never grow it. Old «Level N» numbers are dead (`guide/episodes.py` MAP).
+   ⭐ He RECORDS from SMALL PDFs (Aly 2026-12-22: the big guide is «ضخم و معقد»): `knowledge/06_السكريبتات/الحلقة_01…30.pdf` = ALL 30 full scripts in his way of talking (review S3 done:
+   everything named when we reach it, unit before the number, a proof on camera for every claim), `05_دليل_التسجيل.pdf` = one page per episode, `07_خريطة_السلسلة.pdf` = how the 30 fit;
+   data + build = `knowledge/record/` (`python record/build.py NN`). A new chat starts from the 🚩 section at the top of `knowledge/README.md`. Waiting for his verdict after reading.
+   Big guide v6 (83 p, 82 sources) = our reference only, never grow it. Old «Level N» numbers are dead (`guide/episodes.py` MAP).
    Series stands alone (no old video, no personal story), «أسئلة لبعدين», English terms after the idea, «هو إيه أصلا؟» bits, 30 × ~10 min + 30 reels (strongest moment, not a summary), no lecture, no old names/dates, VOICE + visuals. Next = his verdict, hand tests, .dig files from `guide/machine.py`.
    (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`; explainer VIDEO = `docs/42-recipe-cfs-explainer.md`).
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
@@ -549,10 +551,10 @@ Done (2026-10-06):
   Tools `tools/sound_library.py` (hits/beds/peaks/label/index) + `tools/recipes/soundlib/build_music.py`; recipe docs/45; Suno lessons +
   every id in `suno_jobs.md` / `suno_picks.json`. Limit was 23 DOWNLOAD credits (all used); 1,327 song credits could not be saved.
 
-- 2026-12-22 GAME «من الصفر» (first version, from the Ramadan series; Aly: journey map + a mode anyone replays, 3 languages, score, philosophical, future paths):
-  `projects/2026-12-22 game men elSefr/` (NOT in git, unpublished series content). Web game, no install: private claude.ai artifact
-  slug 7616cbc1-a12b-4e06-a5a5-23ff236a6ee6 (republish = publish_files with the live base_version; only changed files). Source `game/` (three.js map `world.js`,
-  30 hands-on levels `levels1-3.js`, texts of the 3 languages `content.js`, endless modes `merge.js` + `run.js`, sound `audio.js`), tests `work/`: `serve.py` (127.0.0.1:8791),
-  `play.py OUT job.json`, `solve.js` (SOLVE.go(n) wins a level, SOLVE.mist(n) finds its hidden mistake), `lv.py`, `perf.py`, `sheet.py`, `make_audio.py`.
-  Every level = one question + one «beautiful mistake» (3rd star); 5 dark runs between zones; notebook of open questions; daily challenge + emoji share text.
-  ⚠ IDM on his PC steals every .mp3 request (204) -> music ships as base64 in `game/data/s_*.json`: after make_audio.py rebuild those files. Waiting for his phone test.
+- 2026-12-22 GAME «من صفر لـ AI» / From Zero to AI (from the Ramadan series; general name «من الصفر», one world per subject): v2 DONE = all 34 of Aly's notes
+  («نفذ و بلاش اعلانات دلوقتي»): 163 levels in 6 fields (electricity, electronics, chemistry, maths, coding, AI) on one 3D map, every level open from its field sheet,
+  11 quick games (question cards for up to 10 names, 2048 squares, draw + the real network reads it…), daily challenge, 8 languages (eg ar en es pt id hi tr), no ads.
+  `projects/2026-12-22 game men elSefr/` (NOT in git) -> a new chat reads `اقرأني_للشات_الجديد.md` there FIRST (files, language build, bot tests, how to update the link, what is open);
+  his notes + evidence `review_v1_notes.md`. Private link (only he opens it) = claude.ai artifact slug 7616cbc1-a12b-4e06-a5a5-23ff236a6ee6.
+  Open: his test on a real phone; native readers for es/pt/id/hi/tr before a public release; friends ranking online + public link need accounts he opens; ads and Play Store later.
+  8 of the 30 Ramadan scripts mention the game -> it needs a PUBLIC link before they go out. ⚠ IDM on his PC steals every .mp3 request -> music ships as base64 json.
