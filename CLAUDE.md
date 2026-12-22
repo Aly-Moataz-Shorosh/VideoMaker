@@ -35,6 +35,7 @@ Full context: `docs/01-about-aly.md`.
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
+   ⭐ 2026-12-22 (newest): simple proofs BY HAND with the tools he has (L0-6, 8, 11, 12), all the rest incl. the Adding Machine in the Digital SIMULATOR; viewer is told why (time + cost). Current guide = `knowledge/04_…_v3.pdf` (`guide/build_guide.py`), waiting for review; next = .dig files from `guide/machine.py`.
    (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`; explainer VIDEO = `docs/42-recipe-cfs-explainer.md`).
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
 6f. AI SHORT FILM / cinematic AI scene (one-shot generated film, Egyptian characters, VFX, dialogue): `docs/43-recipe-ai-short-film-prompt.md`
