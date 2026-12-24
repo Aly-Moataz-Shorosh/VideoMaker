@@ -40,7 +40,7 @@ Full context: `docs/01-about-aly.md`.
    «we know how we got here, not why yet». Never say electricity brought the idea: gears had it, electricity made it small and fast. Episode numbers written before this date (older lines here, archive/, guide/) = OLD numbering.
    🚩 2026-12-24 (newest) all 30 re-read line by line after the renumbering (leftovers fixed in 11, 19, 21, 25, 28, 30). NEXT CHAT = Aly's edits («هقولك التعديلات في شات تاني»): write each one in his words in table S6 of
    `knowledge/review_scripts_notes.md`, wait for «نفذ». Tools: `record/read_eps.py` (read / find a word in speech + drawings of all 30 / check), `record/check_all.py` (overflow, must say clean: 32).
-   ⭐ 2026-12-24 HIS EDITS ARE COMING IN (29 notes so far, eps 1 + 2; nothing executed, wait for «نفذ»): EVERY note = a fixed number + numbered small items + wording + sources in S6 of `review_scripts_notes.md`,
+   ⭐ 2026-12-24 HIS EDITS ARE COMING IN (eps 1 + 2 so far, count = `edits.py check`; nothing executed, wait for «نفذ»): EVERY note = a fixed number + numbered small items + wording + sources in S6 of `review_scripts_notes.md`,
    then `python record/edits.py` checks the numbers and builds the PDFs he reads in `knowledge/08_التعديلات/`. When he says «نفذ»: work by number, `edits.py open` must end empty (Aly: «رقمهم علشان مفيش حاجة تتنسي»).
    ⭐⭐ GOAL before examples (Aly 2026-12-22): viewer has fun and discovers late they learned to think (7 skills + kinds of knowledge, never named on camera) = `knowledge/guide/goal.py`; examples may change, the goal not.
    ⭐ 2026-12-22 (newest): simple proofs BY HAND with the tools he has (L0-6, 8, 11, 12), all the rest incl. the Adding Machine in the Digital SIMULATOR; viewer is told why (time + cost).
