@@ -35,14 +35,17 @@ Full context: `docs/01-about-aly.md`.
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
+   ⚠ 2026-12-24 (newest) NEW EPISODE 1 + RENUMBERED (Aly: maths, how it grew, the mechanical computer first; electricity starts at ep 2): old 1–20 = 2–21,
+   old 21 + 22 merged = 22, 23–30 unchanged. Ep 1 = stones, the unit, two rulers that add, division (dates on plates), milli, gears, punched cards, the gear computer never built ->
+   «we know how we got here, not why yet». Never say electricity brought the idea: gears had it, electricity made it small and fast. Episode numbers written before this date (older lines here, archive/, guide/) = OLD numbering.
    ⭐⭐ GOAL before examples (Aly 2026-12-22): viewer has fun and discovers late they learned to think (7 skills + kinds of knowledge, never named on camera) = `knowledge/guide/goal.py`; examples may change, the goal not.
    ⭐ 2026-12-22 (newest): simple proofs BY HAND with the tools he has (L0-6, 8, 11, 12), all the rest incl. the Adding Machine in the Digital SIMULATOR; viewer is told why (time + cost).
-   ⭐ He RECORDS from SMALL PDFs (Aly 2026-12-22: the big guide is «ضخم و معقد»): `knowledge/06_السكريبتات/الحلقة_01…30.pdf` = ALL 30 full scripts in his way of talking (reviews S3 + S4 done:
+   ⭐ He RECORDS from SMALL PDFs (Aly 2026-12-22: the big guide is «ضخم و معقد»): `knowledge/06_السكريبتات/الحلقة_01…30.pdf` = ALL 30 full scripts in his way of talking (reviews S3 + S4 + S5 done:
    everything named when we reach it, unit before the number, a proof on camera for every claim), `05_دليل_التسجيل.pdf` = one page per episode, `07_خريطة_السلسلة.pdf` = how the 30 fit;
    data + build = `knowledge/record/` (`python record/build.py NN`). A new chat starts from the 🚩 section at the top of `knowledge/README.md`. Waiting for his verdict after reading.
    Big guide v6 (83 p, 82 sources) = our reference only, never grow it. Old «Level N» numbers are dead (`guide/episodes.py` MAP).
    Series stands alone (no old video, no personal story), «أسئلة لبعدين», English terms after the idea, «هو إيه أصلا؟» bits, 30 × ~10 min + 30 reels (strongest moment, not a summary), no lecture, no old names/dates, VOICE + visuals. Next = his verdict, hand tests.
-   ⭐ 2026-12-23/24 ALL EXPERIMENT FILES DONE = `knowledge/simulator/`: 24 double-click .bat starters (eps 10, 11, 13–19, 26, 29) + translator page for ep 19; exact steps are inside each script (TRY / NEED).
+   ⭐ 2026-12-23/24 ALL EXPERIMENT FILES DONE = `knowledge/simulator/`: 24 double-click .bat starters (eps 11, 12, 14–20, 26, 29) + translator page for ep 20; exact steps are inside each script (TRY / NEED).
    Generators + tests in `simulator/build/`, commands in knowledge/README.md «ملفات التجارب». Building the machine changed 7 scripts -> build + run it BEFORE calling a script final.
    Not tried yet: every hand experiment, and the ep 29 handwriting reader (also the first shot of ep 1) with a real camera (Claude never turns his camera on; test it with a picture file).
    (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`; explainer VIDEO = `docs/42-recipe-cfs-explainer.md`).
