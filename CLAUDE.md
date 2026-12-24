@@ -35,13 +35,15 @@ Full context: `docs/01-about-aly.md`.
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
-   ⚠ 2026-12-24 (newest) NEW EPISODE 1 + RENUMBERED (Aly: maths, how it grew, the mechanical computer first; electricity starts at ep 2): old 1–20 = 2–21,
+   ⚠ 2026-12-24 NEW EPISODE 1 + RENUMBERED (Aly: maths, how it grew, the mechanical computer first; electricity starts at ep 2): old 1–20 = 2–21,
    old 21 + 22 merged = 22, 23–30 unchanged. Ep 1 = stones, the unit, two rulers that add, division (dates on plates), milli, gears, punched cards, the gear computer never built ->
    «we know how we got here, not why yet». Never say electricity brought the idea: gears had it, electricity made it small and fast. Episode numbers written before this date (older lines here, archive/, guide/) = OLD numbering.
-   🚩 2026-12-24 (newest) all 30 re-read line by line after the renumbering (leftovers fixed in 11, 19, 21, 25, 28, 30). NEXT CHAT = Aly's edits («هقولك التعديلات في شات تاني»): write each one in his words in table S6 of
-   `knowledge/review_scripts_notes.md`, wait for «نفذ». Tools: `record/read_eps.py` (read / find a word in speech + drawings of all 30 / check), `record/check_all.py` (overflow, must say clean: 32).
-   ⭐ 2026-12-24 HIS EDITS ARE COMING IN (eps 1 + 2 so far, count = `edits.py check`; nothing executed, wait for «نفذ»): EVERY note = a fixed number + numbered small items + wording + sources in S6 of `review_scripts_notes.md`,
-   then `python record/edits.py` checks the numbers and builds the PDFs he reads in `knowledge/08_التعديلات/`. When he says «نفذ»: work by number, `edits.py open` must end empty (Aly: «رقمهم علشان مفيش حاجة تتنسي»).
+   🚩 2026-12-24 (newest) ALY'S EDITS ARE EXECUTED («نفذ بقى كل التعديلات… و راجع كله و نفذ»): 45 numbered notes in all 30 scripts + guide + map; 21 of the fixes came from a review with the
+   10 questions learned from his criticism (who needed it? why? a simple cool proof on camera BEFORE building on it? word origin? source? … = memory aly-script-review-checklist, note 45) -> run every new or changed script through them.
+   Every fact has its source small on screen (`[E123]` in the visual column) + a picture with the sentence highlighted (`research/shoot.py`; LOOK at the picture, cookie boxes hid 29 of them). Names/dates are allowed now when they answer «who thought of it and why».
+   State + what is left: `python record/edits.py check | open` ([x] done with its page · [h] only he can do: hand tests, one screenshot · [ ] his decision = 35.4, balloon instead of the half ruler). Old scripts in `archive/قبل_تعديلات_علي_2026-12-24/`.
+   Eps 1 / 2 / 3 ≈ 18 / 16 / 12 min of speech, the rest 4–8 (length is not a measure). NEW NOTES from him: number 46+, his words in table S6 of `knowledge/review_scripts_notes.md` + PDFs in `knowledge/08_التعديلات/`, wait for «نفذ»
+   («رقمهم علشان مفيش حاجة تتنسي»). Tools: `record/read_eps.py` (read / find a word in speech + drawings of all 30 / check), `record/check_all.py` (overflow, must say clean: 32). NEXT = his verdict, then the hand tests.
    ⭐⭐ GOAL before examples (Aly 2026-12-22): viewer has fun and discovers late they learned to think (7 skills + kinds of knowledge, never named on camera) = `knowledge/guide/goal.py`; examples may change, the goal not.
    ⭐ 2026-12-22 (newest): simple proofs BY HAND with the tools he has (L0-6, 8, 11, 12), all the rest incl. the Adding Machine in the Digital SIMULATOR; viewer is told why (time + cost).
    ⭐ He RECORDS from SMALL PDFs (Aly 2026-12-22: the big guide is «ضخم و معقد»): `knowledge/06_السكريبتات/الحلقة_01…30.pdf` = ALL 30 full scripts in his way of talking (reviews S3 + S4 + S5 done:
