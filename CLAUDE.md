@@ -34,30 +34,18 @@ Full context: `docs/01-about-aly.md`.
    files `brand/avatar-studio/` (kit.json).
 6b. Writing a SCRIPT, cutting SHORTS from a long video, or scripting an AI video for REACH: skill `.claude/skills/aly-reach-method/`
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
-6e. RAMADAN 2027 series «كومبيوتر من الصفر» (breadboard computer → Python → CNN, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md` (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series)
-   ⚠ 2026-12-24 NEW EPISODE 1 + RENUMBERED (Aly: maths, how it grew, the mechanical computer first; electricity starts at ep 2): old 1–20 = 2–21,
-   old 21 + 22 merged = 22, 23–30 unchanged. Ep 1 = stones, the unit, two rulers that add, division (dates on plates), milli, gears, punched cards, the gear computer never built ->
-   «we know how we got here, not why yet». Never say electricity brought the idea: gears had it, electricity made it small and fast. Episode numbers written before this date (older lines here, archive/, guide/) = OLD numbering.
-   🚩 2026-12-24 (newest) ALY'S EDITS ARE EXECUTED («نفذ بقى كل التعديلات… و راجع كله و نفذ»): 45 numbered notes in all 30 scripts + guide + map; 21 of the fixes came from a review with the
-   10 questions learned from his criticism (who needed it? why? a simple cool proof on camera BEFORE building on it? word origin? source? … = memory aly-script-review-checklist, note 45) -> run every new or changed script through them.
-   Every fact has its source small on screen (`[E123]` in the visual column) + a picture with the sentence highlighted (`research/shoot.py`; LOOK at the picture, cookie boxes hid 29 of them). Names/dates are allowed now when they answer «who thought of it and why».
-   State + what is left: `python record/edits.py check | open` ([x] done with its page · [h] only he can do: hand tests, one screenshot · 35.4 = balloon instead of the half ruler: asked, he passed over it -> the balloon stays, never ask again). Old scripts in `archive/قبل_تعديلات_علي_2026-12-24/`.
-   Eps 1 / 2 / 3 ≈ 18 / 16 / 12 min of speech, the rest 4–8 (length is not a measure). Note 46 = second full review the same day («راجع كله تاني و اتاكد ان ده افضل 30 سكريبت»): 18 fixes in 15 episodes + the 30 compared with each other
-   (openings, closing questions, notebook, promises, repeated phrases). Notes 47–50 = THIRD and deepest review the same day («راجع كله تاني بعمق» + «اتاكد ان الفلسفة بتاعتنا مطبقة صح» + «و مفيش قفذات» + «ماهية الاشياء»):
-   140 numbered items (46 facts / sources / drawings, 15 philosophy, 47 jumps of which 27 were in the DRAWINGS, not in the speech, 32 «هو إيه أصلا؟»), 54 new sources (E269–E322, next E323), every number computed again.
-   HOW to review like that + every command = README «⭐ المراجعة بعمق: إزاي» (tools `record/review/`, `record/draw_first.py`, `record/draw_clip.py`). NEW NOTES from him: number 51+, his words in table S6 of `knowledge/review_scripts_notes.md` + PDFs in `knowledge/08_التعديلات/`, wait for «نفذ»
-   («رقمهم علشان مفيش حاجة تتنسي»). Tools: `record/read_eps.py` (read / find a word in speech + drawings of all 30 / check), `record/check_all.py` (overflow, must say clean: 32). NEXT = his verdict, then the hand tests.
-   ⭐⭐ GOAL before examples (Aly 2026-12-22): viewer has fun and discovers late they learned to think (7 skills + kinds of knowledge, never named on camera) = `knowledge/guide/goal.py`; examples may change, the goal not.
-   ⭐ 2026-12-22 (newest): simple proofs BY HAND with the tools he has (L0-6, 8, 11, 12), all the rest incl. the Adding Machine in the Digital SIMULATOR; viewer is told why (time + cost).
-   ⭐ He RECORDS from SMALL PDFs (Aly 2026-12-22: the big guide is «ضخم و معقد»): `knowledge/06_السكريبتات/الحلقة_01…30.pdf` = ALL 30 full scripts in his way of talking (reviews S3 + S4 + S5 done:
-   everything named when we reach it, unit before the number, a proof on camera for every claim), `05_دليل_التسجيل.pdf` = one page per episode, `07_خريطة_السلسلة.pdf` = how the 30 fit;
-   data + build = `knowledge/record/` (`python record/build.py NN`). A new chat starts from the 🚩 section at the top of `knowledge/README.md`. Waiting for his verdict after reading.
-   Big guide v6 (83 p, 82 sources) = our reference only, never grow it. Old «Level N» numbers are dead (`guide/episodes.py` MAP).
-   Series stands alone (no old video, no personal story), «أسئلة لبعدين», English terms after the idea, «هو إيه أصلا؟» bits, 30 × ~10 min + 30 reels (strongest moment, not a summary), no lecture, no old names/dates, VOICE + visuals. Next = his verdict, hand tests.
-   ⭐ 2026-12-23/24 ALL EXPERIMENT FILES DONE = `knowledge/simulator/`: 24 double-click .bat starters (eps 11, 12, 14–20, 26, 29) + translator page for ep 20; exact steps are inside each script (TRY / NEED).
-   Generators + tests in `simulator/build/`, commands in knowledge/README.md «ملفات التجارب». Building the machine changed 7 scripts -> build + run it BEFORE calling a script final.
-   Not tried yet: every hand experiment, and the ep 29 handwriting reader (also the first shot of ep 1) with a real camera (Claude never turns his camera on; test it with a picture file).
-   (plan, parts list, build catalog PDF = `catalog/build.py`; deep dives per box in `boxes/`; explainer VIDEO = `docs/42-recipe-cfs-explainer.md`).
+6e. RAMADAN 2027 series «كومبيوتر من الصفر» (maths by hand → electricity → transistor → gates → CPU → Python → CNN → LLM, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md`
+   (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series). Read its 🚩 section first = state, commands, his decisions, what is open.
+   🚩 2026-12-25: ALL 30 word-for-word scripts written and reviewed 3 times, his notes 1–50 executed (405 items, open 0; 17 more only he can do by hand). Aly: «احفز المعرفة و هسجل التعديلات في شات تاني لو فيه»
+   → a new chat = his edits, from note **51**: write each one at once, before answering, with `python record/edits.py add …`, propose the wording (`how`), send him `08_التعديلات/التعديلات_الجديدة.pdf` (`new`),
+   execute NOTHING before «نفذ», then `go` → edit `record/epNN.py` → `build.py NN` → look at the page → `done`. Never read `review_scripts_notes.md` whole (240 KB): `edits.py show 22`.
+   Settled, never ask again: 35.4 (the balloon, not the half ruler). NUMBERING changed 2026-12-24 (old 1–20 = 2–21, old 21 + 22 = 22): numbers in `guide/` and older `archive/` = OLD.
+   ⭐⭐ GOAL before examples: fun first, the viewer finds out late that they learned to think; examples may change, the goal not. He records from SMALL PDFs (`06_السكريبتات/`, `05`, `07`); the big guide v6 = our reference only.
+   Holds for all 30: source small on screen for every fact, a simple cool proof on camera before building on it, a name only when we reach it, unit before number, length is not a measure, safe for kids,
+   stands alone (no old video, no personal story), never say electricity brought the idea (gears had it).
+   After his edits: his hand tests (eps 1 + 2 first), then episode 1 recorded completely before the rest. Not tried yet: every hand experiment, and the handwriting reader (eps 1, 29) with a real camera (Claude never turns his camera on).
+   Experiment files = `knowledge/simulator/` (24 double-click .bat + the ep 20 translator page), all built and tested. Explainer VIDEO = `docs/42-recipe-cfs-explainer.md`.
+6h. SCRIPT SERIES / any word-for-word explainer script in his voice: `docs/46-recipe-script-series.md` (method, the 10 questions from his criticism, numbered notes, deep review) + starter kit `tools/recipes/ramadanComputer/scripts/`.
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
 6f. AI SHORT FILM / cinematic AI scene (one-shot generated film, Egyptian characters, VFX, dialogue): `docs/43-recipe-ai-short-film-prompt.md`
    (prompt skeleton + model weak spots + the two prompts Aly liked, Higgsfield Arena 2026-12-14).
@@ -542,15 +530,8 @@ Done (2026-10-06):
   render of only that line, spliced at a 0.2 s multiple, `replace_item_ep02.py` renders only that item) + thumbnail v2 (Nosohy + Claude logo «?»).
   2 reels `output/reels/` (Nosohy with a side paper note 😉, colour of the year) APPROVED -> **style 31 weekly-news-reel** (comp `fatek-reel`, notes[]).
   Recipe docs/40 «EP02 REVIEW 1/2» + «EP02 REELS». news.db: ep02 published with item start seconds. Old episode versions + D:/Temp/nos_dl kept (ask).
-- 2026-12-07 NEW Ramadan 2027 series «كومبيوتر من الصفر» (30 eps: electricity → transistor → gates → 8-bit breadboard computer (Ben Eater SAP design)
-  → assembly → Python → neuron → CNN reads handwritten digits). Hidden curriculum = black boxes + prerequisites, word meaning, convince first,
-  right questions, draw it. Work order (Aly): understand all → deep dive + film ONE box at a time → split into 30 episodes LAST.
-  Knowledge folder `projects/2026-12-07 youtube ramadanComputer/knowledge/` (moved out of git 2026-12-08, Aly: temporary project): plan v1, parts list (Egypt shops: Makers Electronics, Ampere), build CATALOG
-  `catalog/Computer_From_Scratch_Catalog_v1.pdf` (42 A4 pages, simple English + «بالمصري» boxes, mascot Bit, auto page refs «Box N ✓ p.X»,
-  `python build.py` = Playwright/Edge, prints overflowing pages -> must be []). Aly wants it sellable (kids + adults build challenge):
-  v2 needs real builds photographed, full Module Sheets for boxes 13–20, sourced word origins/dates. Waiting for his review.
-  2026-12-08 plan v2 (29 eps + recap, staged buying, PDFs only for Aly) + EXPLAINER VIDEO instead of the PDF: comp `cfs-explainer` (src/cfs/, EN edge-tts voice +
-  AR subtitles, 32 scenes with real sims; props = knowledge/video/build_voice.py) -> knowledge/video/output/computer_from_scratch_explainer_v1.mp4 (9:37). Recipe docs/42-recipe-cfs-explainer.md. Waiting for review.
+- 2026-12-07/08 Ramadan 2027 series started: plans v1 + v2, parts list, build CATALOG PDF (42 pages; before selling it needs real builds photographed + sourced word origins) and an
+  EXPLAINER VIDEO `knowledge/video/output/computer_from_scratch_explainer_v1.mp4` (9:37, comp `cfs-explainer`, docs/42; Aly has not reviewed it). The scripts and everything after = 6e above.
 - 2026-12-17/18 `projects/2026-12-17 reel-h mylifemesseges` (his 9:16 talk about his private project «My life in messages», nothing cut, 4:52) ->
   `output/mylife_full_v4.mp4` (+ .txt) after 4 versions / 62 notes (`review_notes.md`, all ✓). NEW look `src/story/` (comp `mylife`): drawn scenes
   opening out of circles / bubbles / pixel squares in his shot, stippled spray shading + grain, his drawn character traced from landmarks,

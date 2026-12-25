@@ -1,0 +1,82 @@
+# 46 — A script series: many episodes written word for word in Aly's voice
+
+Learned on «كومبيوتر من الصفر» (Ramadan 2027, 30 scripts, 50 notes from Aly = 405 small items, three full reviews, December 2026).
+Use it for ANY explainer script or series, also for one episode. The series itself (scripts, sources, simulator files) = its `knowledge/README.md`.
+**Starter kit (tested in an empty folder):** `tools/recipes/ramadanComputer/scripts/` = the same tools + one small example episode.
+```
+cp -r tools/recipes/ramadanComputer/scripts/. "projects/<date> youtube <name>/knowledge/"
+```
+While the Ramadan project is on the PC its `knowledge/record/` is the newest version of the tools.
+
+## 1. Order of the work
+1. **The goal before the examples.** What does the viewer leave with, besides the information? (Ramadan: fun first, finds out late that they learned to think.) Examples may change, the goal may not.
+2. **The map:** every episode in one line: what we have ← what we win ← what the next one needs. Every question is opened in one episode and closed in another (the notebook «أسئلة لبعدين»).
+3. **ONE trial script,** then his verdict, then the rest IN ORDER. Never write episode 9 before 8 is finished.
+4. **Build and run** every circuit, program or machine BEFORE its script is called final (7 of the 30 scripts changed because of it).
+5. Review (section 7) → he reads → numbered notes (section 6) → «نفذ» → he records ONE episode completely → then the rest.
+- He works from **small PDFs** (one episode = one file). A big guide = our reference only: «ضخم و معقد… انا كدا مش هقدر».
+
+## 2. One episode
+Order of every idea: **see it ← ask ← guess ← try it ← understand ← name it (only if the name helps) ← use it ← new question.** Live the question first; the answer comes after it.
+- First line = something happening, never «النهارده هنتكلم عن». Last lines = a question that pulls to the next episode + a closing that motivates («حلوة القفلة الختامية اللي فيها تحفيذ دي»: his favourite sums up HOW we thought, not what we said).
+- **«هو إيه أصلا؟»** = what the thing really is, 2–3 lines + a source or a video, then straight back to the story. A step the episode is built on gets its own section instead.
+- Reel = the strongest moment, cut from lines already recorded, never a summary.
+- Voice: `aly-content-assistant` → `references/voice-and-style.md`. About **130 words a minute** of talk; pictures and silences come on top. No Fusha, no lecture, no personal story, no old video, nobody told that a «skill» is being taught.
+- **Length is not a measure** («لو الحلقة دخلت في ساعة حتى»): best explanation, no padding, no harmful shortening.
+
+Data (`record/epNN.py`): `CTX` 3 lines · `NEED` tools · `TRY` = (experiment, steps, [(youtube id, what to watch)], warning) · `S` = [(section, [(he says, on the screen[, drawing])])] · `[E12]` in the screen column = the source small on screen · `REEL` · `SRC`.
+
+## 3. Ten questions before he sees anything (from HIS way of criticising)
+1. What made people think of this, and who needed it? 2. Why does it happen? 3. A simple, cool proof with things from home, on camera, BEFORE building on it («اهم حاجة في الحاجات الاولية دي مثال يثبت» «تجربة روشة» «و بسيطة»)?
+4. Do we use anything not explained yet? 5. Does it contradict something said before? 6. Is this the simplest wording? 7. Word and unit defined before use, with their origin, in Arabic too? The unit before the number.
+8. How do we know it, who discovered it? 9. Source and its exact sentence? 10. Does the closing pull and motivate?
+- He says «مفهمتش»? The explanation is wrong, not him: new wording or a new example, never the same words again. He asks «ليه؟» about a detail? There is usually a real hole: check the physics first, then answer.
+- Names and dates only when they answer «who needed it, how do we know»: one or two sentences, never a history lesson. Never «the first …» without a source that says exactly that; disputed = say it is disputed or leave it out.
+- Every tool is deduced step by step (we want X → so this part must do Y → so we use Z), and it appears after the need for it.
+- Example order for numbers and languages: Arabic, Pharaonic, English, Latin, Chinese; only the ones that serve the point.
+- Safe for kids: no rude joke, gesture (binary 4 on the fingers) or betting word, cards instead of dice.
+
+## 4. Drawings (27 of 47 jumps found in the last review were in the DRAWINGS, not in the speech)
+- The line asks → the drawing asks too. The line watches → the drawing shows only what is seen. Cause and result land with their own line.
+- No name, sign, unit or letter on screen before it is said. An empty drawer is drawn empty.
+- Same example, same number of things as in the line and in the experiment. Arrows go the way it really happens. Curves are computed, not sketched. «+» and «=» only for real sums; otherwise «و» and «←».
+- Look at them BIG (`review/bigsheet.py`): small pages hide mistakes.
+
+## 5. Facts and sources
+- Every fact: link + the exact sentence + a screenshot with the sentence highlighted (`research/shoot.py`; one line per source). **Look at every picture**: cookie boxes hid the sentence in 29 of them. The sentence must say THIS, not something near it (`review/claims.py`).
+- Every number that is spoken is computed again by a script. Wikipedia is a way to the source, not a source.
+- Experiment videos: watched to the minute, with what to look at. No video found → the steps in full detail.
+
+## 6. His notes: numbered, in a file, nothing lost
+He talks, I write it down at once, before answering: «اي تعديل بقوله متسيبوش في الشات بس… و رقمهم علشان مفيش حاجة تتنسي». **Nothing is executed before «نفذ».**
+```
+python record/edits.py add "5 (المكان)" "كلامه بالحرف" "هيتعمل إيه" "6: هيتعمل إيه في الحلقة 6"     # next number by itself; rule for all = "عام (الـ 30)"
+python record/edits.py how 51 "- «الجملة الجديدة.» ⟦اللي على الشاشة⟧"      # wording · src = a source · vid = a video
+python record/edits.py new                                                 # his small PDF with only the new notes
+python record/edits.py go 51        # he said «نفذ»  →  edit, build, LOOK at the page  →  python record/edits.py done 51.1 "الحلقة 5 ص 4"
+python record/edits.py open         # must be empty before I say it is finished (only what HE does by hand may stay)
+```
+A change in one episode has echoes: `python record/read_eps.py find <words>` before and after. Leftovers hide in 3 places: a bare number («في 12»), words inside a drawing, and a far episode that goes back to the old example.
+
+## 7. A deep review («راجع كله تاني بعمق»)
+The computer's checks are NOT a review. A review = every line read twice (once hunting mistakes, once as a viewer who knows nothing), every drawing seen big, then the episodes compared with each other (openings, closing questions, notebook, promises kept, repeated phrases). Never say «اتراجعت» for an episode that was not read line by line.
+| Question | Command (from `knowledge/`) |
+| --- | --- |
+| Does the source say exactly this? | `python record/review/claims.py 7 8` |
+| Drawings big, beside their lines | `python record/review/bigsheet.py <folder> 7 8` |
+| Drawing ahead of the speech? | `record/draw_first.py` · `review/qdraw.py` · `review/labels.py 7` · `review/ar_first.py` |
+| Words on words, cut words | `record/draw_clip.py 7` · `record/check_all.py` |
+| Is every English word named on its first use? | `record/first_words.py` |
+| Code or equations flipped by the Arabic text? | `review/paren.py` (silent = fine) · `review/eqs.py`; cure = backticks |
+| All «هو إيه أصلا؟» in a row | `review/mahia.py` |
+| Recording guide still matches the script? | `review/guide_vs.py` |
+| Which PDF page is this line on (for ✓)? | `review/page_of.py 13 "words of the line"` |
+| Is the sentence really on that web page? | `review/peek.py jobs.txt` |
+| Reel lines, episode numbers, file names | `record/read_eps.py check` |
+
+## 8. My mistakes on this series (never again)
+- Said «reviewed» after automatic checks only; he asked «راجعت باقي الحلقات كلها ؟».
+- Kept a note only in the chat. Shortened an explanation to keep the episode short.
+- Built the next step on something never proven on camera; used 5 Volt before saying what a Volt is.
+- Changed the numbering and left old numbers in texts, drawings and guides.
+- Wrote a wrong count from memory in the README: count with a script, every time.
