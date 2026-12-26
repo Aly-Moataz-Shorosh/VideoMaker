@@ -1,6 +1,6 @@
 # 46 — A script series: many episodes written word for word in Aly's voice
 
-Learned on «كومبيوتر من الصفر» (Ramadan 2027, 30 scripts, 50 notes from Aly = 405 small items, three full reviews, December 2026).
+Learned on «كومبيوتر من الصفر» (Ramadan 2027, 30 scripts, 72 notes from Aly = 480 small items, three full reviews, December 2026).
 Use it for ANY explainer script or series, also for one episode. The series itself (scripts, sources, simulator files) = its `knowledge/README.md`.
 **Starter kit (tested in an empty folder):** `tools/recipes/ramadanComputer/scripts/` = the same tools + one small example episode.
 ```

@@ -44,7 +44,7 @@ Full context: `docs/01-about-aly.md`.
    ⭐⭐ GOAL before examples: fun first, the viewer finds out late that they learned to think; examples may change, the goal not. He records from SMALL PDFs (`06_السكريبتات/`, `05`, `07`); the big guide v6 = our reference only.
    Holds for all 30: source small on screen for every fact, a simple cool proof on camera before building on it, a name only when we reach it, unit before number, length is not a measure, safe for kids,
    stands alone (no old video, no personal story), never say electricity brought the idea (gears had it).
-   NEXT: his hand tests for ep 1 (print sheets `06_السكريبتات/الحلقة_01_للطباعة.pdf`), then episode 1 recorded completely before the rest. Not tried yet: every hand experiment, and the handwriting reader (eps 1, 29) with a real camera (Claude never turns his camera on).
+   NEXT: his hand tests for ep 1 (print sheets `06_السكريبتات/الحلقة_01_للطباعة.pdf`), then episode 1 recorded completely before the rest. Not tried yet: every hand experiment, and the handwriting reader (eps 1, 29) on his own writing (its Camo picture works since 2026-12-26: `ep29_reader/cameras.py`; Claude never turns his camera on).
    Experiment files = `knowledge/simulator/` (24 double-click .bat + the ep 20 translator page), all built and tested. Explainer VIDEO = `docs/42-recipe-cfs-explainer.md`.
 6h. SCRIPT SERIES / any word-for-word explainer script in his voice: `docs/46-recipe-script-series.md` (method, the 10 questions from his criticism, numbered notes, deep review) + starter kit `tools/recipes/ramadanComputer/scripts/`.
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
