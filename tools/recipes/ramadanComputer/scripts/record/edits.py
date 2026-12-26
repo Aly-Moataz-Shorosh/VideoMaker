@@ -116,7 +116,11 @@ def pdf(name, body):
     f.write(f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>{name}</title>{FONTS}<style>{CSS}{CSS2}</style></head><body>{body}</body></html>'); f.close()
     with sync_playwright() as pw:
         b = pw.chromium.launch(channel="msedge"); p = b.new_page(viewport={"width": 695, "height": 1000}); p.goto("file:///" + f.name.replace("\\", "/"))
-        p.evaluate("""async()=>{for(const [f,t] of [['Baloo Bhaijaan 2','ابج'],['Nunito','123']])for(const w of [400,700,800])await document.fonts.load(w+' 12pt "'+f+'"',t);await document.fonts.ready}""")
+        for _ in range(3):   # the font comes from the net: try again, and stop instead of printing with another font
+            n = p.evaluate("""async()=>{let k=0;for(const [f,t] of [['Baloo Bhaijaan 2','ابج'],['Nunito','123']])for(const w of [400,700,800])k+=(await document.fonts.load(w+' 12pt "'+f+'"',t).catch(()=>[])).length;await document.fonts.ready;return k}""")
+            if n >= 6: break
+            p.wait_for_timeout(3000); p.reload()
+        assert n >= 6, f"fonts not loaded ({n}): check the internet and run again"
         p.emulate_media(media="print")
         wide = p.evaluate("()=>{const r=document.body.getBoundingClientRect();return [...document.querySelectorAll('body *')].filter(e=>{const q=e.getBoundingClientRect();return q.width&&(q.left<r.left-1||q.right>r.right+1)}).map(e=>e.className+': '+e.textContent.slice(0,40)).slice(0,5)}")
         p.pdf(path=out, format="A4", print_background=True, prefer_css_page_size=True, display_header_footer=True, header_template="<span></span>",

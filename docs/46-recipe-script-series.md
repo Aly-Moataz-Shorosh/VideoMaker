@@ -20,7 +20,7 @@ While the Ramadan project is on the PC its `knowledge/record/` is the newest ver
 Order of every idea: **see it ← ask ← guess ← try it ← understand ← name it (only if the name helps) ← use it ← new question.** Live the question first; the answer comes after it.
 - First line = something happening, never «النهارده هنتكلم عن». Last lines = a question that pulls to the next episode + a closing that motivates («حلوة القفلة الختامية اللي فيها تحفيذ دي»: his favourite sums up HOW we thought, not what we said).
 - **«هو إيه أصلا؟»** = what the thing really is, 2–3 lines + a source or a video, then straight back to the story. A step the episode is built on gets its own section instead.
-- Reel = the strongest moment, cut from lines already recorded, never a summary.
+- Reel = the strongest moment, cut from lines already recorded, never a summary. Exception: the episode kept only a short version of that moment → film the reel alone (`REEL_OWN` in `epNN.py`).
 - Voice: `aly-content-assistant` → `references/voice-and-style.md`. About **130 words a minute** of talk; pictures and silences come on top. No Fusha, no lecture, no personal story, no old video, nobody told that a «skill» is being taught.
 - **Length is not a measure** («لو الحلقة دخلت في ساعة حتى»): best explanation, no padding, no harmful shortening.
 
@@ -34,6 +34,7 @@ Data (`record/epNN.py`): `CTX` 3 lines · `NEED` tools · `TRY` = (experiment, s
 - Names and dates only when they answer «who needed it, how do we know»: one or two sentences, never a history lesson. Never «the first …» without a source that says exactly that; disputed = say it is disputed or leave it out.
 - Every tool is deduced step by step (we want X → so this part must do Y → so we use Z), and it appears after the need for it.
 - Example order for numbers and languages: Arabic, Pharaonic, English, Latin, Chinese; only the ones that serve the point.
+- From his 22 notes on episode 1 (2026-12-26): something already clear gets one line, not a section. A real need comes before every operation (5 guests, 3 dates each → multiplication). The easy example by hand comes BEFORE the historic one (a 7 through a holed sheet, then the loom). A machine that needs hours is not opened: say so honestly and show which step of the ladder leads to it. His proud numbers first (what it could do), then why it was never built, then what was built instead.
 - Safe for kids: no rude joke, gesture (binary 4 on the fingers) or betting word, cards instead of dice.
 
 ## 4. Drawings (27 of 47 jumps found in the last review were in the DRAWINGS, not in the speech)
@@ -66,6 +67,7 @@ The computer's checks are NOT a review. A review = every line read twice (once h
 | Drawings big, beside their lines | `python record/review/bigsheet.py <folder> 7 8` |
 | Drawing ahead of the speech? | `record/draw_first.py` · `review/qdraw.py` · `review/labels.py 7` · `review/ar_first.py` |
 | Words on words, cut words | `record/draw_clip.py 7` · `record/check_all.py` |
+| Every agreed sentence is in the script, letter for letter | compare the «…» lines of the notes with `S` before marking anything done |
 | Is every English word named on its first use? | `record/first_words.py` |
 | Code or equations flipped by the Arabic text? | `review/paren.py` (silent = fine) · `review/eqs.py`; cure = backticks |
 | All «هو إيه أصلا؟» in a row | `review/mahia.py` |

@@ -1,16 +1,18 @@
-"""Overflow check of every built file, 3 at a time (~40 s). Run from the knowledge folder: python record/check_all.py"""
+"""Overflow check of every built file, 4 groups at a time (~20 s). Run from the knowledge folder: python record/check_all.py"""
 import glob, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 sys.stdout.reconfigure(encoding="utf8")
 FILES = sorted(glob.glob("record/ep*_script.html")) + glob.glob("record/map30.html") + glob.glob("record/record.html")
 
 
-def check(p):
-    r = subprocess.run([sys.executable, "record/check_overflow.py", os.path.abspath(p)], capture_output=True, encoding="utf8")
-    return os.path.basename(p), (r.stdout + r.stderr[-200:]).strip()
+def check(group):
+    r = subprocess.run([sys.executable, "record/check_overflow.py", *map(os.path.abspath, group)], capture_output=True, encoding="utf8")
+    got = [x.split("\n", 1) for x in r.stdout.split("@")[1:]]
+    assert len(got) == len(group), r.stderr[-400:]
+    return [(os.path.basename(a), b.strip()) for a, b in got]
 
 
-with ThreadPoolExecutor(3) as x: R = list(x.map(check, FILES))
+with ThreadPoolExecutor(4) as x: R = sum(x.map(check, [FILES[i::4] for i in range(4)]), [])
 bad = [(a, b) for a, b in R if not b.startswith("0 problems")]
 for a, b in bad: print(a, b)
 print(len(R), "files, clean:", len(R) - len(bad))

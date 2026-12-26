@@ -36,14 +36,15 @@ Full context: `docs/01-about-aly.md`.
    (Homus course method, his split 55% reach / 35% trust / 10% action; summary `docs/38-reach-method-homus.md`).
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (maths by hand → electricity → transistor → gates → CPU → Python → CNN → LLM, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md`
    (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series). Read its 🚩 section first = state, commands, his decisions, what is open.
-   🚩 2026-12-25: ALL 30 word-for-word scripts written and reviewed 3 times, his notes 1–50 executed (405 items, open 0; 17 more only he can do by hand). Aly: «احفز المعرفة و هسجل التعديلات في شات تاني لو فيه»
-   → a new chat = his edits, from note **51**: write each one at once, before answering, with `python record/edits.py add …`, propose the wording (`how`), send him `08_التعديلات/التعديلات_الجديدة.pdf` (`new`),
+   🚩 2026-12-26: ALL 30 word-for-word scripts written, reviewed 3 times, his notes 1–72 executed (480 items, open 0; 16 more only he can do by hand). Notes 51–72 = all on episode 1, now finished.
+   Way of working from now: episode 1 alone until the montage (edit → «نفذ» → hand tests → record → edit), then groups 2–4, 5–8, 9–13, 14–19, 20–25, 26–30. A RECORDED episode is locked: check all 30 at every later edit and tell him first if one is touched.
+   → a new chat = his edits, from note **73** (next free source = E359): write each one at once, before answering, with `python record/edits.py add …`, propose the wording (`how`), send him `08_التعديلات/التعديلات_الجديدة.pdf` (`new`),
    execute NOTHING before «نفذ», then `go` → edit `record/epNN.py` → `build.py NN` → look at the page → `done`. Never read `review_scripts_notes.md` whole (240 KB): `edits.py show 22`.
    Settled, never ask again: 35.4 (the balloon, not the half ruler). NUMBERING changed 2026-12-24 (old 1–20 = 2–21, old 21 + 22 = 22): numbers in `guide/` and older `archive/` = OLD.
    ⭐⭐ GOAL before examples: fun first, the viewer finds out late that they learned to think; examples may change, the goal not. He records from SMALL PDFs (`06_السكريبتات/`, `05`, `07`); the big guide v6 = our reference only.
    Holds for all 30: source small on screen for every fact, a simple cool proof on camera before building on it, a name only when we reach it, unit before number, length is not a measure, safe for kids,
    stands alone (no old video, no personal story), never say electricity brought the idea (gears had it).
-   After his edits: his hand tests (eps 1 + 2 first), then episode 1 recorded completely before the rest. Not tried yet: every hand experiment, and the handwriting reader (eps 1, 29) with a real camera (Claude never turns his camera on).
+   NEXT: his hand tests for ep 1 (print sheets `06_السكريبتات/الحلقة_01_للطباعة.pdf`), then episode 1 recorded completely before the rest. Not tried yet: every hand experiment, and the handwriting reader (eps 1, 29) with a real camera (Claude never turns his camera on).
    Experiment files = `knowledge/simulator/` (24 double-click .bat + the ep 20 translator page), all built and tested. Explainer VIDEO = `docs/42-recipe-cfs-explainer.md`.
 6h. SCRIPT SERIES / any word-for-word explainer script in his voice: `docs/46-recipe-script-series.md` (method, the 10 questions from his criticism, numbered notes, deep review) + starter kit `tools/recipes/ramadanComputer/scripts/`.
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).

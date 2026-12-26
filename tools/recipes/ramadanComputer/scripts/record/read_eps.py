@@ -19,7 +19,7 @@ def lines(n):
     for s, r in e.S:
         for x in r:
             d = inside(x); yield s, f"{x[0]}  ⟦{x[1]}⟧" + (f"  ⟪رسمة: {d}⟫" if d else "")
-    yield "ريل", e.REEL_TEXT + " | " + " / ".join(f"{k} ⟦{p}⟧" for k, p in e.REEL)
+    yield "ريل", e.REEL_TEXT + " | " + " / ".join(f"{x[0]} ⟦{x[1]}⟧" for x in e.REEL)
 
 
 a = sys.argv[1:]
@@ -31,8 +31,8 @@ elif a and a[0] == "check":
     have = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(HERE, "..", "simulator", "**", "*"), recursive=True)}; bad = 0
     for n in EPS:
         e = ep(n); says = [x[0] for _, r in e.S for x in r]
-        for k, p in e.REEL:
-            if sum(k in s for s in says) != 1: bad += 1; print(n, "reel line not matched once:", k)
+        for k, p, *_ in e.REEL:
+            if not hasattr(e, "REEL_OWN") and sum(k in s for s in says) != 1: bad += 1; print(n, "reel line not matched once:", k)
             for m in re.findall(r"الحلقة (\d+) كاملة", p):
                 if int(m) != n: bad += 1; print(n, "reel says episode", m)
         for f in set(re.findall(r"((?:تشغيل|الحلقة)_[^\s«»\"'،.:)]+)", " ".join(t for _, t in lines(n)))):

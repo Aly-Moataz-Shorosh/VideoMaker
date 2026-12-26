@@ -74,6 +74,7 @@ def promo(ep):   # PROMO = (why, plan B, what is missing): a missing part ending
 
 def reel(ep):
     """reel lines are picked from the episode itself, so nothing extra is recorded"""
+    if hasattr(ep, "REEL_OWN"): return ep.REEL      # filmed alone: full sentences, not picked from the episode
     A = [x for _, r in ep.S for x in r]; out = []
     for k, pic in ep.REEL:
         h = [x[0] for x in A if k in x[0]]; assert len(h) == 1, (ep.N, len(h), k); out.append((h[0], pic))
@@ -89,7 +90,7 @@ def script(ep):
     hd = lambda t: f'<div class="hd"><div class="no">{n}</div><h2>{iso(t)}</h2></div>'
     return f"""<section class="sc" style="--c:{c}">{hd(ep.T_)}<div class="cx">{cx}</div><h3>{getattr(ep, "TRYT", "شوف التجربة وجرّبها قبل التصوير")}</h3>{ty}<p style="margin-top:8px"><b>محتاج:</b> {iso(ep.NEED)}</p>{gm}</section>
 <section class="sc" style="--c:{c}">{hd("السكريبت")}<p style="font-size:12pt"><b>العمود الكبير:</b> كلامك. <b>العمود الصغير:</b> اللي على الشاشة. <b>مصدر:</b> يتكتب صغير على الشاشة مع الجملة. النقط (...) يعني اسكت لحظة. أي كلمة مش شبهك غيّرها.</p>{body}</section>
-<section class="sc" style="--c:#D42A5C">{hd(f"ريل الحلقة {n}")}<div class="idea" style="font-size:12.6pt">كل جملة هنا مسجلة أصلا في الحلقة. بنقصها ونرتبها بس. <b>مكتوب على الشاشة من أول لحظة:</b> {iso(ep.REEL_TEXT)}</div>
+<section class="sc" style="--c:#D42A5C">{hd(f"ريل الحلقة {n}")}<div class="idea" style="font-size:12.6pt">{iso(getattr(ep, "REEL_OWN", "كل جملة هنا مسجلة أصلا في الحلقة. بنقصها ونرتبها بس."))} <b>مكتوب على الشاشة من أول لحظة:</b> {iso(ep.REEL_TEXT)}</div>
 <table>{rows(reel(ep))}</table>{f"<h3>المصادر</h3>{src}" if src else ""}</section>"""
 
 def tail(path):
