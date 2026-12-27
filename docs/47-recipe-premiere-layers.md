@@ -19,7 +19,7 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 ## Colour (Aly: «adjustment layer فوق الفيديوهات بس تحت الموشن… تراعي ال skin tones اوي»)
 - Layer type `adjust` in `tools/premiere_layers.py` = one adjustment layer with Lumetri + a `.cube` look: track 0 (lowest new track), motion from track 1 up. Its eye icon switches the colour off.
 - `tools/reference_look.py out.cube` = the teal-green reference he sent. The curves in it are set by hand for that picture and this room: new reference or new room = new numbers.
-- Skin: split by redness (Lab a), it keeps its own hue. Measured on 12 shots of ep1: hue moved 1 degree or less, 1–4 % of face pixels lean green.
+- Skin: split by redness (Lab a), it keeps its own hue. Measured on the 10 of 12 checked shots of ep1 where his face was found: hue moved 1 degree or less, 1–4 % of face pixels lean green.
 - Curves must be smooth: the first look drew wavy contours on the bright wall (seen in Premiere). Judge a look on Premiere's own picture, also on the wall.
 - Lumetri reads a custom look only when the project holds the full path twice (params 28 and 29, with and without `.cube`) and Look index 1. The tool does it.
 
