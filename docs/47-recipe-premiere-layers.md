@@ -56,7 +56,7 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - His real project (`ep1 edited.prproj`) holds none of the trials: they live only in `claude_test/`. Start from his LAST save, never from a TEST file.
 - The real ep1 montage runs in ANOTHER chat; he gives the motion style there. Brief = the 77 markers + `input/ep1/instrustions.txt`.
 - 2026-12-27 `input/ep1/ep1 montage.prproj` = the ONE montage file of ep1 (his words: no other copies until a style is settled), written by `tools/recipes/ramadanComputer/montage/bench.py` from his last save: colour + depth over the whole
-  episode, ten style examples on their real seconds, intro / separator / outro after the end. A new version of one example = replace its `.mov` / `.wav` in `montage_media/` and run `bench.py` again. While Premiere has the file open: close the project there first.
+  episode, ten style examples on their real seconds, intro / separator / outro after the end. A new version of one example = `montage/redo.sh <example …>` (scene → clip → sound → preview → review film → new project file; tested 2026-12-27, 2 examples in 3 min). It needs `input/ep1/montage_work/` and `motion-library/public_ram/`. While Premiere has the file open: close the project there first.
 
 ## Body cut out of a fast shot
-`montage/cut_out.py` (his shot as frames + him alone) → `montage/clean_cut.py` ALWAYS after it: the mask takes pieces of the frame / screen behind a fast hand; it removes only what equals the empty room and opens to the outside, his head box is never touched.
+`montage/timeline.py` (his cuts + markers as json) → `tools/body_on_timeline.py` (mask) → `montage/cut_out.py` (his shot as frames + him alone) → `montage/empty_room.py` (the room without him) → `montage/clean_cut.py` ALWAYS after it: the mask takes pieces of the frame / screen behind a fast hand; it removes only what equals the empty room and opens to the outside, his head box is never touched.
