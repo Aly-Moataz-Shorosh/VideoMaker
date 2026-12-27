@@ -37,6 +37,8 @@ Full context: `docs/01-about-aly.md`.
 6e. RAMADAN 2027 series «كومبيوتر من الصفر» (maths by hand → electricity → transistor → gates → CPU → Python → CNN → LLM, 30 eps): `projects/2026-12-07 youtube ramadanComputer/knowledge/README.md`
    (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series). Read its 🚩 section first = state, commands, his decisions, what is open.
    🚩 2026-12-26: ALL 30 word-for-word scripts written, reviewed 3 times, his notes 1–72 executed (480 items, open 0; 16 more only he can do by hand). Notes 51–72 = all on episode 1, now finished.
+   🎬 2026-12-27: episode 1 is RECORDED and CUT by him (`input/ep1/ep1 edited.prproj`, 34:33, 77 markers = his motion brief) → locked script. MONTAGE = inside Premiere for all 30 (`docs/47`),
+   a new chat: he gives the styles and says how to make the mood board first; read the README section «🎬 المونتاج». No motion before that.
    Way of working from now: episode 1 alone until the montage (edit → «نفذ» → hand tests → record → edit), then groups 2–4, 5–8, 9–13, 14–19, 20–25, 26–30. A RECORDED episode is locked: check all 30 at every later edit and tell him first if one is touched.
    → a new chat = his edits, from note **73** (next free source = E359): write each one at once, before answering, with `python record/edits.py add …`, propose the wording (`how`), send him `08_التعديلات/التعديلات_الجديدة.pdf` (`new`),
    execute NOTHING before «نفذ», then `go` → edit `record/epNN.py` → `build.py NN` → look at the page → `done`. Never read `review_scripts_notes.md` whole (240 KB): `edits.py show 22`.
@@ -44,7 +46,7 @@ Full context: `docs/01-about-aly.md`.
    ⭐⭐ GOAL before examples: fun first, the viewer finds out late that they learned to think; examples may change, the goal not. He records from SMALL PDFs (`06_السكريبتات/`, `05`, `07`); the big guide v6 = our reference only.
    Holds for all 30: source small on screen for every fact, a simple cool proof on camera before building on it, a name only when we reach it, unit before number, length is not a measure, safe for kids,
    stands alone (no old video, no personal story), never say electricity brought the idea (gears had it).
-   NEXT: his hand tests for ep 1 (print sheets `06_السكريبتات/الحلقة_01_للطباعة.pdf`), then episode 1 recorded completely before the rest. Not tried yet: every hand experiment, and the handwriting reader (eps 1, 29) on his own writing (its Camo picture works since 2026-12-26: `ep29_reader/cameras.py`; Claude never turns his camera on).
+   NEXT: montage of ep 1 to the end, he watches it, then the rest is recorded. Not reported by him yet: which hand experiments he tried, and the handwriting reader (eps 1, 29) on his own writing (its Camo picture works since 2026-12-26: `ep29_reader/cameras.py`; Claude never turns his camera on).
    Experiment files = `knowledge/simulator/` (24 double-click .bat + the ep 20 translator page), all built and tested. Explainer VIDEO = `docs/42-recipe-cfs-explainer.md`.
 6h. SCRIPT SERIES / any word-for-word explainer script in his voice: `docs/46-recipe-script-series.md` (method, the 10 questions from his criticism, numbered notes, deep review) + starter kit `tools/recipes/ramadanComputer/scripts/`.
 6d. WEEKLY NEWS show (Aly says «عايز الحلقة»): `docs/40-show-weekly-news.md` + news db `tools/news/news_db.py` (no news twice; updates point back with thumb + date + QR).
@@ -57,6 +59,8 @@ Full context: `docs/01-about-aly.md`.
    `docs/09-chat-history.md`.
 
 ## Hard rules
+- ASK EVERY JOB (Aly 2026-12-27): before starting any video, ask which way: inside Premiere (layers in a copy of his `.prproj`, After Effects when needed, `docs/47`)
+  or the old way (full review render). Question + table: first section of `docs/14`. Ramadan series = inside Premiere, decided, don't ask.
 - OVERLAP LAW (Aly 2026-11-23, «take care from overlaps, make sure it is general rule»): NOTHING on screen may overlap anything shown
   at the same moment, and everything stays inside the safe area — hand-placed cards included. Every props build runs a general
   resolver (aiworld: `work/scripts/v9_resolve.py`, moves the later card + its arrows to the nearest free spot) and an overlap check
@@ -560,3 +564,5 @@ Done (2026-10-06):
   with a new top video track + a new bottom sound track, each sound linked to its motion clip; his own tracks and markers stay identical, his file is never written.
   Trial on Ramadan ep1 opened in his Premiere. Transparent clips = PNG .mov or ProRes 4444 .mov (Animation .mov = black in Premiere 2020).
   He wants it INSTEAD of full-episode review renders; steps, formats and what is still untested: `docs/47-recipe-premiere-layers.md`.
+  Trial 3 APPROVED as a way of working («save knowledge»): colour adjustment layer (his teal reference, skin protected: `tools/reference_look.py`), a card beside him and a gear BEHIND him
+  (`tools/body_on_timeline.py`). From now ASK every job which way (docs/14). Still untried: After Effects by `.jsx`, a second round on a file Premiere saved.

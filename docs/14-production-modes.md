@@ -1,5 +1,17 @@
 # Production modes & standing rules (Aly, 2026-10-06) — READ before any video job
 
+## ⭐ FIRST QUESTION OF EVERY JOB (Aly 2026-12-27: «ابقى اسألني بعد كدا كل مرة»)
+Before any work on a video, one short question, with your recommendation:
+«نعمل الفيديو ده جوه Premiere (الموشن طبقات في نسخة من مشروعك، و After Effects لو محتاجينه) ولا بالطريقة القديمة (فيديو كامل بيتراجع)؟»
+| | A — inside Premiere (`docs/47`) | B — old way |
+|---|---|---|
+| Result | a COPY of his `.prproj` with motion / sound / colour on their own tracks | `review_NN.mp4` + Premiere XML |
+| Review | on his own timeline: he moves, trims, deletes; only the wrong clip is made again | he watches the full render; changed parts re-rendered and spliced |
+| Fits | he edits it himself in Premiere and a saved `.prproj` exists (youtube, reel-h, episodes) | no timeline of his: faceless, AI twin, weekly news, shorts that Claude cuts |
+- Already answered, don't ask again: Ramadan series «كومبيوتر من الصفر» = A for all episodes.
+- After Effects = Claude writes a `.jsx` script, After Effects 2020 builds an editable `.aep` (his choice over MCP, 2026-12-26/27). NOT tried on his PC yet: the first use starts with one small test.
+- Any video downloaded for a job goes into that job's `assets` (`input/epN/assets/` in a series): his general rule, 2026-12-27.
+
 ## What Aly will ask for (one project folder each, see `ابدأ هنا.md`)
 | Mode | Input | Output | Intro/outro? |
 |---|---|---|---|

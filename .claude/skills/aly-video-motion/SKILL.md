@@ -9,6 +9,13 @@ Talk to Aly in simple Egyptian Arabic, short, few English words. Free tools only
 Deep docs (read only what the job needs): `docs/14` modes · `docs/13` plan rules · `docs/15` style packs ·
 `docs/16` tutorial short · `docs/17` long-video motion-only recipe (commands + gotchas).
 
+## 000. Way of working — ASK first, every job (Aly 2026-12-27)
+«نعمله جوه Premiere (طبقات في نسخة من مشروعك، و After Effects لو محتاجينه) ولا بالطريقة القديمة (فيديو كامل بيتراجع)؟» + your recommendation. Table in `docs/14` (first section),
+how in `docs/47`. Ramadan series «كومبيوتر من الصفر» = inside Premiere, already decided. In that way every rule below still holds (visual on the word, nothing overlaps, zoom, sfx), and:
+- place by his BODY, not by the sound only: beside him = never touches him over the whole stretch; behind him = his body cut out of the clip (`tools/body_on_timeline.py`);
+- colour only on an adjustment layer above his videos and under the motion; skin tones first;
+- never write to his own `.prproj`: add to a copy of his LAST save.
+
 ## 00. Shorts count — ASK first (Aly 2026-10-14)
 Before any shorts job ask: one short or several? One = the WHOLE goal of the video (complete tutorial, no missing step).
 Several = give him suggestions, he picks. NEVER build before he picks (cs ep01 2026-10-21: my pick rejected) — list each idea with length + % motion graphics, most motion first. HARD RULE: no short ever reaches 3:00 (CTA included).
