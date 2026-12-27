@@ -1,10 +1,11 @@
 """Add motion + sound layers to a COPY of a Premiere 2020 project (.prproj, Project Version 38). The source is only read; an existing target is refused.
 
-build(src, dst, sequence_name, layers) -> new top video track (V n+1) + new bottom sound track (A n+1), picture and sound of a layer linked.
-layer = {"at": start in 60 fps frames, "video": full Windows path, "v": {"w","h","tpf": 254016000000/fps, "frames","tcf": 104 for 30 fps},
+build(src, dst, sequence_name, layers) -> new video tracks on top + new sound tracks at the bottom, picture and sound of a layer linked.
+layer = {"track": 0 = first new track, 1 = above it (default 0), "at": start in 60 fps frames, "video": full Windows path, "v": {"w","h","tpf": 254016000000/fps, "frames","tcf": 104 for 30 fps},
          "sound": 48 kHz stereo 24-bit wav (optional), "a": {"rate": 48000, "samples": n}}
+or {"track", "at", "adjust": {"cube": full Windows path of a 3D LUT, "frames", "label"}} = adjustment layer with Lumetri Color (all settings neutral + this look); it colours only the tracks under it.
 Opened in Premiere 2020 on 2026-12-27 (ep1 trial): PNG .mov and ProRes 4444 .mov (ffmpeg) are transparent; ffmpeg's Animation (qtrle) .mov = black + "Error retrieving frame" on every non-key frame. Recipe: docs/47.
-Clips of one call must not overlap in time (one track). Open the result by double-click / Invoke-Item; Start-Process with the exe said "path does not exist"."""
+Clips on one new track must not overlap in time. Open the result by double-click / Invoke-Item; Start-Process with the exe said "path does not exist"."""
 import sys,re,gzip,os,uuid,json,copy; sys.stdout.reconfigure(encoding="utf-8")
 T=254016000000; F60=T//60; Z="00000000-0000-0000-0000-000000000000"
 MV="228cda18-3625-4d2d-951e-348879e4ed93"; MA="80b8e3d5-6dca-4195-aefb-cb5f407ab009"
@@ -64,32 +65,61 @@ def build(src,dst,seqname,layers):
             out.append(f'<VideoClipTrackItem ObjectID="{it}" ClassID="368b0406-29e3-4923-9fcd-094fbf9a1089" Version="6">{core}<FrameRect>0,0,{video["w"]},{video["h"]}</FrameRect><PixelAspectRatio>1,1</PixelAspectRatio></VideoClipTrackItem>' if video else f'<AudioClipTrackItem ObjectID="{it}" ClassID="064ec682-9ba6-11d5-af2d-9ca32c7d6164" Version="6">{core}<ID>{u()}</ID></AudioClipTrackItem>')
             return it
         return place,dur
+    def adjust(start,end,cube,label=None):      # adjustment layer + Lumetri Color with a .cube look, all other settings neutral
+        import base64; tp=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"premiere_lumetri_look.json"),encoding="utf8"))
+        def b64(raw): return base64.b64encode(raw).decode(),u()[:-8]+"%08x"%(len(raw)+12)
+        bl,bh=b64(tp["blob"].replace("@GUID@",str(uuid.uuid1())).replace("@CUBE@",cube).encode("utf8")); nm,nh=b64((os.path.splitext(cube)[0]+"\0").encode("utf-16-le")); cp,cq=b64((cube+"\0").encode("utf-16-le"))      # Premiere wants the full path twice: with and without .cube
+        ids=[nid() for _ in tp["params"]]; comp=nid()
+        for i,q in zip(ids,tp["params"]): out.append(q.replace("@ID@",i).replace("@BLOB@",bl).replace("@BHASH@",bh).replace("@NAME@",nm).replace("@NHASH@",nh).replace("@CPATH@",cp).replace("@CHASH@",cq).replace("@INDEX@","1"))
+        out.append(re.sub(r"@P(\d+)@",lambda m:ids[int(m[1])],tp["component"].replace("@ID@",comp)))
+        mu,mc,pi=u(),u(),u(); st,sid,log,grp,mcl,c,sb,ch,it=(nid() for _ in range(9)); D=43200*T; label=esc(label or "Adjustment Layer"); syn='<Node Version="1"><Properties Version="1"><BE.Prefs.SyntheticMedia.DefaultIsDropFrame>false</BE.Prefs.SyntheticMedia.DefaultIsDropFrame></Properties></Node>'
+        out.append(f'<Media ObjectUID="{mu}" ClassID="7a5c103e-f3ac-4391-b6b4-7cc3d2f9a7ff" Version="27"><VideoStream ObjectRef="{st}"/><FilePath>1112293707</FilePath><Infinite>true</Infinite><ImplementationID>42008e7a-de6f-4270-96de-7e287abb9b4b</ImplementationID><Title>Black Video</Title><ActualMediaFilePath>1112293707</ActualMediaFilePath><ContentAndMetadataState>{Z}</ContentAndMetadataState><ConformedAudioRate>9223372036854775807</ConformedAudioRate></Media>')
+        out.append(f'<VideoStream ObjectID="{st}" ClassID="a36e4719-3ec6-4a0c-ab11-8b4aab377aa5" Version="19"><IsStill>true</IsStill><IsContinuousTime>true</IsContinuousTime><SelectedColorSpace>{{}}</SelectedColorSpace><OverriddenColorSpace>{{}}</OverriddenColorSpace><InputLUTSpecified>false</InputLUTSpecified><InputLUTID>{Z}</InputLUTID><FrameRate>{F60}</FrameRate><FrameRect>0,0,1920,1080</FrameRect><Duration>{D}</Duration><CodecType>1380013856</CodecType><FieldTypeIsUncertain>true</FieldTypeIsUncertain></VideoStream>')
+        out.append(f'<VideoMediaSource ObjectID="{sid}" ClassID="e64ddf74-8fac-4682-8aa8-0e0ca2248949" Version="2"><MediaSource Version="4"><Content Version="10"></Content><Media ObjectURef="{mu}"/></MediaSource><OriginalDuration>{D}</OriginalDuration></VideoMediaSource>')
+        vc=lambda i,a,b,x1,x2:f'<VideoClip ObjectID="{i}" ClassID="9308dbef-2440-4acb-9ab2-953b9a4e82ec" Version="11"><Clip Version="18">{syn}<Source ObjectRef="{sid}"/><ClipID>{u()}</ClipID><InPoint>{a}</InPoint><OutPoint>{b}</OutPoint>{x1}</Clip>{x2}</VideoClip>'
+        out.append(vc(mcl,0,end-start,"<InUse>false</InUse>","")); out.append(vc(c,3600*T,3600*T+end-start,"","<AdjustmentLayer>true</AdjustmentLayer>"))
+        out.append(f'<ClipLoggingInfo ObjectID="{log}" ClassID="77ab7fdd-dcdf-465d-9906-7a330ca1e738" Version="8"><CaptureMode>2</CaptureMode><ClipName>{label}</ClipName><MediaFrameRate>{F60}</MediaFrameRate><TimecodeFormat>108</TimecodeFormat></ClipLoggingInfo>')
+        out.append(f'<ClipChannelGroupVectorSerializer ObjectID="{grp}" ClassID="a3127a8c-95d4-456e-a7f5-171b3f922426" Version="1"></ClipChannelGroupVectorSerializer>')
+        out.append(f'<MasterClip ObjectUID="{mc}" ClassID="fb11c33a-b0a9-4465-aa94-b6d5db2628cf" Version="11"><LoggingInfo ObjectRef="{log}"/><Clips Version="1"><Clip Index="0" ObjectRef="{mcl}"/></Clips><AudioClipChannelGroups ObjectRef="{grp}"/><Name>{label}</Name><IsAdjustmentLayer>true</IsAdjustmentLayer><OriginatingProjectGuid>{Z}</OriginatingProjectGuid><OriginatingMasterClipID>{Z}</OriginatingMasterClipID><MasterClipChangeVersion>4</MasterClipChangeVersion></MasterClip>')
+        out.append(f'<ClipProjectItem ObjectUID="{pi}" ClassID="cb4e0ed7-aca1-4171-8525-e3658dec06dd" Version="1"><ProjectItem Version="1"><Node Version="1"><Properties Version="1"><project.icon.view.grid.order>{len(bin_items)+2}</project.icon.view.grid.order></Properties><ID>{pid[0]}</ID></Node><Name>{label}</Name></ProjectItem><MasterClip ObjectURef="{mc}"/></ClipProjectItem>'); pid[0]+=1; bin_items.append(pi)
+        out.append(f'<SubClip ObjectID="{sb}" ClassID="e0c58dc9-dbdd-4166-aef7-5db7e3f22e84" Version="5"><Clip ObjectRef="{c}"/><MasterClip ObjectURef="{mc}"/><Name>{label}</Name><OrigChGrp>0</OrigChGrp></SubClip>')
+        out.append(f'<VideoComponentChain ObjectID="{ch}" ClassID="0970e08a-f58f-4108-b29a-1a717b8e12e2" Version="3"><ComponentChain Version="3"><Components Version="1"><Component Index="0" ObjectRef="{comp}"/></Components></ComponentChain><DefaultMotion>true</DefaultMotion><DefaultMotionComponentID>1</DefaultMotionComponentID><DefaultOpacity>true</DefaultOpacity><DefaultOpacityComponentID>2</DefaultOpacityComponentID></VideoComponentChain>')
+        out.append(f'<VideoClipTrackItem ObjectID="{it}" ClassID="368b0406-29e3-4923-9fcd-094fbf9a1089" Version="6"><ClipTrackItem Version="8"><ComponentOwner Version="1"><Components ObjectRef="{ch}"/></ComponentOwner><TrackItem Version="3"><Start>{start}</Start><End>{end}</End></TrackItem><SubClip ObjectRef="{sb}"/></ClipTrackItem><FrameRect>0,0,1920,1080</FrameRect><PixelAspectRatio>1,1</PixelAspectRatio></VideoClipTrackItem>'); return it
     cache={}
     def get(p,v,a):
         if p not in cache: cache[p]=media(p,v,a)
         return cache[p]
-    end=0
+    vt_new,at_new={},{}                              # track number (0 = first new track) -> clips on it
     for L in sorted(layers,key=lambda q:q["at"]):
-        s=L["at"]*F60; pl,d=get(L["video"],L["v"],None); e=s+d//F60*F60; vi=pl(s,e); vitems.append(vi); assert s>=end,'layers overlap'; end=e
-        if L.get("sound"): pa,da=get(L["sound"],None,L["a"]); ai=pa(s,s+da//F60*F60); aitems.append(ai); end=max(end,s+da//F60*F60); links.append((vi,ai))
+        k=L.get("track",0); s=L["at"]*F60; vq=vt_new.setdefault(k,[])
+        if "adjust" in L: A=L["adjust"]; pl=lambda s,e:adjust(s,e,A["cube"],A.get("label")); e=s+A["frames"]*F60
+        else: pl,d=get(L["video"],L["v"],None); e=s+d//F60*F60
+        assert not vq or s>=vq[-1][1],"layers overlap on new track %d"%k
+        vi=pl(s,e); vq.append((vi,e))
+        if L.get("sound"):
+            pa,da=get(L["sound"],None,L["a"]); e=s+da//F60*F60; aq=at_new.setdefault(k,[]); assert not aq or s>=aq[-1][1],"sounds overlap on new track %d"%k
+            ai=pa(s,e); aq.append((ai,e)); links.append((vi,ai))
     items=lambda q:'<TrackItems Version="1">'+"".join(f'<TrackItem Index="{i}" ObjectRef="{r}"/>' for i,r in enumerate(q))+"</TrackItems>"
     def newtrack(old,group,q,uid,idx):
         t=re.sub(r'ObjectUID="[^"]*"',f'ObjectUID="{uid}"',old,1); tid=re.search(r"<NextTrackID>(\d+)<",group)[1]
         t=re.sub(r"<TrackItems Version=\"1\">.*?</TrackItems>",items(q),t,1,re.S); t=re.sub(r"<Index>\d+</Index>",f"<Index>{idx}</Index>",t); t=re.sub(r"(</MediaType>\s*<Index>\d+</Index>\s*)<ID>\d+</ID>",rf"\g<1><ID>{tid}</ID>",t,1)
         t=re.sub(r"<MZ.SourceTrackNumber>-?\d+<","<MZ.SourceTrackNumber>-1<",t); t=re.sub(r"<MZ.SourceTrackState>\d+<","<MZ.SourceTrackState>0<",t)
         g=group.replace("</Tracks>",f'<Track Index="{idx}" ObjectURef="{uid}"/></Tracks>').replace(f"<NextTrackID>{tid}<",f"<NextTrackID>{int(tid)+1}<"); return t,g
-    vu,au=u(),u(); nv,vg=newtrack(obj(vt[-1]),vg0,vitems,vu,len(vt)); out.append(nv)
-    na,ag=newtrack(obj(at[-1]),ag0,aitems,au,len(at))
     def clone(i,seen):          # deep copy of the track's own fader / meter / panner
         if i in seen: return seen[i]
         o=obj(i); seen[i]=nid(); me=seen[i]; o=re.sub(r'ObjectID="\d+"',f'ObjectID="{me}"',o,1); o=re.sub(r'ObjectRef="(\d+)"',lambda m:f'ObjectRef="{clone(m[1],seen)}"',o); out.append(o); return me
-    seen={}; at_part=na[na.index("<AudioTrack "):]; new=re.sub(r'ObjectRef="(\d+)"',lambda m:f'ObjectRef="{clone(m[1],seen)}"',at_part); new=re.sub(r"<ID>[0-9a-f-]{36}</ID>",f"<ID>{u()}</ID>",new); out.append(na.replace(at_part,new))
-    mt=obj(re.search(r'<MasterTrack ObjectRef="(\d+)"',ag0)[1]); inl0=obj(re.search(r'<Inlet ObjectRef="(\d+)"',mt)[1]); inl=inl0.replace("</Sources>",f'<Source Index="{len(at)}" ObjectURef="{au}"/></Sources>')
+    vg,ag=vg0,ag0; mt=obj(re.search(r'<MasterTrack ObjectRef="(\d+)"',ag0)[1]); inl0=obj(re.search(r'<Inlet ObjectRef="(\d+)"',mt)[1]); inl=inl0
+    for n_,k in enumerate(sorted(vt_new)):
+        nv,vg=newtrack(obj(vt[-1]),vg,[q[0] for q in vt_new[k]],u(),len(vt)+n_); out.append(nv)
+    for n_,k in enumerate(sorted(at_new)):
+        au=u(); na,ag=newtrack(obj(at[-1]),ag,[q[0] for q in at_new[k]],au,len(at)+n_)
+        seen={}; part=na[na.index("<AudioTrack "):]; new=re.sub(r'ObjectRef="(\d+)"',lambda m:f'ObjectRef="{clone(m[1],seen)}"',part); new=re.sub(r"<ID>[0-9a-f-]{36}</ID>",f"<ID>{u()}</ID>",new); out.append(na.replace(part,new))
+        inl=inl.replace("</Sources>",f'<Source Index="{len(at)+n_}" ObjectURef="{au}"/></Sources>')
     lk=[]; k=len(re.findall(r'<Link Index=',sq))
     for a,b in links:
         l=nid(); lk.append(l); out.append(f'<Link ObjectID="{l}" ClassID="149d4ea5-a7d4-4b34-9bb7-16d783904bf2" Version="1"><TrackItemGroup Version="1">{items((a,b))}</TrackItemGroup></Link>')
     sq=sq.replace("</Links>","".join(f'<Link Index="{k+i}" ObjectRef="{l}"/>' for i,l in enumerate(lk))+"</Links>",1)
-    sq=re.sub(r'(PatchingAndTargeting\.(?:Audio|Video)Patches\w+>\[)(.*?)(\]<)',r'\1\2,{"mNumber":-1,"mState":0}\3',sq)
+    for kind,q in (("Audio",at_new),("Video",vt_new)): sq=re.sub(r'(PatchingAndTargeting\.%sPatches\w+>\[)(.*?)(\]<)'%kind,lambda m:m[1]+m[2]+',{"mNumber":-1,"mState":0}'*len(q)+m[3],sq)
     for a,b in ((sq0,sq),(ag0,ag),(vg0,vg),(inl0,inl)): assert x.count(a)==1; x=x.replace(a,b)
     root=re.search(r"\n\t<RootProjectItem .*?\n\t</RootProjectItem>",x,re.S)[0]; c=len(re.findall(r"<Item Index",root)); x=x.replace(root,root.replace("</Items>","".join(f'<Item Index="{c+i}" ObjectURef="{b}"/>' for i,b in enumerate(bin_items))+"</Items>"))
     x=re.sub(r"<NextID>\d+</NextID>",f"<NextID>{pid[0]}</NextID>",x,1); x=x.replace("\n</PremiereData>","\n\t"+"\n\t".join(o.strip() for o in out)+"\n</PremiereData>",1)
