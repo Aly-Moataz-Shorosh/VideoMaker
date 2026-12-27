@@ -559,3 +559,4 @@ Done (2026-10-06):
 - 2026-12-27 LAYERS INSIDE HIS PREMIERE PROJECT (Aly: no more importing new timelines): `tools/premiere_layers.py` writes a COPY of his last saved .prproj (Premiere 2020)
   with a new top video track + a new bottom sound track, each sound linked to its motion clip; his own tracks and markers stay identical, his file is never written.
   Trial on Ramadan ep1 opened in his Premiere. Transparent clips = PNG .mov or ProRes 4444 .mov (Animation .mov = black in Premiere 2020).
+  He wants it INSTEAD of full-episode review renders; steps, formats and what is still untested: `docs/47-recipe-premiere-layers.md`.

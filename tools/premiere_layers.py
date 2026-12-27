@@ -3,7 +3,7 @@
 build(src, dst, sequence_name, layers) -> new top video track (V n+1) + new bottom sound track (A n+1), picture and sound of a layer linked.
 layer = {"at": start in 60 fps frames, "video": full Windows path, "v": {"w","h","tpf": 254016000000/fps, "frames","tcf": 104 for 30 fps},
          "sound": 48 kHz stereo 24-bit wav (optional), "a": {"rate": 48000, "samples": n}}
-Opened in Premiere 2020 on 2026-12-27 (ep1 trial): PNG .mov and ProRes 4444 .mov (ffmpeg) are transparent; ffmpeg's Animation (qtrle) .mov = black + "Error retrieving frame".
+Opened in Premiere 2020 on 2026-12-27 (ep1 trial): PNG .mov and ProRes 4444 .mov (ffmpeg) are transparent; ffmpeg's Animation (qtrle) .mov = black + "Error retrieving frame" on every non-key frame. Recipe: docs/47.
 Clips of one call must not overlap in time (one track). Open the result by double-click / Invoke-Item; Start-Process with the exe said "path does not exist"."""
 import sys,re,gzip,os,uuid,json,copy; sys.stdout.reconfigure(encoding="utf-8")
 T=254016000000; F60=T//60; Z="00000000-0000-0000-0000-000000000000"
