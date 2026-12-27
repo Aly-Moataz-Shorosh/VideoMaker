@@ -555,3 +555,7 @@ Done (2026-10-06):
   his notes + evidence `review_v1_notes.md`. Private link (only he opens it) = claude.ai artifact slug 7616cbc1-a12b-4e06-a5a5-23ff236a6ee6.
   Open: his test on a real phone; native readers for es/pt/id/hi/tr before a public release; friends ranking online + public link need accounts he opens; ads and Play Store later.
   8 of the 30 Ramadan scripts mention the game -> it needs a PUBLIC link before they go out. ⚠ IDM on his PC steals every .mp3 request -> music ships as base64 json.
+
+- 2026-12-27 LAYERS INSIDE HIS PREMIERE PROJECT (Aly: no more importing new timelines): `tools/premiere_layers.py` writes a COPY of his last saved .prproj (Premiere 2020)
+  with a new top video track + a new bottom sound track, each sound linked to its motion clip; his own tracks and markers stay identical, his file is never written.
+  Trial on Ramadan ep1 opened in his Premiere. Transparent clips = PNG .mov or ProRes 4444 .mov (Animation .mov = black in Premiere 2020).
