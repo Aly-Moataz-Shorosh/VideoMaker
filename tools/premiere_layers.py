@@ -4,11 +4,13 @@ build(src, dst, sequence_name, layers) -> new video tracks on top + new sound tr
 layer = {"track": 0 = first new track, 1 = above it (default 0), "at": start in 60 fps frames, "video": full Windows path, "v": {"w","h","tpf": 254016000000/fps, "frames","tcf": 104 for 30 fps},
          "sound": 48 kHz stereo 24-bit wav (optional), "a": {"rate": 48000, "samples": n}}
 or {"track", "at", "adjust": {"cube": full Windows path of a 3D LUT, "frames", "label"}} = adjustment layer with Lumetri Color (all settings neutral + this look); it colours only the tracks under it.
+or {"track", "at", "still": full Windows path of a .png (transparent works), "v": {"w","h"}, "frames"} = one picture held for any length (structure copied from a still in his own Premiere 2020 file).
 Opened in Premiere 2020 on 2026-12-27 (ep1 trial): PNG .mov and ProRes 4444 .mov (ffmpeg) are transparent; ffmpeg's Animation (qtrle) .mov = black + "Error retrieving frame" on every non-key frame. Recipe: docs/47.
 Clips on one new track must not overlap in time. Open the result by double-click / Invoke-Item; Start-Process with the exe said "path does not exist"."""
 import sys,re,gzip,os,uuid,json,copy; sys.stdout.reconfigure(encoding="utf-8")
 T=254016000000; F60=T//60; Z="00000000-0000-0000-0000-000000000000"
 MV="228cda18-3625-4d2d-951e-348879e4ed93"; MA="80b8e3d5-6dca-4195-aefb-cb5f407ab009"
+STILL={"tpf":8475667200,"tcf":103,"still":True}; HOUR=107892*8475667200      # a still = 29.97 fps, 12 hours long, used from its first hour on
 STE='[{"channellabel":100},{"channellabel":101}]'
 from xml.sax.saxutils import escape as esc
 def build(src,dst,seqname,layers):
@@ -28,10 +30,10 @@ def build(src,dst,seqname,layers):
     assert all("<TrackItem " not in re.search(r"<TransitionItems.*?</TransitionItems>",obj(i),re.S)[0] for i in (vt[-1],at[-1])),"transitions on the last track"
     def media(path,video,audio):
         name=esc(os.path.basename(path)); mu,mc,pi=u(),u(),u(); mk=nid(); clip={}
-        dur=video["frames"]*video["tpf"] if video else audio["samples"]*(T//audio["rate"]); tpf=video["tpf"] if video else T//audio["rate"]
+        still=bool(video and video.get("still")); dur=43200*T if still else video["frames"]*video["tpf"] if video else audio["samples"]*(T//audio["rate"]); tpf=video["tpf"] if video else T//audio["rate"]
         st=nid(); tag="VideoStream" if video else "AudioStream"
-        out.append(f'<Media ObjectUID="{mu}" ClassID="7a5c103e-f3ac-4391-b6b4-7cc3d2f9a7ff" Version="27"><{tag} ObjectRef="{st}"/><RelativePath>{esc(rel(path))}</RelativePath><FilePath>{esc(path)}</FilePath><ImplementationID>1fa18bfa-255c-44b1-ad73-56bcd99fceaf</ImplementationID><Title>{name}</Title><FileKey>{u()}</FileKey><ActualMediaFilePath>{esc(path)}</ActualMediaFilePath><ContentAndMetadataState>{Z}</ContentAndMetadataState><ConformedAudioRate>{"9223372036854775807" if video else T//audio["rate"]}</ConformedAudioRate></Media>')
-        if video: out.append(f'<VideoStream ObjectID="{st}" ClassID="a36e4719-3ec6-4a0c-ab11-8b4aab377aa5" Version="19"><SelectedColorSpace>{{}}</SelectedColorSpace><OverriddenColorSpace>{{}}</OverriddenColorSpace><InputLUTSpecified>false</InputLUTSpecified><InputLUTID>{Z}</InputLUTID><FrameRate>{tpf}</FrameRate><FrameRect>0,0,{video["w"]},{video["h"]}</FrameRect><Duration>{dur}</Duration><AlphaType>1</AlphaType></VideoStream>')
+        out.append(f'<Media ObjectUID="{mu}" ClassID="7a5c103e-f3ac-4391-b6b4-7cc3d2f9a7ff" Version="27"><{tag} ObjectRef="{st}"/><RelativePath>{esc(rel(path))}</RelativePath><FilePath>{esc(path)}</FilePath>{"<Infinite>true</Infinite>" if still else ""}<ImplementationID>1fa18bfa-255c-44b1-ad73-56bcd99fceaf</ImplementationID><Title>{name}</Title><FileKey>{u()}</FileKey><ActualMediaFilePath>{esc(path)}</ActualMediaFilePath><ContentAndMetadataState>{Z}</ContentAndMetadataState><ConformedAudioRate>{"9223372036854775807" if video else T//audio["rate"]}</ConformedAudioRate></Media>')
+        if video: out.append(f'<VideoStream ObjectID="{st}" ClassID="a36e4719-3ec6-4a0c-ab11-8b4aab377aa5" Version="19">{"<IsStill>true</IsStill>" if still else ""}<SelectedColorSpace>{{}}</SelectedColorSpace><OverriddenColorSpace>{{}}</OverriddenColorSpace><InputLUTSpecified>false</InputLUTSpecified><InputLUTID>{Z}</InputLUTID><FrameRate>{tpf}</FrameRate><FrameRect>0,0,{video["w"]},{video["h"]}</FrameRect><Duration>{dur}</Duration>{"<CodecType>1380013856</CodecType><FieldTypeIsUncertain>true</FieldTypeIsUncertain><OriginalImageOrientationType>1</OriginalImageOrientationType>" if still else "<AlphaType>1</AlphaType>"}</VideoStream>')
         else: out.append(f'<AudioStream ObjectID="{st}" ClassID="0b5cf52f-2b85-4863-890b-8844b64ecfe9" Version="7"><FrameRate>{tpf}</FrameRate><SampleType>4</SampleType><Duration>{dur}</Duration><AudioChannelLayout>{STE}</AudioChannelLayout></AudioStream>')
         sid=nid(); cls=("VideoMediaSource","e64ddf74-8fac-4682-8aa8-0e0ca2248949") if video else ("AudioMediaSource","f588da05-fc2a-4fbc-9383-74d653b379e3")
         out.append(f'<{cls[0]} ObjectID="{sid}" ClassID="{cls[1]}" Version="2"><MediaSource Version="4"><Content Version="10"></Content><Media ObjectURef="{mu}"/></MediaSource><OriginalDuration>{dur}</OriginalDuration></{cls[0]}>')
@@ -57,7 +59,7 @@ def build(src,dst,seqname,layers):
         out.append(f'<MasterClip ObjectUID="{mc}" ClassID="fb11c33a-b0a9-4465-aa94-b6d5db2628cf" Version="11"><LoggingInfo ObjectRef="{log}"/>{ac}<Clips Version="1"><Clip Index="0" ObjectRef="{mcl}"/></Clips><AudioClipChannelGroups ObjectRef="{grp}"/><Name>{name}</Name>{dm}<OriginatingProjectGuid>{Z}</OriginatingProjectGuid><OriginatingMasterClipID>{Z}</OriginatingMasterClipID><MasterClipChangeVersion>1</MasterClipChangeVersion></MasterClip>')
         out.append(f'<ClipProjectItem ObjectUID="{pi}" ClassID="cb4e0ed7-aca1-4171-8525-e3658dec06dd" Version="1"><ProjectItem Version="1"><Node Version="1"><Properties Version="1"><project.icon.view.grid.order>{len(bin_items)+2}</project.icon.view.grid.order></Properties><ID>{pid[0]}</ID></Node><Name>{name}</Name></ProjectItem><MasterClip ObjectURef="{mc}"/></ClipProjectItem>'); pid[0]+=1; bin_items.append(pi)
         def place(start,end):   # ticks on the timeline
-            it,ch,sb=nid(),nid(),nid(); c=mkclip((0,end-start),True)
+            it,ch,sb=nid(),nid(),nid(); h=HOUR if still else 0; c=mkclip((h,h+end-start),True)
             out.append(f'<SubClip ObjectID="{sb}" ClassID="e0c58dc9-dbdd-4166-aef7-5db7e3f22e84" Version="5"><Clip ObjectRef="{c}"/><MasterClip ObjectURef="{mc}"/><Name>{name}</Name><OrigChGrp>0</OrigChGrp></SubClip>')
             if video: out.append(f'<VideoComponentChain ObjectID="{ch}" ClassID="0970e08a-f58f-4108-b29a-1a717b8e12e2" Version="3"><ComponentChain Version="3"></ComponentChain><DefaultMotion>true</DefaultMotion><DefaultMotionComponentID>1</DefaultMotionComponentID><DefaultOpacity>true</DefaultOpacity><DefaultOpacityComponentID>2</DefaultOpacityComponentID></VideoComponentChain>')
             else: ch=achain()
@@ -93,6 +95,7 @@ def build(src,dst,seqname,layers):
     for L in sorted(layers,key=lambda q:q["at"]):
         k=L.get("track",0); s=L["at"]*F60; vq=vt_new.setdefault(k,[])
         if "adjust" in L: A=L["adjust"]; pl=lambda s,e:adjust(s,e,A["cube"],A.get("label")); e=s+A["frames"]*F60
+        elif "still" in L: pl,d=get(L["still"],{**L["v"],**STILL},None); e=s+L["frames"]*F60
         else: pl,d=get(L["video"],L["v"],None); e=s+d//F60*F60
         assert not vq or s>=vq[-1][1],"layers overlap on new track %d"%k
         vi=pl(s,e); vq.append((vi,e))

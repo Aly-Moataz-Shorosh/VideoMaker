@@ -38,7 +38,7 @@ Full context: `docs/01-about-aly.md`.
    (NOT in git: Aly 2026-12-08, temporary project, goes to his hard disk after the series). Read its 🚩 section first = state, commands, his decisions, what is open.
    🚩 2026-12-26: ALL 30 word-for-word scripts written, reviewed 3 times, his notes 1–72 executed (480 items, open 0; 16 more only he can do by hand). Notes 51–72 = all on episode 1, now finished.
    🎬 2026-12-27: episode 1 is RECORDED and CUT by him (`input/ep1/ep1 edited.prproj`, 34:33, 77 markers = his motion brief) → locked script. MONTAGE = inside Premiere for all 30 (`docs/47`),
-   a new chat: he gives the styles and says how to make the mood board first; read the README section «🎬 المونتاج». No motion before that.
+   read the README section «🎬 المونتاج» + `montage_styles.md`: ten style examples made 2026-12-27, waiting for his choice.
    Way of working from now: episode 1 alone until the montage (edit → «نفذ» → hand tests → record → edit), then groups 2–4, 5–8, 9–13, 14–19, 20–25, 26–30. A RECORDED episode is locked: check all 30 at every later edit and tell him first if one is touched.
    → a new chat = his edits, from note **73** (next free source = E359): write each one at once, before answering, with `python record/edits.py add …`, propose the wording (`how`), send him `08_التعديلات/التعديلات_الجديدة.pdf` (`new`),
    execute NOTHING before «نفذ», then `go` → edit `record/epNN.py` → `build.py NN` → look at the page → `done`. Never read `review_scripts_notes.md` whole (240 KB): `edits.py show 22`.
@@ -566,3 +566,6 @@ Done (2026-10-06):
   He wants it INSTEAD of full-episode review renders; steps, formats and what is still untested: `docs/47-recipe-premiere-layers.md`.
   Trial 3 APPROVED as a way of working («save knowledge»): colour adjustment layer (his teal reference, skin protected: `tools/reference_look.py`), a card beside him and a gear BEHIND him
   (`tools/body_on_timeline.py`). From now ASK every job which way (docs/14). Still untried: After Effects by `.jsx`, a second round on a file Premiere saved.
+- 2026-12-27 (night) RAMADAN EP1 STYLES: TEN examples on his real shots (intro, camera leaves the room, definitions, correction card, 3D things in his room, separator, drawn story, 3D gear, notebook question, outro) = film + PDF in
+  `input/ep1/assets/style_tests/` and as layers in the ONE montage file `input/ep1/ep1 montage.prproj`. Waiting for his choice; NO other marker before it. His rules, table and references: `knowledge/montage_styles.md`. Footage colour CHOSEN
+  (`colour_series.cube` + `depth.png`, docs/47 Colour). Code `motion-library/src/ram/`, `tools/recipes/ramadanComputer/montage/`, `tools/blender/ram_scenes.py`, `tools/after-effects/`. Every Behance link = study its VIDEO, not the pictures.

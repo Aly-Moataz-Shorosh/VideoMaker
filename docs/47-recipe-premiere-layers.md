@@ -22,19 +22,29 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 
 ## Colour (Aly: «adjustment layer فوق الفيديوهات بس تحت الموشن… تراعي ال skin tones اوي»)
 - Layer type `adjust` in `tools/premiere_layers.py` = one adjustment layer with Lumetri + a `.cube` look: track 0 (lowest new track), motion from track 1 up. Its eye icon switches the colour off.
-- `tools/reference_look.py out.cube` = the teal-green reference he sent. The curves in it are set by hand for that picture and this room: new reference or new room = new numbers.
+- **Ramadan series colour, chosen by him 2026-12-27** (first «دي احسن», then «بين الاتنين دول»): `montage/natural.py` look «deeper» → `montage/skin_hold.py deeper.cube series.cube .5` (room keeps the whole
+  strength, skin goes half-way back to the hue the phone recorded) + `depth.png` (soft dark corners) as a `still` layer above it. File: `input/ep1/montage_media/colour_series.cube`. No cut-out, no relight, no strong teal: tried, rejected.
+- **His phone writes HLG / BT.2020.** Premiere 2020 turns those wide colours into Rec.709 (gamma 2.2) BEFORE the look and blends the depth picture in linear light, so a preview that reads the file as plain Rec.709 looks PALER than Premiere
+  (mean error 5.8 of 255). `montage/shot.py` does it like Premiere (error 1.0): use it for every still, preview or scene that holds his picture, or the colour jumps where such a scene begins. New phone or new settings = measure again:
+  one frame from Premiere's program monitor against the same frame from `shot.py`.
+- Show him two versions on HIS OWN frames side by side; he answers in one word. Numbers and names of looks mean nothing to him.
+- `tools/reference_look.py out.cube` = the first teal-green trial (not used in the series). The curves in it are set by hand for that picture and this room: new reference or new room = new numbers.
 - Skin: split by redness (Lab a), it keeps its own hue. Measured on the 10 of 12 checked shots of ep1 where his face was found: hue moved 1 degree or less, 1–4 % of face pixels lean green.
 - Curves must be smooth: the first look drew wavy contours on the bright wall (seen in Premiere). Judge a look on Premiere's own picture, also on the wall.
 - Lumetri reads a custom look only when the project holds the full path twice (params 28 and 29, with and without `.cube`) and Look index 1. The tool does it.
 
-## After Effects (planned, NOT tried)
-- When he wants to edit the animation itself (text, colours, timing): Claude writes a `.jsx`, After Effects 2020 runs it and builds the `.aep`. Everything else = coded motion (Remotion / Python) as transparent clips.
-- The render of that comp comes back as a PNG or ProRes 4444 `.mov` and is added by the same tool. First use = one small comp, checked on his PC, before promising more.
+## After Effects (works, 2026-12-27)
+- When he wants to edit the animation itself (text, colours, timing): Claude writes a `.jsx`, After Effects 2020 runs it and builds the `.aep`. First one = `tools/after-effects/correction_card.jsx` → `input/ep1/assets/templates/correction_card.aep`
+  (texts and colours on one control layer). Everything else = coded motion (Remotion / Python / Blender).
+- Running it: the script must lie in a SHORT path without spaces and start with a UTF-8 BOM, else exit 1 or broken Arabic; the output folder comes from `RAM_AE_OUT`:
+  `(printf '\xEF\xBB\xBF'; cat tools/after-effects/correction_card.jsx) > G:/Temp/ram/ae/card.jsx; timeout 100 ".../Adobe After Effects 2020/Support Files/AfterFX.exe" -noui -r 'G:\Temp\ram\ae\card.jsx'`
+- `.mogrt` export from a script answers `true` but writes no file: he exports it by hand (Essential Graphics) if he wants it in Premiere.
 
 ## Formats (Premiere 2020 on his PC)
 - Transparent motion: PNG in `.mov` (`-c:v png -pix_fmt rgba`), about 10 MB for 2.5 s of text; or ProRes 4444 `.mov` (about 27 MB).
 - NEVER Animation (qtrle) from ffmpeg: Premiere fails on every frame that is not a full frame = black + hundreds of "Error retrieving frame".
-- Full-screen motion without transparency: normal h264 `.mp4` (not tried through the tool yet). Sound: 48 kHz stereo 24-bit wav, linked to its motion.
+- Full-screen motion without transparency: ProRes 422 `.mov` (`prores_ks -profile:v 2`, bt709 tags): opened in his Premiere, colours equal to the source within 2 of 255. Sound: 48 kHz stereo 24-bit wav, linked to its motion.
+- Layer type `still` (`{'still': png, 'v': {'w','h'}, 'frames': n}`) = one picture held as long as you want (depth.png over the whole episode): works.
 - Media stays in the episode's folder (`input/epN/assets/`), the project points to it: moving the folder breaks the links.
 
 ## State
@@ -45,3 +55,8 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - He has not said yet: is the trial colour right, lighter or brighter? Settle it with the mood board.
 - His real project (`ep1 edited.prproj`) holds none of the trials: they live only in `claude_test/`. Start from his LAST save, never from a TEST file.
 - The real ep1 montage runs in ANOTHER chat; he gives the motion style there. Brief = the 77 markers + `input/ep1/instrustions.txt`.
+- 2026-12-27 `input/ep1/ep1 montage.prproj` = the ONE montage file of ep1 (his words: no other copies until a style is settled), written by `tools/recipes/ramadanComputer/montage/bench.py` from his last save: colour + depth over the whole
+  episode, ten style examples on their real seconds, intro / separator / outro after the end. A new version of one example = replace its `.mov` / `.wav` in `montage_media/` and run `bench.py` again. While Premiere has the file open: close the project there first.
+
+## Body cut out of a fast shot
+`montage/cut_out.py` (his shot as frames + him alone) → `montage/clean_cut.py` ALWAYS after it: the mask takes pieces of the frame / screen behind a fast hand; it removes only what equals the empty room and opens to the outside, his head box is never touched.
