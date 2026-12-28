@@ -111,3 +111,10 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - A mechanism: his own drawing first, then a 2D moving sketch in his colours, then 3D. The rope keeps its length (lift = distance knot–ring minus the first distance).
 - Before a build: `silent_picture.py` (sound without movement), `early.py` (label before its word), `stale.py` (clip older than its code).
 - Disk: long alpha scenes in pieces of ~230–400 frames, each made small at once (`-q:v 12`), then joined without encoding; a full 60 s scene needs 3 GB at once otherwise and Remotion stops with exit 4294967268 (= no space).
+
+## Export of the finished episode (asked 2026-12-28: «ميديا انكودر ولا بريمير وبأنهي صيغة؟»)
+- Straight from Premiere (Ctrl+M), not Media Encoder: ONE heavy project on a 32 GB PC; Media Encoder loads it a second time and the page file grows on C: (9 GB free that day). Media Encoder only when several files wait in a row or he has to go on editing.
+- H.264, 1920x1080, 60 fps like the sequence, hardware encoding, VBR 1 pass, target 20 / maximum 30 Mbps, AAC 48 kHz stereo 320 kbps, Rec.709. 37 minutes = about 5.6 GB. «Maximum Render Quality» and «Use Previews» off (his footage is 1080p, nothing is scaled).
+- The file goes to the drive with room (D: 20 GB free on 2026-12-28; E and G were full).
+- BEFORE the export: `montage/mixcheck.py <.prproj>` adds all sound tracks like Premiere's master. ep1: peak +1.6 dB, -7.9 LUFS, his voice alone reaches +0.4 dB (the phone records that loud). Remedy = Master fader -3 dB: nothing is cut flat, his voice is not processed, and YouTube turns such a loud video down anyway.
+- Other tools: `montage/tracks.py` (every clip with its file), `montage/sample.py` (a film of any seconds of the real timeline, 71 s in about 5 minutes).

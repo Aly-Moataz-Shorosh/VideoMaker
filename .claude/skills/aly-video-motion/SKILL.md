@@ -29,7 +29,7 @@ But (v2 review): keep the sentence that gives the hook its meaning (what it's FO
 
 ## 0. Style number first
 `notes.txt` line `الستايل: NN` → `styles/styles.json` tells the recipe/scripts for that number (01 youtube-motion, 02 reels-roto,
-03 tutorial-short, 04 film-faceless, 05 film-face, 06 vhs-faceless, 07 map-history, 08 timeline-history, 09 pop-studio, 10 glass-face, 11 tutorial-hook-glass, 12 lottie-mix, 13 lecture-stage, 14 online-interview, 15 glass-face-talk, 16 journey-series, 17 online-episode-3d, 18 meet-shorts, 19 trend-reel-3d, 20 scene-analysis, 26 event-talk-reel, 27 ai-world-explainer, 28 ai-shorts-mindmap, 29 weekly-news-fatek, 30 claude-opinion, 31 weekly-news-reel, 32 keyframe-studio, 33 drawn-story-reel; 21-25 = AI drafts; samples in `styles/`). No number → ask him ONE
+03 tutorial-short, 04 film-faceless, 05 film-face, 06 vhs-faceless, 07 map-history, 08 timeline-history, 09 pop-studio, 10 glass-face, 11 tutorial-hook-glass, 12 lottie-mix, 13 lecture-stage, 14 online-interview, 15 glass-face-talk, 16 journey-series, 17 online-episode-3d, 18 meet-shorts, 19 trend-reel-3d, 20 scene-analysis, 26 event-talk-reel, 27 ai-world-explainer, 28 ai-shorts-mindmap, 29 weekly-news-fatek, 30 claude-opinion, 31 weekly-news-reel, 32 keyframe-studio, 33 drawn-story-reel, 34 printed-studio-explainer; 21-25 = AI drafts; samples in `styles/`). No number → ask him ONE
 question with the list. A newly approved look = a new numbered folder (sample.mp4 12 s, cover.jpg, اقرأني.txt) + styles.json entry.
 
 ## 1. Read the job first
@@ -518,3 +518,10 @@ Comp `ai-world-vsong` (src/aiworld/VSong11.tsx), props `song_vreel_props.py`, re
 - COVER in this style = OUR drawing (him laughing on a hill of chat bubbles, glowing PDF, app tiles, gold ArefRuqaa title), comps
   `mylife-thumb` (9:16, v a|b) + `mylife-thumb-w` (16:9); `node out/thumbstill.mjs`. His real face via Higgsfield was REJECTED («وش كلي غريب»).
 - Private data: only the PDF he chose; system screens light-blurred (`sys_blur.py`), nothing readable; chat text never to any API.
+
+## PRINTED STUDIO EXPLAINER = style 34 (Ramadan «كومبيوتر من الصفر» ep1, 2026-12-28, docs/48 + docs/47) — APPROVED «تحفا عاش شكرا»
+- Long talk in his studio, layers inside HIS Premiere file. Four worlds: printed red / grey paper (intro, titles, separators, outro), night drawings (ideas), white 3D studio (mechanisms), objects beside him in his room (most of the time).
+- What made it work: each thing on its own word; a 3D scene grows out of the space beside him and returns; real films, photos and source pages beside the drawing; the script's table comes back when a line is earned; a new specific sound per movement.
+- Never: things before their word, sound without movement, buzzing sounds, full-screen timeline while he talks, dark digits on dark, several photos at once, a ✓ before the clip inside the montage is seen.
+- He cuts and moves things himself while he reviews: always edit HIS last save in place (`montage/edit_ep1.py`), never rebuild over it.
+- When he asks where the changes are: Premiere timecode HH:MM:SS:FF (60 fps), each one alone in a code block so he can copy it.

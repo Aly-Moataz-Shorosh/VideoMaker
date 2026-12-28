@@ -1,0 +1,40 @@
+# 48 — Style 34 printed-studio-explainer (Ramadan 2027 «كومبيوتر من الصفر», ep1)
+
+APPROVED 2026-12-28 («تحفا عاش شكرا»), after S0–S143. Long 16:9 explainer: Aly talks in his studio, uncut by us; every idea becomes a thing you can see at the second he says it.
+How the clips get INTO his Premiere file = `docs/47`. This file = how it LOOKS and what to reuse. Sample: `styles/34 printed-studio-explainer/sample.mp4` (71 s of the real timeline).
+
+## The four worlds (never mix two in one scene)
+| World | Used for | Look | Code (`motion-library/src/ram/`) |
+|---|---|---|---|
+| **Printed paper** = the identity of the series | intro, series + episode title, 7 separators, outro | grey fibre paper or red print ground `#A82C1B`, black ground, worn bone letters `#D2B596`, torn strips, orange brush, two-ink people with dots, drawings on twos | `print.tsx`, `Intro.tsx`, `Full.tsx` (Sep), `Outro.tsx` |
+| **Night / drawn** | an idea or a story: abstraction, encapsulation, Khedive, complex = composed | flat shapes with stippled spray, navy + amber sun, purple rooms, big term in Arabic + small English | `Abstract.tsx`, `Think.tsx`, `Khedive.tsx`, `Story.tsx` |
+| **White 3D studio** | how a machine works: gear, 2 and 3 gears, stencil press, iron rods + cards | Blender, pale blue-white ground, few parts, one colour per part, one short label with a line to the part | `Three.tsx` + `tools/blender/ram_scenes.py`, `ep1_scenes.py` |
+| **Beside him in his room** | most of the episode | his real picture with the series colour; stones, board, scale, ruler, film strip, photo, torn labels standing in the free side | `Shelf`, `Slate`, `Wall`, `Units`, `Films`, `Big`, `Weave`, `Extra` |
+
+A 3D scene opens SMALL beside him, grows to the full screen, and goes back to him (rendered as alpha, or it opens on black).
+
+## Type and colour (`kit.tsx`, `print.tsx`)
+- Safaa bold for titles, Cairo for lines, Montserrat for English and digits. English term under every Arabic term.
+- Ink `#0A1316`, paper `#EEF3F3`, red `#C4141C`, gold `#E0AC4A`, petrol wall `#395860`. Beside him: amber, never strong orange. No cream.
+- A full-screen title ≤ 60 % of the width. Labels = torn dark strip (name), amber strip (English / year), small dark strip (film credit).
+- His footage: `colour_series.cube` + `depth.png` as adjustment layers, chosen by him for all 30.
+
+## Rules he gave on this style (each one was a correction)
+1. A thing appears WITH its word, not when the scene starts, and leaves when its job is over.
+2. The film or drawing shows exactly that word: «النول» = an Egyptian loom at work, «الضرب» = a machine whose crank turns, a flag = the whole flag at the end.
+3. Films and timelines stay beside / under him while he talks; full screen only when the detail needs it.
+4. A mechanism follows HIS drawing. Few parts. If he says «كارت ورا كارت», several cards really pass and the result grows.
+5. A table is the table of the script, word for word; it comes back when the next line is earned.
+6. Every number visible (white on dark, dark on light), colours of a label never flash and change back.
+7. Source page: whole lines, the marked sentence, the book's name and page. Real photo beside a drawing when one exists.
+8. A person: first the written name and who they are, then ONE picture place where the pictures change; red circle around them in group photos.
+9. Sound: a specific sound per movement, 3 dB lower than the first try, nothing that buzzes unless he talks about electricity, never a sound without a movement you can see.
+10. His beard, skin and hands keep their own colour in any costume.
+
+## Episode N: what is ready, what is made again
+- Ready as it is: palette, fonts, print textures, labels, film strip, slate, gears, desk separators (new words + new pictures only), outro (same six screens and the same game recordings, only the look around them), foley library `brand/sound-library/sfx/foley`, all checks.
+- Made again: intro (new quotes, list of rules in memory aly-ramadan-montage-rules), scenes of that episode's markers, `plan_epN.py`, `sounds_epN.py` (copy ep1's).
+- Order: his cut + markers → `timeline.py` → every marker as a numbered row → stills on HIS frames → clips → sounds → `silent_picture.py`, `early.py`, `stale.py` → one montage file → his notes → `edit_ep1.py` way on HIS saved file → `mixcheck.py` → he exports.
+
+## Export (he does it, Premiere 14.3.2, GTX 1050 Ti)
+See `docs/47` «Export».

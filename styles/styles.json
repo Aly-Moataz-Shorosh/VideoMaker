@@ -311,6 +311,16 @@
    "recipe": "docs/44-recipe-drawn-story-reel.md",
    "scripts": "tools/recipes/mylife/ (make_spray.py textures, lm.py faces, sys_blur.py, sfx_plan.py + mix.py, render_full.sh, join_full.sh, cuts.json, thumbstill.mjs) + motion-library mlpub.sh / mlbundle.sh / mlstills.mjs / mlrender.sh; sound kit brand/story/",
    "sample": "styles/33 drawn-story-reel/sample.mp4 (opening 12 s) + sample_pdf_scene.mp4 + characters.jpg + thumbnail_reel.jpg + thumbnail_youtube.jpg"
+  },
+  "34": {
+   "folder": "34 printed-studio-explainer",
+   "name": "Long 16:9 explainer, he talks in his studio: four worlds = printed red/grey paper with worn letters (intro, titles, separators, outro), night drawings with stippled spray (ideas), white 3D studio in Blender (mechanisms), real objects / films / photos / torn labels beside him in his room (most of the time); every thing on its word, a 3D scene grows out of the space beside him and returns, English term under every Arabic one, one specific sound per movement",
+   "approved": "APPROVED 2026-12-28 («تحفا عاش شكرا») after S0-S143",
+   "input": "his cut in Premiere with a marker (name + comment) on every second that needs something, and the locked script",
+   "build": "motion-library/src/ram/ + tools/blender/ram_scenes.py + ep1_scenes.py; layers go into a copy of his .prproj",
+   "recipe": "docs/48-recipe-printed-studio-style.md (look) + docs/47-recipe-premiere-layers.md (Premiere, checks, export)",
+   "scripts": "tools/recipes/ramadanComputer/montage/",
+   "sample": "styles/34 printed-studio-explainer/sample.mp4 (71 s of the real timeline)"
   }
  },
  "_always": "Every style: his ORIGINAL voice (only per-sentence gain to one level, no cleanup), edges fitted on the waveform, sfx, CTA clip + comment card at the end of shorts, <video>.txt beside every output, sfx + voice stems. Word script only on request. Shorts: ASK one short (whole goal of the video) or several (suggestions, he picks) first; no short ever reaches 3:00."
