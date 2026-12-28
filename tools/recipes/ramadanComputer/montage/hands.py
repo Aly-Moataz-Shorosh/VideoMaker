@@ -8,7 +8,7 @@ def frames(a, n):
         f = np.frombuffer(p, np.uint8).reshape(-1, H, W, 3); yield from f; k += m
         for _ in range(m - len(f)): yield f[-1]
 def track(a, d):
-    n = round(d * 30); out = []; face = None; F = list(frames(a, n)); far = [f for q in range(8) for f in frames(max(0, a - 260 + q * 65), 1)]; bg = np.median(np.stack(F[::max(1, n // 24)] + far), 0).astype(np.int16)
+    n = round(d * 30); out = []; face = None; F = list(frames(a, n)); far = [f for q in range(8) for f in frames(min(TL[-1][1] - 1, max(0, a - 260 + q * 65)), 1)]; bg = np.median(np.stack(F[::max(1, n // 24)] + far), 0).astype(np.int16)
     for im in F:
         y = cv2.cvtColor(im, cv2.COLOR_BGR2YCrCb); hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); m = ((y[:, :, 1] > 140) & (y[:, :, 1] < 180) & (y[:, :, 2] > 85) & (y[:, :, 2] < 125) & (y[:, :, 0] > 70) & (hsv[:, :, 1] > 55)).astype(np.uint8); m &= (np.abs(im.astype(np.int16) - bg).max(2) > 26).astype(np.uint8); m[:, :190] = 0; m[:, 760:] = 0; m[430:, :330] = 0; m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3))); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9))); c, L, S, C = cv2.connectedComponentsWithStats(m)
         B = sorted([(S[i][4], i) for i in range(1, c) if S[i][4] > 220], reverse=True)[:8]; f = [i for _, i in B if C[i][1] < 215 and 330 < C[i][0] < 660 and S[i][3] > 40]; f = min(f, key=lambda i: abs(C[i][0] - (face or 490)) + .4 * abs(C[i][1] - 110)) if f else None

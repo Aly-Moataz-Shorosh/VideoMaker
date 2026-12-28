@@ -1,0 +1,82 @@
+[
+ {
+  "name": "sheep_hill",
+  "prompt": "A small flock of sheep grazing on a dry open hillside in ancient Mesopotamia, two soft bleats at different distances, one dull copper neck bell, light wind over dry grass, natural field recording, no music",
+  "id": "iMQYUk3JGFW1OjdwhmvV"
+ },
+ {
+  "name": "palace_entrance",
+  "prompt": "Tall palace doors swing open on old brass hinges, a wooden staff strikes a marble floor once, a large marble hall answers with a long echo and a low respectful murmur of a court, no music",
+  "id": "c3VFlLKCtytMFDOjBAWX"
+ },
+ {
+  "name": "hand_loom",
+  "prompt": "An old wooden hand loom working steadily: pedal creaks, wooden shuttle slides through threads, wooden beater thumps the cloth, four slow beats, close recording in a small workshop, no music",
+  "id": "73Ol6Vxv6SupIGs53Cpv"
+ },
+ {
+  "name": "calculating_engine",
+  "prompt": "Hand crank of a big brass Victorian calculating engine turning one full turn, columns of brass number wheels clicking in a wave from left to right, heavy precise metal, dry close recording, no music",
+  "id": "COrf1VgE1Sej4aQxwKuY"
+ },
+ {
+  "name": "match_candle",
+  "prompt": "A wooden match is struck and flares, then a candle wick catches and burns with a tiny soft flutter, very close and quiet, no music",
+  "id": "dCkECl17Inpt2wtN1IIT"
+ },
+ {
+  "name": "knife_switch_bulb",
+  "prompt": "Heavy porcelain knife switch thrown closed with a solid clack, a small spark, then an old carbon filament bulb warms up with a faint rising mains hum, no music",
+  "id": "OzdH7qHXRrBHDQgsWgo1"
+ },
+ {
+  "name": "relay_room",
+  "prompt": "1940s computer room: hundreds of telephone relays clattering in fast irregular waves, a paper tape reader running, big ventilation fans, wide room, no music, no voices",
+  "id": "2HqKubkUNrgKb5x6sLJx"
+ },
+ {
+  "name": "punched_cards",
+  "prompt": "A deck of stiff cardboard punched cards is squared on a table with two taps, then fed fast through an old card reader one after another, close recording, no music",
+  "id": "HtwfzymLy6Z8Teo1SVTL"
+ },
+ {
+  "name": "clay_stylus",
+  "prompt": "Reed stylus pressing short wedge marks into soft wet clay, five small moist presses, then the clay tablet is set down on a wooden board, very close, no music",
+  "id": "WFP8yd8R5Cw16fId5k9e"
+ },
+ {
+  "name": "market_scale",
+  "prompt": "Cast iron shop weights placed one by one on the brass pan of an old market balance scale, chains rattle softly as the beam tips and settles, no music, no voices",
+  "id": "5V1zTAJVMQjw90xdGWbm"
+ },
+ {
+  "name": "paper_pencil",
+  "prompt": "A thick sheet of rag paper is pressed flat on a wall with the palm of a hand, then a soft red wax pencil makes one firm quick stroke across it, very close, dry, no music",
+  "id": "Pc8tpjGR6a4fXj7of7t9"
+ },
+ {
+  "name": "abacus",
+  "prompt": "Wooden abacus beads slide along a metal rod and knock together, three separate moves with pauses, dry close recording, no music",
+  "id": "qnwAqMQqwZTxpDq9h0kh"
+ },
+ {
+  "name": "gear_on_wood",
+  "prompt": "One large brass gear the size of a table rolls half a turn on a wooden workbench, deep slow metal teeth knocking wood, then stops, close recording, no music",
+  "id": "AzVSINnt2ovSkV7IF0q2"
+ },
+ {
+  "name": "picture_rail",
+  "prompt": "A heavy framed picture is lifted off a plaster wall and slides sideways along a wooden rail, rope pulley creaks, theatre stagehand scenery move, slow and close, no music",
+  "id": "riNA9fkbQNN1h15qWeka"
+ },
+ {
+  "name": "print_stamp",
+  "prompt": "One single stamp: a heavy wooden block pressed down once on a thick stack of paper, one short deep soft thud, then silence. Close, dry, warm",
+  "id": "649dN4xtxmDH4VKg6pQS"
+ },
+ {
+  "name": "paper_slide",
+  "prompt": "Smooth soft swish of a big sheet of heavy cotton paper sliding slowly over cloth, continuous, even, low and warm, three seconds, no crackle, no rustle",
+  "id": "qSvuBmZu10ayToVKz1hp"
+ }
+]

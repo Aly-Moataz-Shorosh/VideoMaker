@@ -60,3 +60,30 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 
 ## Body cut out of a fast shot
 `montage/timeline.py` (his cuts + markers as json) → `tools/body_on_timeline.py` (mask) → `montage/cut_out.py` (his shot as frames + him alone) → `montage/empty_room.py` (the room without him) → `montage/clean_cut.py` ALWAYS after it: the mask takes pieces of the frame / screen behind a fast hand; it removes only what equals the empty room and opens to the outside, his head box is never touched.
+
+## A whole episode in one file (ep1, 2026-12-28)
+- `montage/plan_ep1.py` = the table of clips in HIS seconds. `montage/ripple.py` opens gaps like Track Select Forward (all tracks + markers move right, a clip under the point is split, linked halves stay linked) and `prove()` shows that every frame of his is still there.
+  Split points must fall in silence: print the level of his voice ±0.4 s around each one first.
+- `premiere_layers.build` also takes a sound alone (`{'track','at','sound','a'}`): intro voices, Chahine, music = own tracks, so he can turn one down without touching the rest.
+- Full-screen transparent ProRes 4444 from Remotion is huge (25 s = 2.3 GB because of the grain): re-encode with `prores_ks -profile:v 4 -q:v 13 -alpha_bits 8` = 7 times smaller, no visible difference (mean 1.2 of 255). Clips that are mostly empty stay as they are.
+- Rendering: three workers of `rq.sh` with CONC 5 each = about 15 frames per second in total for 40,000 frames. Bundle once with the public folder LINKED (junction): `render.mjs bundle` takes the link off before it cleans, never the real files. Every render batch gets its own copy of the bundle,
+  so scenes can be edited while it runs.
+- A long job dies when the PC goes off (it did at 02:26): every step must skip what is already done.
+
+## Famous people cut out and printed (intro)
+- `montage/people.py`: RVM matte of a real film → two inks + dots + paper edge, 30 fps, lips in sync. White clothes make the face too dark: lower the gamma for that person. A film that cuts the person at its edge: put that edge on the edge of the screen.
+- Only scientists or people of the work itself; a new speaker is shown to Aly before it goes in. BBC lecture films get claimed (Feynman's Messenger lectures were removed from YouTube): do not build on them.
+- `montage/robe.py`: his own shirt becomes a plain wool robe, folds from the real frame, face and hands never touched. One plain colour: stripes and a belt slide on him when he turns.
+- `montage/hands.py`: where his hands are on every frame; the thread of the loom and the thrown stones start from there.
+- A scene that starts small beside him and grows to the whole screen must be rendered as ALPHA (`plan_ep1.py`), else it opens on black. Look at the CLIP on his picture (first 10 %), not only at the Remotion still (9 scenes had it, 2026-12-28).
+- `premiere_layers.build` needs its base file on the same drive as the new project (relative paths): `build_ep1.py` keeps `_rippled_tmp.prproj` beside his file and removes it.
+- Check in Premiere: open the file with `explorer.exe <file>`; Premiere started with the path as an argument says the path does not exist.
+
+## The intro: one long clip, changed shot by shot (2026-12-28)
+- Order and lengths = `INTRO` in `ram/Intro.tsx`; `montage/intro_splice.py <bundle> <order.json> <clip> shot …` renders only the changed shots and splices the rest without encoding twice (a 1,300-frame intro: 1–3 minutes instead of 17).
+- Music lock: from the first drawn beat (`b0`) to the series name = 21.01 + k × 2.6667 s, else the drop misses the title. `sound_intro.py` prints both. The music ends on the track's own composed ending: one line of the episode name on each of its last hits.
+- `montage/sound_intro.py`: `steps()` = one speaker at different loudness and side (faint → a little louder → both clear on the same word); `tail()` = a sentence that goes on in the film is let go softly.
+- A sentence has to be READ: about 3 seconds per sheet, the sentence, then «يعني: …» in plain words, then the source. Every quote is checked in the book itself (archive.org full text, Wikisource), a voice in a real recording.
+- Is it really that person's voice? `wespeaker-voxceleb-resnet34-LM` (onnx, Hugging Face) against an official recording: same person ≥ 0.5, others ≤ 0.27. OpenVoice's tone embedding is NOT good for this (it hears the recording, not the man).
+- Pictures between his hands: MediaPipe hand landmarker on every frame → `hands76.ts`; behind him = his cut-out (`roto.py`) drawn over the picture (scene m76).
+- Sound of a line that joins dots = plucked strings in the key of the music (`foley.py` `string`), quiet (−18 dB). Pencil scratching for writing: rejected; paper sliding + a wooden stamp: used.

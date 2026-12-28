@@ -101,7 +101,7 @@ CLIPS = {
  'i-verse': [(.3, 'pencil', -19), (1.8, 'pencil', -19)],
  'm73': [(.1, 'settle', -15), (.2, 'el:punched_cards', -15, .4, 4.0, .4), (4.4, 'card', -16), (8.0, 'cloth', -17), (10.8, 'el:relay_room', -20, 4, 9.4, .6), (15.4, 'settle', -15)],
  'm75': [(.1, 'el:match_candle', -10, 1.2, 4.0, .5), (4.55, 'el:knife_switch_bulb', -7, 1.05, 1.6, .2), (4.9, 'hum_on', -20)],
- 'm76': [(0, 'el:relay_room', -19, 6, 3.4, .5), (.1, 'paper_slap', -13), (3.4, 'paper_slap', -13), (5.2, 'paper_slap', -14), (6.8, 'card', -13), (8.0, 'tap', -15)],
+ 'm76': [(2.35, 'el:relay_room', -20, 6, 2.0, .3), (2.45, 'paper_slap', -11), (4.3, 'box_close', -10), (4.82, 'key', -11), (4.9, 'key', -13), (4.99, 'key', -12), (5.32, 'flap', -11), (6.5, 'tap', -12), (7.42, 'cloth', -14)],
  'r-ask': [(0, 'hum_on', -19), (.25, 'pencil', -12), (.65, 'pencil', -13)] + M('bead', [1.06 + i * .07 for i in range(11)], -22) + M('key', [1.86 + i * .09 for i in range(11)], -17) + M('paper_slap', [4.0, 4.85, 5.7], -13) + M('pencil', [4.35, 5.2, 6.05], -17),
  **{f'sep{n}': [(0, 'el:gear_on_wood', -11, 1.4, 1.55, .15), (1.42, 'el:gear_on_wood', -6, 3.9, .9, .1), (1.5, 'card', -13)] for n in range(2, 9)},
  'r-outro': [(4.6, 'cloth', -16)] + M('settle', [5.35, 5.57, 5.79, 6.01], -15) + [(13.9, 'cloth', -16), (14.6, 'box_open', -13)] + M('paper_lift', [15.75 + i * .75 for i in range(4)], -11) + [(19.1, 'cloth', -16), (24.1, 'cloth', -18), (32.3, 'cloth', -16), (34.95, 'button_down', -7), (35.0, 'stone_small', -8), (36.3, 'glass', -8), (36.32, 'stone_small', -13)],

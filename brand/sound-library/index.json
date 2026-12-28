@@ -216,6 +216,737 @@
    "count": 6
   },
   {
+   "cat": "elevenlabs",
+   "ar": "مشاهد كاملة من ElevenLabs (نول، قصر، ميزان…)",
+   "groups": [
+    {
+     "dir": "sfx/elevenlabs",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "abacus.wav",
+       "dur": 6.0,
+       "label": "معداد"
+      },
+      {
+       "file": "calculating_engine.wav",
+       "dur": 4.0,
+       "label": "مكنة حساب بتروس"
+      },
+      {
+       "file": "clay_stylus.wav",
+       "dur": 6.0,
+       "label": "كتابة على طين"
+      },
+      {
+       "file": "gear_on_wood.wav",
+       "dur": 5.0,
+       "label": "ترس حديد على خشب"
+      },
+      {
+       "file": "hand_loom.wav",
+       "dur": 15.0,
+       "label": "نول يدوي شغال"
+      },
+      {
+       "file": "knife_switch_bulb.wav",
+       "dur": 6.0,
+       "label": "سكينة كهربا ولمبة"
+      },
+      {
+       "file": "market_scale.wav",
+       "dur": 12.0,
+       "label": "ميزان السوق"
+      },
+      {
+       "file": "match_candle.wav",
+       "dur": 12.0,
+       "label": "كبريت وشمعة"
+      },
+      {
+       "file": "palace_entrance.wav",
+       "dur": 15.0,
+       "label": "دخول القصر (الخديوي)"
+      },
+      {
+       "file": "paper_pencil.wav",
+       "dur": 3.0,
+       "label": "قلم على ورق"
+      },
+      {
+       "file": "paper_slide.wav",
+       "dur": 3.0,
+       "label": "ورقة كبيرة بتتسحب بنعومة"
+      },
+      {
+       "file": "picture_rail.wav",
+       "dur": 12.0,
+       "label": "مكن على شريط"
+      },
+      {
+       "file": "print_stamp_1.wav",
+       "dur": 0.9,
+       "label": "ختم مطبعة خشب على ورق"
+      },
+      {
+       "file": "print_stamp_2.wav",
+       "dur": 0.94,
+       "label": "ختم مطبعة خشب على ورق"
+      },
+      {
+       "file": "print_stamp_3.wav",
+       "dur": 0.86,
+       "label": "ختم مطبعة خشب على ورق"
+      },
+      {
+       "file": "print_stamp_4.wav",
+       "dur": 0.92,
+       "label": "ختم مطبعة خشب على ورق"
+      },
+      {
+       "file": "print_stamp_5.wav",
+       "dur": 1.0,
+       "label": "ختم مطبعة خشب على ورق"
+      },
+      {
+       "file": "punched_cards.wav",
+       "dur": 6.0,
+       "label": "مكنة كروت مخرّمة"
+      },
+      {
+       "file": "relay_room.wav",
+       "dur": 30.0,
+       "label": "أوضة كومبيوتر قديم"
+      },
+      {
+       "file": "sheep_hill.wav",
+       "dur": 25.0,
+       "label": "غنم على تل"
+      }
+     ]
+    }
+   ],
+   "count": 20
+  },
+  {
+   "cat": "foley",
+   "ar": "أصوات صغيرة من صنعنا (حجر، ورق، تروس، خيط…)",
+   "groups": [
+    {
+     "dir": "sfx/foley",
+     "name": "كامل + لوبات",
+     "files": [
+      {
+       "file": "bead_1.wav",
+       "dur": 0.62,
+       "label": "خرزة معداد"
+      },
+      {
+       "file": "bead_2.wav",
+       "dur": 0.62,
+       "label": "خرزة معداد"
+      },
+      {
+       "file": "bead_3.wav",
+       "dur": 0.62,
+       "label": "خرزة معداد"
+      },
+      {
+       "file": "bead_4.wav",
+       "dur": 0.62,
+       "label": "خرزة معداد"
+      },
+      {
+       "file": "bead_5.wav",
+       "dur": 0.62,
+       "label": "خرزة معداد"
+      },
+      {
+       "file": "bead_6.wav",
+       "dur": 0.62,
+       "label": "خرزة معداد"
+      },
+      {
+       "file": "beads_run_1.wav",
+       "dur": 1.07,
+       "label": "خرز بيجري"
+      },
+      {
+       "file": "beads_run_2.wav",
+       "dur": 1.07,
+       "label": "خرز بيجري"
+      },
+      {
+       "file": "box_close_1.wav",
+       "dur": 1.38,
+       "label": "صندوق بيقفل"
+      },
+      {
+       "file": "box_close_2.wav",
+       "dur": 1.38,
+       "label": "صندوق بيقفل"
+      },
+      {
+       "file": "box_open_1.wav",
+       "dur": 1.12,
+       "label": "صندوق بيفتح"
+      },
+      {
+       "file": "box_open_2.wav",
+       "dur": 1.12,
+       "label": "صندوق بيفتح"
+      },
+      {
+       "file": "button_down_1.wav",
+       "dur": 0.72,
+       "label": "زرار بينزل"
+      },
+      {
+       "file": "button_down_2.wav",
+       "dur": 0.72,
+       "label": "زرار بينزل"
+      },
+      {
+       "file": "button_down_3.wav",
+       "dur": 0.72,
+       "label": "زرار بينزل"
+      },
+      {
+       "file": "button_down_4.wav",
+       "dur": 0.72,
+       "label": "زرار بينزل"
+      },
+      {
+       "file": "button_up_1.wav",
+       "dur": 0.72,
+       "label": "زرار بيطلع"
+      },
+      {
+       "file": "button_up_2.wav",
+       "dur": 0.72,
+       "label": "زرار بيطلع"
+      },
+      {
+       "file": "button_up_3.wav",
+       "dur": 0.72,
+       "label": "زرار بيطلع"
+      },
+      {
+       "file": "button_up_4.wav",
+       "dur": 0.72,
+       "label": "زرار بيطلع"
+      },
+      {
+       "file": "card_1.wav",
+       "dur": 0.62,
+       "label": "كارت على ترابيزة"
+      },
+      {
+       "file": "card_2.wav",
+       "dur": 0.62,
+       "label": "كارت على ترابيزة"
+      },
+      {
+       "file": "card_3.wav",
+       "dur": 0.62,
+       "label": "كارت على ترابيزة"
+      },
+      {
+       "file": "card_4.wav",
+       "dur": 0.62,
+       "label": "كارت على ترابيزة"
+      },
+      {
+       "file": "card_5.wav",
+       "dur": 0.62,
+       "label": "كارت على ترابيزة"
+      },
+      {
+       "file": "card_6.wav",
+       "dur": 0.62,
+       "label": "كارت على ترابيزة"
+      },
+      {
+       "file": "cards_run_1.wav",
+       "dur": 1.62,
+       "label": "كروت بتجري"
+      },
+      {
+       "file": "cards_run_2.wav",
+       "dur": 1.62,
+       "label": "كروت بتجري"
+      },
+      {
+       "file": "circle_1.wav",
+       "dur": 1.14,
+       "label": "دايرة بالقلم"
+      },
+      {
+       "file": "circle_2.wav",
+       "dur": 1.14,
+       "label": "دايرة بالقلم"
+      },
+      {
+       "file": "clay_1.wav",
+       "dur": 1.02,
+       "label": "سن في الطين"
+      },
+      {
+       "file": "clay_2.wav",
+       "dur": 1.02,
+       "label": "سن في الطين"
+      },
+      {
+       "file": "clay_3.wav",
+       "dur": 1.02,
+       "label": "سن في الطين"
+      },
+      {
+       "file": "clay_4.wav",
+       "dur": 1.02,
+       "label": "سن في الطين"
+      },
+      {
+       "file": "cloth_1.wav",
+       "dur": 1.57,
+       "label": "قماش"
+      },
+      {
+       "file": "cloth_2.wav",
+       "dur": 1.57,
+       "label": "قماش"
+      },
+      {
+       "file": "cloth_3.wav",
+       "dur": 1.57,
+       "label": "قماش"
+      },
+      {
+       "file": "creak_1.wav",
+       "dur": 1.12,
+       "label": "خشب بيزيق"
+      },
+      {
+       "file": "creak_2.wav",
+       "dur": 1.12,
+       "label": "خشب بيزيق"
+      },
+      {
+       "file": "creak_3.wav",
+       "dur": 1.12,
+       "label": "خشب بيزيق"
+      },
+      {
+       "file": "date_1.wav",
+       "dur": 0.72,
+       "label": "بلحة في طبق"
+      },
+      {
+       "file": "date_2.wav",
+       "dur": 0.72,
+       "label": "بلحة في طبق"
+      },
+      {
+       "file": "date_3.wav",
+       "dur": 0.72,
+       "label": "بلحة في طبق"
+      },
+      {
+       "file": "date_4.wav",
+       "dur": 0.72,
+       "label": "بلحة في طبق"
+      },
+      {
+       "file": "date_5.wav",
+       "dur": 0.72,
+       "label": "بلحة في طبق"
+      },
+      {
+       "file": "date_6.wav",
+       "dur": 0.72,
+       "label": "بلحة في طبق"
+      },
+      {
+       "file": "desert_1.wav",
+       "dur": 8.32,
+       "label": "ريح صحرا"
+      },
+      {
+       "file": "flap_1.wav",
+       "dur": 0.66,
+       "label": "لوحة أرقام بتقلب"
+      },
+      {
+       "file": "flap_2.wav",
+       "dur": 0.66,
+       "label": "لوحة أرقام بتقلب"
+      },
+      {
+       "file": "flap_3.wav",
+       "dur": 0.66,
+       "label": "لوحة أرقام بتقلب"
+      },
+      {
+       "file": "flap_4.wav",
+       "dur": 0.66,
+       "label": "لوحة أرقام بتقلب"
+      },
+      {
+       "file": "flap_5.wav",
+       "dur": 0.66,
+       "label": "لوحة أرقام بتقلب"
+      },
+      {
+       "file": "flap_6.wav",
+       "dur": 0.66,
+       "label": "لوحة أرقام بتقلب"
+      },
+      {
+       "file": "gear_tooth_1.wav",
+       "dur": 0.92,
+       "label": "سنة ترس"
+      },
+      {
+       "file": "gear_tooth_2.wav",
+       "dur": 0.92,
+       "label": "سنة ترس"
+      },
+      {
+       "file": "gear_tooth_3.wav",
+       "dur": 0.92,
+       "label": "سنة ترس"
+      },
+      {
+       "file": "gear_tooth_4.wav",
+       "dur": 0.92,
+       "label": "سنة ترس"
+      },
+      {
+       "file": "glass_1.wav",
+       "dur": 1.52,
+       "label": "رنة إزاز"
+      },
+      {
+       "file": "glass_2.wav",
+       "dur": 1.52,
+       "label": "رنة إزاز"
+      },
+      {
+       "file": "grow_1.wav",
+       "dur": 2.72,
+       "label": "حاجة بتكبر"
+      },
+      {
+       "file": "grow_2.wav",
+       "dur": 2.72,
+       "label": "حاجة بتكبر"
+      },
+      {
+       "file": "hum_on_1.wav",
+       "dur": 2.52,
+       "label": "كهربا بتشتغل"
+      },
+      {
+       "file": "key_1.wav",
+       "dur": 0.57,
+       "label": "زرار آلة حاسبة"
+      },
+      {
+       "file": "key_2.wav",
+       "dur": 0.57,
+       "label": "زرار آلة حاسبة"
+      },
+      {
+       "file": "key_3.wav",
+       "dur": 0.57,
+       "label": "زرار آلة حاسبة"
+      },
+      {
+       "file": "key_4.wav",
+       "dur": 0.57,
+       "label": "زرار آلة حاسبة"
+      },
+      {
+       "file": "key_5.wav",
+       "dur": 0.57,
+       "label": "زرار آلة حاسبة"
+      },
+      {
+       "file": "key_6.wav",
+       "dur": 0.57,
+       "label": "زرار آلة حاسبة"
+      },
+      {
+       "file": "paper_lift_1.wav",
+       "dur": 0.92,
+       "label": "ورقة بتترفع"
+      },
+      {
+       "file": "paper_lift_2.wav",
+       "dur": 0.92,
+       "label": "ورقة بتترفع"
+      },
+      {
+       "file": "paper_slap_1.wav",
+       "dur": 0.82,
+       "label": "ورقة بتنزل"
+      },
+      {
+       "file": "paper_slap_2.wav",
+       "dur": 0.82,
+       "label": "ورقة بتنزل"
+      },
+      {
+       "file": "paper_slap_3.wav",
+       "dur": 0.82,
+       "label": "ورقة بتنزل"
+      },
+      {
+       "file": "paper_slap_4.wav",
+       "dur": 0.82,
+       "label": "ورقة بتنزل"
+      },
+      {
+       "file": "pencil_1.wav",
+       "dur": 0.8,
+       "label": "قلم رصاص"
+      },
+      {
+       "file": "pencil_2.wav",
+       "dur": 0.78,
+       "label": "قلم رصاص"
+      },
+      {
+       "file": "pencil_3.wav",
+       "dur": 0.87,
+       "label": "قلم رصاص"
+      },
+      {
+       "file": "pencil_4.wav",
+       "dur": 0.88,
+       "label": "قلم رصاص"
+      },
+      {
+       "file": "settle_1.wav",
+       "dur": 1.28,
+       "label": "خشبة بتستقر"
+      },
+      {
+       "file": "settle_2.wav",
+       "dur": 1.28,
+       "label": "خشبة بتستقر"
+      },
+      {
+       "file": "settle_3.wav",
+       "dur": 1.28,
+       "label": "خشبة بتستقر"
+      },
+      {
+       "file": "settle_4.wav",
+       "dur": 1.28,
+       "label": "خشبة بتستقر"
+      },
+      {
+       "file": "spark_1.wav",
+       "dur": 0.82,
+       "label": "شرارة"
+      },
+      {
+       "file": "spark_2.wav",
+       "dur": 0.82,
+       "label": "شرارة"
+      },
+      {
+       "file": "stone_big_1.wav",
+       "dur": 1.58,
+       "label": "حجر كبير"
+      },
+      {
+       "file": "stone_big_2.wav",
+       "dur": 1.58,
+       "label": "حجر كبير"
+      },
+      {
+       "file": "stone_small_1.wav",
+       "dur": 0.87,
+       "label": "حجر صغير"
+      },
+      {
+       "file": "stone_small_2.wav",
+       "dur": 0.87,
+       "label": "حجر صغير"
+      },
+      {
+       "file": "stone_small_3.wav",
+       "dur": 0.87,
+       "label": "حجر صغير"
+      },
+      {
+       "file": "stone_small_4.wav",
+       "dur": 0.87,
+       "label": "حجر صغير"
+      },
+      {
+       "file": "stone_small_5.wav",
+       "dur": 0.87,
+       "label": "حجر صغير"
+      },
+      {
+       "file": "stone_small_6.wav",
+       "dur": 0.87,
+       "label": "حجر صغير"
+      },
+      {
+       "file": "stones_slide_1.wav",
+       "dur": 1.32,
+       "label": "أحجار بتتزحلق"
+      },
+      {
+       "file": "stones_slide_2.wav",
+       "dur": 1.32,
+       "label": "أحجار بتتزحلق"
+      },
+      {
+       "file": "string_1.wav",
+       "dur": 2.2,
+       "label": "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)"
+      },
+      {
+       "file": "string_2.wav",
+       "dur": 2.2,
+       "label": "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)"
+      },
+      {
+       "file": "string_3.wav",
+       "dur": 2.2,
+       "label": "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)"
+      },
+      {
+       "file": "string_4.wav",
+       "dur": 2.2,
+       "label": "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)"
+      },
+      {
+       "file": "string_5.wav",
+       "dur": 2.2,
+       "label": "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)"
+      },
+      {
+       "file": "string_mute_1.wav",
+       "dur": 0.85,
+       "label": "وتر مكتوم (نقطة لسه متوصلتش)"
+      },
+      {
+       "file": "string_mute_2.wav",
+       "dur": 0.85,
+       "label": "وتر مكتوم (نقطة لسه متوصلتش)"
+      },
+      {
+       "file": "string_mute_3.wav",
+       "dur": 0.85,
+       "label": "وتر مكتوم (نقطة لسه متوصلتش)"
+      },
+      {
+       "file": "string_mute_4.wav",
+       "dur": 0.85,
+       "label": "وتر مكتوم (نقطة لسه متوصلتش)"
+      },
+      {
+       "file": "string_mute_5.wav",
+       "dur": 0.85,
+       "label": "وتر مكتوم (نقطة لسه متوصلتش)"
+      },
+      {
+       "file": "string_mute_6.wav",
+       "dur": 0.85,
+       "label": "وتر مكتوم (نقطة لسه متوصلتش)"
+      },
+      {
+       "file": "tap_1.wav",
+       "dur": 0.57,
+       "label": "خبطة صباع"
+      },
+      {
+       "file": "tap_2.wav",
+       "dur": 0.57,
+       "label": "خبطة صباع"
+      },
+      {
+       "file": "tap_3.wav",
+       "dur": 0.57,
+       "label": "خبطة صباع"
+      },
+      {
+       "file": "tap_4.wav",
+       "dur": 0.57,
+       "label": "خبطة صباع"
+      },
+      {
+       "file": "tap_5.wav",
+       "dur": 0.57,
+       "label": "خبطة صباع"
+      },
+      {
+       "file": "tap_6.wav",
+       "dur": 0.57,
+       "label": "خبطة صباع"
+      },
+      {
+       "file": "thread_1.wav",
+       "dur": 1.02,
+       "label": "خيط بيتشد"
+      },
+      {
+       "file": "thread_2.wav",
+       "dur": 1.02,
+       "label": "خيط بيتشد"
+      },
+      {
+       "file": "thread_3.wav",
+       "dur": 1.02,
+       "label": "خيط بيتشد"
+      },
+      {
+       "file": "thread_4.wav",
+       "dur": 1.02,
+       "label": "خيط بيتشد"
+      },
+      {
+       "file": "thread_5.wav",
+       "dur": 1.02,
+       "label": "خيط بيتشد"
+      },
+      {
+       "file": "thread_6.wav",
+       "dur": 1.02,
+       "label": "خيط بيتشد"
+      },
+      {
+       "file": "weight_1.wav",
+       "dur": 1.62,
+       "label": "صنجة حديد"
+      },
+      {
+       "file": "weight_2.wav",
+       "dur": 1.62,
+       "label": "صنجة حديد"
+      },
+      {
+       "file": "weight_3.wav",
+       "dur": 1.62,
+       "label": "صنجة حديد"
+      },
+      {
+       "file": "weight_4.wav",
+       "dur": 1.62,
+       "label": "صنجة حديد"
+      }
+     ]
+    }
+   ],
+   "count": 121
+  },
+  {
    "cat": "footsteps",
    "ar": "خطوات",
    "groups": [

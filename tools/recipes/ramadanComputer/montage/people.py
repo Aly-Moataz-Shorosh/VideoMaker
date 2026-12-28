@@ -1,9 +1,9 @@
 """Intro, S14 S22 S29: famous people cut out of their real films and printed like the outro (two inks, dots, a paper edge).  python people.py <name> [...] | python people.py sheet
 name: film, first second, seconds, the part of the frame to look at (0-1: x0 y0 x1 y1), how much of him to keep under the head (in head heights), mirrored"""
 import cv2, sys, os, glob, numpy as np
-P = {'dahih0': ('dahih_talk', 1097.95, 2.40, (0, 0, 1, 1), 2.1, 0), 'dahih': ('dahih_talk', 1120.95, 5.00, (0, 0, 1, 1), 3.4, 0), 'vs0': ('vsauce_tedx', 780.35, 1.25, (.15, .02, .85, 1), 2.7, 0), 'vs1': ('vsauce_tedx', 825.30, 5.20, (.34, .02, .90, .92), 3.6, 0), 'hopper': ('hopper_nanosecond', 39.40, 5.00, (.02, .02, .98, .97), 3.0, 0), 'jifri': ('jifri', 0, 6.0, (.315, 0, .99, 1), 9, 0), 'jobs': ('jobs_stanford', 307.40, 4.35, (0, 0, 1, .86), 2.6, 0)}
+P = {'dahih0': ('dahih_talk', 1097.95, 2.40, (0, 0, 1, 1), 2.1, 0), 'dahih': ('dahih_talk', 1120.95, 5.00, (0, 0, 1, 1), 3.4, 0), 'vs0': ('vsauce_tedx', 780.35, 1.25, (.15, .02, .85, 1), 2.7, 0), 'vs1': ('vsauce_tedx', 825.30, 5.20, (.34, .02, .90, .92), 3.6, 0), 'hopper': ('hopper_nanosecond', 39.40, 5.00, (.02, .02, .98, .97), 3.0, 0), 'jifri': ('jifri', 0, 6.0, (.315, 0, .99, 1), 9, 0), 'dennett_t': ('dennett', 45.10, 5.80, (.42, 0, 1, 1), 2.7, 0), 'jt_a': ('jif_term', 8.96, 4.06, (.04, 0, .96, .735), 2.35, 0), 'jt_b': ('jif_term', 18.84, 3.0, (.04, 0, .96, .735), 2.35, 0), 'waleed': ('waleed', 149.44, 4.44, (.47, .06, 1, .90), 2.6, 0), 'jobs': ('jobs_stanford', 307.40, 4.35, (0, 0, 1, .86), 2.6, 0)}
 exec(open(os.path.dirname(os.path.abspath(__file__)) + '/people_times.py').read()) if os.path.exists(os.path.dirname(os.path.abspath(__file__)) + '/people_times.py') else None
-GAM = {'hopper': 1.9, 'dahih': 1.45, 'dahih0': 1.45, 'jifri': 1.5}
+GAM = {'hopper': 1.9, 'dahih': 1.45, 'dahih0': 1.45, 'jifri': .62, 'jt_a': .75, 'jt_b': .75, 'dennett_t': .7}
 BONE, INK, RED = np.array([150, 181, 210], np.float32), np.array([11, 12, 20], np.float32), np.array([27, 44, 168], np.float32); OUT = 'motion-library/public_ram/ppl/'; H = 960
 def run(n):
     import onnxruntime as ort; from scipy.ndimage import gaussian_filter1d as G

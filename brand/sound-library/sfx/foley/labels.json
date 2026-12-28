@@ -1,0 +1,1091 @@
+{
+ "beads_run_1.wav": {
+  "top": [
+   [
+    "خرز بيجري",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "beads_run_2.wav": {
+  "top": [
+   [
+    "خرز بيجري",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "bead_1.wav": {
+  "top": [
+   [
+    "خرزة معداد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "bead_2.wav": {
+  "top": [
+   [
+    "خرزة معداد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "bead_3.wav": {
+  "top": [
+   [
+    "خرزة معداد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "bead_4.wav": {
+  "top": [
+   [
+    "خرزة معداد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "bead_5.wav": {
+  "top": [
+   [
+    "خرزة معداد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "bead_6.wav": {
+  "top": [
+   [
+    "خرزة معداد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "box_close_1.wav": {
+  "top": [
+   [
+    "صندوق بيقفل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "box_close_2.wav": {
+  "top": [
+   [
+    "صندوق بيقفل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "box_open_1.wav": {
+  "top": [
+   [
+    "صندوق بيفتح",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "box_open_2.wav": {
+  "top": [
+   [
+    "صندوق بيفتح",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "button_down_1.wav": {
+  "top": [
+   [
+    "زرار بينزل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "button_down_2.wav": {
+  "top": [
+   [
+    "زرار بينزل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "button_down_3.wav": {
+  "top": [
+   [
+    "زرار بينزل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "button_down_4.wav": {
+  "top": [
+   [
+    "زرار بينزل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "button_up_1.wav": {
+  "top": [
+   [
+    "زرار بيطلع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "button_up_2.wav": {
+  "top": [
+   [
+    "زرار بيطلع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "button_up_3.wav": {
+  "top": [
+   [
+    "زرار بيطلع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "button_up_4.wav": {
+  "top": [
+   [
+    "زرار بيطلع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "cards_run_1.wav": {
+  "top": [
+   [
+    "كروت بتجري",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "cards_run_2.wav": {
+  "top": [
+   [
+    "كروت بتجري",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "card_1.wav": {
+  "top": [
+   [
+    "كارت على ترابيزة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "card_2.wav": {
+  "top": [
+   [
+    "كارت على ترابيزة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "card_3.wav": {
+  "top": [
+   [
+    "كارت على ترابيزة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "card_4.wav": {
+  "top": [
+   [
+    "كارت على ترابيزة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "card_5.wav": {
+  "top": [
+   [
+    "كارت على ترابيزة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "card_6.wav": {
+  "top": [
+   [
+    "كارت على ترابيزة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "circle_1.wav": {
+  "top": [
+   [
+    "دايرة بالقلم",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "circle_2.wav": {
+  "top": [
+   [
+    "دايرة بالقلم",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "clay_1.wav": {
+  "top": [
+   [
+    "سن في الطين",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "clay_2.wav": {
+  "top": [
+   [
+    "سن في الطين",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "clay_3.wav": {
+  "top": [
+   [
+    "سن في الطين",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "clay_4.wav": {
+  "top": [
+   [
+    "سن في الطين",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "cloth_1.wav": {
+  "top": [
+   [
+    "قماش",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "cloth_2.wav": {
+  "top": [
+   [
+    "قماش",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "cloth_3.wav": {
+  "top": [
+   [
+    "قماش",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "creak_1.wav": {
+  "top": [
+   [
+    "خشب بيزيق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "creak_2.wav": {
+  "top": [
+   [
+    "خشب بيزيق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "creak_3.wav": {
+  "top": [
+   [
+    "خشب بيزيق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "date_1.wav": {
+  "top": [
+   [
+    "بلحة في طبق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "date_2.wav": {
+  "top": [
+   [
+    "بلحة في طبق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "date_3.wav": {
+  "top": [
+   [
+    "بلحة في طبق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "date_4.wav": {
+  "top": [
+   [
+    "بلحة في طبق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "date_5.wav": {
+  "top": [
+   [
+    "بلحة في طبق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "date_6.wav": {
+  "top": [
+   [
+    "بلحة في طبق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "desert_1.wav": {
+  "top": [
+   [
+    "ريح صحرا",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "flap_1.wav": {
+  "top": [
+   [
+    "لوحة أرقام بتقلب",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "flap_2.wav": {
+  "top": [
+   [
+    "لوحة أرقام بتقلب",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "flap_3.wav": {
+  "top": [
+   [
+    "لوحة أرقام بتقلب",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "flap_4.wav": {
+  "top": [
+   [
+    "لوحة أرقام بتقلب",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "flap_5.wav": {
+  "top": [
+   [
+    "لوحة أرقام بتقلب",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "flap_6.wav": {
+  "top": [
+   [
+    "لوحة أرقام بتقلب",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "gear_tooth_1.wav": {
+  "top": [
+   [
+    "سنة ترس",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "gear_tooth_2.wav": {
+  "top": [
+   [
+    "سنة ترس",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "gear_tooth_3.wav": {
+  "top": [
+   [
+    "سنة ترس",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "gear_tooth_4.wav": {
+  "top": [
+   [
+    "سنة ترس",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "glass_1.wav": {
+  "top": [
+   [
+    "رنة إزاز",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "glass_2.wav": {
+  "top": [
+   [
+    "رنة إزاز",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "grow_1.wav": {
+  "top": [
+   [
+    "حاجة بتكبر",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "grow_2.wav": {
+  "top": [
+   [
+    "حاجة بتكبر",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "hum_on_1.wav": {
+  "top": [
+   [
+    "كهربا بتشتغل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "key_1.wav": {
+  "top": [
+   [
+    "زرار آلة حاسبة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "key_2.wav": {
+  "top": [
+   [
+    "زرار آلة حاسبة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "key_3.wav": {
+  "top": [
+   [
+    "زرار آلة حاسبة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "key_4.wav": {
+  "top": [
+   [
+    "زرار آلة حاسبة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "key_5.wav": {
+  "top": [
+   [
+    "زرار آلة حاسبة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "key_6.wav": {
+  "top": [
+   [
+    "زرار آلة حاسبة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "paper_lift_1.wav": {
+  "top": [
+   [
+    "ورقة بتترفع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "paper_lift_2.wav": {
+  "top": [
+   [
+    "ورقة بتترفع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "paper_slap_1.wav": {
+  "top": [
+   [
+    "ورقة بتنزل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "paper_slap_2.wav": {
+  "top": [
+   [
+    "ورقة بتنزل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "paper_slap_3.wav": {
+  "top": [
+   [
+    "ورقة بتنزل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "paper_slap_4.wav": {
+  "top": [
+   [
+    "ورقة بتنزل",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "pencil_1.wav": {
+  "top": [
+   [
+    "قلم رصاص",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "pencil_2.wav": {
+  "top": [
+   [
+    "قلم رصاص",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "pencil_3.wav": {
+  "top": [
+   [
+    "قلم رصاص",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "pencil_4.wav": {
+  "top": [
+   [
+    "قلم رصاص",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "settle_1.wav": {
+  "top": [
+   [
+    "خشبة بتستقر",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "settle_2.wav": {
+  "top": [
+   [
+    "خشبة بتستقر",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "settle_3.wav": {
+  "top": [
+   [
+    "خشبة بتستقر",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "settle_4.wav": {
+  "top": [
+   [
+    "خشبة بتستقر",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "spark_1.wav": {
+  "top": [
+   [
+    "شرارة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "spark_2.wav": {
+  "top": [
+   [
+    "شرارة",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stones_slide_1.wav": {
+  "top": [
+   [
+    "أحجار بتتزحلق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stones_slide_2.wav": {
+  "top": [
+   [
+    "أحجار بتتزحلق",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stone_big_1.wav": {
+  "top": [
+   [
+    "حجر كبير",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stone_big_2.wav": {
+  "top": [
+   [
+    "حجر كبير",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stone_small_1.wav": {
+  "top": [
+   [
+    "حجر صغير",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stone_small_2.wav": {
+  "top": [
+   [
+    "حجر صغير",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stone_small_3.wav": {
+  "top": [
+   [
+    "حجر صغير",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stone_small_4.wav": {
+  "top": [
+   [
+    "حجر صغير",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stone_small_5.wav": {
+  "top": [
+   [
+    "حجر صغير",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "stone_small_6.wav": {
+  "top": [
+   [
+    "حجر صغير",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "tap_1.wav": {
+  "top": [
+   [
+    "خبطة صباع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "tap_2.wav": {
+  "top": [
+   [
+    "خبطة صباع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "tap_3.wav": {
+  "top": [
+   [
+    "خبطة صباع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "tap_4.wav": {
+  "top": [
+   [
+    "خبطة صباع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "tap_5.wav": {
+  "top": [
+   [
+    "خبطة صباع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "tap_6.wav": {
+  "top": [
+   [
+    "خبطة صباع",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "thread_1.wav": {
+  "top": [
+   [
+    "خيط بيتشد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "thread_2.wav": {
+  "top": [
+   [
+    "خيط بيتشد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "thread_3.wav": {
+  "top": [
+   [
+    "خيط بيتشد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "thread_4.wav": {
+  "top": [
+   [
+    "خيط بيتشد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "thread_5.wav": {
+  "top": [
+   [
+    "خيط بيتشد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "thread_6.wav": {
+  "top": [
+   [
+    "خيط بيتشد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "weight_1.wav": {
+  "top": [
+   [
+    "صنجة حديد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "weight_2.wav": {
+  "top": [
+   [
+    "صنجة حديد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "weight_3.wav": {
+  "top": [
+   [
+    "صنجة حديد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "weight_4.wav": {
+  "top": [
+   [
+    "صنجة حديد",
+    1.0
+   ]
+  ],
+  "source": "our own synthesis, foley.py, 2026-12-28"
+ },
+ "string_1.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)",
+    1.0
+   ]
+  ]
+ },
+ "string_mute_1.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر مكتوم (نقطة لسه متوصلتش)",
+    1.0
+   ]
+  ]
+ },
+ "string_2.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)",
+    1.0
+   ]
+  ]
+ },
+ "string_mute_2.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر مكتوم (نقطة لسه متوصلتش)",
+    1.0
+   ]
+  ]
+ },
+ "string_3.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)",
+    1.0
+   ]
+  ]
+ },
+ "string_mute_3.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر مكتوم (نقطة لسه متوصلتش)",
+    1.0
+   ]
+  ]
+ },
+ "string_4.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)",
+    1.0
+   ]
+  ]
+ },
+ "string_mute_4.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر مكتوم (نقطة لسه متوصلتش)",
+    1.0
+   ]
+  ]
+ },
+ "string_5.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر بيتشد (نغمة مظبوطة، مقام حجاز ري)",
+    1.0
+   ]
+  ]
+ },
+ "string_mute_5.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر مكتوم (نقطة لسه متوصلتش)",
+    1.0
+   ]
+  ]
+ },
+ "string_mute_6.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "وتر مكتوم (نقطة لسه متوصلتش)",
+    1.0
+   ]
+  ]
+ }
+}
