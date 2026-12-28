@@ -98,3 +98,5 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - A note about a sound: ask which second, look for it by band in the stems, send a 9-second clip of that place. A note about a picture: a still of that second before any render.
 - `build_ep1.py` always starts from `ep1 edited.prproj`. When he has worked inside `ep1 montage.prproj` himself, compare first and carry his changes over; never write over a file he saved later than the last build.
 - Before closing a mechanical scene look at EVERY frame where one move starts before the last one ends: in the ep1 gear the digit jumped to 2 and back for three frames there (the return of press 1 overlapped press 2), and no automatic check saw it.
+- No sound without a movement you can SEE at the same moment (ep1 m20: a pencil sound at 0.2 s while the picture stayed empty for 5 s; he cut it himself). Before a build check every sound event against the clip's own frame differences, ±0.15 s.
+- What he fixes by hand in Premiere goes into the plan / sounds code at once, otherwise the next build brings the mistake back.
