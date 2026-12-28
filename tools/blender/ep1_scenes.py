@@ -84,7 +84,8 @@ if A.scene == 'gear2':
                 if a - 6 <= q <= b + 1: return sm((q - a + 6) / (b - a + 6)), False, a
                 if b + 1 < q <= b + 15: return 1 - sm((q - b - 1) / 14), True, a
             return 0, False, 0
-        pr, up, a_ = press(f); k = turn_of(pr) if not up else 1; nt = (1 if f > T1[1] + 1 else 0) + (1 if f > T2[1] + 1 else 0); gt = nt + (k if (T1[0] - 6 <= f <= T1[1] + 1 or T2[0] - 6 <= f <= T2[1] + 1) else 0); piv.rotation_euler = (0, -gt * math.pi / 5, 0)
+        pr, up, a_ = press(f); k = turn_of(pr) if not up else 0      # on the way up the turn is already counted in nt: 1 here made the digit jump to 2 and back for three frames (194-196), where the first return overlaps the second press
+        nt = (1 if f > T1[1] + 1 else 0) + (1 if f > T2[1] + 1 else 0); gt = nt + (k if (T1[0] - 6 <= f <= T1[1] + 1 or T2[0] - 6 <= f <= T2[1] + 1) else 0); piv.rotation_euler = (0, -gt * math.pi / 5, 0)
         sweep.location.x = -7 + 12 * ea(f, 40, 165); sweep.rotation_euler = (-Vector(sweep.location)).to_track_quat('-Z', 'Y').to_euler()
         arr = ea(f, 128, 156); tch = max(ea(f, T1[0] - 14, T1[0] - 6) * (1 - ea(f, T1[1] + 2, T1[1] + 8)), ea(f, T2[0] - 10, T2[0] - 6) * (1 - ea(f, T2[1] + 2, T2[1] + 10))); B.set(pr, up, arr, tch); rise = 1 - ea(f, 112, 140)
         for q in (B.guide, B.arm): q.location.z = (1.32 if q is B.guide else 1.5) + rise * 4

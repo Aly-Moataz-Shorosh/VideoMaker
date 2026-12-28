@@ -97,3 +97,4 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - He sends notes while work runs: write each one down first, change the code at once, render only the frames that changed, send ONE file with the exact second in its caption.
 - A note about a sound: ask which second, look for it by band in the stems, send a 9-second clip of that place. A note about a picture: a still of that second before any render.
 - `build_ep1.py` always starts from `ep1 edited.prproj`. When he has worked inside `ep1 montage.prproj` himself, compare first and carry his changes over; never write over a file he saved later than the last build.
+- Before closing a mechanical scene look at EVERY frame where one move starts before the last one ends: in the ep1 gear the digit jumped to 2 and back for three frames there (the return of press 1 overlapped press 2), and no automatic check saw it.
