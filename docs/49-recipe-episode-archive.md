@@ -1,7 +1,7 @@
 # 49 — After an episode is uploaded: move it to his hard disk (Aly 2026-12-28, «هنعملها إن شاء الله بعد كل حلقة»)
 
 Goal in his words: the drives go back to how they were, one transcript stays on the PC, and with the disk unplugged we can still edit the coming scripts (we know what was SAID and what was written) and make the next video without the old mistakes.
-He makes the empty folder on the disk himself: `F:\_root\output\_claude\Aly Shorosh - Content Creator\automations\video-maker\projects\2026-12-07 youtube ramadanComputer` (F: is read-only for everything else). The exported video he moves himself after the upload.
+He makes the empty folder on the disk himself: `F:\_root\output\_claude\Aly Shorosh - Content Creator\automations\video-maker\projects\2026-12-07 youtube ramadanComputer` (F: is read-only for everything else). The exported video moves last, when he says the upload is finished (ep1: he then asked me to do it: copy to `output/epNN/`, compare, only then off D).
 
 **Claude's own temp is not moved, it is DELETED** (Aly, the same evening: «اي ملفات كلود رام كاش مش مستخدمة مش مهمة و مش مهم ننقلها سواء تبع المشروع ده او القديم امسحها»): old renders of scenes, chunks, bundles, stills, trial pieces, browser profiles, `D:/Temp`. In the tool = `drop`. Before deleting: finished video of that job exists in its project, no Premiere file uses the folder, a bundle holds only copies, nothing in it is his. NOT temp: his recordings, finished or review videos, originals of clips and sounds (`KEEP_WORK`), small scripts.
 
