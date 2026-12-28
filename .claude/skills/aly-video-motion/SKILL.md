@@ -10,6 +10,7 @@ Deep docs (read only what the job needs): `docs/14` modes · `docs/13` plan rule
 `docs/16` tutorial short · `docs/17` long-video motion-only recipe (commands + gotchas).
 
 ## 000. Way of working — ASK first, every job (Aly 2026-12-27)
+- Series «كومبيوتر من الصفر» (Ramadan 2027): use the skill `ramadan-computer` instead, everything for it is there.
 «نعمله جوه Premiere (طبقات في نسخة من مشروعك، و After Effects لو محتاجينه) ولا بالطريقة القديمة (فيديو كامل بيتراجع)؟» + your recommendation. Table in `docs/14` (first section),
 how in `docs/47`. Ramadan series «كومبيوتر من الصفر» = inside Premiere, already decided. In that way every rule below still holds (visual on the word, nothing overlaps, zoom, sfx), and:
 - place by his BODY, not by the sound only: beside him = never touches him over the whole stretch; behind him = his body cut out of the clip (`tools/body_on_timeline.py`);

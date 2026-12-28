@@ -11,10 +11,10 @@ He makes the empty folder on the disk himself: `F:\_root\output\_claude\Aly Shor
    - small lists (words by second, cut, markers, rows) into `transcripts/epNN/data/`, new shared things into `knowledge/shared_montage/`,
    - README 🚩, `montage_notes.md`, docs/47 + 48, the skill `ramadan-computer`, memory.
 3. `python tools/recipes/ramadanComputer/archive_episode.py N plan` and READ it: does anything the next episode needs leave the PC? (`STAY`, `PRIVATE`, `KEEP_WORK`, `EXTRA` at the top of the file; temp folders of this episode go into `EXTRA[N]`.)
-4. `… copy` (in the background, about 100 GB for episode 1; can be stopped and started again), then again after the knowledge files changed.
+4. `… copy` in the background (episode 1 = 121 GB; can be stopped and started again). The slow part is READING the old disks (E 27 MB/s), not F: so run `copy E` and `copy GDC` at the same time (59 MB/s together, about 45 minutes instead of 75). At the very end a plain `copy` for the files that changed meanwhile.
 5. `… verify` reads every copy back from the disk and compares fingerprints. Must end with `bad 0`.
 6. `… clean` takes off the PC only files with an identical copy.
-7. **Proof on the PC alone:** render a separator, the episode title and an outro frame from what stayed; run `new_episode.py N+1`; `helpers/say.py` for the old episode. Then the free space of every drive.
+7. **Proof on the PC alone, BEFORE clean:** copy only what stays (`stays()` in the tool, 187 MB) into a trial `public`, bundle on it, render a separator, the episode title, the notebook, the thumbnail and outro frames and LOOK at them; run `new_episode.py N+1`; `helpers/say.py` for the old episode. Then the free space of every drive.
 8. `اقرأني.txt` on the disk (what is where, how to open, how to bring it back), commit + push, tell him: free space before / after, what stayed, what he still has to move.
 
 ## The folder on the disk
@@ -32,4 +32,5 @@ He makes the empty folder on the disk himself: `F:\_root\output\_claude\Aly Shor
 - 70,000 tiny browser profiles of the renders (`puppeteer_dev_chrome_profile*`) are thrown away, not copied. `ram_bundle/public` is a LINK to `public_ram`: the tool never follows links (deleting through one would empty the library).
 - A flush after each small file makes the copy ten times slower.
 - My own temp also hides in `C:/Users/alymo/AppData/Local/Temp/claude/s/<session>/scratchpad` and `D:/Temp`. Other sessions' folders there are not mine to move.
+- The readable transcript: the program mishears a lot, so correct it by meaning and script (list of fixes in one go), leave out what it invents over the intro's music, print it as a PDF for him. Then compare every «he never said X» with it again (ep1: «Digits» was there once).
 - To change episode N later: plug the disk in and work on the disk, or bring back `input/epN` + `motion_public/ram` + `work/epNN_ram`, then `RAM_EP=N`.
