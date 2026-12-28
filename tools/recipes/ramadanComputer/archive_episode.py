@@ -28,24 +28,29 @@ def walk(root):
             elif q.startswith('puppeteer_dev_chrome_profile'): ds.remove(q); TRASH.append(f)      # empty browser profiles of the renders: thousands of tiny files, worth nothing
         for f in fs: yield os.path.join(d, f), os.path.relpath(os.path.join(d, f), X(root)).replace('\\', '/')
     LINKS.extend(links)
-LINKS, TRASH = [], []
+LINKS, TRASH, TWIN = [], [], {}
 def items():
-    """(source, place on the hard disk, 'move' | 'copy')"""
-    I = []
+    """(source, place on the hard disk, 'move' | 'copy' | 'drop'). drop = Claude's own temp and cache: never copied, deleted at clean (Aly 2026-12-28: «اي ملفات كلود رام كاش مش مستخدمة مش مهمة و مش مهم ننقلها ... امسحها»)"""
+    I = []; twin = {}
     for s, r in walk(os.path.join(P, 'input', EP)):
-        if r.startswith('montage_work/old_intro_renders/'): I.append((s, f'_temp/{E2}/' + r[13:], 'move'))
-        else: I.append((s, f'input/{EP}/' + r, 'move'))
+        if r.startswith('montage_work/old_intro_renders/'): I.append((s, f'_temp/{E2}/' + r[13:], 'drop'))
+        else: I.append((s, f'input/{EP}/' + r, 'move')); twin[(os.path.basename(s), os.path.getsize(s))] = f'input/{EP}/' + r
     out = os.path.join(P, 'output', E2)
     for s, r in walk(out): I.append((s, f'output/{E2}/' + r, 'copy' if r.endswith('.txt') or '_final' in r else 'move'))
     for s, r in walk(PUB):
         if not stays(r): I.append((s, 'motion_public/ram/' + r, 'move'))
     if os.path.isdir(RAM):
-        for s, r in walk(RAM): I.append((s, (f'work/{E2}_ram/' if r.startswith(KEEP_WORK) else f'_temp/{E2}/ram/') + r, 'move'))
+        for s, r in walk(RAM):
+            n = os.path.getsize(s); same = twin.get((os.path.basename(s), n)) if n > 1e6 else None
+            if same: TWIN[s] = same; I.append((s, f'_temp/{E2}/ram/' + r, 'drop'))      # the montage already has this very clip: clean compares the fingerprints first
+            elif r.startswith(KEEP_WORK): I.append((s, f'work/{E2}_ram/' + r, 'move'))
+            elif n < 2e6 and r.endswith(('.py', '.sh', '.json', '.json3')): I.append((s, f'work/{E2}_ram/scripts/' + r, 'move'))
+            else: I.append((s, f'_temp/{E2}/ram/' + r, 'drop'))
     for s, r in walk(os.path.join(P, 'knowledge')): I.append((s, f'knowledge_نسخة_بعد_{E2}/' + r, 'copy'))
     for root, dst, only in EXTRA.get(N, []):
-        if os.path.isfile(root): I.append((X(root), dst, 'move')); continue
+        if os.path.isfile(root): I.append((X(root), dst, 'drop')); continue
         for s, r in walk(root) if os.path.isdir(root) else ():
-            if not only or only(r, s): I.append((s, dst + '/' + r, 'move'))
+            if not only or only(r, s): I.append((s, dst + '/' + r, 'drop'))
     return I
 C_ = 'C:/Users/alymo/AppData/Local/Temp/claude/s/'; big = lambda r, s: os.path.getsize(s) > 5e6
 EXTRA = {1: [(C_ + '977591102753/scratchpad', '_temp/ep01/session_26-12', big), (C_ + '775713200618/scratchpad', '_temp/ep01/session_28-12', None), ('D:/Temp/ep01_look', '_temp/ep01/ep01_look', None), ('D:/Temp/thumb1', '_temp/ep01/thumbnail_work', None),
@@ -70,16 +75,16 @@ def sha(p, to=None):
             if o.tell() > 5e7: os.fsync(o.fileno())      # small files: the verify pass reads them back anyway, a flush for each one takes hours
             o.close()
     return h.hexdigest()
-sys.stdout.reconfigure(encoding='utf-8'); T0 = time.time(); I = [q for q in items() if not ONLY or q[0].replace('\\\\?\\', '')[0].upper() in ONLY]; size = {s: os.path.getsize(s) for s, _, _ in I}; GB = 1e9
+sys.stdout.reconfigure(encoding='utf-8'); T0 = time.time(); I = [q for q in items() if not ONLY or q[0].replace('\\\\?\\', '')[0].upper() in ONLY]; ALL = I; size = {s: os.path.getsize(s) for s, _, _ in I}; GB = 1e9; I = I if MODE == 'plan' else [q for q in I if q[2] != 'drop']
 if len({d.lower() for _, d, _ in I}) != len(I): sys.exit('two files want the same place on the disk')
 if MODE == 'plan':
     G = {}
     for s, d, k in I: q = '/'.join(d.split('/')[:3 if d.startswith(('_temp', 'input')) else 2]); q = q if q.count('/') < 2 or os.path.splitext(q)[1] == '' else q.rsplit('/', 1)[0]; g = G.setdefault((k, q), [0, 0]); g[0] += size[s]; g[1] += 1
     for (k, q), (b, n) in sorted(G.items(), key=lambda x: -x[1][0]): print(f'{b / GB:8.2f} GB {n:6d}  {k}  {q}')
-    for k in ('move', 'copy'): print(k, round(sum(size[s] for s, _, q in I if q == k) / GB, 1), 'GB', sum(q == k for _, _, q in I), 'files')
+    for k in ('move', 'copy', 'drop'): print(k, round(sum(size[s] for s, _, q in I if q == k) / GB, 1), 'GB', sum(q == k for _, _, q in I), 'files')
     st = [(s, r) for s, r in walk(PUB) if stays(r)]; print('motion assets that stay on the PC:', round(sum(os.path.getsize(s) for s, _ in st) / 1e6), 'MB in', len(st), 'files'); print('links, not followed:', len(LINKS), '| browser leftovers thrown away at clean:', len(TRASH))
 if MODE == 'copy':
-    os.makedirs(X(HARD), exist_ok=True); D = load(); done = 0; tot = sum(size.values()); last = n_ = 0
+    os.makedirs(X(HARD), exist_ok=True); D = load(); done = 0; tot = sum(size[q[0]] for q in I); last = n_ = 0
     with open(LOG, 'a', encoding='utf8') as L:
         for s, d, k in sorted(I, key=lambda x: (x[2] != 'copy', x[1])):
             t = X(os.path.join(HARD, d.replace('/', os.sep))); st = os.stat(s); q = D.get(d)
@@ -102,7 +107,7 @@ if MODE == 'verify':
             if done - last > 5e9: last = done; print(f'{done / GB:.0f} GB read back, {(time.time() - T0) / 60:.1f} min', flush=True)
     print('VERIFIED', len(I) - bad, 'of', len(I), '| bad', bad, '|', round((time.time() - T0) / 60, 1), 'min')
 if MODE == 'clean':
-    D = load(); n = b = 0; left = []; dirs = set()
+    D = load(); n = b = dn = db = 0; left = []; dirs = set()
     for s, d, k in I:
         if k != 'move': continue
         q = D.get(d); st = os.stat(s); t = X(os.path.join(HARD, d.replace('/', os.sep)))
@@ -110,6 +115,17 @@ if MODE == 'clean':
             try: os.chmod(s, 0o666); os.remove(s); n += 1; b += st.st_size; dirs.add(os.path.dirname(s))
             except OSError as e: left.append((d, str(e)[:80]))
         else: left.append((d, 'no identical copy'))
+    OK = {q['ok'] for q in D.values() if q.get('ok') and q.get('ok') == q.get('sha')}
+    if left: print('nothing is dropped while files are left behind')
+    else:
+        for s, d, k in ALL:
+            if k != 'drop': continue
+            if s in TWIN:
+                q = D.get(d.replace(f'_temp/{E2}/ram/', f'work/{E2}_ram/')) or {}; h = q['sha'] if q.get('mtime') == os.stat(s).st_mtime_ns and q.get('size') == size[s] else sha(s)
+                if h not in OK or D.get(TWIN[s], {}).get('ok') != h: left.append((d, 'looks like a montage clip but is not the same')); continue
+            try: os.chmod(s, 0o666); os.remove(s); dn += 1; db += size[s]; dirs.add(os.path.dirname(s))
+            except OSError as e: left.append((d, str(e)[:80]))
+        print('temp deleted:', dn, 'files', round(db / GB, 1), 'GB')
     for l in LINKS:
         if l.startswith(X(RAM)) or 'thumb1' in l: os.rmdir(l)      # takes away the link itself, not what it points at
     for q in TRASH: shutil.rmtree(q, ignore_errors=True)

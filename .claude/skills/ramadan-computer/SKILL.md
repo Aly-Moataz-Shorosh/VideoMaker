@@ -62,7 +62,7 @@ All montage tools take the episode from **`RAM_EP`** (`RAM_EP=2 python …`, def
 | His hand edits lost by a rebuild | never rebuild after he touched the file: `edit_epN.py` on his save |
 | Quotes too fast, wrong «دش» | 3 s per quote; when he names a sound send a 9-second clip of that place |
 | Thumbnail: collage not liked, strange neck, big head, unclear words | Higgsfield with the show's own style sheet; his REAL cut-out at true size in the layout first; a frame where neck, collar and hands are seen; words understood without the title |
-| Disks full | temp on G, work in `G:/Temp/ram`, archive right after the upload |
+| Disks full | temp on G, work in `G:/Temp/ram`; after his OK on a round delete the old renders of that round (ask once, name them); archive right after the upload, Claude's temp is deleted, not moved |
 
 ## Before the export (say the result of each line)
 `mixcheck.py <prproj>` · intro / voice / outro loudness apart · Master ≤ −1 · 3 × space on the drive · Source Range = Entire Sequence · Maximum Depth off, Maximum Quality off, Previews off · 5 seconds of a transparent clip as a test · new file name. After it: size against the estimate, `check_export.py picture|sound|sheet`, `export_blocks.py`, full-size frames. If he says he reviews it himself, stay away from the file.
