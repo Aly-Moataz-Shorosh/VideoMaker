@@ -91,3 +91,9 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - A page that refuses the automated browser (Cloudflare): open it in his Chrome, enlarge with `document.body.style.zoom`, take the picture with the zoom action, close the tab. The mark on the text is drawn in Remotion under the picture (`mixBlendMode: multiply`).
 - A yellow marker over a proof runs in about half a second: the time is for reading.
 - Fewer words on a drawing: if the lamp says it, no label.
+
+## Working through his notes (ep1, 107 notes in two days: what made it fast)
+- His minute → the scene: `montage/helpers/where.py 35:45`. The other helpers beside it: `look.sh` (frames on his real picture), `rq.sh` (render queue, skips what is there), `shrink.sh`, `say.py` (his words by second), `crash.py` (sound before / now, sum of the tracks), `whose_voice.py` (speaker check), `gpu.py` (CUDA libraries for faster-whisper).
+- He sends notes while work runs: write each one down first, change the code at once, render only the frames that changed, send ONE file with the exact second in its caption.
+- A note about a sound: ask which second, look for it by band in the stems, send a 9-second clip of that place. A note about a picture: a still of that second before any render.
+- `build_ep1.py` always starts from `ep1 edited.prproj`. When he has worked inside `ep1 montage.prproj` himself, compare first and carry his changes over; never write over a file he saved later than the last build.

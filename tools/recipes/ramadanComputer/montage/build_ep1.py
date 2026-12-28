@@ -34,5 +34,5 @@ for a, b, n, tr, c in ROW:      # no layer may run over an opened gap
 if os.path.exists(OUT): os.remove(OUT)
 print('NOT RENDERED YET:', MISS); print('new objects', build(base, OUT, 'ep01 ripple FINAL', L)); assert sha(SRC) == h0
 y = gzip.decompress(open(OUT, 'rb').read()).decode('utf8'); ids = set(re.findall(r'Object(?:U)?ID="([^"]+)"', y)); print('broken references', len([r for r in re.findall(r'Object(?:U)?Ref="([^"]+)"', y) if r not in ids]), '· layers', len(L), '· length', round(total / 60, 1), 's =', f'{total // 3600}:{total // 60 % 60:02d}')
-missing = [p for p in set(re.findall(r'<FilePath>([A-Z]:[^<]+)</FilePath>', y)) if not os.path.exists(p.replace('&amp;', '&'))]; print('missing files', missing); json.dump(sorted(ROW), open('G:/Temp/ram/rows.json', 'w'))
+missing = [p for p in set(re.findall(r'<FilePath>([A-Z]:[^<]+)</FilePath>', y)) if not os.path.exists(p.replace('&amp;', '&'))]; print('missing files', missing); json.dump(sorted(ROW), open('G:/Temp/ram/rows.json', 'w')); json.dump(sorted(ROW), open(os.path.join(E, 'montage_work', 'src', 'rows.json'), 'w'))
 os.remove(base)
