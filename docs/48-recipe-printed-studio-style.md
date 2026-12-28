@@ -39,7 +39,9 @@ A 3D scene opens SMALL beside him, grows to the full screen, and goes back to hi
 ## Export (he does it, Premiere 14.3.2, GTX 1050 Ti)
 See `docs/47` «Export».
 
-## Thumbnail (made 2026-12-28 for ep1, waiting for Aly's opinion)
-- `motion-library/src/ram/Thumb.tsx` (`thumb-a`, `thumb-b`), free, no generator: his REAL frame from the episode cut out (`tools/matte.py --png`, frame chosen from a sheet of all his faces) with a white paper edge, print wall of the intro, torn strips in Safaa with at most 3 words, series tag with the episode number, one 3D object of the episode (`tools/blender/ram_thumb.py` = laptop made of the digit gear). The bottom right corner stays free for YouTube's length.
-- Words on the picture never repeat the title: title «إزاي الكومبيوتر بدأ من شوية حجارة؟», picture «من غير كهربا!».
-- Text + files: `output/ep01/` (txt with titles, description, 16 chapters, sources, pinned comment). Chapter times = his words through `ep_words.json` + 80.5 s intro + 3 s per separator.
+## Thumbnail (2026-12-28, ep1)
+- First try = my own collage in Remotion (`motion-library/src/ram/Thumb.tsx`): Aly «الصورتين مش حلوين جرب استخدم higgsfield», then «اعمله متأثر بستايل الحلقات و حاول تعمل ستايل مميز». So thumbnails of the series = Higgsfield, in the PRINTED look of the intro and outro.
+- Way that worked first time (gpt_image_2_6, 16:9, 2k, high, 2 pictures = 4 credits): references = my layout draft with the exact words in Safaa on torn strips + his real frame + a face close-up + a style sheet of four episode frames WITHOUT any letters (two-ink people on red discs, the stone and gear of the outro, the brass gear). Prompt: «vintage lithograph that came alive, mixed-media paper collage: flat printed ink + ONE real photographed man + real brass», black gear halo, halftone fade at his sleeves, torn paper with thickness, words quoted exactly, «no neon, no blue or purple glow». Files, drafts and scripts: `input/ep1/assets/thumbnail/`.
+- Check every time: his face beside the real frame, every Arabic letter, digits on dials (small dials came out wrong: pasted from the good picture with `fixdial.py`, no credits).
+- Two versions sent: `output/ep01/thumbnail_ep01_hf_1.jpg` («من غير كهربا!») and `_hf_2.jpg` («من حجر لكومبيوتر!», staircase with the stone and the gear). His choice not known yet.
+- Words on the picture never repeat the title. Text + files: `output/ep01/` (titles, description, 16 chapters, sources, pinned comment). Chapter times = his words through `ep_words.json` + 80.5 s intro + 3 s per separator.
