@@ -6,6 +6,7 @@ layer = {"track": 0 = first new track, 1 = above it (default 0), "at": start in 
 or {"track", "at", "adjust": {"cube": full Windows path of a 3D LUT, "frames", "label"}} = adjustment layer with Lumetri Color (all settings neutral + this look); it colours only the tracks under it.
 or {"track", "at", "still": full Windows path of a .png (transparent works), "v": {"w","h"}, "frames"} = one picture held for any length (structure copied from a still in his own Premiere 2020 file).
 Opened in Premiere 2020 on 2026-12-27 (ep1 trial): PNG .mov and ProRes 4444 .mov (ffmpeg) are transparent; ffmpeg's Animation (qtrle) .mov = black + "Error retrieving frame" on every non-key frame. Recipe: docs/47.
+or {"track", "at", "sound", "a"} = a sound alone (voices, music) on its own new audio track.
 Clips on one new track must not overlap in time. Open the result by double-click / Invoke-Item; Start-Process with the exe said "path does not exist"."""
 import sys,re,gzip,os,uuid,json,copy; sys.stdout.reconfigure(encoding="utf-8")
 T=254016000000; F60=T//60; Z="00000000-0000-0000-0000-000000000000"
@@ -93,7 +94,10 @@ def build(src,dst,seqname,layers):
         return cache[p]
     vt_new,at_new={},{}                              # track number (0 = first new track) -> clips on it
     for L in sorted(layers,key=lambda q:q["at"]):
-        k=L.get("track",0); s=L["at"]*F60; vq=vt_new.setdefault(k,[])
+        k=L.get("track",0); s=L["at"]*F60
+        if not ("video" in L or "still" in L or "adjust" in L):      # sound alone (voices, music): its own audio track, nothing linked
+            pa,da=get(L["sound"],None,L["a"]); e=s+da//F60*F60; aq=at_new.setdefault(k,[]); assert not aq or s>=aq[-1][1],"sounds overlap on new track %d"%k; aq.append((pa(s,e),e)); continue
+        vq=vt_new.setdefault(k,[])
         if "adjust" in L: A=L["adjust"]; pl=lambda s,e:adjust(s,e,A["cube"],A.get("label")); e=s+A["frames"]*F60
         elif "still" in L: pl,d=get(L["still"],{**L["v"],**STILL},None); e=s+L["frames"]*F60
         else: pl,d=get(L["video"],L["v"],None); e=s+d//F60*F60

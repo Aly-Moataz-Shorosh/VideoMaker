@@ -162,7 +162,7 @@ def label(d):
     print(f'{d.name}: labelled {len(res)}')
 
 
-CAT_AR = {
+CAT_AR = {'foley': 'أصوات صغيرة من صنعنا (حجر، ورق، تروس، خيط…)', 'elevenlabs': 'مشاهد كاملة من ElevenLabs (نول، قصر، ميزان…)', 
     'typing_keyboard': 'كيبورد بيكتب', 'rain_thunder': 'مطر ورعد', 'rain_city_street': 'مطر في شارع',
     'applause': 'تصفيق', 'laughter': 'ضحك جمهور', 'stadium_crowd': 'جمهور استاد (هتاف بس)', 'stadium_drums': 'طبول استاد (ألتراس)', 'night_countryside': 'ليل في الريف',
     'whoosh': 'ووش (حركة سريعة)', 'paper': 'ورق: تقليب وكرمشة وكتابة', 'footsteps': 'خطوات', 'ocean_waves': 'موج بحر',
@@ -214,7 +214,7 @@ h1{margin:0 0 4px;font-size:30px}h2{margin:36px 0 12px;font-size:22px;color:#f2c
 code{direction:ltr;unicode-bidi:isolate;background:#0d1117;padding:1px 6px;border-radius:4px;font-size:12px}"""
     out = [f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مكتبة الأصوات</title><style>{css}</style></head><body>',
            '<h1>مكتبة الأصوات والموسيقى</h1>',
-           f'<div class="sub">اتعملت على Suno يوم 19 ديسمبر 2026. {len(lib["music"])} موسيقى (+ {n_stem} آلة لوحدها) و {n_sfx} صوت. '
+           f'<div class="sub">Suno (19 ديسمبر 2026) + ElevenLabs وأصوات من صنعنا (28 ديسمبر 2026). {len(lib["music"])} موسيقى (+ {n_stem} آلة لوحدها) و {n_sfx} صوت. '
            'كله ملكك وتقدر تستخدمه في الفيديوهات. الفولدر: <code>brand/sound-library</code></div>',
            '<h2>الموسيقى</h2>']
     for m in lib['music']:

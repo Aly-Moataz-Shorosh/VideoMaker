@@ -24,7 +24,7 @@ export const Abstract: React.FC = () => {
       </g></Svg>
     <div style={{position: 'absolute', left: cx - 200, top: 206, width: 400, textAlign: 'center', fontFamily: 'Mont', fontWeight: 900, fontSize: 250, lineHeight: 1, color: '#0F2A60', transform: `scale(${num})`, opacity: num > 0 ? 1 : 0}}>3</div>
     <Ar x={1432} y={318} s={152} c={K.paper} w={860} o={ap(t, 3.35, 0.4)} style={{transform: `translateY(${40 * (1 - ap(t, 3.35, 0.6))}px)`}}>تجريد</Ar>
-    <div style={{position: 'absolute', left: 1420 - 300 * ap(t, 3.6, 0.7), top: 566, width: 600 * ap(t, 3.6, 0.7), height: 8, background: '#E27A2E', borderRadius: 4}} />
+    <div dir="ltr" style={{position: 'absolute', left: 1000, width: 860, top: 496, textAlign: 'center', fontFamily: 'Mont', fontWeight: 800, fontSize: 52, color: '#E8935A', opacity: ap(t, 3.5, 0.4)}}>Abstraction</div><div style={{position: 'absolute', left: 1420 - 300 * ap(t, 3.6, 0.7), top: 580, width: 600 * ap(t, 3.6, 0.7), height: 8, background: '#E27A2E', borderRadius: 4}} />
     <Ar x={1420} y={606} s={68} c={K.paper} w={860} wt={800} f="Cairo" lh={1.5} o={ap(t, 3.8, 0.5)}>نمسك الفكرة</Ar><Ar x={1420} y={706} s={51} c="#E8935A" w={900} wt={800} f="Cairo" lh={1.5} o={ap(t, 4.35, 0.5)}>ونسيب التفاصيل اللي مش مهمة</Ar>
     <Grain o={0.5} paper={0.3} /></div>);
 };

@@ -4,7 +4,7 @@ for im in shot(timeline clips [[start, end, in], ...], recording, cube, depth pn
 import subprocess, os, re, numpy as np, cv2
 W, H = 1920, 1080
 def stretches(TL, a, N):      # source seconds of the N frames, split where his edit cuts
-    src = lambda t: next(i + t - s for s, e, i in TL if s <= t < e); w = [src(a + k / 30 + 1e-4) for k in range(N)]; o = [[w[0]]]
+    src = lambda t: next((i + t - s for s, e, i in TL if s <= t < e), None) or min((abs(t - e), i + e - s - 1 / 60) for s, e, i in TL)[1]; w = [src(a + k / 30 + 1e-4) for k in range(N)]; o = [[w[0]]]
     for p, q in zip(w, w[1:]): o[-1].append(q) if abs(q - p - 1 / 30) < .004 else o.append([q])
     return o
 P = np.array([[1.6605, -.5876, -.0728], [-.1246, 1.1329, -.0083], [-.0182, -.1006, 1.1187]])      # BT.2020 -> Rec.709 colours, linear light
