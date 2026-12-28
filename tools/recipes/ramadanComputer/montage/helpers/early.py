@@ -1,7 +1,8 @@
 """S122 S127: which label stands on the screen before he says its word?  python early.py [seconds, default 1.2]      reads the times in the scene code and his words; a label whose own word comes later than that is printed."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); from ep import EP
 import sys, os, re, json, glob
-H = os.path.dirname(os.path.abspath(__file__)); V = os.path.abspath(H + '/../../../../..'); sys.path.insert(0, H + '/..'); sys.stdout.reconfigure(encoding='utf-8'); from plan_ep1 import C; lim = float(sys.argv[1]) if len(sys.argv) > 1 else 1.2
-W = json.load(open(V + '/projects/2026-12-07 youtube ramadanComputer/input/ep1/montage_work/src/ep_words.json', encoding='utf8')); A = [w for g in W for w in g.get('w', g.get('words', []))]
+H = os.path.dirname(os.path.abspath(__file__)); V = os.path.abspath(H + '/../../../../..'); sys.path.insert(0, H + '/..'); sys.stdout.reconfigure(encoding='utf-8'); from plan import C; lim = float(sys.argv[1]) if len(sys.argv) > 1 else 1.2
+W = json.load(open(next(q for q in (V + '/projects/2026-12-07 youtube ramadanComputer/input/' + EP + '/montage_work/src/ep_words.json', V + '/projects/2026-12-07 youtube ramadanComputer/knowledge/transcripts/ep%02d/data/ep_words.json' % int(EP[2:])) if os.path.exists(q)), encoding='utf8')); A = [w for g in W for w in g.get('w', g.get('words', []))]
 def tw(w):
     if isinstance(w, dict): return float(w.get('s', w.get('start'))), w.get('w') or w.get('t') or w.get('word')
     z = [q for q in w if isinstance(q, str)][0]; return float([q for q in w if not isinstance(q, str)][0]), z

@@ -1,7 +1,8 @@
 """His picture (with the series colour, like Premiere) at any seconds of the timeline.  python still.py <out dir> <second> [...]   -> <out dir>/s_<second>.jpg   python still.py sheet <out.jpg> <cols> <width> <second> [...]"""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from ep import EP
 import sys, os, json, numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from shot import shot; from concurrent.futures import ThreadPoolExecutor as TP
-E = 'projects/2026-12-07 youtube ramadanComputer/input/ep1/'; TL = json.load(open(E + 'montage_work/ex/tl.json')); M = E + 'montage_media/'; CACHE = 'G:/Temp/ram/stills'; os.makedirs(CACHE, exist_ok=True)
+E = 'projects/2026-12-07 youtube ramadanComputer/input/' + EP + '/'; TL = json.load(open(E + 'montage_work/ex/tl.json')); M = E + 'montage_media/'; CACHE = 'G:/Temp/ram/stills'; os.makedirs(CACHE, exist_ok=True)
 def one(t):
     f = f'{CACHE}/s_{float(t):.2f}.jpg'
     if not os.path.exists(f): im = next(iter(shot(TL, E + '20261226_180219.mp4', M + 'colour_series.cube', M + 'depth.png', float(t), 1))); cv2.imwrite(f, im, [1, 93])

@@ -1,17 +1,18 @@
 """Second round on HIS OWN saved file (he cuts, moves and trims in Premiere himself: S121 S122 S128 ...). His cuts, his moves and his markers stay exactly as he left them.
 python edit_ep1.py <his saved .prproj> <new .prproj>      reads REPLACE (same place, same length, new picture / sound) and NEW (clips that go out, clips that come in) from round2.py
 New files go to montage_media/r2 under new paths, so Premiere never plays an old cached sound, and the old project file still works."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from ep import EP
 import sys, os, re, json, gzip, shutil, subprocess, uuid, hashlib, soundfile as sf
 H_ = os.path.dirname(os.path.abspath(__file__)); V = os.path.abspath(H_ + '/../../../..'); sys.path[:0] = [H_, V + '/tools']; sys.stdout.reconfigure(encoding='utf-8')
 from premiere_layers import build; from round2 import SUB, OUT_, IN_
-E = os.path.join(V, 'projects', '2026-12-07 youtube ramadanComputer', 'input', 'ep1'); M = os.path.join(E, 'montage_media'); R2 = os.path.join(M, SUB); T = 254016000000; F60 = T // 60; CL, SN = 'G:/Temp/ram/clips/', 'G:/Temp/ram/snd/'; SRC, DST = map(os.path.abspath, sys.argv[1:3]); os.makedirs(R2, exist_ok=True)
+E = os.path.join(V, 'projects', '2026-12-07 youtube ramadanComputer', 'input', EP); M = os.path.join(E, 'montage_media'); R2 = os.path.join(M, SUB); T = 254016000000; F60 = T // 60; CL, SN = 'G:/Temp/ram/clips/', 'G:/Temp/ram/snd/'; SRC, DST = map(os.path.abspath, sys.argv[1:3]); os.makedirs(R2, exist_ok=True)
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest(); h0 = sha(SRC)
 def objects(x): P = [(m.start(), m[1], m[2]) for m in re.finditer(r'\n\t<(\w+) Object(?:U)?ID="([^"]+)"', x)]; E_ = [p[0] for p in P[1:]] + [x.rindex('\n</PremiereData>')]; return {p[2]: (p[1], x[p[0]:e]) for p, e in zip(P, E_)}
 def put(s, d):
     if not os.path.exists(d) or os.path.getmtime(d) < os.path.getmtime(s) or os.path.getsize(d) != os.path.getsize(s): shutil.copy2(s, d)
     return d
 def frames(f): j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames,r_frame_rate,width,height', '-of', 'json', f], capture_output=True, text=True).stdout)['streams'][0]; assert j['r_frame_rate'] == '30/1' and (j['width'], j['height']) == (1920, 1080), f; return int(j['nb_frames'])
-comp = lambda nm: 'i-' + nm[5:] if nm[:5] == 'idea_' else {'ep1_intro': 'r-intro', 'ep1_outro': 'r-outro'}.get(nm, nm)
+comp = lambda nm: 'i-' + nm[5:] if nm[:5] == 'idea_' else {EP + '_intro': 'r-intro', EP + '_outro': 'r-outro'}.get(nm, nm)
 LOG = []
 def prepare(x):
     O = objects(x); name = {i: re.search(r'<Name>([^<]*)</Name>', o)[1] for i, (k, o) in O.items() if k == 'SubClip' and '<Name>' in o}; gone = set()

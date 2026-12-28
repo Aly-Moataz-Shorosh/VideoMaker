@@ -2,7 +2,7 @@
 Reads `ep1 edited.prproj` (never written) + montage_media/. Tracks from the bottom: colour, depth, motion. Examples sit on their real second; intro / separator / outro stand after the end of the episode."""
 import sys, os, json, subprocess, hashlib, gzip, re, soundfile as sf
 sys.path.insert(0, 'tools'); from premiere_layers import build
-E, OUT = (os.path.abspath(a) for a in sys.argv[1:3]); M = os.path.join(E, 'montage_media'); SRC = os.path.join(E, 'ep1 edited.prproj'); T = 254016000000
+E, OUT = (os.path.abspath(a) for a in sys.argv[1:3]); M = os.path.join(E, 'montage_media'); SRC = os.path.join(E, os.path.basename(E) + ' edited.prproj'); T = 254016000000
 C = [('02_vox_60', 301.4), ('03_abstraction', 209.4), ('04_correction', 246.0), ('05_stones', 378.2), ('07_khedive', 1095.1), ('08_gear', 1270.6), ('09_open_question', 2053.6), ('01_intro', 2080), ('06_separator', 2093), ('10_outro', 2099)]
 def frames(f): j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames,r_frame_rate,width,height', '-of', 'json', f], capture_output=True, text=True).stdout)['streams'][0]; assert j['r_frame_rate'] == '30/1' and (j['width'], j['height']) == (1920, 1080), f; return int(j['nb_frames'])
 sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest(); h0 = sha(SRC); END = round(2073.45 * 60)

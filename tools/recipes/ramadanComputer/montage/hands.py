@@ -1,10 +1,11 @@
 """Where his two hands are on every frame (30 fps) of a stretch of his cut: skin-coloured blobs over the black shirt, face left out.  python hands.py <second> <seconds> <out.json>  -> [[left hand x, y, tip x, y] or null, [right ...] or null] per frame in 1920x1080 (left = left on the picture)"""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from ep import EP
 import sys, json, subprocess, numpy as np, cv2
-E = 'projects/2026-12-07 youtube ramadanComputer/input/ep1/'; TL = json.load(open(E + 'montage_work/ex/tl.json')); W, H = 960, 540
+E = 'projects/2026-12-07 youtube ramadanComputer/input/' + EP + '/'; TL = json.load(open(E + 'montage_work/ex/tl.json')); W, H = 960, 540
 def frames(a, n):
     k = 0
     while k < n:
-        t = a + k / 30; s, e, i = next(q for q in TL if q[0] <= t < q[1]); m = min(n - k, max(1, int(np.ceil((e - t) * 30 - 1e-6)))); p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{i + t - s:.4f}', '-i', E + 'ep1_LIGHT.mp4', '-frames:v', str(m), '-vf', f'fps=30,scale={W}:{H}', '-pix_fmt', 'bgr24', '-f', 'rawvideo', '-'], capture_output=True).stdout
+        t = a + k / 30; s, e, i = next(q for q in TL if q[0] <= t < q[1]); m = min(n - k, max(1, int(np.ceil((e - t) * 30 - 1e-6)))); p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{i + t - s:.4f}', '-i', E + EP + '_LIGHT.mp4', '-frames:v', str(m), '-vf', f'fps=30,scale={W}:{H}', '-pix_fmt', 'bgr24', '-f', 'rawvideo', '-'], capture_output=True).stdout
         f = np.frombuffer(p, np.uint8).reshape(-1, H, W, 3); yield from f; k += m
         for _ in range(m - len(f)): yield f[-1]
 def track(a, d):

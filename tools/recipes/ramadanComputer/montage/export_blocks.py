@@ -1,8 +1,9 @@
 # every overlay clip on the timeline: how its transparency is stored, and whether the export shows the black striped blocks
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from ep import EP
 import sys,glob,struct,subprocess,json,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,'.'); from tracks import tracks
-P=glob.glob('../../../../projects/2026-12-07*/input/ep1/ep1 montage NEW.prproj')[0]; D=tracks(P); V='D:/ep01_computer_from_zero.mp4'
+P=glob.glob('../../../../projects/2026-12-07*/input/' + EP + '/' + EP + ' montage*.prproj')[-1]; D=tracks(P); V=sys.argv[1]
 def kind(f):
     if f[-3:].lower() not in('mov',): return f[-3:]
     p=subprocess.run(['ffmpeg','-v','error','-i',f,'-map','0:v','-c','copy','-frames:v','1','-f','data','-'],capture_output=True).stdout

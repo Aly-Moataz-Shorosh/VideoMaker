@@ -1,8 +1,9 @@
 """Every sound that plays while nothing moves in its scene (Aly, S121 S128).  python silent_picture.py [clip ...]   -> EMPTY = the screen has nothing on it yet, STILL = something stands there but does not move. Window -0.15 .. +0.30 s round the sound. Read only."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); from ep import EP
 import sys, os, json, subprocess, numpy as np
 from concurrent.futures import ThreadPoolExecutor as TP
-H = os.path.dirname(os.path.abspath(__file__)); V = os.path.abspath(H + '/../../../../..'); sys.path.insert(0, H + '/..'); sys.stdout.reconfigure(encoding='utf-8'); import sounds_ep1 as S
-R = {r[4]: r for r in json.load(open(V + '/projects/2026-12-07 youtube ramadanComputer/input/ep1/montage_work/src/rows.json'))}; mm = lambda f: f'{int(f) // 3600}:{f / 60 % 60:05.2f}'
+H = os.path.dirname(os.path.abspath(__file__)); V = os.path.abspath(H + '/../../../../..'); sys.path.insert(0, H + '/..'); sys.stdout.reconfigure(encoding='utf-8'); from importlib import import_module; S = import_module('sounds_' + EP)
+R = {r[4]: r for r in json.load(open(V + '/projects/2026-12-07 youtube ramadanComputer/input/' + EP + '/montage_work/src/rows.json'))}; mm = lambda f: f'{int(f) // 3600}:{f / 60 % 60:05.2f}'
 def look(q):
     k, e = q; t = float(e[0]); a = max(0, t - .15); n = int((t + .30 - a) * 30) + 1
     d = subprocess.run(['ffmpeg', '-v', 'error', '-threads', '2', '-ss', f'{a:.3f}', '-i', f'G:/Temp/ram/clips/{k}.mov', '-frames:v', str(n), '-vf', 'scale=192:108:flags=area', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], capture_output=True).stdout

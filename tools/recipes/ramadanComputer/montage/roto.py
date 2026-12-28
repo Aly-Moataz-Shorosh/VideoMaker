@@ -1,7 +1,8 @@
 """Real roto of him for a whole planned clip, 30 fps, in the series colour: python roto.py <clip id> [...]  -> motion-library/public_ram/cut/<id>/me_NNNN.webp (him alone, hair and fingers, no soft halo).  One pass: Premiere-like frame -> RVM -> rim colour cleaned -> pieces of the room taken off (clean_cut)."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from ep import EP
 import sys, os, json, subprocess, numpy as np, cv2; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, 'tools']
-from shot import shot; from plan_ep1 import C; import onnxruntime as ort; from concurrent.futures import ThreadPoolExecutor as TP
-E = 'projects/2026-12-07 youtube ramadanComputer/input/ep1/'; TL = json.load(open(E + 'montage_work/ex/tl.json')); M = E + 'montage_media/'; P = {c[0]: c for c in C}
+from shot import shot; from plan import C; import onnxruntime as ort; from concurrent.futures import ThreadPoolExecutor as TP
+E = 'projects/2026-12-07 youtube ramadanComputer/input/' + EP + '/'; TL = json.load(open(E + 'montage_work/ex/tl.json')); M = E + 'montage_media/'; P = {c[0]: c for c in C}
 exec(open(H_ + '/cut_out.py', encoding='utf8').read().split('def no_rim')[1].join(['def no_rim', '']).split('def save')[0])
 def run(n, t0=None, dur=None, x0=230, x1=1690):
     c = P.get(n); t0 = c[1] if t0 is None else t0; N = round((c[2] if dur is None else dur) * 30); raw = f'G:/Temp/ram/roto/{n}'; out = f'motion-library/public_ram/cut/{n}'; os.makedirs(raw, exist_ok=True); os.makedirs(out, exist_ok=True)

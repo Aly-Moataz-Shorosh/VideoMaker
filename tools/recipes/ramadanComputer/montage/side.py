@@ -1,11 +1,12 @@
 """Which side of him is free in every planned clip (Aly S32: right or left, by where he stands and where he looks).  python side.py  -> <montage_work>/ex/side.json {clip: {l, r, face, look, side}}  (1920 px; l / r = outer edges of his body with arms, look < 0 = head turned to the left of the picture)"""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from ep import EP
 import json, sys, os, subprocess, numpy as np, cv2; from concurrent.futures import ThreadPoolExecutor as TP
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from plan_ep1 import C
-E = 'projects/2026-12-07 youtube ramadanComputer/input/ep1/'; TL = json.load(open(E + 'montage_work/ex/tl.json')); W, H = 640, 360
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from plan import C
+E = 'projects/2026-12-07 youtube ramadanComputer/input/' + EP + '/'; TL = json.load(open(E + 'montage_work/ex/tl.json')); W, H = 640, 360
 def fr(t):
     q = next((q for q in TL if q[0] <= t < q[1]), None)
     if not q: return None
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{q[2] + t - q[0]:.3f}', '-i', E + 'ep1_LIGHT.mp4', '-frames:v', '1', '-vf', f'scale={W}:{H}', '-pix_fmt', 'bgr24', '-f', 'rawvideo', '-'], capture_output=True).stdout; return np.frombuffer(p, np.uint8).reshape(H, W, 3) if len(p) == W * H * 3 else None
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{q[2] + t - q[0]:.3f}', '-i', E + EP + '_LIGHT.mp4', '-frames:v', '1', '-vf', f'scale={W}:{H}', '-pix_fmt', 'bgr24', '-f', 'rawvideo', '-'], capture_output=True).stdout; return np.frombuffer(p, np.uint8).reshape(H, W, 3) if len(p) == W * H * 3 else None
 def main():
     J = [(c[0], c[1] + c[2] * (i + .5) / 9) for c in C if c[5] == 'alpha' for i in range(9)]
     with TP(10) as e: F = list(e.map(lambda j: fr(j[1]), J))

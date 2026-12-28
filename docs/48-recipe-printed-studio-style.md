@@ -33,6 +33,7 @@ A 3D scene opens SMALL beside him, grows to the full screen, and goes back to hi
 
 ## Episode N: what is ready, what is made again
 - Ready as it is: palette, fonts, print textures, labels, film strip, slate, gears, desk separators (new words + new pictures only), outro (same six screens and the same game recordings, only the look around them), foley library `brand/sound-library/sfx/foley`, all checks.
+- Start: skill `ramadan-computer`, `new_episode.py N`, `RAM_EP=N`; scenes get ids `eN-m01`. Kept on the PC: `knowledge/shared_montage/` and the shared part of `public_ram`; episode 1's own pictures are on the hard disk (`docs/49`).
 - Made again: intro (new quotes, list of rules in memory aly-ramadan-montage-rules), scenes of that episode's markers, `plan_epN.py`, `sounds_epN.py` (copy ep1's).
 - Order: his cut + markers → `timeline.py` → every marker as a numbered row → stills on HIS frames → clips → sounds → `silent_picture.py`, `early.py`, `stale.py` → one montage file → his notes → `edit_ep1.py` way on HIS saved file → `mixcheck.py` → he exports.
 
@@ -47,5 +48,5 @@ See `docs/47` «Export».
 - Aly's review (same evening): an arrow at the neck of the second one («ليه في حاجة غريبة هنا»): the abacus hid his neck in the frame, so the model invented a hood-like collar and no neck. Rule: the reference frame must SHOW neck, collar and both hands whole; add a close-up of the neck. Fixed as an EDIT of the liked picture (its job id as the first reference + «make only this change» + real frame 12:40.6), 4 credits.
 - «من غير كهربا دي روشة اوي بس التاني معناه اوضح»: the words on the picture must be understood without the title, so the first became «كومبيوتر من غير كهربا!». Files `thumbnail_ep01_hf_1b.jpg`, `_hf_2b.jpg`.
 - «راسي اكبر من جسمي»: the generator enlarges the head (face box 234 px instead of 197 at 1280 wide). Fix = paste his REAL cut-out (`tools/matte.py --png`) at its true proportions into the layout, send that as the first reference with «trace the man, do NOT enlarge the head», then MEASURE the face box against the paste-up (179 = fine). Do this from the first draft on.
-- He asked for the staircase design only, with «كومبيوتر من غير كهربا!» -> `output/ep01/thumbnail_ep01_final.jpg` (sent 2026-12-28, waiting for his word).
+- He asked for the staircase design only, with «كومبيوتر من غير كهربا!» -> `output/ep01/thumbnail_ep01_final.jpg` (sent 2026-12-28; he went on to the upload with no further note).
 - Words on the picture never repeat the title. Text + files: `output/ep01/` (titles, description, 16 chapters, sources, pinned comment). Chapter times = his words through `ep_words.json` + 80.5 s intro + 3 s per separator.

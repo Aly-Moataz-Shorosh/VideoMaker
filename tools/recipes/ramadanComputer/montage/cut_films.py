@@ -1,6 +1,7 @@
 """Films of the second round (S114 S130 S136 S140 S143) cut on his words.  python cut_films.py [name ...]   -> motion-library/public_ram/vid/<name>.mp4, 30 fps, no sound. A piece = (file, from, to, seconds on screen or None, crop filter or '')."""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from ep import EP
 import sys, os, json, subprocess; from concurrent.futures import ThreadPoolExecutor as TP
-V = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../../..'); O = V + '/motion-library/public_ram/vid/'; S = 'G:/Temp/ram/vid/'; E = V + '/projects/2026-12-07 youtube ramadanComputer/input/ep1/'
+V = os.path.abspath(os.path.dirname(os.path.abspath(__file__)) + '/../../../..'); O = V + '/motion-library/public_ram/vid/'; S = 'G:/Temp/ram/vid/'; E = V + '/projects/2026-12-07 youtube ramadanComputer/input/' + EP + '/'
 W, H = 1120, 660; right = 'crop=1018:600:262:0'      # Pascaline from inside: only the two wheels that turn, with their number drums
 F = {
  'pascal_add': [('pascal_in', 7.6, 15.0, 4.0, right), ('pascal_in', 17.0, 28.6, 3.0, right), ('pascal_in', 30.0, 42.4, 3.6, right), ('pascal_in', 42.4, 46.4, 2.0, right)],

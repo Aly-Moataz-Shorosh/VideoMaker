@@ -1,7 +1,8 @@
 """Short film of the real timeline (his cut, colour, all layers, all sounds) for the style catalogue.  python sample.py <.prproj> <work dir> <out .mp4> <from>-<to> [...]      seconds of the timeline; a cut moves to the quietest place within half a second
 python sample.py piece <.prproj> <work dir> <number> <from> <to>      (one piece, started by the line above)"""
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); from ep import EP
 import sys, os, json, subprocess as sp, numpy as np; H_ = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H_, 'tools']; from tracks import tracks; W, H, R = 1920, 1080, 48000
-E = 'projects/2026-12-07 youtube ramadanComputer/input/ep1/montage_media/'
+E = 'projects/2026-12-07 youtube ramadanComputer/input/' + EP + '/montage_media/'
 def snd(f, a, d): return np.frombuffer(sp.run(['ffmpeg', '-v', 'error', '-ss', f'{a:.4f}', '-t', f'{d:.4f}', '-i', f, '-vn', '-ac', '2', '-ar', str(R), '-f', 'f32le', '-'], capture_output=True).stdout, 'float32').reshape(-1, 2)
 def mix(D, a, b, only=None):
     x = np.zeros((round((b - a) * R), 2), 'float32')

@@ -4,7 +4,7 @@ Aly 2026-12-27: he wants this INSTEAD of rendering the whole video for review: h
 moves / trims / deletes it himself, and only the wrong clip is made again. Tool: `tools/premiere_layers.py` (read its docstring).
 
 Aly approved the idea after trial 3 (2026-12-27, «save knowledge»). It is one of TWO ways: ask him at the start of every job which one (`docs/14`, first section).
-Ramadan series = always this way.
+Ramadan series = always this way: start with the skill `ramadan-computer` (order of work, gates, mistakes of episode 1), `new_episode.py N`, and `RAM_EP=N` in front of every tool (`montage/ep.py`). Episode 1 itself is on his hard disk (`docs/49`): paths `input/ep1/…` below are there now.
 
 ## Steps
 0. Style first: he names the style, and a mood board comes before any motion (he says how he wants it). Claude's proposal: stills on his REAL frames, he picks, one marker made completely and opened in Premiere, then the rest.
@@ -122,5 +122,5 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - Drive filling up at the end: BEFORE Premiere gives up, `mklink /H` a second name for its `.m4v` and `.aac` (costs no space, survives its clean-up), then `montage/finish_export.py` puts the full .mp4 together by the index of the short one, no second render. Do not write over the short file without telling Aly: he had it open and was watching it.
 - BEFORE the export: `montage/mixcheck.py <.prproj>` adds all sound tracks like Premiere's master. ep1: peak +1.6 dB, -7.9 LUFS, his voice alone reaches +0.4 dB (the phone records that loud). Remedy = Master fader -3 dB: nothing is cut flat, his voice is not processed, and YouTube turns such a loud video down anyway.
 - AFTER the export: `montage/check_export.py picture|sound|sheet`, then `montage/export_blocks.py` (black striped blocks beside every graphic, see `-alpha_bits` above), and look at full-size frames, not only a small sheet: on 2026-12-28 I told Aly the frames were clean while three of the twelve had the block.
-- Intro and outro sounds must sit at his voice's loudness (within 2 dB): ep1 went out with the intro 7 dB and the outro 4 dB under it. `mixcheck.py` gives only the total, so measure them apart.
+- Intro and outro sounds must sit at his voice's loudness (within 2 dB): in the first export the intro was 7 dB and the outro 4 dB under it. He raised them himself in Premiere: intro voices +6 dB, intro music +5, outro effects +3, Master -1 → published file: voice -14.7 LUFS, intro -16.8, its first 9 s -18.2, outro -17.7. Build the next episode at that level from the start. `mixcheck.py` gives only the total, so measure them apart.
 - Other tools: `montage/tracks.py` (every clip with its file), `montage/sample.py` (a film of any seconds of the real timeline, 71 s in about 5 minutes).

@@ -1,6 +1,6 @@
 """Intro sound in three stems (voices, music, effects), so he can move each one alone in Premiere.  python sound_intro.py <out dir>
 Music = our M05 hijaz mystery: quiet part under the voices, first drum on «كام؟», its own silence on «مين علّم الحجر يعد؟», the drop on the name of the series."""
-import re, sys, numpy as np, soundfile as sf; import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from sounds_ep1 import rd, get, mix, limit, R, RAM, LIB
+import re, sys, numpy as np, soundfile as sf; import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from ep import EP; from importlib import import_module; rd, get, mix, limit, R, RAM, LIB = (getattr(import_module('sounds_' + EP), q) for q in ('rd', 'get', 'mix', 'limit', 'R', 'RAM', 'LIB'))
 s = open(RAM + 'Intro.tsx', encoding='utf8').read(); T = {n: (float(a), float(d)) for a, d, n in re.findall(r"\[([\d.]+), ([\d.]+), '([\w.]+)'\]", re.search(r'export const INTRO: .*?;\n', s).group(0))}; END = float(re.search(r'INTRO_END = ([\d.]+)', s).group(1)); N = round(END * R); P = 'G:/Temp/ram/ppl/'
 def voice(f, a=0, d=None, lvl=-17.0):      # every speaker at the same loudness, soft edges
     x = rd(P + f + '.wav')[int(a * R):]; x = x[:int(d * R)] if d else x; m = np.abs(x).max(1); g = m > .12 * m.max(); r = 20 * np.log10(np.sqrt(np.mean(x[g] ** 2)) + 1e-9); x = x * 10 ** ((lvl - r) / 20); q = int(.03 * R); x[:q] *= np.linspace(0, 1, q)[:, None]; x[-q:] *= np.linspace(1, 0, q)[:, None]; return x
