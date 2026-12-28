@@ -80,10 +80,13 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - Check in Premiere: open the file with `explorer.exe <file>`; Premiere started with the path as an argument says the path does not exist.
 
 ## The intro: one long clip, changed shot by shot (2026-12-28)
-- Order and lengths = `INTRO` in `ram/Intro.tsx`; `montage/intro_splice.py <bundle> <order.json> <clip> shot …` renders only the changed shots and splices the rest without encoding twice (a 1,300-frame intro: 1–3 minutes instead of 17).
+- Order and lengths = `INTRO` in `ram/Intro.tsx`; `montage/intro_splice.py <bundle> <order.json> <clip> shot …` renders only the changed shots (`shot:a-b` = only its frames a to b−1) and splices the rest without encoding twice (a 1,300-frame intro: 1–3 minutes instead of 17).
 - Music lock: from the first drawn beat (`b0`) to the series name = 21.01 + k × 2.6667 s, else the drop misses the title. `sound_intro.py` prints both. The music ends on the track's own composed ending: one line of the episode name on each of its last hits.
 - `montage/sound_intro.py`: `steps()` = one speaker at different loudness and side (faint → a little louder → both clear on the same word); `tail()` = a sentence that goes on in the film is let go softly.
 - A sentence has to be READ: about 3 seconds per sheet, the sentence, then «يعني: …» in plain words, then the source. Every quote is checked in the book itself (archive.org full text, Wikisource), a voice in a real recording.
 - Is it really that person's voice? `wespeaker-voxceleb-resnet34-LM` (onnx, Hugging Face) against an official recording: same person ≥ 0.5, others ≤ 0.27. OpenVoice's tone embedding is NOT good for this (it hears the recording, not the man).
 - Pictures between his hands: MediaPipe hand landmarker on every frame → `hands76.ts`; behind him = his cut-out (`roto.py`) drawn over the picture (scene m76).
 - Sound of a line that joins dots = plucked strings in the key of the music (`foley.py` `string`), quiet (−18 dB). Pencil scratching for writing: rejected; paper sliding + a wooden stamp: used.
+- Title hit: the last word lands exactly on the hit of the music (M05: +0.67 s after the drop point), a heavy hit made by `foley.py` `boom()` (a third of its energy over 150 Hz, else a phone plays nothing), the music bows for half a second under it, the page shakes a little. Check the three stems ADDED TOGETHER stay under 0 dB: in Premiere they lie on three tracks.
+- A page that refuses the automated browser (Cloudflare): open it in his Chrome, enlarge with `document.body.style.zoom`, take the picture with the zoom action, close the tab. The mark on the text is drawn in Remotion under the picture (`mixBlendMode: multiply`).
+- Fewer words on a drawing: if the lamp says it, no label.

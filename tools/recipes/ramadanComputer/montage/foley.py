@@ -93,6 +93,10 @@ def string(f, d=1.6, mute=0., seed=1):
     g = np.random.default_rng(seed); O = 4; r = R * O; per = r / f - .5; N = int(per); fr = per - N; b = g.uniform(-1, 1, N + 2); b = np.convolve(np.r_[b, b], np.ones(int(5 * O + 7 * O * mute)) / (5 * O), 'same')[:N + 2]; b -= b.mean(); k = int(.18 * N); b = b - np.roll(b, k); n = int(r * d); y = np.zeros(n); y[:N + 2] = b; dec = 10 ** (-3 / (f * (1.7 if not mute else .16)))
     from scipy.signal import lfilter, decimate; a = np.zeros(N + 3); a[0] = 1; a[N] = -dec * .5 * (1 - fr); a[N + 1] = -dec * .5; a[N + 2] = -dec * .5 * fr; x = np.zeros(n); x[:N + 2] = b; y = decimate(lfilter([1.], a, x), O)
     body = sum(m * bp(y, q * .82, q * 1.2) for q, m in ((110, .8), (205, .9), (410, .5))); y = y * .75 + body; y[:int(.0015 * R)] *= np.linspace(0, 1, int(.0015 * R)); return y / np.abs(y).max()
+def boom(d=2.2, lo=38., hi=125., seed=1, big=1.):
+    """One heavy hit for a title (S100): a skin that drops from hi to lo, a wooden chest above it so a phone speaker hears it too, a short crack, and the room. Not a stock trailer hit"""
+    g = np.random.default_rng(seed); n = int(R * d); t = np.arange(n) / R; f = lo + (hi - lo) * np.exp(-t * 17); sub = np.sin(2 * np.pi * np.cumsum(f) / R) * np.exp(-t * (2.6 / big)); chest = sum(a * np.sin(2 * np.pi * q * t + q) * np.exp(-t * k) for q, a, k in ((92, 1., 6), (143, 1.1, 8), (187, 1., 10), (262, .85, 13), (374, .6, 17), (521, .35, 24)))
+    crack = bp(g.normal(0, 1, n), 500, 5200) * np.exp(-t * 55) * .5 + lp(g.normal(0, 1, n), 260) * np.exp(-t * 9) * 1.1; y = np.tanh(1.7 * (.62 * sub + .8 * chest) + 1.2 * crack); y[:int(.002 * R)] *= np.linspace(0, 1, int(.002 * R)); y *= np.minimum(1, (d - t) / .5); return y / np.abs(y).max()
 HIJAZ = {'string': [293.66, 311.13, 369.99, 440.0, 587.33], 'string_mute': [440.0, 293.66, 369.99, 587.33, 311.13, 392.0]}      # D hijaz = the key of our music M05: joined they climb home, not joined they are scattered
 def room(x, g, size=.22, wet=.16):
     t = tt(size * 1.6); ch = []

@@ -1087,5 +1087,23 @@
     1.0
    ]
   ]
+ },
+ "boom_1.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "خبطة تقيلة لاسم",
+    1.0
+   ]
+  ]
+ },
+ "boom_2.wav": {
+  "source": "our own synthesis, foley.py, 2026-12-28",
+  "top": [
+   [
+    "خبطة أصغر لكلمة",
+    1.0
+   ]
+  ]
  }
 }

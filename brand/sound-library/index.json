@@ -377,6 +377,16 @@
        "label": "خرز بيجري"
       },
       {
+       "file": "boom_1.wav",
+       "dur": 3.2,
+       "label": "خبطة تقيلة لاسم"
+      },
+      {
+       "file": "boom_2.wav",
+       "dur": 1.9,
+       "label": "خبطة أصغر لكلمة"
+      },
+      {
        "file": "box_close_1.wav",
        "dur": 1.38,
        "label": "صندوق بيقفل"
@@ -944,7 +954,7 @@
      ]
     }
    ],
-   "count": 121
+   "count": 123
   },
   {
    "cat": "footsteps",
