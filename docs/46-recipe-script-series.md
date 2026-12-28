@@ -82,3 +82,16 @@ The computer's checks are NOT a review. A review = every line read twice (once h
 - Built the next step on something never proven on camera; used 5 Volt before saying what a Volt is.
 - Changed the numbering and left old numbers in texts, drawings and guides.
 - Wrote a wrong count from memory in the README: count with a script, every time.
+
+## 9. What the 54 notes of 2026-12-29 taught (gaps found by comparing a recorded episode, his videos and a physics book)
+- **Prove before naming.** Nobody says «Electrons» before the experiments that force them on us: bits or liquid (closed boxes on a scale) → negative (the ray in the tube) → the same bit in every metal → loose in the wire (glitter goes on turning when the cup stops) → the name. Until then the drawing uses neutral yellow dots (`nos()` in `draw.py`).
+- **One fixed question can close a whole family of gaps.** «مين التاني؟» in every charging experiment answered why the same two tapes push once and pull once.
+- **Say no to the wrong idea in the viewer's head at the second it appears** («أكيد حد قال في سره: ده مغناطيس»), with a table of what he just saw, not four episodes later.
+- **Maths: no maths episode.** Every idea is explained where it is first needed, together with everything under it (1.5 on a ruler → a cut date → milli → 5 ÷ 1000). Keep one map of ideas, prerequisites and episodes. An episode that needs six new ideas is two episodes.
+- **Big numbers:** the sum is written on screen for 3 seconds. A number nobody can feel is turned into time (19 milliard = 600 years of counting).
+- **A lab number belongs to the episode's own machine:** the «equal start» test was run again on the network of that episode and gave 18 against 94, not the 32 against 98 of another network.
+- **Honest limits stay in the text:** a car lands beside the cat on two questions, so two questions are not enough. The hole in the example became the next step of the explanation.
+- Reviewing question number 11: which contradiction can stop the viewer here, and do we answer it?
+- **Renumbering order:** back up → move the files → every «الحلقة N», «بعد N حلقات», «آخر N حلقات», simulator file names, guide, map, notebook links → then the content. Each distance («بعد 8 حلقات») is counted again by hand.
+- **Editing many episodes at once:** `ed.py` (a key must match exactly one line, reports lost reel lines and sources without evidence), `adddraw.py` + `see.py` (new drawing seen big before it enters a page). Marking done: a list «item → words of the line that does it», the page is looked up in the built PDF, and a missing line stops everything.
+- A drawing under a line that ends in «...» must not show the answer: give it a «؟» version.
