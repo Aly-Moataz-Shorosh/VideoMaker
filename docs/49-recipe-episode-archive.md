@@ -30,6 +30,8 @@ He makes the empty folder on the disk himself: `F:\_root\output\_claude\Aly Shor
 | `manifest_epNN.jsonl` | every file: from where, size, fingerprint |
 
 ## Learned the first time (ep1)
+- Result: 26,270 files checked, 0 bad. Free space before → after (GB): C 9 → 21, D 15 → 41, E 4 → 61, G 2 → 44. Time: copy about 45 minutes, check 15, clean 12. The approved project was checked on the disk: all 194 media files are beside it.
+- After clean look for clips kept twice on the disk (`work/epNN_ram` against `input/epN`, same fingerprint): 176 files, 15 GB, one kept, list in `work/ep01_ram/ملفات_كانت_مكررة.txt`.
 - 70,000 tiny browser profiles of the renders (`puppeteer_dev_chrome_profile*`) are thrown away. `ram_bundle/public` is a LINK to `public_ram`: the tool never follows links (deleting through one would empty the library).
 - Never delete temp while `copy` / `plan` is still listing files: it stops with «file not found».
 - `clips/` in the temp folder is mostly the same files as `montage_media/` (88 of them, 14.7 GB): the tool finds the twins and keeps one.

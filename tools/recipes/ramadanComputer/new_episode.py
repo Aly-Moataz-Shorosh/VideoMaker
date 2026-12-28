@@ -5,6 +5,7 @@ sys.stdout.reconfigure(encoding='utf-8'); N = int(sys.argv[1]); H = os.path.dirn
 E = os.path.join(P, 'input', f'ep{N}'); S = os.path.join(P, 'knowledge', 'shared_montage'); M = os.path.join(H, 'montage')
 for d in ('montage_media', 'montage_work/ex', 'montage_work/src', 'montage_work/luts', 'assets/films', 'assets/templates', 'assets/thumbnail'): os.makedirs(os.path.join(E, d), exist_ok=True)
 os.makedirs(os.path.join(P, 'output', f'ep{N:02d}'), exist_ok=True); os.makedirs(os.path.join(P, 'knowledge', 'transcripts', f'ep{N:02d}', 'data'), exist_ok=True)
+os.makedirs(os.environ.get('RAM_TMP', 'G:/Temp/ram'), exist_ok=True)      # my work folder; it is deleted after every episode
 def bring(a, b):
     b = os.path.join(E, b)
     if not os.path.exists(b): shutil.copy2(os.path.join(S, a), b)
