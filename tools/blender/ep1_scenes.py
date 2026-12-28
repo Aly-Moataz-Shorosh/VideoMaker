@@ -102,7 +102,7 @@ def pw(t, K):      # piecewise linear
 _last = {}
 def rend(f, state):      # a frame whose state did not change is copied, not rendered again
     p = os.path.join(A.out, '%04d.png' % f); st = repr(state)
-    if _last.get('s') == st and os.path.exists(_last['p']): import shutil; shutil.copyfile(_last['p'], p)
+    if _last.get('s') == st and os.path.exists(_last['p']): import shutil; shutil.copyfile(_last['p'], p); _last['p'] = p      # always from the frame just before, so older pictures can be packed away while it runs
     else: render(f); _last.update(s=st, p=p)
 D, RL = 3.66, 2.10      # Aly, S27: the long tooth really goes in between two teeth (.24 deep), and one pass turns the next wheel by exactly one digit: deeper would push it further than one
 def _pt(r, b, dq): q = math.radians(b + dq); return -D + r * math.sin(q), r * math.cos(q)
@@ -250,6 +250,60 @@ if A.scene == 'rods':      # five threads, five rods, needles, a card. 0 = 1636 
         z = sm((t - 45) / 2.5) * (1 - sm((t - 50.5) / 1.5)); w = sm((t - 51) / 2) * (1 - sm((t - 60.5) / 1.5)); e = g(9.0, 2.0); look(C, (4.9 - 1.6 * w + .9 * z, -9.6 + .6 * w, 4.6 + 1.9 * w - .3 * z), (.15, .2 - .5 * w, .75 + .75 * e - .75 * w)); C.data.lens = 38 + 3 * w + 2 * z
         bpy.context.view_layer.update(); track[f] = dict(th=[P2(C, (x, WY, lift(K[i]) * (1 - abs(WY) / 3.5))) for i, x in enumerate(X)], rod=[P2(C, (x, 0, 1.7 + lift(K[i]))) for i, x in enumerate(X)], nd=[P2(C, (x, .6, 2.95)) for x in X], card=P2(C, (3.1, 1.9, 3.7)), hole=P2(C, (X[2], 1.9, 2.95)), weft=P2(C, (-3.4, WY, WZ)), end=P2(C, (3.6, WY, WZ)))
         rend(f, [round(v, 4) for v in K + [inT, inR, inN, ci, hin, cut, c1, c2, z, w, e]] + [round((t - act[-1][0]) if vis and t - act[-1][0] < 5 else 9, 3)])
+    if A.json: json.dump(track, open(A.json, 'w'))
+if A.scene == 'rods2':      # S138 S139: his own drawing. Iron = an upside down L, a knot at its end, a rope through a fixed red ring, a knot on the thread. The card pushes the iron to the right, the rope follows it through the ring, the thread climbs. 0 = 1636 s
+    import re as _re
+    T_ = _re.findall(r"'([.#]{20})'", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'motion-library', 'src', 'ram', 'Weave.tsx'), encoding='utf8').read().split('const on')[0]); TREE = T_[:24]; TREE[9] = '....############....'; COL = (8, 9, 10, 11, 12)
+    studio(); M = metals(); bpy.data.objects['wall'].location = (-9, 0, 0); bpy.data.objects['wall'].rotation_euler = (0, 0, math.pi / 2); world((.60, .62, .64), .46); area((7, -6, 7), (0, 0, 1), 4, 520, (1, .96, .9)); thr = mat('thr', '#F4F8F9', rough=.8); hot = mat('hot', '#E0872F', rough=.7); wood = mat('wood', '#8A5A34', rough=.55, bump=.25, scale=5, mix='#6B4325'); cardm = mat('cardm', '#F1F4F4', rough=.85); red = M['red']; rope = mat('rope', '#141414', rough=.8); iron = mat('iron', '#2E6E57', metal=.35, rough=.38); N = 5; X = [(i - 2) * .86 for i in range(N)]; track = {}; HOLE = 3
+    ZA, ZR, E0, YA, TR = 3.25, 1.95, .24, -2.45, 1.30      # arm height, ring height, knot above the ring at rest, left end of the arm, travel of the card
+    def tube(name, r, m, n):
+        c = bpy.data.curves.new(name, 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 5; s_ = c.splines.new('POLY'); s_.points.add(n - 1); c.materials.append(m); c.use_fill_caps = True; o = bpy.data.objects.new(name, c); sc.collection.objects.link(o); return o
+    def path(o, P):
+        for q, p in zip(o.data.splines[0].points, P): q.co = (*p, 1)
+    def ball(r, m): bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=16, radius=r); return obj('knot', bm, m, smooth=True)
+    warp = [tube('w%d' % i, .062, thr, 41) for i in range(N)]; irons = [tube('l%d' % i, .085, iron, 14) for i in range(N)]; ropes = [tube('r%d' % i, .034, rope, 22) for i in range(N)]; k1 = [ball(.13, rope) for _ in X]; k2 = [ball(.12, rope) for _ in X]
+    beam1, beam2 = obj('b1', box(5.0, .34, .34), wood, (0, -3.5, -.05), bevel=.05), obj('b2', box(5.0, .34, .34), wood, (0, 3.6, -.05), bevel=.05); rail = obj('rail', box(5.0, .10, .10), red, (0, -.62, ZR), bevel=.02); rings = []
+    for x in X:
+        bpy.ops.mesh.primitive_torus_add(major_radius=.19, minor_radius=.045, major_segments=48, minor_segments=14, location=(x, 0, ZR)); q = bpy.context.object; q.data.materials.append(red); [setattr(f_, 'use_smooth', True) for f_ in q.data.polygons]; h_ = obj('hold', box(.07, .40, .07), red, (x, -.40, ZR), bevel=.015); rings += [q, h_]
+    def card_mesh(holes):      # a card standing across the arms, one square hole per free rod
+        bm = bmesh.new(); xs = [-2.35] + [v for i in sorted(holes) for v in (X[i] - .19, X[i] + .19)] + [2.35]
+        for a, b in zip(xs[::2], xs[1::2]): bmesh.ops.create_cube(bm, size=1, matrix=mathutils.Matrix.Translation(((a + b) / 2, 0, 0)) @ mathutils.Matrix.Diagonal((b - a, .06, 1.36, 1)))
+        for i in holes:
+            for z in (.435, -.435): bmesh.ops.create_cube(bm, size=1, matrix=mathutils.Matrix.Translation((X[i], 0, z)) @ mathutils.Matrix.Diagonal((.382, .06, .49, 1)))
+        return bm
+    solid, holed = obj('solid', card_mesh([]), cardm), obj('holed', card_mesh([HOLE]), cardm); plug = obj('plug', box(.36, .05, .36), red); TR_ = TREE[2:23]; NC = len(TR_); strip = [obj('c%d' % r, card_mesh([i for i, c in enumerate(COL) if TR_[r][c] == '#']), cardm) for r in range(NC)]; lace = [tube('lace%d' % i, .022, rope, 24) for i in (0, 1)]
+    sh = obj('shuttle', box(.26, 1.0, .22), wood, bevel=.09); sh.rotation_euler = (0, 0, math.pi / 2); weft = tube('weft', .075, hot, 40); C = cam((8, -5, 5), (0, 0, 1.4), 40); WY, WZ = 1.5, .26; CY = YA - .13
+    lift = lambda k: math.hypot(TR * k, E0) - E0      # the rope keeps its length: what the iron takes above the ring, the thread gives below it
+    ROW = [(60.75 + .5 * r, .5) if r < 3 else (62.25 + (r - 3) * .16667, .16667) for r in range(NC)]      # three cards on his three words, then the strip runs
+    for f in range(A.start, A.end, A.step):
+        t = f / 30; g = lambda a, d=.6: sm((t - a) / d); inT, inR, inN = g(.1, 1.2), g(3.0, 1.0), g(9.2, 1.0); run = t >= 59.7
+        one = g(12.9, .8) * (1 - g(19.4, .8)); c1 = g(22.6, 1.0) * (1 - g(34.9, .9)); c2 = g(45.6, 1.0) * (1 - g(59.0, .6)); K = [max(one if i == 2 else 0, c1, c2 if i != HOLE else 0) for i in range(N)]; pz = 0; cur = -1; sy = 0
+        if run:
+            cur = 0
+            for r, (a, d) in enumerate(ROW):
+                if t >= a: cur = r
+            a, d = ROW[cur]; u = (t - a) / d; p = 0 if t < ROW[0][0] else 1 if cur == NC - 1 and u > .4 else sm(u / .42) * (1 - sm((u - .8) / .2)); sy = p; nxt = sm((u - .82) / .18) if cur < NC - 1 and t >= ROW[0][0] else 0; pz = cur + nxt - (1 - g(59.7, .9)) * 4.2; K = [0 if TR_[cur][c] == '#' else p for c in COL]
+        for i, x in enumerate(X):
+            h = lift(K[i]); d = TR * K[i]; path(warp[i], [(x, y, h * max(0, 1 - (abs(y) / 3.3) ** 1.25) if abs(y) < 3.3 else 0) for y in [-3.5 + 7.1 * j / 40 * inT for j in range(41)]]); up = (1 - inR) * 6; dz = d
+            L_ = YA + (1 - inN) * (-YA - .12); path(irons[i], [(x, L_ + d + (-.12 - L_) * j / 5, ZA + up) for j in range(6)] + [(x, d - .12 + .12 * math.sin(math.pi / 2 * j / 3), ZA - .12 + .12 * math.cos(math.pi / 2 * j / 3) + up) for j in range(1, 4)] + [(x, d, ZA - .12 - (ZA - .12 - ZR - E0) * j / 5 + up) for j in range(1, 6)]); irons[i].hide_render = inR <= 0
+            E_, R_, Kz = (x, d, ZR + E0), (x, 0, ZR), h; path(ropes[i], [(x, d + (0 - d) * j / 8, ZR + E0 + (-E0) * j / 8 + up) for j in range(9)] + [(x, 0, ZR + (Kz - ZR) * j / 13 + up * (1 - j / 13)) for j in range(1, 14)]); k1[i].location = (x, d, ZR + E0 + up); k2[i].location = (x, 0, Kz); [setattr(q, 'hide_render', inR <= 0) for q in (ropes[i], k1[i], k2[i])]
+        for q in rings + [rail]: q.location.z = ZR + (1 - inR) * 6; q.hide_render = inR <= 0
+        ci = g(20.4, 1.0); hin = g(40.3, .9); cut = g(42.6, .35); out2 = g(59.0, .7); solid.location = ((1 - ci) * 7 + g(39.4, .9) * -14, CY + (TR + .06) * c1, ZA); solid.hide_render = ci <= 0 or t > 40.6; holed.location = ((1 - hin) * 7 - 14 * out2, CY + (TR + .06) * c2, ZA); holed.hide_render = hin <= 0 or out2 >= 1; plug.location = (X[HOLE] + (1 - hin) * 7, CY - .5 * cut, ZA - 2.8 * cut * cut); plug.rotation_euler = (3 * cut, 0, 0); plug.hide_render = hin <= 0 or cut >= 1
+        def way(u_):      # the strip hangs from above, passes the arms, then folds away from the threads (u_ > 0 = still above)
+            if u_ >= -1.0: return CY - .02 + (TR + .06) * sy * max(0, 1 - abs(u_) / 2.6), ZA + u_, 0
+            v_ = -u_ - 1.0; return CY - .02 - .93 * v_, ZA - 1.0 - .36 * v_, -math.atan2(.93, .36)
+        for r, q in enumerate(strip): y_, z_, r_ = way((r - pz) * 1.46); q.location = (0, y_, z_); q.rotation_euler = (r_, 0, 0); q.hide_render = not run or not -4.6 < (r - pz) * 1.46 < 5
+        LP = []
+        for r, q in enumerate(strip):
+            if not q.hide_render: LP += [(q.location.y - .05 * math.cos(q.rotation_euler.x) - z_ * math.sin(q.rotation_euler.x) , q.location.z - .05 * math.sin(q.rotation_euler.x) + z_ * math.cos(q.rotation_euler.x)) for z_ in (-.66, .66)]
+        for i, q in enumerate(lace): q.hide_render = not LP; LQ = (LP + [LP[-1]] * 24)[:24] if LP else []; LP and path(q, [((-1, 1)[i] * 2.1, y_, z_) for y_, z_ in LQ])
+        act = [p for p in ((15.4, 1.3), (30.6, 1.3), (52.2, 1.5)) if t >= p[0]]; vis = bool(act) and not run
+        for q in (sh, weft): q.hide_render = not vis
+        if vis:
+            a, d = act[-1]; k = sm((t - a) / d); xh = 3.4 - 6.8 * k; gone = sm((t - a - d - 2.6) / .5) if len(act) < 3 else sm((t - 59.0) / .5); sh.location = (xh, WY, WZ); sh.hide_render = k >= 1; path(weft, [(3.2 + (max(xh, -3.2) - 3.2) * j / 39, WY + 1.4 * gone, WZ if len(act) < 3 else WZ) for j in range(40)]); weft.hide_render = gone >= 1
+        z = sm((t - 45) / 2.0) * (1 - sm((t - 50.5) / 1.5)); w = sm((t - 51) / 2) * (1 - sm((t - 58.6) / 1.2)); e = g(8.6, 1.6); q_ = g(59.6, 1.2); look(C, (10.0 - 1.6 * z - 1.6 * w, -6.6 - .6 * z + 4.6 * w - .4 * q_, 5.7 + .1 * z + 2.6 * w + .5 * q_), (0, -.05 - 1.0 * z + 1.35 * w + 1.1 * q_, .75 + .75 * e + .4 * z - 1.0 * w + .25 * q_)); C.data.lens = 40 + 7 * z + 3 * w - 3 * q_
+        bpy.context.view_layer.update(); track[f] = dict(th=[P2(C, (x, WY, lift(K[i]) * max(0, 1 - (WY / 3.3) ** 1.25))) for i, x in enumerate(X)], rod=[P2(C, (x, TR * K[i], 2.7)) for i, x in enumerate(X)], arm=[P2(C, (x, -1.4 + TR * K[i], ZA)) for i, x in enumerate(X)], ring=[P2(C, (x, 0, ZR)) for x in X], knot=[P2(C, (x, 0, lift(K[i]))) for i, x in enumerate(X)], card=P2(C, (2.3, CY, ZA + .6)), hole=P2(C, (X[HOLE], CY + (TR + .06) * c2, ZA)), weft=P2(C, (X[HOLE], WY, WZ)))
+        rend(f, [round(v, 4) for v in K + [inT, inR, inN, ci, hin, cut, c1, c2, z, w, e, q_, pz, sy, out2, g(39.4, .9)]] + [round((t - act[-1][0]) if vis and t - act[-1][0] < 5 else 9, 3), run, vis])
     if A.json: json.dump(track, open(A.json, 'w'))
 if A.scene in ('hills', 'sheep'):      # the shepherd's land and one walking sheep (24 frame loop, walks to the left)
     random.seed(9); sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 4.2; sun.angle = .02; sun.color = (1, .90, .74); so = bpy.data.objects.new('sun', sun); so.rotation_euler = (math.radians(52), 0, math.radians(-38)); sc.collection.objects.link(so); world((.42, .60, .86), .75)

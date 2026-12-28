@@ -101,3 +101,13 @@ Not from the sound only. `tools/body_on_timeline.py <prproj> <recording> <f0> <f
 - No sound without a movement you can SEE at the same moment (ep1 m20: a pencil sound at 0.2 s while the picture stayed empty for 5 s; he cut it himself). Before a build check every sound event against the clip's own frame differences, ±0.15 s.
 - What he fixes by hand in Premiere goes into the plan / sounds code at once, otherwise the next build brings the mistake back.
 - After every code change the clip has to be rendered again BEFORE a note gets its ✓ (ep1 m40: code changed at 13:21, clip from 11:32 stayed in the montage, four notes ticked, he had to ask again). `montage/helpers/stale.py` compares every scene of the present code with its clip: run it before each build.
+
+## Second round on a file he edited himself (ep1, S112–S143, 2026-12-28)
+- He cuts, trims and moves in Premiere while he sends notes. NEVER rebuild from `ep1 edited.prproj` then: `montage/helpers/his_changes.py` shows what he changed, `montage/edit_ep1.py <his save> <new file>` changes only our clips in HIS file (`round2.py`: OUT_ = clips that leave, IN_ = clips that come, everything else that was rendered again only gets a new file behind it). New files live in `montage_media/r2` under new paths: Premiere never plays an old cached sound and his old file still opens as it was. Proof = compare the two files: his camera tracks (V1, A1, A2) must show no difference.
+- His cut second → second in his file goes through the source second of his own camera clip (`where()`), because he may have removed words.
+- A screen recording beside him is cut like he cut the camera (`cut_films.py reader()`): one offset between the two files, measured on the real monitor in his shot, then the same cuts.
+- Real pages: let the browser lay the page out narrow and take the paragraph alone (`source_pages.py`), so every line is whole and big. Never crop a wide page.
+- Clothes mask over a beard: the shaded beard under the chin is dark like the cloth; `beard.py` takes out the cloth that lies between the face and the skin of the neck.
+- A mechanism: his own drawing first, then a 2D moving sketch in his colours, then 3D. The rope keeps its length (lift = distance knot–ring minus the first distance).
+- Before a build: `silent_picture.py` (sound without movement), `early.py` (label before its word), `stale.py` (clip older than its code).
+- Disk: long alpha scenes in pieces of ~230–400 frames, each made small at once (`-q:v 12`), then joined without encoding; a full 60 s scene needs 3 GB at once otherwise and Remotion stops with exit 4294967268 (= no space).

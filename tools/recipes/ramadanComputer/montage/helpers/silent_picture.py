@@ -11,7 +11,7 @@ def look(q):
     if al.max() < .06: return 'EMPTY', k, t, e
     mv = max(int((np.abs(np.diff(p, axis=0)).max(-1) > 6).sum((1, 2)).max()), int((np.abs(np.diff(al[..., 0], axis=0)) > .03).sum((1, 2)).max())); return ('STILL', k, t, e) if mv < 3 else None
 if __name__ == '__main__':
-    want = sys.argv[1:]; J = [(k, e) for k, E in S.CLIPS.items() if k in R and not k.startswith(('r-intro',)) and (not want or k in want) for e in E]
+    want = sys.argv[1:]; [R.setdefault(k, (0, 0, k)) for k in S.CLIPS]; J = [(k, e) for k, E in S.CLIPS.items() if os.path.exists(f'G:/Temp/ram/clips/{k}.mov') and not k.startswith(('r-intro',)) and (not want or k in want) for e in E]
     with TP(4) as x: out = [q for q in x.map(look, J) if q]
     print(len(J), 'sounds checked,', len(out), 'without movement')
     for kind, k, t, e in sorted(out, key=lambda q: R[q[1]][0] + q[2] * 60): print(kind, mm(R[k][0] + t * 60), k, round(t, 2), e[1], e[2])

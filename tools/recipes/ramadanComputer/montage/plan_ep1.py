@@ -1,4 +1,4 @@
-"""Episode 1 montage plan (2026-12-28). One row = one clip on his timeline (seconds in HIS cut, before the gaps of intro / separators).
+"""Episode 1 montage plan (2026-12-28, second round S112-S143 in it). He edits the Premiere file himself, so a new round never rebuilds from here: edit_ep1.py + round2.py change HIS saved file in place. One row = one clip on his timeline (seconds in HIS cut, before the gaps of intro / separators).
 id, t0, seconds, style, markers, kind (alpha = over his picture, full = whole screen, no transparency at all; a scene that starts small beside him and grows is ALPHA), what it shows. track 'idea' = Claude's own idea (its own Premiere track, S19)."""
 C = [
  # id            t0      dur   style      markers      kind   what
@@ -22,7 +22,7 @@ C = [
  ('m13',       618.8,   17.6, 'slate',    '13',        'alpha', '628 + 131 - 72 = 687 with carry, stones under it'),
  ('m14',       641.0,   20.6, 'pin',      '14 15 16',  'alpha', 'old abacuses: who, when; tens note; UCMAS label'),
  ('i-dates',   693.0,   26.0, 'plates',   'idea',      'alpha', '5 plates x 3 dates = 15'),
- ('m17',       727.4,    6.6, 'note',     '17',        'alpha', 'ask when a link is missing'),
+ ('m17',       743.25,    6.6, 'note', '17', 'alpha', 'ask when a link is missing (he moved it here himself)'),
  ('i-double',  757.0,   23.4, 'ostracon', 'idea',      'alpha', 'Egyptian doubling 3 6 12 + 3'),
  ('m18',       804.0,   16.6, 'think',    '18',        'alpha', 'with this way you can learn anything'),
  ('i-deal',    831.4,   28.6, 'plates',   'instr',     'alpha', 'division = dealing one by one'),
@@ -32,7 +32,7 @@ C = [
  ('m21',       970.0,   17.0, 'tags',     '21',        'alpha', 'France: more than 700 units'),
  ('i-earth',  1008.4,   18.4, 'globe',    'idea',      'alpha', 'pole to equator / 10 000 000'),
  ('m22',      1029.4,   31.6, 'metal',    '22 23',     'alpha', 'platinum metre, why platinum, 0.2 mm'),
- ('m24',      1066.0,   16.0, 'scale',    '24',        'alpha', 'iron weights of the Egyptian seller'),
+ ('m24',      1072.53,   9.47, 'scale', '24', 'alpha', 'iron weights: every weight moves the beam in its own frame'),
  ('r-khedive',1095.1,   10.9, 'story',    '25',        'full',  'example 7, better entrance sound'),
  ('m26',      1106.4,   11.0, 'treaty',   '26',        'alpha', '17 countries, USA among them'),
  ('m27',      1117.6,   17.4, 'space',    '27',        'alpha', 'Mars Climate Orbiter'),
@@ -46,25 +46,26 @@ C = [
  ('m33',      1283.0,    8.4, 'note',     '34',        'alpha', 'what ten means here'),
  ('m35',      1298.0,   33.4, 'studio3d', '35',        'alpha', 'ten turns push the next wheel'),
  ('m36',      1338.0,   20.0, 'studio3d', '36 37 38',  'alpha', 'three wheels, number windows, 99 -> 100'),
- ('i-real',   1361.6,   16.0, 'gate',     '39',        'alpha', 'inside a real counter, a wooden experiment'),
- ('m39',      1384.0,   24.0, 'gate',     '39',        'alpha', 'films of mechanical calculators'),
+ ('i-real',       1361.6,   16.0, 'gate', '39', 'alpha', 'inside a real counter, then Pascaline from inside: 28 + 35 = 63'),
+ ('m39',       1377.7,   30.3, 'gate', '39', 'alpha', '3 x 5: stones, then a machine with a crank, then other machines'),
  ('m40',      1412.6,    8.8, 'memory',   '40',        'alpha', 'his grandfather'),
- ('m41',      1421.4,   13.6, 'slate',    '41',        'alpha', 'did: + - x, missing: the decision'),
+ ('m41',       1421.4,   13.6, 'slate', '41', 'alpha', 'the table of the script: machine | what it took'),
+ ('m41b',      1622.4,   10.4, 'slate',    '41',        'alpha', 'the same table: the punched sheet takes the decision'),
  ('m42',      1445.6,   10.0, 'think',    '42',        'alpha', 'Programming'),
  ('m43',      1456.4,   26.0, 'sheet',    '43',        'alpha', 'three different sevens'),
  ('m44',      1499.6,   13.8, 'fixline',  '44 45',     'alpha', 'what he meant to say'),
  ('m46',      1513.4,   52.0, 'studio3d', '46',        'alpha', 'punched sheet, ink, the machine'),
- ('m47',      1567.4,   12.0, 'gate',     '47',        'alpha', 'hand loom in Egypt'),
+ ('m47',       1567.4,   15.0, 'gate', '47', 'alpha', 'Egyptian loom, kilim, woven picture'),
  ('m48',      1583.0,   26.6, 'studio3d', '48 49',     'alpha', 'thread over / under, the tree appears'),
  ('m50',      1610.4,    9.0, 'pin',      '50',        'alpha', 'Jacquard, year'),
- ('m51',      1636.0,   64.0, 'studio3d', '51-54',     'alpha', 'rods, solid card, card with a hole'),
- ('m55',      1700.0,    9.0, 'gate',     '55',        'alpha', 'real Jacquard loom'),
- ('i-rule',   1701.0,    6.4, 'note',     'idea',      'alpha', 'on the real loom the hole lifts (other side of the film)'),
+ ('m51',       1636.0,   67.2, 'studio3d', '51-54', 'alpha', 'his drawing: iron L, rope, ring, thread; then card after card draws the tree'),
+ ('m55',       1703.2,    6.0, 'gate', '55', 'alpha', 'real Jacquard loom'),
+ ('i-rule',       1703.8,    5.4, 'note', 'idea', 'alpha', 'on the real loom the hole lifts (other side of the film)'),
  ('m56',      1709.6,    4.6, 'fixline',  '56',        'alpha', 'a drawing on the loom'),
  ('m57',      1716.0,   18.4, 'think',    '57',        'alpha', 'complex = put together, black box'),
  ('m58',      1746.6,   22.4, 'blueprint','58',        'alpha', 'Babbage, 1000 numbers, 50 digits'),
  ('fix2',     1770.6,    7.0, 'slip',     '59',        'alpha', 'correction: the one built in 1991 = Difference Engine No. 2 + film'),
- ('m61',      1777.8,   27.0, 'gate',     '60-64',     'full',  'line of machines, Ada, punched cards, flag film'),
+ ('m61',       1777.8,   27.0, 'gate', '60-64', 'alpha', 'small line of machines at the bottom, the way of a card and the flag film beside him'),
  ('m62',      1804.9,    8.3, 'pin',      '62',        'alpha', 'Ada Lovelace: weaves algebra like the loom weaves flowers'),
  ('i-name',   1813.3,    8.9, 'badge',    'idea',      'alpha', 'the name computer moves from the person to the machine'),
  ('m65',      1839.9,    3.8, 'gate',     '65',        'alpha', 'Chahine, muted'),
@@ -80,7 +81,7 @@ C = [
  ('m76',      2043.6,    9.6, 'shrink',   '76',        'alpha', 'computers shrink with his hand'),
  ('r-ask',    2053.6,    9.0, 'notebook', '77',        'full',  'example 9 + open questions with clips'),
 ]
-SEP = [(220.78, 2, 'من الحجر|للرقم'), (578.97, 3, 'جمع وطرح|وضرب وقسمة'), (876.5, 4, 'الواحد ده|قد إيه؟'), (1252.6, 5, 'من الحجارة|للتروس'), (1436.92, 6, 'القرار|لمين؟'), (1867.72, 7, 'العلم|سلالم'), (1987.62, 8, 'نرجع|للكومبيوتر')]
+SEP = [(220.78, 2, 'من الحجر|للرقم'), (578.97, 3, 'جمع وطرح|وضرب وقسمة'), (876.5, 4, 'الواحد ده|قد إيه؟'), (1252.6, 5, 'من الحجارة|للتروس'), (1436.92, 6, 'برمجة|القرار'), (1867.72, 7, 'العلم|سلالم'), (1987.62, 8, 'نرجع|للكومبيوتر')]
 if __name__ == '__main__':
     import collections; full = sum(c[2] for c in C if c[5] == 'full'); print(len(C), 'clips', round(sum(c[2] for c in C)), 's, full screen', round(full), 's =', round(full / 2073.45 * 100), '% ; styles', len({c[3] for c in C}))
     e = 0

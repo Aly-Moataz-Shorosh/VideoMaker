@@ -31,9 +31,9 @@ def _(g): m = g.integers(3, 6); return at(.34, *[(i * g.uniform(.017, .022), lea
 @snd('gear_tooth')
 def _(g): return at(.6, (0, brass(g, g.uniform(.96, 1.05)), 1), (.028, brass(g, 1.21), .35), (0, modal(g, .2, [118, 205], [38, 50], [1, .6], 0), .7))
 @snd('button_down')
-def _(g): t = tt(.14); return at(.4, (0, np.sin(2 * np.pi * (3300 * t - 5200 * t * t)) * np.exp(-t * 34) * (1 + np.sin(2 * np.pi * 118 * t)), .12), (.045, modal(g, .25, [132, 236, 880], [36, 48, 90], [1, .7, .3], .5, (900, 6000), .003), 1))
+def _(g): t = tt(.14); return at(.4, (0, bp(g.normal(0, 1, len(t)), 700, 3200) * np.exp(-t * 60), .10), (.045, modal(g, .25, [132, 236, 880], [36, 48, 90], [1, .7, .3], .5, (900, 6000), .003), 1))
 @snd('button_up')
-def _(g): t = tt(.2); return at(.4, (0, np.sin(2 * np.pi * (2300 * t + 4600 * t * t)) * np.exp(-t * 22) * (1 + np.sin(2 * np.pi * 96 * t)), .16), (.05, modal(g, .2, [310, 760, 1500], [60, 80, 120], [1, .6, .3], .4), .6))
+def _(g): t = tt(.2); return at(.4, (0, bp(g.normal(0, 1, len(t)), 600, 2600) * np.exp(-t * 46), .08), (.05, modal(g, .2, [310, 760, 1500], [60, 80, 120], [1, .6, .3], .4), .6))
 @snd('thread')
 def _(g):
     f = g.choice([196, 220, 262, 294, 330, 392]) * g.uniform(.99, 1.01); n = int(R / f); b = lp(g.normal(0, 1, n), 5200); y = np.zeros(int(R * .7)); y[:n] = b
@@ -44,11 +44,9 @@ def _(g): return at(.3, (0, bead(g), 1), (g.uniform(.03, .05), bead(g), .35))
 @snd('beads_run')
 def _(g): return at(.75, *[(.03 + .55 * (i / 9) ** 1.35, bead(g), .35 + .06 * i) for i in range(10)])
 @snd('card')
-def _(g): n = int(R * .13); x = bp(g.normal(0, 1, n), 900, 6500) * env(n, (0, 0), (.004, 1), (.03, .45), (.13, 0)) * (1 + .7 * np.sin(2 * np.pi * g.uniform(48, 74) * tt(.13)[:n])); return at(.3, (0, x, 1), (.07, modal(g, .1, [270, 560], [70, 90], [1, .5], .3), .5))
+def _(g): n = int(R * .13); x = bp(g.normal(0, 1, n), 900, 6500) * env(n, (0, 0), (.004, 1), (.03, .45), (.13, 0)); return at(.3, (0, x, 1), (.07, modal(g, .1, [270, 560], [70, 90], [1, .5], .3), .5))
 @snd('cards_run')
 def _(g): return at(1.3, *[(.05 + i * .042 + g.normal(0, .003), S['card'](g), .3 + .4 * np.sin(np.pi * i / 26)) for i in range(26)])
-@snd('pencil')
-def _(g): d = g.uniform(.30, .42); n = int(R * d); x = bp(g.normal(0, 1, n), 1700, 7800) * (.55 + .45 * np.sign(np.sin(2 * np.pi * np.cumsum(g.uniform(130, 210, n)) / R))); return at(d + .15, (0, x * env(n, (0, 0), (.03, .8), (d * .6, 1), (d, 0)), 1), (0, modal(g, .06, [420, 900], [120, 150], [1, .5], .5), .5))
 @snd('circle')
 def _(g): d = .72; n = int(R * d); v = .55 + .45 * np.sin(2 * np.pi * 1.4 * tt(d) - 1.2); x = bp(g.normal(0, 1, n), 1200, 6200) * v; return at(d + .1, (0, x * env(n, (0, 0), (.05, 1), (.6, .8), (d, 0)), 1))
 @snd('clay')
@@ -68,7 +66,7 @@ def _(g):
     d = 1.15; n = int(R * d); w = g.normal(0, 1, n); e = env(n, (0, 0), (.35, .7), (.55, 1), (.8, .45), (d, 0)); fl = 1 + .5 * lp(np.repeat(g.normal(0, 1, n // 900 + 1), 900)[:n], 30); return at(d + .1, (0, lp(w, 420) * e, 2.2), (0, bp(w, 600, 2600) * e ** 2 * fl, .5))
 @snd('creak')
 def _(g):
-    d = .8; n = int(R * d); f = np.interp(np.arange(n) / n, [0, .3, .7, 1], [26, 60, 44, 88]) * g.uniform(.9, 1.1); p = (np.diff(np.floor(np.cumsum(f) / R), prepend=0) > 0) * g.uniform(.5, 1, n); h = modal(g, .09, [345, 612, 1090, 1720], [60, 75, 100, 140], [1, .9, .6, .3], .2); return fftconvolve(p * env(n, (0, 0), (.15, 1), (.6, .8), (d, 0)), h)[:n]
+    d = .8; n = int(R * d); w = g.normal(0, 1, n) * (.35 + .65 * np.abs(lp(np.repeat(g.normal(0, 1, n // 2400 + 1), 2400)[:n], 9))); h = modal(g, .09, [345, 612, 1090, 1720], [60, 75, 100, 140], [1, .9, .6, .3], .2); return fftconvolve(w * env(n, (0, 0), (.15, 1), (.6, .8), (d, 0)), h)[:n]      # S120: wood rubbing on wood, no pulses (pulses = the electric buzz he hates)
 @snd('weight')
 def _(g): return at(1.3, (0, modal(g, 1.2, [421, 1130, 1962, 3180, 4720], [5.5, 6.5, 9, 13, 19], [.7, 1, .7, .45, .2], .4), 1), (0, modal(g, .3, [120, 210], [30, 44], [1, .6], 0), .8))
 @snd('key')
@@ -87,7 +85,7 @@ def _(g): return at(.25, (0, modal(g, .18, [388, 705, 1240], [62, 80, 120], [1, 
 def _(g): d = 8; n = int(R * d); w = lp(g.normal(0, 1, n), 900); a = np.interp(np.arange(n) / R, np.linspace(0, d, 11), np.r_[0, g.uniform(.3, 1, 9), 0]); return bp(w, 120, 900) * a
 @snd('settle')         # something heavy finds its place
 def _(g): return at(.8, (0, modal(g, .5, [71, 118, 196], [15, 21, 33], [1, .8, .5], .25, (250, 1800), .012), 1), (.09, modal(g, .2, [180, 330], [50, 66], [1, .6], .2), .3))
-TAKES = {k: 6 for k in ('stone_small', 'flap', 'thread', 'bead', 'card', 'key', 'tap', 'date')}; TAKES.update({k: 4 for k in ('gear_tooth', 'pencil', 'clay', 'paper_slap', 'button_down', 'button_up', 'weight', 'settle')}); TAKES.update({'desert': 1, 'hum_on': 1, 'cloth': 3, 'creak': 3})
+TAKES = {k: 6 for k in ('stone_small', 'flap', 'thread', 'bead', 'card', 'key', 'tap', 'date')}; TAKES.update({k: 4 for k in ('gear_tooth', 'clay', 'paper_slap', 'button_down', 'button_up', 'weight', 'settle')}); TAKES.update({'desert': 1, 'hum_on': 1, 'cloth': 3, 'creak': 3})
 def string(f, d=1.6, mute=0., seed=1):
     """One plucked gut string (Karplus-Strong), exactly in tune, for things that connect or join (S73). mute 1 = a finger on it, a dot that is not joined to anything yet"""
     g = np.random.default_rng(seed); O = 4; r = R * O; per = r / f - .5; N = int(per); fr = per - N; b = g.uniform(-1, 1, N + 2); b = np.convolve(np.r_[b, b], np.ones(int(5 * O + 7 * O * mute)) / (5 * O), 'same')[:N + 2]; b -= b.mean(); k = int(.18 * N); b = b - np.roll(b, k); n = int(r * d); y = np.zeros(n); y[:N + 2] = b; dec = 10 ** (-3 / (f * (1.7 if not mute else .16)))

@@ -14,9 +14,9 @@ MV="228cda18-3625-4d2d-951e-348879e4ed93"; MA="80b8e3d5-6dca-4195-aefb-cb5f407ab
 STILL={"tpf":8475667200,"tcf":103,"still":True}; HOUR=107892*8475667200      # a still = 29.97 fps, 12 hours long, used from its first hour on
 STE='[{"channellabel":100},{"channellabel":101}]'
 from xml.sax.saxutils import escape as esc
-def build(src,dst,seqname,layers):
+def build(src,dst,seqname,layers,into=None,prepare=None):      # into = {track number of a layer: (index of an existing video track or None, index of an existing sound track or None)}: the clips join tracks that are already there (his own saved file, second round). prepare = a function that changes the project text first
     assert os.path.abspath(src).lower()!=os.path.abspath(dst).lower() and not os.path.exists(dst)
-    x=gzip.decompress(open(src,"rb").read()).decode("utf8"); n=[max(map(int,re.findall(r'ObjectID="(\d+)"',x)))]; out=[]
+    x=gzip.decompress(open(src,"rb").read()).decode("utf8"); x=prepare(x) if prepare else x; n=[max(map(int,re.findall(r'ObjectID="(\d+)"',x)))]; out=[]
     def nid(): n[0]+=1; return str(n[0])
     u=lambda:str(uuid.uuid4())
     seq=[m for m in re.finditer(r'\n\t<Sequence ObjectUID=.*?\n\t</Sequence>',x,re.S) if f"<Name>{seqname}</Name>" in m[0]]; assert len(seq)==1; sq=seq[0][0]; sq0=sq
@@ -92,20 +92,20 @@ def build(src,dst,seqname,layers):
     def get(p,v,a):
         if p not in cache: cache[p]=media(p,v,a)
         return cache[p]
-    vt_new,at_new={},{}                              # track number (0 = first new track) -> clips on it
+    st={}; vt_new,at_new={},{}                              # track number (0 = first new track) -> clips on it
     for L in sorted(layers,key=lambda q:q["at"]):
         k=L.get("track",0); s=L["at"]*F60
         if not ("video" in L or "still" in L or "adjust" in L):      # sound alone (voices, music): its own audio track, nothing linked
-            pa,da=get(L["sound"],None,L["a"]); e=s+da//F60*F60; aq=at_new.setdefault(k,[]); assert not aq or s>=aq[-1][1],"sounds overlap on new track %d"%k; aq.append((pa(s,e),e)); continue
+            pa,da=get(L["sound"],None,L["a"]); e=s+da//F60*F60; aq=at_new.setdefault(k,[]); assert not aq or s>=aq[-1][1],"sounds overlap on new track %d"%k; st[r_:=pa(s,e)]=s; aq.append((r_,e)); continue
         vq=vt_new.setdefault(k,[])
         if "adjust" in L: A=L["adjust"]; pl=lambda s,e:adjust(s,e,A["cube"],A.get("label")); e=s+A["frames"]*F60
         elif "still" in L: pl,d=get(L["still"],{**L["v"],**STILL},None); e=s+L["frames"]*F60
         else: pl,d=get(L["video"],L["v"],None); e=s+d//F60*F60
         assert not vq or s>=vq[-1][1],"layers overlap on new track %d"%k
-        vi=pl(s,e); vq.append((vi,e))
+        vi=pl(s,e); vq.append((vi,e)); st[vi]=s
         if L.get("sound"):
             pa,da=get(L["sound"],None,L["a"]); e=s+da//F60*F60; aq=at_new.setdefault(k,[]); assert not aq or s>=aq[-1][1],"sounds overlap on new track %d"%k
-            ai=pa(s,e); aq.append((ai,e)); links.append((vi,ai))
+            ai=pa(s,e); aq.append((ai,e)); st[ai]=s; links.append((vi,ai))
     items=lambda q:'<TrackItems Version="1">'+"".join(f'<TrackItem Index="{i}" ObjectRef="{r}"/>' for i,r in enumerate(q))+"</TrackItems>"
     def newtrack(old,group,q,uid,idx):
         t=re.sub(r'ObjectUID="[^"]*"',f'ObjectUID="{uid}"',old,1); tid=re.search(r"<NextTrackID>(\d+)<",group)[1]
@@ -116,6 +116,16 @@ def build(src,dst,seqname,layers):
         if i in seen: return seen[i]
         o=obj(i); seen[i]=nid(); me=seen[i]; o=re.sub(r'ObjectID="\d+"',f'ObjectID="{me}"',o,1); o=re.sub(r'ObjectRef="(\d+)"',lambda m:f'ObjectRef="{clone(m[1],seen)}"',o); out.append(o); return me
     vg,ag=vg0,ag0; mt=obj(re.search(r'<MasterTrack ObjectRef="(\d+)"',ag0)[1]); inl0=obj(re.search(r'<Inlet ObjectRef="(\d+)"',mt)[1]); inl=inl0
+    swap=[]
+    def join(track,q):      # put the clips between the ones already on this track, in time order, nothing may overlap
+        old=[]
+        for r in re.findall(r'<TrackItem Index="\d+" ObjectRef="(\d+)"/>',re.search(r'<TrackItems Version="1">.*?</TrackItems>',track,re.S)[0] if '<TrackItems Version="1">' in track else ""):
+            o=obj(r); a=re.search(r"<Start>(\d+)</Start>",o); old.append((int(a[1]) if a else 0,int(re.search(r"<End>(\d+)</End>",o)[1]),r))
+        A=sorted(old+q); assert all(b[0]>=a[1] for a,b in zip(A,A[1:])),"clips overlap: "+str([(a,b) for a,b in zip(A,A[1:]) if b[0]<a[1]][:3])
+        return re.sub(r'<TrackItems Version="1">.*?</TrackItems>|<TrackItems Version="1"/>',lambda m:items([a[2] for a in A]),track,count=1,flags=re.S)
+    for kind,tracks,new in ((0,vt,vt_new),(1,at,at_new)):
+        for k in list(new):
+            if into and k in into and into[k][kind] is not None: t0=obj(tracks[into[k][kind]]); swap.append((t0,join(t0,[(st[r],e,r) for r,e in new.pop(k)])))
     for n_,k in enumerate(sorted(vt_new)):
         nv,vg=newtrack(obj(vt[-1]),vg,[q[0] for q in vt_new[k]],u(),len(vt)+n_); out.append(nv)
     for n_,k in enumerate(sorted(at_new)):
@@ -127,7 +137,7 @@ def build(src,dst,seqname,layers):
         l=nid(); lk.append(l); out.append(f'<Link ObjectID="{l}" ClassID="149d4ea5-a7d4-4b34-9bb7-16d783904bf2" Version="1"><TrackItemGroup Version="1">{items((a,b))}</TrackItemGroup></Link>')
     sq=sq.replace("</Links>","".join(f'<Link Index="{k+i}" ObjectRef="{l}"/>' for i,l in enumerate(lk))+"</Links>",1)
     for kind,q in (("Audio",at_new),("Video",vt_new)): sq=re.sub(r'(PatchingAndTargeting\.%sPatches\w+>\[)(.*?)(\]<)'%kind,lambda m:m[1]+m[2]+',{"mNumber":-1,"mState":0}'*len(q)+m[3],sq)
-    for a,b in ((sq0,sq),(ag0,ag),(vg0,vg),(inl0,inl)): assert x.count(a)==1; x=x.replace(a,b)
+    for a,b in [(sq0,sq),(ag0,ag),(vg0,vg),(inl0,inl)]+swap: assert x.count(a)==1; x=x.replace(a,b)
     root=re.search(r"\n\t<RootProjectItem .*?\n\t</RootProjectItem>",x,re.S)[0]; c=len(re.findall(r"<Item Index",root)); x=x.replace(root,root.replace("</Items>","".join(f'<Item Index="{c+i}" ObjectURef="{b}"/>' for i,b in enumerate(bin_items))+"</Items>"))
     x=re.sub(r"<NextID>\d+</NextID>",f"<NextID>{pid[0]}</NextID>",x,1); x=x.replace("\n</PremiereData>","\n\t"+"\n\t".join(o.strip() for o in out)+"\n</PremiereData>",1)
     import xml.etree.ElementTree as ET; ET.fromstring(x)
