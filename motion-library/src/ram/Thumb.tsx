@@ -1,0 +1,22 @@
+import React from 'react';
+import {full, Img, staticFile, Ar, torn, Svg, loop} from './kit';
+import {Wall, Lino, Rough, worn, Film, Brush, usePrint, BONE, RED, INK, ACC} from './print';
+/** thumbnails of the series: his REAL picture cut out of the episode like a paper collage, the printed look of the intro, one object, at most four words. The corner at the bottom right stays free (YouTube writes the length there) */
+const WHITE = '#F3ECE2';
+const cutEdge = (c: string, n: number) => [[n, 0], [-n, 0], [0, n], [0, -n], [n * 0.7, n * 0.7], [-n * 0.7, n * 0.7], [n * 0.7, -n * 0.7], [-n * 0.7, -n * 0.7]].map(([x, y]) => `drop-shadow(${x / 2}px ${y / 2}px 0 ${c})`).join(' ');
+const Me: React.FC<{x: number; y: number; h: number; r?: number; edge?: string}> = ({x, y, h, r = 0, edge = WHITE}) => <div style={{position: 'absolute', left: x, top: y, filter: 'drop-shadow(16px 18px 18px rgba(10,4,2,.55))'}}><Img src={staticFile('print/thumb_smile.png')} style={{height: h, display: 'block', transform: `rotate(${r}deg)`, filter: `contrast(1.06) saturate(1.08) brightness(1.07) ${cutEdge(edge, 9)}`}} /></div>;
+const Word: React.FC<{x: number; y: number; w: number; h: number; s: number; bg: string; c: string; r?: number; seed: number; n?: number; dy?: number; children: React.ReactNode}> = ({x, y, w, h, s, bg, c, r = 0, seed, n = 0, dy = 0, children}) => <div style={{position: 'absolute', left: x - w / 2, top: y, width: w, height: h, transform: `rotate(${r}deg)`, filter: 'drop-shadow(0 16px 14px rgba(10,4,2,.5))'}}><div style={{...full, background: bg, clipPath: torn(seed, 2.4, 46)}} />
+  <div dir="rtl" style={{...full, ...worn(n), display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Safaa', fontWeight: 700, fontSize: s, lineHeight: 1, color: c, whiteSpace: 'nowrap', paddingBottom: dy}}>{children}</div></div>;
+const Tag: React.FC<{x: number; y: number; no: number}> = ({x, y, no}) => <div dir="rtl" style={{position: 'absolute', left: x, top: y, display: 'flex', alignItems: 'center', filter: 'drop-shadow(0 8px 8px rgba(0,0,0,.45))', transform: 'rotate(-2deg)'}}><div style={{background: BONE, color: INK, fontFamily: 'Safaa', fontWeight: 700, fontSize: 52, lineHeight: 1.25, padding: '8px 34px 16px', clipPath: torn(12, 2)}}>كومبيوتر من الصفر</div><div style={{background: RED, color: WHITE, fontFamily: 'Mont', fontWeight: 900, fontSize: 62, lineHeight: 1, padding: '12px 28px 14px', marginRight: -8, clipPath: torn(21, 3)}}>{no}</div></div>;
+/** 1: a computer without electricity: from the beads in his hands to a laptop made of gears */
+export const ThumbA: React.FC = () => { usePrint(); return <div style={{...full, background: INK, overflow: 'hidden'}}><Rough t={0} /><Wall f="wall_red" /><Brush x={1330} y={330} w={1500} h={430} k={1} n={1} r={-3} c={ACC} /><Brush x={1300} y={800} w={1400} h={420} k={1} n={2} r={2} c="#5E1710" o={0.75} />
+  <Img src={staticFile('print/thumb_laptop.png')} style={{position: 'absolute', left: 860, top: 424, width: 900, filter: 'contrast(1.08) saturate(1.12) drop-shadow(0 26px 22px rgba(10,4,2,.6))'}} />
+  <Me x={-62} y={42} h={1480} />
+  <Word x={1500} y={26} w={760} h={190} s={146} bg={INK} c={BONE} r={-1.6} seed={4} n={0} dy={18}>من غير</Word><Word x={1420} y={214} w={920} h={222} s={176} bg={WHITE} c={RED} r={1} seed={8} n={2} dy={6}>كهربا!</Word>
+  <Tag x={44} y={918} no={1} /><Film t={0} o={0.5} /></div>; };
+/** 2: the question: is this a computer? the beads inside a red ring */
+export const ThumbB: React.FC = () => { usePrint(); return <div style={{...full, background: '#C9CCCB', overflow: 'hidden'}}><Rough t={0} /><Wall f="paper_old" /><Brush x={1260} y={560} w={1700} h={640} k={1} n={1} r={-4} c={ACC} />
+  <Me x={-30} y={26} h={1720} edge="#FFFFFF" />
+  <Svg><g style={{filter: 'url(#rough)'}}><path d={loop(606, 556, 232, 98, 2, 1.1, -2.5)} fill="none" stroke={RED} strokeWidth={24} strokeLinecap="round" /><path d="M1330 760C1200 840 1010 800 900 690" fill="none" stroke={INK} strokeWidth={26} strokeLinecap="round" /><path d="M892 786L888 676L996 698" fill="none" stroke={INK} strokeWidth={26} strokeLinecap="round" strokeLinejoin="round" /></g></Svg>
+  <Tag x={1110} y={56} no={1} /><Word x={1660} y={196} w={400} h={222} s={186} bg={RED} c={WHITE} r={-3} seed={5} n={1} dy={24}>ده</Word><Word x={1440} y={408} w={920} h={250} s={128} bg={INK} c={BONE} r={1.4} seed={9} n={0} dy={20}>كومبيوتر؟</Word>
+  <Film t={0} o={0.5} /></div>; };

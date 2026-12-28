@@ -38,3 +38,8 @@ A 3D scene opens SMALL beside him, grows to the full screen, and goes back to hi
 
 ## Export (he does it, Premiere 14.3.2, GTX 1050 Ti)
 See `docs/47` «Export».
+
+## Thumbnail (made 2026-12-28 for ep1, waiting for Aly's opinion)
+- `motion-library/src/ram/Thumb.tsx` (`thumb-a`, `thumb-b`), free, no generator: his REAL frame from the episode cut out (`tools/matte.py --png`, frame chosen from a sheet of all his faces) with a white paper edge, print wall of the intro, torn strips in Safaa with at most 3 words, series tag with the episode number, one 3D object of the episode (`tools/blender/ram_thumb.py` = laptop made of the digit gear). The bottom right corner stays free for YouTube's length.
+- Words on the picture never repeat the title: title «إزاي الكومبيوتر بدأ من شوية حجارة؟», picture «من غير كهربا!».
+- Text + files: `output/ep01/` (txt with titles, description, 16 chapters, sources, pinned comment). Chapter times = his words through `ep_words.json` + 80.5 s intro + 3 s per separator.
