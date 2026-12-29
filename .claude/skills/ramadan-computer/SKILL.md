@@ -10,6 +10,7 @@ Aly Shorosh teaches how a computer is built, from counting with stones to an LLM
 **Root** `projects/2026-12-07 youtube ramadanComputer/` (not in git). **Read in this order, only what the job needs:**
 1. `knowledge/README.md` 🚩 = where we are, open things, his decisions.
 2. Scripts → README part «السكريبتات» + `knowledge/transcripts/epNN/00_اللي_اتقال_فعلا.md` of every episode already filmed (what he REALLY said beats the script).
+   Physics, philosophy or faith in a script → `knowledge/10_المعرفة/body.md` first (what is certain, what is open, sentences we never say).
 3. Montage → this file, then `docs/48` (look) and `docs/47` (Premiere, export). His rules word by word: memory `aly-ramadan-montage-rules`.
 4. Thumbnail → `docs/48` «Thumbnail». After the upload → `docs/49`.
 

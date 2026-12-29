@@ -95,3 +95,15 @@ The computer's checks are NOT a review. A review = every line read twice (once h
 - **Renumbering order:** back up → move the files → every «الحلقة N», «بعد N حلقات», «آخر N حلقات», simulator file names, guide, map, notebook links → then the content. Each distance («بعد 8 حلقات») is counted again by hand.
 - **Editing many episodes at once:** `ed.py` (a key must match exactly one line, reports lost reel lines and sources without evidence), `adddraw.py` + `see.py` (new drawing seen big before it enters a page). Marking done: a list «item → words of the line that does it», the page is looked up in the built PDF, and a missing line stops everything.
 - A drawing under a line that ends in «...» must not show the answer: give it a «؟» version.
+
+## 10. What note 127 (2026-12-29) taught: «we use it, but do we understand what it IS?»
+- **Knowledge lives apart from the script.** `knowledge/10_المعرفة/` = `body.md` (written) + a sources table built from `evidence.json` (`build.py`; copy in `tools/recipes/ramadanComputer/scripts/knowledge_build.py`): certain / open today, history by years, who moves where, sentences we never say, ideas left out and why, which book or video was read fully or partly.
+- **The skeleton of any «how do we know» story:** effect → rough explanation that already works → contradiction → deeper explanation → we can do more → what is still open. Show it first with an object on the table (a sealed box that is shaken, turned, tried with a magnet, never opened), then with the history.
+- **3 questions, never one:** does it exist, what are its qualities, what is it (ماهية). «I do not know what it is» never means «there is nothing».
+- **A word used without being explained is a gap.** `grep` every term for its first use (he caught energy, the arrow from + to −, the place of the resistor). Explain it where it is first needed, with something on the table (energy = a bottle on a thread let go at the nose).
+- **Depth is in everything:** start from what the viewer thinks he understands (a gear, his own eye), then the hard topic.
+- **Living scientists:** say the year and the person; two serious people who disagree are better than «science says».
+- **Faith in a science script:** short, sourced, announced as his own word («ده مني أنا، مش من الفيزيا»), never «science cannot explain it, so God», never open a doubt a child has not heard. Someone qualified reads it before recording.
+- **Second reader:** give the final text to Codex with: wrong statements, jumps, repeats, what to cut. Take the corrections, keep Aly's own requests, tell him what the reader would cut.
+- **Every changed line with its page** for his review: `record/changed.py <backup> 2 3 8` (copy in the starter kit), then one PDF: summary, hand tests, all lines.
+- **Page counts are a check:** the one-page guide and the map grew by a page after the edits; compare with the backup before sending.
