@@ -4,6 +4,7 @@ import glob, importlib, json, os, re, sys
 sys.stdout.reconfigure(encoding="utf8")
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from pages import P, GROUPS
+import risk
 E = {r["id"]: r["url"] for r in json.load(open(os.path.join(H, "../research/evidence.json"), encoding="utf8"))}
 LAT = re.compile(r"(?<![&#\w])[+−]?[A-Za-zÀ-ÿ0-9](?:[A-Za-zÀ-ÿ0-9 +\-−=×÷/µΩ%'’_→>]|[.,:](?=[A-Za-z0-9]))*[A-Za-z0-9%Ω]|(?<![&#\w])[+−]?[A-Za-z0-9](?![\w;])")
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;700;800&family=Nunito:wght@400;700;800&display=block" rel="stylesheet">'
@@ -42,7 +43,10 @@ td{padding:5px 8px;border-bottom:1px solid #DDE2EA;vertical-align:top}td.v{width
 .sc h3{color:var(--c);font-weight:800;font-size:15pt;margin:0 0 2px;padding-top:12px;break-after:avoid}.sc tr{break-inside:avoid}.sc td{padding:6px 8px;font-size:15pt;line-height:1.5}.e{color:#1D5FC2;text-decoration:none;font-size:9pt;white-space:nowrap}.sc td.v{width:37%;font-size:11pt;line-height:1.45;padding-top:9px}
 .d{display:block;width:100%;height:auto;max-height:122px;font-family:'Baloo Bhaijaan 2','Segoe UI Emoji',sans-serif;margin:0 0 3px}.d text{font-family:'Baloo Bhaijaan 2','Segoe UI Emoji',sans-serif}
 .cx{display:grid;gap:5px;margin-bottom:12px}.cx div{background:#F4F6FA;border-radius:12px;padding:6px 14px;font-size:12.6pt}.cx b.k{color:var(--c)}
-.gm{background:#EAF6EE;border-radius:12px;padding:7px 14px;margin-top:9px!important;font-size:12.4pt}.ty{border:2px solid #DDE2EA;border-radius:14px;padding:7px 14px;margin-bottom:8px;break-inside:avoid;font-size:12.4pt}.ty .ln{font-size:11.4pt}.ty .wr{color:#B3261E;font-weight:700}
+.gm{background:#EAF6EE;border-radius:12px;padding:7px 14px;margin-top:9px!important;font-size:12.4pt}.ty{border:2px solid #DDE2EA;border-radius:14px;padding:7px 14px;margin-bottom:8px;break-inside:avoid;font-size:12.4pt}.ty .ln{font-size:11.4pt}.ty .wr{font-weight:700}.ty.r .wr{color:#B3261E}
+.rk{border-radius:9px;padding:5px 11px 6px;margin:0 0 6px;font-size:11.4pt;line-height:1.45;color:#fff}.rk span{display:block}.rk .rt{display:block;font-size:14pt;font-weight:800}.rk.r{background:#C8102E}.rk.lv-y{background:#FFF3C4;color:#3A2A00}.rk.lv-g{background:#DDF3E4;color:#0B5A2E}.rk.s{padding:1px 11px}.rk.s .rt{font-size:11.4pt}
+tr.r>td{background:#FFECEE}tr.r>td:first-child{border-inline-start:9px solid #C8102E}.ty.r{border:4px solid #C8102E;background:#FFF5F6}.ty.lv-g{border-color:#8FD3A8}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border:3px solid #C8102E;border-radius:13px;padding:7px 13px;margin:0 0 11px;font-size:13pt}.top span{border-radius:9px;padding:2px 11px;font-weight:800}.top .r{background:#C8102E;color:#fff}.top .y{background:#FFD23F;color:#3A2A00}
 .sc td.v code{display:inline-block;max-width:100%}.sr{columns:2;column-gap:26px}.s3{columns:3;column-gap:16px}.s3 .ln{font-size:8.2pt!important;gap:0 6px!important;line-height:1.32!important}.sr .ln{break-inside:avoid;gap:0 10px;font-size:9.4pt;margin-top:1px;line-height:1.4}
 """
 
@@ -72,7 +76,16 @@ WHO = re.compile(r" ?\{([^:{}]+): ([^{}]+)\}")   # {القائل: name, book} in
 def who(t):
     assert "{" not in WHO.sub("", t), "speaker without a label: " + t
     return "".join(f'<span class="who"><b>{iso(l)}:</b> {iso(w)}</span>' for l, w in WHO.findall(t))
-def rows(r): return "".join(f"<tr><td>{iso(x[0])}{who(x[1])}</td><td class='v'>{x[2] if len(x) > 2 else ''}{iso(onscreen(WHO.sub('', x[1])))}</td></tr>" for x in r)
+def warn(K, bad, plan, lv):
+    if lv != "r": return f'<div class="rk lv-{lv} s"><b class="rt">{risk.TAG[lv]}</b><span><b>لو عاندت معاك:</b> {iso(plan)}</span></div>'
+    return f'<div class="rk {lv}"><b class="rt">{risk.TAG[lv]}</b><span><b>ممكن يحصل:</b> {iso(bad)}</span><span><b>ساعتها:</b> {iso(plan)}</span></div>'
+def mark(say, R):   # the experiment's first line carries the whole warning, its other lines only the coloured edge + the tag
+    for lv, t, K, bad, plan in R:
+        if lv != "r": continue
+        if K[0] in say: return lv, warn(K, bad, plan, lv)
+        if any(k in say for k in K[1:]): return lv, f'<div class="rk {lv} s"><b class="rt">⚠️ لسه نفس التجربة: {iso(t)}</b></div>'
+    return "", ""
+def rows(r, R=()): return "".join(f"<tr class='{mark(x[0], R)[0]}'><td>{mark(x[0], R)[1]}{iso(x[0])}{who(x[1])}</td><td class='v'>{x[2] if len(x) > 2 else ''}{iso(onscreen(WHO.sub('', x[1])))}</td></tr>" for x in r)
 def yt(v, t): return f'<a href="https://www.youtube.com/watch?v={v}">▶ {iso(t)}</a>'
 def promo(ep):   # PROMO = (why, plan B, what is missing): a missing part ending in "و" is joined to the link line
     link, m = "لازم لينكها العام يبقى جاهز قبل النشر", ep.PROMO[2] if len(ep.PROMO) > 2 else ""
@@ -89,15 +102,24 @@ def reel(ep):
 def script(ep):
     n = ep.N; c = next(g[3] for g in GROUPS if g[1] <= n <= g[2]); w = ("معانا من قبل", "هنكسب النهارده", "والحلقة الجاية محتاجاه ليه")
     cx = "".join(f'<div><b class="k">{a}:</b> {iso(b)}</div>' for a, b in zip(w, ep.CTX))
-    ty = "".join(f'<div class="ty"><b>{iso(t)}</b><br>{iso(st)}{f"<br><span class=wr>{iso(wr)}</span>" if wr else ""}<div class="ln">{"".join(yt(*v) for v in vs)}</div></div>' for t, st, vs, wr in ep.TRY)
-    body = "".join(f"<h3>{iso(t)}</h3><table>{rows(r)}</table>" for t, r in ep.S)
+    for p in risk.check(n, ep) if n > 1 else []: print("RISK", p)   # a changed line lost its experiment mark
+    R = risk.of(n); RT = {x[1]: x for x in R}; plain = lambda s: re.sub(r"\s*لسه متجربتش (?:بالإيد|في Photoshop)[.،:]?\s*", " ", s).strip()
+    calm = lambda s: re.sub(r"[^.؟!]*جرّب[^.؟!]*قبل التصوير[^.؟!]*[.؟!]\s*", "", s).strip()   # a card that is not red never says "try it before filming"
+    card = lambda t, st, vs, wr: f'<div class="ty {RT[t][0] if t in RT and RT[t][0] == "r" else "lv-" + RT[t][0] if t in RT else ""}">{warn((), RT[t][3], RT[t][4], RT[t][0]) if t in RT else ""}<b>{iso(t)}</b><br>{iso(st)}' + (f"<br><span class=wr>{iso(wr)}</span>" if wr else "") + f'<div class="ln">{"".join(yt(*v) for v in vs)}</div></div>'
+    T = [(t, st, vs, plain(wr) if t in RT and RT[t][0] == "r" else calm(plain(wr)) if t in RT else wr) for t, st, vs, wr in ep.TRY]; names = [x[0] for x in T]
+    T += [(x[1], "الطريقة مكتوبة في السكريبت نفسه، عند نفس العلامة.", [], "") for x in R if x[1] not in names and x[0] == "r"]
+    T.sort(key=lambda x: {"r": 0}.get(RT[x[0]][0], 1) if x[0] in RT else 1)   # the ones to try first come first
+    ty = "".join(card(*x) for x in T)
+    nr = sum(x[0] == "r" for x in R)
+    top = f'<div class="top"><b>قبل ما تصوّر الحلقة دي:</b><span class="r">⚠️ {nr} {"تجربة واحدة لازم تجربها" if nr == 1 else "لازم تجربهم"} بإيدك</span></div>'.replace("⚠️ 1 تجربة", "⚠️ تجربة") if nr else ""
+    body = "".join(f"<h3>{iso(t)}</h3><table>{rows(r, R)}</table>" for t, r in ep.S)
     G = {}   # several lines from the same page = one row: labels, then the link once
     for s, t in ep.SRC: G.setdefault(E[s], []).append(iso(t))
     src = "".join(f'<div class="ln"><span>{" · ".join(t)}</span><a href="{u}"><bdi dir="ltr">{host(u)}</bdi></a></div>' for u, t in G.items())
     gm = f'<p class="gm"><b>🎮 اللعبة:</b> {iso(ep.PROMO[0])}<br>{iso(promo(ep))}. ولو لسه: {iso(ep.PROMO[1])}.</p>' if hasattr(ep, "PROMO") else ""
     hd = lambda t: f'<div class="hd"><div class="no">{n}</div><h2>{iso(t)}</h2></div>'
-    return f"""<section class="sc" style="--c:{c}">{hd(ep.T_)}<div class="cx">{cx}</div><h3>{getattr(ep, "TRYT", "شوف التجربة وجرّبها قبل التصوير")}</h3>{ty}<p style="margin-top:8px"><b>محتاج:</b> {iso(ep.NEED)}</p>{gm}</section>
-<section class="sc" style="--c:{c}">{hd("السكريبت")}<p style="font-size:12pt"><b>العمود الكبير:</b> كلامك. <b>العمود الصغير:</b> اللي على الشاشة. <b>مصدر:</b> يتكتب صغير على الشاشة مع الجملة. <b>القائل:</b> صاحب الكلام أو التجربة، لو حبيت تذكر اسمه. مش جزء من كلامك. النقط (...) يعني اسكت لحظة. أي كلمة مش شبهك غيّرها.</p>{body}</section>
+    return f"""<section class="sc" style="--c:{c}">{hd(ep.T_)}{top}<div class="cx">{cx}</div><h3>التجارب</h3>{ty}<p style="margin-top:8px"><b>محتاج:</b> {iso(ep.NEED)}</p>{gm}</section>
+<section class="sc" style="--c:{c}">{hd("السكريبت")}<p style="font-size:12pt"><b>العمود الكبير:</b> كلامك. <b>العمود الصغير:</b> اللي على الشاشة. <b>مصدر:</b> يتكتب صغير على الشاشة مع الجملة. <b>القائل:</b> صاحب الكلام أو التجربة، لو حبيت تذكر اسمه. مش جزء من كلامك. النقط (...) يعني اسكت لحظة. أي كلمة مش شبهك غيّرها.</p>{top}{body}</section>
 <section class="sc" style="--c:#D42A5C">{hd(f"ريل الحلقة {n}")}<div class="idea" style="font-size:12.6pt">{iso(getattr(ep, "REEL_OWN", "كل جملة هنا مسجلة أصلا في الحلقة. بنقصها ونرتبها بس."))} <b>مكتوب على الشاشة من أول لحظة:</b> {iso(ep.REEL_TEXT)}</div>
 <table>{rows(reel(ep))}</table>{f"<h3>المصادر</h3><div class='sr{" s3" if len(ep.SRC) > 56 else ""}'>{src}</div>" if src else ""}</section>"""
 
