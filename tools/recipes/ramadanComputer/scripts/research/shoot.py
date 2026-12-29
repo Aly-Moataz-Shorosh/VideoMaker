@@ -51,6 +51,11 @@ old={r["id"]:r for r in (json.load(open(H+"/evidence.json",encoding="utf8")) if 
 json.dump(A,open(H+"/evidence.json","w",encoding="utf8"),ensure_ascii=False,indent=1)
 for r in R: print(r["id"],r["found"],r.get("err",""),(r.get("context") or "")[:330])
 from PIL import Image
+import numpy as np
+for r in R:   # the highlighted sentence must be SEEN in the picture (E534 was "found" and out of the frame)
+    if os.path.exists(f"{H}/shots/{r['id']}.png"):
+        a=np.asarray(Image.open(f"{H}/shots/{r['id']}.png").convert("RGB")).astype(int)
+        if ((a[...,0]>205)&(a[...,1]>180)&(a[...,2]<140)&(a[...,0]-a[...,2]>70)).sum()<60: print("NO YELLOW LINE IN THE PICTURE:",r["id"])
 ims=[Image.open(f"{H}/shots/{r['id']}.png").resize((480,280)) for r in R if os.path.exists(f"{H}/shots/{r['id']}.png")]
 c=Image.new("RGB",(1920,280*(-(-len(ims)//4))),"white")
 for k,i in enumerate(ims): c.paste(i,((k%4)*480,(k//4)*280))
