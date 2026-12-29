@@ -37,11 +37,13 @@ td{padding:5px 8px;border-bottom:1px solid #DDE2EA;vertical-align:top}td.v{width
 .reel{border:2.5px solid var(--c);border-radius:14px;padding:7px 14px}.nt{background:#FFF3D6;border-radius:10px;padding:5px 14px;margin-top:9px;font-size:11.6pt}
 .cv h1{font-weight:800;font-size:31pt;line-height:1.2;color:#15294B}.cv>p{font-size:14pt;margin:4px 0 14px}.st{counter-reset:s;margin:0 0 16px;padding:0;list-style:none}
 .st li{counter-increment:s;display:flex;gap:12px;font-size:14pt;padding:4px 0}.st li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:#15294B;color:#fff;font:800 13pt/30px 'Nunito';text-align:center}
+.who{display:block;margin-top:3px;font-size:10.4pt;line-height:1.4;color:#6B4200;background:#FFF3D6;border-radius:7px;padding:1px 9px;width:fit-content}
 .gr{break-inside:avoid;margin-bottom:9px}.gr h3{color:var(--c);font-weight:800;font-size:13.5pt}.gr div{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;font-size:12pt}
 .sc h3{color:var(--c);font-weight:800;font-size:15pt;margin:0 0 2px;padding-top:12px;break-after:avoid}.sc tr{break-inside:avoid}.sc td{padding:6px 8px;font-size:15pt;line-height:1.5}.e{color:#1D5FC2;text-decoration:none;font-size:9pt;white-space:nowrap}.sc td.v{width:37%;font-size:11pt;line-height:1.45;padding-top:9px}
 .d{display:block;width:100%;height:auto;max-height:122px;font-family:'Baloo Bhaijaan 2','Segoe UI Emoji',sans-serif;margin:0 0 3px}.d text{font-family:'Baloo Bhaijaan 2','Segoe UI Emoji',sans-serif}
 .cx{display:grid;gap:5px;margin-bottom:12px}.cx div{background:#F4F6FA;border-radius:12px;padding:6px 14px;font-size:12.6pt}.cx b.k{color:var(--c)}
 .gm{background:#EAF6EE;border-radius:12px;padding:7px 14px;margin-top:9px!important;font-size:12.4pt}.ty{border:2px solid #DDE2EA;border-radius:14px;padding:7px 14px;margin-bottom:8px;break-inside:avoid;font-size:12.4pt}.ty .ln{font-size:11.4pt}.ty .wr{color:#B3261E;font-weight:700}
+.sc td.v code{display:inline-block;max-width:100%}.sr{columns:2;column-gap:26px}.s3{columns:3;column-gap:16px}.s3 .ln{font-size:8.2pt!important;gap:0 6px!important;line-height:1.32!important}.sr .ln{break-inside:avoid;gap:0 10px;font-size:9.4pt;margin-top:1px;line-height:1.4}
 """
 
 def page(n):
@@ -66,7 +68,11 @@ def cover():
 def onscreen(t):
     seen = {}; t = re.sub(r" ?\[(E\d+)\]", lambda m: m[0] if seen.setdefault(E[m[1]], m[1]) == m[1] else "", t)   # the same page twice = written once
     return re.sub(r" ?\[(E\d+)\]", lambda m: f' <a class="e" href="{E[m[1]]}">مصدر: {host(E[m[1]])}</a>', t)   # [E123] in a picture = the source written small on screen
-def rows(r): return "".join(f"<tr><td>{iso(x[0])}</td><td class='v'>{x[2] if len(x) > 2 else ''}{iso(onscreen(x[1]))}</td></tr>" for x in r)
+WHO = re.compile(r" ?\{([^:{}]+): ([^{}]+)\}")   # {القائل: name, book} in a picture = who said it, small under the sentence, so Aly can name them while reading (never on screen, never spoken unless he wants)
+def who(t):
+    assert "{" not in WHO.sub("", t), "speaker without a label: " + t
+    return "".join(f'<span class="who"><b>{iso(l)}:</b> {iso(w)}</span>' for l, w in WHO.findall(t))
+def rows(r): return "".join(f"<tr><td>{iso(x[0])}{who(x[1])}</td><td class='v'>{x[2] if len(x) > 2 else ''}{iso(onscreen(WHO.sub('', x[1])))}</td></tr>" for x in r)
 def yt(v, t): return f'<a href="https://www.youtube.com/watch?v={v}">▶ {iso(t)}</a>'
 def promo(ep):   # PROMO = (why, plan B, what is missing): a missing part ending in "و" is joined to the link line
     link, m = "لازم لينكها العام يبقى جاهز قبل النشر", ep.PROMO[2] if len(ep.PROMO) > 2 else ""
@@ -85,13 +91,15 @@ def script(ep):
     cx = "".join(f'<div><b class="k">{a}:</b> {iso(b)}</div>' for a, b in zip(w, ep.CTX))
     ty = "".join(f'<div class="ty"><b>{iso(t)}</b><br>{iso(st)}{f"<br><span class=wr>{iso(wr)}</span>" if wr else ""}<div class="ln">{"".join(yt(*v) for v in vs)}</div></div>' for t, st, vs, wr in ep.TRY)
     body = "".join(f"<h3>{iso(t)}</h3><table>{rows(r)}</table>" for t, r in ep.S)
-    src = "".join(f'<div class="ln"><span>{iso(t)}</span><a href="{E[s]}"><bdi dir="ltr">{host(E[s])}</bdi></a></div>' for s, t in ep.SRC)
+    G = {}   # several lines from the same page = one row: labels, then the link once
+    for s, t in ep.SRC: G.setdefault(E[s], []).append(iso(t))
+    src = "".join(f'<div class="ln"><span>{" · ".join(t)}</span><a href="{u}"><bdi dir="ltr">{host(u)}</bdi></a></div>' for u, t in G.items())
     gm = f'<p class="gm"><b>🎮 اللعبة:</b> {iso(ep.PROMO[0])}<br>{iso(promo(ep))}. ولو لسه: {iso(ep.PROMO[1])}.</p>' if hasattr(ep, "PROMO") else ""
     hd = lambda t: f'<div class="hd"><div class="no">{n}</div><h2>{iso(t)}</h2></div>'
     return f"""<section class="sc" style="--c:{c}">{hd(ep.T_)}<div class="cx">{cx}</div><h3>{getattr(ep, "TRYT", "شوف التجربة وجرّبها قبل التصوير")}</h3>{ty}<p style="margin-top:8px"><b>محتاج:</b> {iso(ep.NEED)}</p>{gm}</section>
-<section class="sc" style="--c:{c}">{hd("السكريبت")}<p style="font-size:12pt"><b>العمود الكبير:</b> كلامك. <b>العمود الصغير:</b> اللي على الشاشة. <b>مصدر:</b> يتكتب صغير على الشاشة مع الجملة. النقط (...) يعني اسكت لحظة. أي كلمة مش شبهك غيّرها.</p>{body}</section>
+<section class="sc" style="--c:{c}">{hd("السكريبت")}<p style="font-size:12pt"><b>العمود الكبير:</b> كلامك. <b>العمود الصغير:</b> اللي على الشاشة. <b>مصدر:</b> يتكتب صغير على الشاشة مع الجملة. <b>القائل:</b> صاحب الكلام أو التجربة، لو حبيت تذكر اسمه. مش جزء من كلامك. النقط (...) يعني اسكت لحظة. أي كلمة مش شبهك غيّرها.</p>{body}</section>
 <section class="sc" style="--c:#D42A5C">{hd(f"ريل الحلقة {n}")}<div class="idea" style="font-size:12.6pt">{iso(getattr(ep, "REEL_OWN", "كل جملة هنا مسجلة أصلا في الحلقة. بنقصها ونرتبها بس."))} <b>مكتوب على الشاشة من أول لحظة:</b> {iso(ep.REEL_TEXT)}</div>
-<table>{rows(reel(ep))}</table>{f"<h3>المصادر</h3>{src}" if src else ""}</section>"""
+<table>{rows(reel(ep))}</table>{f"<h3>المصادر</h3><div class='sr{" s3" if len(ep.SRC) > 56 else ""}'>{src}</div>" if src else ""}</section>"""
 
 def tail(path):
     """how far down (pt) the text goes on the last page of the script itself (the reel page comes after it)"""

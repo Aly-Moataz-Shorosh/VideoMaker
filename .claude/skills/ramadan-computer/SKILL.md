@@ -38,6 +38,14 @@ Aly Shorosh teaches how a computer is built, from counting with stones to an LLM
 
 All montage tools take the episode from **`RAM_EP`** (`RAM_EP=2 python …`, default 2): `montage/ep.py`. New scenes of episode N live in their own files and ids (`e2-m01 …`) so nothing of episode 1 is overwritten.
 
+## Script edits after note 127 (2026-12-29)
+- Knowledge first: `knowledge/10_المعرفة/` (body.md, خريطة_الكتب) and `research/reading_science/` (mosharafa.md, notes.md). Never search again for what is there.
+- A new fact answers 4 questions: who else says it, how deep, how trusted, still true this year. Exact sentence + picture in `research/shoot.py` → next number in the README.
+- Quote = the author's own words + the situation before it + its meaning for us + `{القائل: …}`. Settled words: switch = موصّل / قاطع, door = مفتوح / مقفول.
+- Episode 8 is ONE episode (about 45 minutes at his speed), his decision, never ask. The line of his own story in it is optional, his choice.
+- Before recording 21 and 30: check the late 2026 news lines again (E582, E583, E592, E593).
+- After every edit: `build.py N` → look at the page → `check_all.py`, `edits.py check`, `record/review/check_numbers.py`; one-page guide `pages.py` and map `map30.py` follow the script. Method: `docs/46` §10–11.
+
 ## The look in ten lines (full: docs/48)
 1. Four worlds, never two in one scene: printed paper (intro, separators, outro) · night / drawn (an idea) · white 3D studio (a mechanism) · beside him in his room (most of it).
 2. Ink black, vermilion `#A82C1B`, bone `#D2B596`, amber beside him. Safaa titles, Cairo lines, Montserrat English. Arabic and English of every term together.

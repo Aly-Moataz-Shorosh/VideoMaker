@@ -563,24 +563,13 @@ def say23(ask=0):
     if not ask: return S(300, 82, s, Q(78, 36, 144, 42, "#fff", GY, 1.5) + T(150, 74, "مصري قديم", 11, "#5B6472") + f'<g transform="translate(120 39) scale(.72)">{glyph(0, 0, 2, 3)}</g>')
     for x, t, l in ((203, "二十三", "صيني"), (103, "twenty-three", "إنجليزي"), (3, "تلاتة وعشرين", "عربي")): s += Q(x, 36, 94, 42, "#fff", GY, 1.5) + T(x + 47, 59, t, 14, B, 800) + T(x + 47, 74, l, 11, "#5B6472")
     return S(300, 82, s)
-def place23():
-    s = Q(154, 4, 142, 78, "#fff", G) + glyph(177, 14, 2, 3, "ututu") + T(225, 70, "لخبطناهم: لسه 23", 14, G) + Q(4, 4, 142, 78, "#fff", R) + T(110, 40, "23", 28, INK, 800) + A(88, 31, 62, 31, R) + T(38, 40, "32", 28, R, 800) + T(75, 70, "لخبطناهم: بقت 32", 14, R)
-    return S(300, 88, s)
-def zero3(full=0):
-    s = "".join(Q(42 + 76 * i, 24, 66, 50, "#fff" if v or full else "#FFF3D6", B if v else R, 3) + T(75 + 76 * i, 60, v if v else ("0" if full else ""), 32, INK if v else R, 800) + T(75 + 76 * i, 17, l, 14) for i, (v, l) in enumerate((("2", "مية"), ("", "عشرة"), ("3", "واحد"))))
-    return S(300, 100, s, T(150, 94, "203" if full else "مفيش ولا عشرة. نكتب إيه هنا؟", 15 if not full else 18, G if full else R, 800))
-def swap10():
-    """17 + 5: ten small stones become one big"""
-    s = stone(284, 32, 14, 1) + "".join(stone(166 + 19 * (i % 6), 22 + 21 * (i // 6), 8) for i in range(12)) + f'<rect x="153" y="10" width="98" height="46" rx="16" fill="none" stroke="{R}" stroke-width="2.5" stroke-dasharray="6 5"/>'
-    s += A(146, 32, 116, 32, INK, 4) + stone(24, 32, 14, 1) + stone(56, 32, 14, 1) + stone(82, 32, 8) + stone(102, 32, 8)
-    return S(300, 84, s, T(222, 78, "17 + 5: كبير، و 12 صغيرين", 14), T(62, 78, "22", 18, G, 800))
 def abacus(*vals):
     """each column: one bead worth 5 above the bar, four beads worth 1 below; a bead counts when it touches the bar"""
-    n = len(vals); s = ""; w = 96
+    n = len(vals); q = max(len(str(v)) for v in vals); s = ""; w = 8 + 40 * q
     for i, v in enumerate(vals):
         x0 = 300 - (300 - n * w - (n - 1) * 34) / 2 - w - i * (w + 34); s += Q(x0, 4, w, 104, "#FFF7E3", INK, 3, 6) + Q(x0, 38, w, 6, INK, INK, 0, 0)
-        for j, d in enumerate((v // 10, v % 10)):
-            x = x0 + 26 + 44 * j; s += L((x, 6), (x, 106), c=GY, w=2.5); f, o = d // 5, d % 5; bead = lambda y, on: f'<ellipse cx="{x}" cy="{y}" rx="15" ry="6.2" fill="{O if on else "#E7D3AE"}" stroke="{INK}" stroke-width="1.8"/>'
+        for j, d in enumerate(map(int, str(v).zfill(q))):
+            x = x0 + 24 + 40 * j; s += L((x, 6), (x, 106), c=GY, w=2.5); f, o = d // 5, d % 5; bead = lambda y, on: f'<ellipse cx="{x}" cy="{y}" rx="15" ry="6.2" fill="{O if on else "#E7D3AE"}" stroke="{INK}" stroke-width="1.8"/>'
             s += bead(30 if f else 13, f) + "".join(bead(51 + 13 * k if k < o else 62 + 13 * k - 5, k < o) for k in range(4))
         s += T(x0 + w / 2, 126, v, 18, G if i == n - 1 and n > 1 else INK, 800)
         if i: s += A(x0 + w + 29, 56, x0 + w + 6, 56, INK, 3.5)
@@ -595,14 +584,6 @@ def units():
 def earth():
     s = C(210, 60, 52, "#D9E8FF", B, 3) + f'<ellipse cx="210" cy="60" rx="52" ry="14" fill="none" stroke="{B}" stroke-width="2" stroke-dasharray="5 5"/>' + P("M210,8 A52,52 0 0 1 262,60", R, 6) + T(210, 26, "", 10)
     return S(300, 122, s, T(74, 40, "من القطب لخط الاستواء", 13.5, R), T(74, 66, "÷ 10,000,000", 18, INK, 800), T(74, 96, "= 1 متر", 20, G, 800))
-def rulersx(a=2, b=3, ans=True):
-    """the same two rulers with 1 2 4 8 16 32 64 on them: steps add, so the numbers multiply"""
-    k = 40; X = lambda v: 30 + k * v; s = Q(12, 6, 276, 40, "#D9E8FF", B, 2.5, 4) + Q(X(a) - 16, 46, 288 - X(a) + 16, 40, "#FFE9B8", O, 2.5, 4)
-    s += "".join(L((X(v), 36), (X(v), 46), w=2) + T(X(v), 28, 2 ** v, 15, G if ans and v == a + b else INK, 800) for v in range(7)) + "".join(L((X(a + v), 46), (X(a + v), 56), w=2) + T(X(a + v), 74, 2 ** v, 15, G if ans and v == b else INK, 800) for v in range(7 - a))
-    if ans: s += C(X(a + b), 23, 14, "none", G, 3) + C(X(a + b), 69, 14, "none", G, 3)
-    else: s += C(X(a), 23, 14, "none", R, 3) + C(X(a), 69, 14, "none", R, 3)
-    return S(300, 114, s, T(150, 108, "4 × 8 = 32" if ans else "الـ 1 تحت الـ 4", 17, G if ans else R, 800))
-def steps235(): return S(300, 96, "".join(T(24 + 42 * v, 88, 2 ** v, 15, INK, 800) for v in range(7)), "".join(P(f"M{24+42*v},70 q21,-34 42,0", B if v < 2 else O, 4) for v in range(5)), T(66, 30, "خطوتين", 15, B, 800), T(171, 30, "3 خطوات", 15, O, 800))
 def crank():
     s = Q(196, 34, 60, 44, "#FFE08A", INK, 2.5, 6) + T(226, 66, "3", 30, INK, 800) + C(150, 56, 20, "#D9E8FF", B, 3) + L((150, 56), (168, 26), w=6) + C(168, 24, 7, R, INK, 2) + P("M132,26 A34,34 0 0 0 132,86", R, 3.5) + T(92, 64, "×5", 22, R, 800) + A(70, 56, 54, 56, INK, 4) + T(28, 66, "15", 28, G, 800)
     return S(300, 112, s, T(226, 100, "اكتبها مرة", 14), T(140, 108, "كل لفة جمعة", 14))
@@ -616,20 +597,88 @@ def weave7():
 def thread2():
     dk, wh = lambda x: Q(x, 6, 30, 80, INK, INK, 1, 2), lambda x: Q(x - 35, 34, 100, 24, "#fff", GY, 2.5, 3)
     return S(300, 118, wh(210), dk(210), dk(60), wh(60), T(225, 110, "اترفع: الغامق باين", 14, G), T(75, 110, "فضل مكانه: الأبيض باين", 14))
-def pens(p=(0, 0, 0, 1, 0)):
-    """a card with holes comes down on 5 standing pens"""
-    s = Q(54, 96, 192, 24, "#FFE08A", INK, 2.5, 5) + T(150, 114, "إسفنجة", 13)
-    for i, v in enumerate(p): x = 78 + 36 * i; s += Q(x - 5, 22 if v else 62, 10, 74 if v else 34, G if v else GY, INK, 1.8, 3)
-    s += Q(54, 48, 192, 14, "#F2DDB4", INK, 2.5, 3) + "".join(Q(78 + 36 * i - 8, 48, 16, 14, "#fff", INK, 1.5, 2) + Q(78 + 36 * i - 5, 22, 10, 42, G, INK, 1.8, 3) for i, v in enumerate(p) if v)
-    return S(300, 146, s, T(150, 140, "قدامه خرم؟ عدّى وفضل واقف", 14, G))
 def ladder1():
     """every machine of the episode = one step; the floors above are faint"""
     lab = ("حجر", "10 بواحد", "مسطرة", "ترس", "صندوق", "كارت"); s = ""
     for i, t in enumerate(lab): x = 252 - 40 * i; y = 116 - 17 * i; s += Q(x, y, 40, 138 - y, "#D9E8FF" if i % 2 else "#DDF3E4", INK, 2, 2) + T(x + 20, y + 14, t, 10 if len(t) < 7 else 8.5, INK, 800)
     s += "".join(L((50 - 14 * i, 34 - 9 * i), (50 - 14 * i, 25 - 9 * i), (36 - 14 * i, 25 - 9 * i), c=GY, w=2.5, d="4 4") for i in range(3))
     return S(300, 142, s, T(82, 16, "ولسه", 13, GY))
-def maths(names=0): return tower(["تفاضل وتكامل", "احتمالات", "حساب مثلثات", "جبر", "هندسة"] * names + ["؟"] * (5 - 5 * names) + ["جمع وطرح وضرب وقسمة"], 5, G)      # the floors above have no name before he says it
 
+# ---------- 2026-12-26: Aly's edits 51-72, episode 1
+def hand12():
+    """the thumb counts the 3 bones of the 4 fingers: 12 on one hand"""
+    s = P("M92,128 L92,92 L212,92 L212,128 Q212,150 190,150 L112,150 Q92,150 92,128 Z", INK, 3, SK) + f'<g transform="rotate(-30 92 120)">{Q(38, 104, 60, 24, SK, INK, 3, 12)}</g>'
+    for i, h in enumerate((24, 28, 26, 20)):
+        x = 93 + 30 * i
+        for k in range(3): y = 92 - h * (k + 1); s += Q(x, y, 28, h, SK, INK, 2.2, 5 if k < 2 else 10) + T(x + 14, y + h / 2 + 5, 3 * i + 3 - k, 14, G if k == 0 else INK, 800)
+    return S(300, 154, s, T(256, 60, "3، 6، 9، 12", 15, G), T(256, 84, "على إيد واحدة", 14))
+def nine():
+    """9 small stones and one more: the small box goes back to 0 and the big one gets 1"""
+    box = lambda x, a, b: Q(x, 58, 34, 38, "#fff", O, 2.5, 4) + Q(x + 36, 58, 34, 38, "#fff", B, 2.5, 4) + T(x + 17, 86, a, 24, O, 800) + T(x + 53, 86, b, 24, B, 800)
+    s = "".join(stone(192 + 19 * (i % 5), 18 + 19 * (i // 5), 8) for i in range(9)) + box(196, "", 9) + A(172, 77, 132, 77, INK, 4) + T(152, 64, "+1", 17, R, 800) + stone(51, 28, 15, 1) + box(34, 1, 0)
+    return S(300, 122, s, T(249, 114, "صغيرين", 13, B), T(210, 114, "كبار", 13, O), T(87, 114, "صغيرين", 13, B), T(46, 114, "كبار", 13, O))
+def ops():
+    s = "".join(stone(232 + 20 * (i % 3), 24 + 17 * (i // 3), 9) for i in range(9)) + A(212, 42, 180, 42, INK, 4)
+    return S(300, 84, s, "".join(Q(134 - 42 * i, 24, 36, 36, "#E3ECFC", B, 2.5, 8) + T(152 - 42 * i, 50, t, 25, B, 800) for i, t in enumerate("+−×÷")))
+def herd(a, b, minus=False):
+    """a stones, then b more (or b thrown away)"""
+    n = a if minus else a + b; w = 25; s = ""; x0 = 150 + (w * (n - 1) + (0 if minus else 16)) / 2
+    for i in range(n):
+        x = x0 - w * i - (0 if minus or i < a else 16); out = minus and i >= a - b
+        s += stone(x, 26, 10) + (L((x - 9, 14), (x + 9, 38), c=R, w=3.5) if out else "")
+    return S(300, 76, s, T(150, 68, f"{a} {'−' if minus else '+'} {b} = {a - b if minus else a + b}", 21, G, 800))
+def manyplates():
+    s = "".join(C(284 - 27 * c, 14 + 25 * r, 11, "#fff", GY, 2) + "".join(f'<ellipse cx="{284 - 27 * c + q:g}" cy="{14 + 25 * r + u:g}" rx="2.8" ry="1.9" fill="#7A3E1D"/>' for q, u in ((-4, 2), (4, 2), (0, -4))) for r in range(3) for c in range(11))
+    return S(300, 104, s, T(150, 97, "250 طبق: 3، 6، 9...", 17, R, 800))
+def sharejoke(ns=(1, 1, 10)):
+    s = ""
+    for i, m in enumerate(ns):
+        x = 250 - 100 * i; s += C(x, 40, 34, "#fff", R if m > 1 else GY, 3)
+        for j in range(m): a = 2 * math.pi * j / m; q = 0 if m == 1 else 22; s += f'<ellipse cx="{x + q * math.cos(a):.1f}" cy="{40 + q * math.sin(a):.1f}" rx="6" ry="4" fill="#7A3E1D" stroke="{INK}" stroke-width="1.2"/>'
+        s += T(x, 94, m, 18, R if m > 1 else INK, 800)
+    return S(300, 100, s)
+def years150():
+    """today back to 1875 = two lives of 75, one after the other"""
+    s = L((286, 46), (14, 46), w=4) + "".join(L((x, 38), (x, 54), w=4) for x in (286, 154, 22)) + "".join(P(f"M{x-6},34 Q{x-66},4 {x-126},34", c, 4) + T(x - 66, 14, "75 سنة", 15, c, 800) for x, c in ((286, B), (154, O)))
+    return S(300, 82, s, T(270, 74, "النهارده", 14), T(154, 74, "جد، وقبله جد", 13), T(30, 74, "1875", 16, R, 800))
+def natmech():
+    """the same step of 9 to 10: by hand with stones, and by the wheels"""
+    cnt = lambda x, v: "".join(Q(x + 22 * i, 56, 21, 28, "#fff", INK, 2, 3) + T(x + 10.5 + 22 * i, 77, d, 19, INK, 800) for i, d in enumerate(v))
+    s = Q(154, 4, 142, 112, "#F1FAF4", G, 2.5, 10) + Q(4, 4, 142, 112, "#EEF4FF", B, 2.5, 10) + T(225, 26, "طبيعي", 16, G, 800) + T(75, 26, "ميكانيكي", 16, B, 800)
+    s += "".join(stone(246 + 14 * (i % 3), 50 + 13 * (i // 3), 5.6) for i in range(9)) + A(232, 63, 212, 63, INK, 3) + stone(186, 63, 14, 1) + T(260, 106, "9", 16) + T(186, 106, "10", 16) + cnt(94, "09") + A(88, 70, 66, 70, INK, 3) + cnt(16, "10") + gear(77, 102, 6, 8)
+    return S(300, 120, s)
+SEV3 = (["11111", "00001", "00010", "00100", "00100"], ["11111", "00001", "01110", "00100", "00100"], ["11110", "00010", "00010", "00100", "01000"])
+def grid5(m, x, y, k, on=INK, off="#fff"): return "".join(Q(x + k * c, y + k * r, k, k, on if v == "1" else off, GY, 1, 0) for r, row in enumerate(m) for c, v in enumerate(row))
+def sevens3(): return S(300, 112, "".join(grid5(m, 212 - 100 * i, 6, 15) + T(249 - 100 * i, 104, t, 14, O, 800) for i, (m, t) in enumerate(zip(SEV3, ("واحد", "والتاني", "والتالت")))))
+def stencil(done=0):
+    """a card with holes over the squares; done = the card is lifted"""
+    x, y, k = (196, 18, 17); s = Q(x - 14, y - 13, 113, 111, "#F2DDB4", INK, 2.5, 5) + grid5(W7, x, y, k, "#fff", "#F2DDB4") + "".join(Q(x + k * c, y + k * r, k, k, "#fff", INK, 2, 1) for r, row in enumerate(W7) for c, v in enumerate(row) if v == "1")
+    s += A(172, 60, 142, 60, INK, 4) + (grid5(W7, 30, 18, 17) if done else grid5(["00000"] * 5, 30, 18, 17) + T(72, 70, "؟", 34, R))
+    return S(300, 138, s, T(238, 132, "لوّن مكان الخروم", 14), T(72, 132, "نشيل الورقة", 14))
+def inkpress():
+    """imagined: ink drops through the holes, one person turns the handle; only the card changes"""
+    s = Q(150, 8, 118, 28, "#D9E8FF", B, 2.5, 6) + T(209, 28, "حبر", 15, B, 800) + "".join(L((168 + 21 * i, 40), (168 + 21 * i, 50), c=B, w=3.5) for i in range(5)) + Q(150, 54, 118, 12, "#F2DDB4", INK, 2.2, 2) + "".join(Q(162 + 21 * i, 54, 12, 12, "#fff", INK, 1.6, 1) for i in (0, 2, 4))
+    s += Q(150, 82, 118, 9, "#fff", INK, 2, 1) + "".join(Q(162 + 21 * i, 82, 12, 9, INK, INK, 1, 0) for i in (0, 2, 4)) + gear(118, 58, 20, 10, "#FFE9B8", O) + L((118, 58), (90, 34), w=5) + C(88, 32, 7, R, INK, 2)
+    return S(300, 122, s, grid5(W7, 14, 52, 8.5) + T(36, 114, "7", 15), T(209, 114, "غيّر الورقة بس", 14, G), T(112, 114, "لفة دراع", 14, R))
+def fourcards():
+    """the real cards of Babbage's book: four places, the different one says which operation"""
+    s = ""
+    for i, (t, o) in enumerate((("+", 3), ("−", 2), ("×", 1), ("÷", 0))):
+        x = 6 + 74 * i; s += T(x + 33, 26, t, 26, B, 800) + Q(x, 36, 66, 24, "#F2DDB4", INK, 2.2, 2) + "".join(C(x + 10 + 15.3 * k, 48, 5.4, "#fff" if k == o else INK, INK, 2) for k in range(4))
+    return S(300, 86, s, T(150, 80, "المكان المختلف هو اللي بيقول: اعمل إيه", 13.5))
+def strip50():
+    d = "31415926535897932384626433832795028841971693993751"; s = "".join(Q(4, 6 + 27 * r, 292, 21, "#FFF7E3", INK, 1.8, 2) + "".join(T(12 + 11.5 * i, 22 + 27 * r, ch, 12.5, INK, 800) for i, ch in enumerate(d[25 * r:25 * r + 25])) for r in range(2))
+    return S(300, 82, s, T(150, 78, "رقم واحد، 50 خانة", 15, R, 800))
+def gapstep():
+    """the ladder with one step missing"""
+    s = ""
+    for i in range(6): x = 232 - 38 * i; y = 92 - 15 * i; s += Q(x, y, 38, 112 - y, "#fff" if i == 3 else "#DDF3E4", R if i == 3 else INK, 2.5, 2).replace("/>", ' stroke-dasharray="6 5"/>' if i == 3 else "/>")
+    return S(300, 118, s, A(118, 12, 134, 38, R, 3.5), T(172, 14, "ناقصة سلمة", 15, R, 800))
+def ladders3():
+    s = ""
+    for i, (t, c) in enumerate((("الكهربا", O), ("البرمجة", B), ("الرياضة", G))):
+        x0 = 204 - 100 * i; s += "".join(Q(x0 + 74 - 15 * k, 78 - 12 * k, 15, 90 - 78 + 12 * k, c if k < 2 else LT, GY if k > 1 else INK, 1.6, 1) for k in range(6)) + T(x0 + 48, 108, t, 14, c, 800)
+    return S(300, 114, s)
 
 # ---------- 2026-12-24: Aly's edits, episodes 2, 3 and 6
 def over(svg, *b): return svg.replace("</svg>", "".join(b) + "</svg>")
@@ -724,6 +773,373 @@ def atom():
     s += "".join(el(150 + r * math.cos(a), 56 + r * math.sin(a), 6) for r, a in ((30, .6), (30, 3.7), (50, 2.2), (50, 5.4)))
     return S(300, 130, s, T(246, 60, "القلب: +", 15, R), T(54, 60, "حواليه: −", 15, B), T(150, 126, "4 و 4: متعادلة", 15))
 
+# ---------- 2026-12-29: notes 73-126
+def sq(n=3, line=None, walk=None, q="", low=0):
+    """squares paper with buttons at 1→3, 2→5, 3→7. walk=(x, y): right, then up. line=(w, b): a ruler. low=1: a second ruler asleep on the ground"""
+    X = lambda x: 40 + 56 * x; Yy = lambda y: 150 - 14 * y; s = "".join(L((X(i), Yy(0)), (X(i), Yy(10)), c="#DDE3EC", w=1.4) for i in range(5)) + "".join(L((X(0), Yy(j)), (X(4), Yy(j)), c="#DDE3EC", w=1.4) for j in range(11))
+    s += L((X(0), Yy(10)), (X(0), Yy(0)), (X(4), Yy(0)), c=GY, w=2.5) + "".join(T(X(i), 168, i, 15) for i in range(5)) + "".join(T(26, Yy(j) + 5, j, 13) for j in (1, 3, 5, 7, 9))
+    if low: s += L((X(0), Yy(0) - 5), (X(4), Yy(0) - 5), c=O, w=9) + L((X(0), Yy(0) - 5), (X(4), Yy(0) - 5), c="#FFE9B8", w=5)
+    if line: w, b = line; s += L((X(0), Yy(b)), (X(4.25), Yy(w * 4.25 + b)), c=O, w=11) + L((X(0), Yy(b)), (X(4.25), Yy(w * 4.25 + b)), c="#FFE9B8", w=7)
+    s += "".join(C(X(x), Yy(y), 8, R, "#fff", 2) + C(X(x) - 2, Yy(y), 1.4, "#fff", "#fff", 0) + C(X(x) + 2, Yy(y), 1.4, "#fff", "#fff", 0) for x, y in ((1, 3), (2, 5), (3, 7))[:n])
+    if walk: x, y = walk; s += A(X(0), Yy(0), X(x), Yy(0), B, 4) + A(X(x), Yy(0), X(x), Yy(y) + 10, G, 4)
+    if q: s += L((X(4), Yy(0)), (X(4), Yy(9)), c=G, w=2, d="5 5") + C(X(4), Yy(9), 13, "#fff", G, 3) + T(X(4), Yy(9) + 6, q, 17, G, 800)
+    return S(300, 174, s)
+def debts():
+    """five slips «you owe 5», taken away: you are better off by 25"""
+    s = "".join(Q(242 - 58 * i, 10, 50, 40, "#FFF3D6", INK, 2, 3) + T(267 - 58 * i, 36, "عليك 5", 13) + L((246 - 58 * i, 46), (288 - 58 * i, 14), c=R, w=3) for i in range(5))
+    return S(300, 86, s, T(150, 78, "5 ديون اتشالوا: بقيت أحسن بـ 25", 16, G, 800))
+def sixes(): return S(300, 74, T(150, 36, "27.666666666666...", 27, INK, 800), L((108, 48), (108, 6), c=R, w=3, d="6 4"), T(150, 68, "حوالي 27.67", 17, G, 800))
+def loaves():
+    """two loaves cut in quarters: 8 pieces"""
+    s = ""
+    for k, x in enumerate((216, 84)):
+        s += C(x, 50, 44, "#F2DDB4", "#B9812F", 3) + L((x, 6), (x, 94), c="#B9812F", w=3) + L((x - 44, 50), (x + 44, 50), c="#B9812F", w=3)
+        s += "".join(T(x + dx * 19, 50 + dy * 19 + 7, 4 * k + i + 1, 20, INK, 800) for i, (dx, dy) in enumerate(((1, -1), (-1, -1), (1, 1), (-1, 1))))
+    return S(300, 122, s, T(150, 116, "رغيفين، بالربع: يكفوا 8", 16, G, 800))
+def gears3(ans=1):
+    """30, 15 and 5 teeth: one turn on the right = 2 turns = 6 turns"""
+    s = gear(244, 52, 42, 30, "#FFE9B8", O) + gear(144, 52, 21, 15, "#D9E8FF", B, .13) + gear(54, 52, 9, 5, "#DDF3E4", G, .2)
+    for x, t, c in ((244, "لفة واحدة", O), (144, "لفتين", B), (54, "6 لفات" if ans else "؟", G)): s += T(x, 122, t, 16 if t != "؟" else 20, c, 800)
+    s += A(192, 58, 175, 58, INK, 3) + A(112, 58, 74, 58, INK, 3) + T(183, 40, "×2", 16, INK, 800) + T(93, 40, "×3", 16, INK, 800)
+    return S(300, 128, s)
+def rim():
+    """a ruler on the edge of a plate: a gap from far, no gap when you go close"""
+    s = C(222, 104, 62, "#fff", GY, 4) + C(222, 104, 50, "#F4F6FA", LT, 2) + Q(152, 28, 140, 12, "#FFE9B8", O, 2, 2) + C(222, 42, 13, "none", R, 3)
+    s += f'<clipPath id="rimc"><circle cx="78" cy="62" r="52"/></clipPath><g clip-path="url(#rimc)">' + Q(20, 4, 120, 56, "#FFE9B8", O, 3, 0) + P("M20,63 Q78,60 136,63 L136,120 L20,120 Z", GY, 4, "#fff") + "</g>" + C(78, 62, 52, "none", R, 3.5)
+    return f'<svg class="d" viewBox="0 0 300 152" style="aspect-ratio:300/152;overflow:hidden" xmlns="http://www.w3.org/2000/svg">' + s + Q(150, 118, 150, 40, "#fff", "#fff", 0, 0) + T(222, 142, "من بعيد: فيه فراغ", 15) + T(78, 142, "من قريب: لازقة", 15, G) + "</svg>"
+def who2():
+    """who is the other one? both tapes pulled off the table (same colour) | one tape pulled off the other (two colours)"""
+    s = Q(160, 92, 136, 12, "#C99A5B", INK, 2, 2) + L((150, 6), (150, 128), c=LT, w=2)
+    for x in (200, 256): s += P(f"M{x},84 Q{x - 3},56 {x},22", O, 13) + P(f"M{x},84 Q{x - 3},56 {x},22", "#FFE9B8", 9) + "".join(C(x - 1.5, y, 5.5, B, "#fff", 1.2) for y in (36, 54, 72)) + A(x + 17, 74, x + 17, 34, INK, 3)
+    for x, c, q in ((96, B, 1), (54, R, -1)): s += P(f"M{x - q * 8},96 Q{x},60 {x},22", O, 13) + P(f"M{x - q * 8},96 Q{x},60 {x},22", "#FFE9B8", 9) + "".join(C(x - q * k, y, 5.5, c, "#fff", 1.2) for k, y in ((0, 36), (1, 54), (3, 72)))
+    s += A(112, 58, 136, 58, INK, 3) + A(38, 58, 14, 58, INK, 3)
+    return S(300, 130, s, T(228, 124, "التاني: الترابيزة", 15), T(75, 124, "التاني: أخوه", 15))
+def tape3():
+    """a tape from the table is the judge: it pushes one of the pair and pulls the other"""
+    s = L((40, 10), (260, 10), w=4)
+    for x, e, c in ((236, 256, B), (150, 150, B), (64, 84, R)): s += P(f"M{x},12 Q{x},52 {e},98", O, 13) + P(f"M{x},12 Q{x},52 {e},98", "#FFE9B8", 9) + "".join(C(x + (e - x) * k, y, 6, c, "#fff", 1.2) for k, y in ((.08, 34), (.3, 56), (.62, 78)))
+    s += A(200, 56, 220, 56, R, 4) + A(100, 56, 122, 56, G, 4)
+    return S(300, 126, s, T(150, 120, "من الترابيزة", 14), T(244, 120, "زقّه", 16, R, 800), T(74, 120, "شدّه", 16, G, 800))
+def nos(svg):
+    """the same drawing before we know WHO moves: no + and no −, only yellow bits (charge) and grey bits (metal)"""
+    svg = re.sub(r'<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)" fill="#2468D8" stroke="#fff" stroke-width="1.2"/><polyline [^>]*?stroke="#fff"[^>]*?/>', lambda m: C(float(m[1]), float(m[2]), float(m[3]), Y, INK, 1.6), svg)
+    svg = re.sub(r'<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)" fill="#E23B3B" stroke="#fff" stroke-width="1.2"/>(?:<polyline [^>]*?stroke="#fff"[^>]*?/>){2}', lambda m: C(float(m[1]), float(m[2]), float(m[3]) * .8, "#8791A1", INK, 1.4), svg)
+    return svg.replace("والسالب بيفضل", "والشحنة بتفضل").replace("السالب اتزحم، وبيزق بعضه", "الشحنة اتزحمت، وبتزق بعضها").replace("لقى سكة", "لقت سكة")
+def rul10(v=1.5, n=2, strips=(), lab="", ask=0):
+    """a ruler with 10 small steps between every two numbers, and a finger on v. strips = papers laid one after the other"""
+    k = 268 / n; X = lambda a: 16 + k * a; s = Q(8, 40, 284, 46, "#FFE9B8", O, 2.5, 4)
+    for i in range(10 * n + 1): s += L((X(i / 10), 40), (X(i / 10), 58 if i % 10 == 0 else 53 if i % 5 == 0 else 48), w=2.4 if i % 10 == 0 else 1.4)
+    s += "".join(T(X(i), 78, i, 17, INK, 800, "middle" if 0 < i < n else "start" if i == 0 else "end") for i in range(n + 1)); a = 0
+    for i, p in enumerate(strips): s += Q(X(a) + 1, 14, k * p - 2, 22, ("#BFEBCF", "#D9E8FF", "#FBD0D0")[i % 3], INK, 2, 2) + T(X(a + p / 2), 31, p, 15); a += p
+    if not strips: s += A(X(v), 8, X(v), 36, R, 4) + T(X(v) + (30 if v < n * .75 else -30), 24, v, 22, R, 800)
+    else: s += A(X(a), 112, X(a), 90, R, 4) + T(X(a) - 30, 110, "؟" if ask else f"{a:g}", 21, R, 800)
+    return S(300, (116 if strips else 90) + (22 if lab else 0), s, T(150, 108, lab, 16) if lab and not strips else "")
+def coins():
+    """six coins touching: hit the first, only the last one leaves"""
+    s = "".join(C(214 - 30 * i, 44, 15, "#FFE08A", O, 2.5) + T(214 - 30 * i, 49, "1", 14, O, 800) for i in range(5)) + C(34, 44, 15, "#FFE08A", O, 2.5) + T(34, 49, "1", 14, O, 800)
+    s += T(268, 54, "👈", 30) + A(76, 44, 54, 44, G, 4) + L((20, 62), (285, 62), c=GY, w=3)
+    return S(300, 92, s, T(254, 86, "خبطت الأول", 14), T(48, 86, "طلع الأخير", 14, G))
+def probes():
+    """both leads on one side = 0, one on each side = 1.5"""
+    s = ""
+    for x, v, t, c in ((228, "1.5", "ناحية وناحية", G), (76, "0", "الاتنين على ناحية", R)):
+        s += batt(x, 84, 58, 34) + Q(x - 30, 4, 60, 30, "#DCEBD8", INK, 2.5, 5) + T(x, 26, v, 19, INK, 800)
+        s += L((x + 20, 34), (x + 36, 44), (x + 36, 50), (x + 5, 50), c=R, w=3) + (L((x - 20, 34), (x - 40, 50), (x - 40, 122), (x, 122), (x, 114), c=INK, w=3) if v != "0" else L((x - 20, 34), (x - 36, 44), (x - 36, 50), (x - 5, 50), c=INK, w=3))
+        s += T(x, 144, t, 14, c)
+    return S(300, 148, s)
+def same2():
+    """the current before the lamp and after it: the same number"""
+    s = L((60, 96), (60, 40), (110, 40), c=R) + L((190, 40), (240, 40), (240, 96), c=R) + L((60, 96), (110, 96), c=R) + L((190, 96), (240, 96), c=R)
+    s += Q(110, 24, 80, 32, "#DCEBD8", INK, 2.5, 5) + Q(110, 80, 80, 32, "#DCEBD8", INK, 2.5, 5) + T(150, 46, "نفس الرقم", 15) + T(150, 102, "نفس الرقم", 15) + bulb(240, 68, 1) + batt(60, 68, 50, 32)
+    return S(300, 122, s, T(150, 16, "قبل اللمبة", 14, B), T(150, 74, "بعد اللمبة", 14, B))
+def boxes4(ans=0):
+    """four closed boxes, only their weights are known"""
+    s = ""
+    for i, w in enumerate((10, 15, 25, 30)):
+        x = 228 - 74 * i; s += Q(x, 12, 62, 40, "#E0B880", INK, 2.5, 4) + L((x, 24), (x + 62, 24), c="#B9812F", w=2) + T(x + 31, 45, "؟" if not ans else f"{w // 5} × 5", 19 if not ans else 15, INK, 800) + T(x + 31, 78, w, 21, B, 800)
+    return S(300, 88 + (22 if ans else 0), s, T(150, 104, "البلية الواحدة: 5", 17, G, 800) if ans else "")
+def tube(mode="light"):
+    """light = torch and magnet: the light goes straight | beam = the ray in the tube bends with a magnet | plus = it bends to the + and away from the −"""
+    if mode == "light": return S(300, 112, T(268, 58, "🔦", 34), L((236, 47), (52, 47), c=Y, w=9), Q(34, 14, 14, 66, "#C9CFDA", INK, 2, 2), T(146, 30, "🧲", 30), T(150, 104, "النور: ولا اتهز", 16, R))
+    s = P("M36,20 H250 A30,30 0 0 1 250,80 H36 A30,30 0 0 1 36,20 Z", INK, 3, "#F1F7FF")
+    s += P("M278,50 H160 Q90,50 34,36" if mode == "plus" else "M278,50 H160 Q90,50 34,70", G, 6)
+    if mode == "plus": s += Q(90, 2, 92, 13, "#FBD5D5", R, 2.5, 3) + T(136, 14, "+", 18, R, 800) + Q(90, 85, 92, 13, "#D9E8FF", B, 2.5, 3) + T(136, 98, "−", 18, B, 800)
+    else: s += T(120, 44, "🧲", 30)
+    return S(300, 126, s, T(150, 120, "مال على الـ +، وبعد عن الـ −" if mode == "plus" else "الشعاع: مال!", 16, G))
+def glitter():
+    """the cup stops, the water goes on: what is loose keeps moving"""
+    s = Q(98, 12, 104, 84, "#EAF2FF", INK, 3, 10) + "".join(f'<circle cx="{150 + r * math.cos(a):.1f}" cy="{54 + r * .7 * math.sin(a):.1f}" r="3.4" fill="{c}"/>' for r, a, c in ((36, .3, O), (36, 1.6, R), (36, 2.9, B), (36, 4.2, G), (36, 5.4, V), (20, .9, R), (20, 2.6, O), (20, 4.6, B)))
+    s += P("M112,40 Q150,4 188,40", G, 3.5) + A(184, 34, 190, 44, G, 3.5) + T(58, 60, "✋", 34)
+    return S(300, 124, s, T(150, 118, "الكوباية وقفت، والميّه مكمّلة", 16, G))
+def coilstop():
+    """a spinning coil stops at once and the meter jumps, with no battery"""
+    s = "".join(f'<ellipse cx="208" cy="48" rx="{52 - 5 * i}" ry="{38 - 4 * i}" fill="none" stroke="#E07B39" stroke-width="3.5"/>' for i in range(4)) + "".join(el(208 + 45 * math.cos(a), 48 + 32 * math.sin(a), 5.5) for a in (.4, 1.7, 3.1, 4.5)) + T(208, 60, "✋", 30)
+    s += L((160, 62), (112, 62), c=INK) + L((170, 76), (112, 76), c=INK) + Q(14, 18, 98, 70, Y, INK, 3, 10) + P("M28,72 A36,36 0 0 1 98,72", INK, 2.5, "#fff") + L((63, 72), (86, 46), c=R, w=4) + C(63, 72, 4, INK, INK, 1)
+    return S(300, 120, s, T(208, 114, "لفة سلك وقفت فجأة", 14), T(63, 114, "طلّع رقم!", 15, R, 800))
+def sure(p=.92, lab="متأكدين أوي"):
+    """how sure are we: the gauge of episode 1"""
+    X = lambda a, r: (150 + r * math.cos(math.pi * (1 - a)), 92 - r * math.sin(math.pi * (1 - a))); s = ""
+    for a, b, c in ((0, .33, "#FBD0D0"), (.33, .66, "#FFE9B8"), (.66, 1, "#BFEBCF")): s += f'<path d="M{X(a, 78)[0]:.1f},{X(a, 78)[1]:.1f} A78,78 0 0 1 {X(b, 78)[0]:.1f},{X(b, 78)[1]:.1f} L{X(b, 48)[0]:.1f},{X(b, 48)[1]:.1f} A48,48 0 0 0 {X(a, 48)[0]:.1f},{X(a, 48)[1]:.1f} Z" fill="{c}" stroke="{INK}" stroke-width="2"/>'
+    s += L((150, 92), X(p, 62), c=R, w=5) + C(150, 92, 7, INK, INK, 1) + T(36, 108, "تخمين", 14, R) + T(264, 108, "متأكدين", 14, G)
+    return S(300, 126, s, T(150, 120, lab, 16, G if p > .6 else O, 800))
+def shake():
+    """electrons are held up by the atoms and leave them some of their energy: the atoms tremble"""
+    s = ""
+    for i in range(5):
+        x = 36 + 57 * i; s += "".join(P(f"M{x + q * 17},{22} q{q * 6},10 0,20 q{-q * 6},10 0,20", R, 2.5) for q in (-1, 1)) + C(x, 42, 12, "#F28B50", R, 2.5)
+        if i < 4: s += el(x + 28, 42 + (13 if i % 2 else -13), 6.5)
+    return S(300, 98, s, T(150, 92, "الـ Atoms بترتعش: سخونة", 16, R))
+def pencil():
+    """the same lead: wires near = bright, wires far = dim"""
+    s = ""
+    for y, a, b, on in ((36, 196, 236, 1), (100, 74, 236, .28)): s += Q(60, y - 5, 190, 10, "#4A5262", INK, 1.5, 3) + P(f"M{a},{y - 5} V{y - 26} H26 V{y - 8}", R, 3) + P(f"M{b},{y - 5} V{y - 26} H280 V{y + 4}", R, 3) + bulb(26, y, on, 12)
+    return S(300, 122, s, T(216, 62, "قريبين", 14, G), T(156, 122, "بعاد: السكة أطول، بتزنق أكتر", 14, R))
+def house(kind="row"):
+    """two lamps, one taken out: one behind the other = both off, side by side = the other stays on"""
+    if kind == "row": s = L((40, 44), (40, 16), (96, 16)) + L((124, 16), (176, 16)) + L((204, 16), (262, 16), (262, 100), (40, 100), (40, 80)) + bulb(110, 24, 0, 14) + Q(174, 8, 32, 32, "#fff", R, 2.5, 6) + T(190, 32, "✋", 18)
+    else: s = L((40, 44), (40, 16), (262, 16), (262, 34), c=R) + L((262, 66), (262, 100), (40, 100), (40, 80), c=R) + L((160, 16), (160, 40)) + L((160, 72), (160, 100)) + bulb(262, 50, 1, 14) + Q(144, 40, 32, 32, "#fff", R, 2.5, 6) + T(160, 64, "✋", 18)
+    return S(300, 128, s, batt(40, 62, 40, 30), T(150, 124, "ورا بعض: الاتنين طفوا" if kind == "row" else "جنب بعض: التانية ولا هنا", 16, R if kind == "row" else G))
+def mags(k="flip"):
+    """flip = pull, then push | cut = every half has two ends again"""
+    m = lambda x, y, w, r: Q(x, y, w / 2, 24, "#E23B3B" if r else "#2468D8", INK, 2, 2) + Q(x + w / 2, y, w / 2, 24, "#2468D8" if r else "#E23B3B", INK, 2, 2)
+    if k == "flip": return S(300, 104, m(160, 8, 56, 1), m(236, 8, 56, 1), T(226, 26, "", 10), T(226, 56, "شدوا بعض", 15, G), m(8, 8, 56, 1), m(84, 8, 56, 0), A(66, 72, 40, 72, R, 3.5), A(82, 72, 108, 72, R, 3.5), T(74, 56, "قلبت واحد: زقوا", 15, R), T(150, 26, "", 10))
+    return S(300, 104, m(166, 20, 128, 1), A(158, 32, 132, 32, INK, 4), m(70, 20, 56, 1), m(4, 20, 56, 1), T(230, 70, "ناحيتين", 15), T(65, 70, "كل نص: ناحيتين تاني", 15, R), T(150, 98, "مفيش ناحية لوحدها", 15, INK, 800))
+def needle():
+    """a rubbed needle on a cork turns by itself"""
+    s = f'<ellipse cx="150" cy="60" rx="92" ry="42" fill="#D9EEFF" stroke="{INK}" stroke-width="3"/><ellipse cx="150" cy="60" rx="22" ry="14" fill="#C99A5B" stroke="{INK}" stroke-width="2"/>' + L((150, 94), (150, 30), c="#8791A1", w=5) + P("M146,40 L150,24 L154,40 Z", R, 2, R) + P("M196,44 Q206,60 192,78", G, 3) + A(195, 74, 188, 82, G, 3)
+    return S(300, 128, s, T(150, 13, "شمال", 15, R), T(150, 124, "لفّت لوحدها، وبترجع كل مرة", 16, G))
+def wavepen():
+    """a pen going up and down in its place, somebody pulls the paper: the wave draws itself"""
+    s = Q(14, 14, 226, 84, "#fff", GY, 2, 2) + "".join(L((14, y), (240, y), c="#E8ECF2", w=1.2) for y in (35, 56, 77)) + L(*[(20 + x, 56 - 30 * math.sin((214 - x) / 17)) for x in range(0, 215, 3)], c=B, w=4)
+    s += T(248, 52, "✏️", 28) + A(276, 56, 276, 22, G, 3.5) + A(276, 56, 276, 90, G, 3.5) + A(120, 112, 60, 112, O, 4)
+    return S(300, 136, s, T(186, 117, "الورقة بتتسحب", 14, O), T(272, 112, "القلم", 14, G))
+def acdc():
+    s = L(*[(166 + x, 40 - 24 * math.sin(x / 9)) for x in range(0, 125, 3)], c=B, w=4) + L((166, 40), (291, 40), c=GY, w=1.5, d="4 4") + L((14, 22), (134, 22), c=G, w=4) + L((14, 40), (134, 40), c=GY, w=1.5, d="4 4")
+    return S(300, 118, s, T(228, 88, "AC", 21, B, 800), T(228, 110, "الحيطة: رايحة جاية", 14), T(74, 88, "DC", 21, G, 800), T(74, 110, "البطارية: اتجاه واحد", 14))
+def trafo():
+    """two coils that do not touch: many turns 220, few turns 5"""
+    s = "".join(f'<ellipse cx="200" cy="{16 + 9 * i}" rx="30" ry="6" fill="none" stroke="#E07B39" stroke-width="3"/>' for i in range(8)) + "".join(f'<ellipse cx="92" cy="{34 + 12 * i}" rx="30" ry="6" fill="none" stroke="#E07B39" stroke-width="3"/>' for i in range(3))
+    s += "".join(P(f"M{x},{y} q-7,8 0,16 q7,8 0,16", B, 2.5) for x, y in ((156, 30), (140, 30)))
+    return S(300, 126, s, T(264, 54, "220", 24, R, 800), T(32, 54, "5", 26, G, 800), T(202, 104, "لفات كتير", 14), T(92, 104, "لفات أقل", 14), T(148, 122, "ومش لامسين بعض", 14, B))
+def watt52():
+    """5 rows of 2 dates = 10 Watt"""
+    s = "".join(f'<ellipse cx="{x}" cy="{15 + 16 * i}" rx="13" ry="6" fill="#7A3E1D" stroke="{INK}" stroke-width="1.2"/>' for i in range(5) for x in (186, 220))
+    return S(300, 118, s, Q(162, 3, 82, 89, "none", O, 2.5, 6), T(272, 52, "5 V", 17, B), T(203, 112, "2 A", 17, B), T(82, 58, "10 Watt", 25, G, 800))
+def drift():
+    """charges in the wall wire stay in their place and shake"""
+    s = Q(10, 24, 280, 34, "#F2C9A5", "#E07B39", 2.5, 16) + "".join(el(42 + 54 * i, 41, 8) + A(42 + 54 * i - 11, 14, 42 + 54 * i - 24, 14, B, 2.4) + A(42 + 54 * i + 11, 14, 42 + 54 * i + 24, 14, B, 2.4) for i in range(5))
+    return S(300, 88, s, T(150, 82, "في مكانهم، بيترجّوا رايح جاي", 16))
+def bridge():
+    """four one-way doors: whatever side the battery is on, the lamp gets one direction"""
+    N = {"l": (70, 62), "r": (170, 62), "t": (120, 16), "b": (120, 108)}; s = ""
+    for a, b, hot in (("l", "t", 1), ("r", "t", 0), ("b", "l", 0), ("b", "r", 1)):
+        (x1, y1), (x2, y2) = N[a], N[b]; mx, my = (x1 + x2) / 2, (y1 + y2) / 2; g = math.degrees(math.atan2(y2 - y1, x2 - x1)); c = R if hot else GY
+        s += L((x1, y1), (x2, y2), c=c) + f'<g transform="translate({mx:.1f},{my:.1f}) rotate({g:.1f})">' + P("M-9,-11 L-9,11 L9,0 Z", c, 2.5, "#FFE08A" if hot else "#fff") + L((10, -11), (10, 11), c=c, w=4) + "</g>"
+    s += L(N["t"], (120, 6), (250, 6), (250, 42), c=R) + L((250, 80), (250, 120), (120, 120), N["b"], c=R) + bulb(250, 61, 1, 15) + L(N["l"], (30, 62), c=R) + L(N["r"], (196, 62), c=R) + T(16, 70, "⇄", 24, B) + T(205, 70, "⇄", 22, B)
+    return S(300, 146, s, T(150, 142, "أقلب زي ما أنا عايز: منورة", 16, G))
+def smooth():
+    """after the four doors: bumps. after the cup: almost a line"""
+    s = P("M160,70 " + " ".join(f"L{160 + x},{70 - 46 * abs(math.sin(x / 14)):.1f}" for x in range(0, 133, 3)), B, 4) + P("M8,28 Q30,40 34,28 Q56,40 60,28 Q82,40 86,28 Q108,40 112,28 L120,33", G, 4) + L((8, 70), (120, 70), c=GY, w=1.5, d="4 4") + L((160, 70), (292, 70), c=GY, w=1.5, d="4 4") + A(154, 40, 130, 40, INK, 3.5)
+    return S(300, 100, s, T(226, 94, "بعد الأبواب", 15), T(64, 94, "بعد الكوباية", 15, G))
+def amp():
+    """a tiny wave on the handle, the same shape comes out big"""
+    w = lambda x0, n, a, c: P("M" + " L".join(f"{x0 + x},{50 - a * math.sin(x / 7) * (1 - .4 * math.sin(x / 19)):.1f}" for x in range(0, n, 2)), c, 3.5)
+    return S(300, 120, w(214, 76, 6, B), A(208, 50, 190, 50, INK, 3), Q(130, 26, 58, 48, "#D9E8FF", B, 2.5, 8), T(159, 57, "🚪", 26), A(126, 50, 108, 50, INK, 3), w(12, 92, 30, G), T(252, 114, "صوتك", 15, B), T(58, 114, "السماعة", 15, G))
+def holes(bits="01101"):
+    """a card with holes between two foils: a hole = the foils touch = the lamp is on"""
+    s = Q(20, 44, 260, 20, "#F2DDB4", INK, 2, 2); X = lambda i: 46 + 52 * i
+    for i, b in enumerate(bits): s += (Q(X(i) - 11, 44, 22, 20, "#fff", INK, 2, 10) + L((X(i), 38), (X(i), 70), c="#AEB6C2", w=6) if b == "1" else "") + bulb(X(i), 16, int(b), 9) + T(X(i), 102, b, 22, G if b == "1" else GY, 800)
+    return S(300, 130, s, L((20, 38), (280, 38), c="#AEB6C2", w=5), L((20, 70), (280, 70), c="#AEB6C2", w=5), T(150, 125, "خرم: الفويل لمس الفويل = 1", 15, G))
+def litho():
+    """light through the picture, a lens makes it small"""
+    s = T(284, 50, "🔦", 26, a="end") if 0 else T(272, 58, "🔦", 30) + P("M252,48 L206,14 L206,82 Z", "#FFE9A8", 1, "#FFF3C9") + Q(172, 8, 34, 80, INK, INK, 1, 3) + T(189, 62, "7", 40, Y, 800)
+    s += P("M172,16 L112,34 L112,62 L172,80 Z", "#FFE9A8", 1, "#FFF3C9") + f'<ellipse cx="112" cy="48" rx="9" ry="34" fill="#D9EEFF" stroke="{B}" stroke-width="2.5"/>' + P("M112,30 L38,44 L38,52 L112,66 Z", "#FFE9A8", 1, "#FFF3C9") + Q(22, 26, 14, 44, "#C9CFDA", INK, 2, 2) + T(29, 53, "7", 13, R, 800)
+    return S(300, 110, s, T(190, 106, "الرسمة", 14), T(112, 106, "عدسة", 14), T(30, 106, "صغيرة أوي", 14, R))
+def halves(): return S(300, 96, T(150, 24, "32,768 ÷ 2 = 16,384", 20, INK, 800), T(150, 52, "ونقسم على 2 كمان 14 مرة", 17, B, 800), T(150, 88, "1", 32, G, 800))
+def rulneg(start=None, back=0):
+    """two rulers back to back, zero in the middle. start=3, back=5: a finger walks back to −2"""
+    X = lambda v: 150 + 26 * v; s = Q(150, 44, 142, 40, "#FFE9B8", O, 2.5, 3) + Q(8, 44, 142, 40, "#D9E8FF", B, 2.5, 3) + "".join(L((X(v), 44), (X(v), 56), w=2) + T(X(v), 75, str(abs(v)) if v >= 0 else f"−{-v}", 14.5, INK, 800) if v else Q(140, 60, 20, 20, "#fff", R, 2, 10) + T(150, 75, "0", 15, R, 800) for v in range(-5, 6))
+    if start is not None:
+        s += "".join(P(f"M{X(start - i):.0f},40 Q{X(start - i - .5):.0f},{14} {X(start - i - 1):.0f},38", R, 2.4) for i in range(back)) + C(X(start), 41, 5, B, INK, 1.5) + C(X(start - back), 41, 7, R, INK, 1.5)
+    return S(300, 112, s, T(150, 106, f"{start} − {back} = −{back - start}" if start is not None else "ورا الصفر: نفس الخطوات", 17, INK, 800))
+def tape4(ring=1):
+    """a paper tape with 4 orders: from top to bottom, or glued into a loop"""
+    W = ("هات", "اجمع", "احفظ", "اعرض")
+    if not ring: return S(300, 74, "".join(Q(228 - 72 * i, 14, 68, 36, "#FFF8E3", INK, 2, 2) + T(262 - 72 * i, 38, w, 17) for i, w in enumerate(W)), T(150, 70, "وبعدها؟ خلص", 14, R))
+    s = Q(26, 10, 248, 104, "#FFF8E3", INK, 2.5, 34) + Q(80, 42, 140, 40, "#fff", INK, 2.5, 16)
+    for w, x, y in (("هات", 150, 32), ("اجمع", 247, 68), ("احفظ", 150, 104), ("اعرض", 53, 68)): s += T(x, y, w, 16)
+    s += Q(96, 11, 9, 31, "#9BD0F5", B, 1.5, 1) + P("M112,62 A38,14 0 0 1 186,58", G, 4) + A(182, 54, 188, 66, G, 4)
+    return S(300, 140, s, T(150, 135, "لزقنا أوله في آخره", 14, G))
+def cupvar():
+    """tries = tries − 1 : take what is in the cup, take one away, put the rest back"""
+    def cup7(x, n, c): return P(f"M{x - 34},22 L{x - 26},92 L{x + 26},92 L{x + 34},22", INK, 3, "#EAF2FF") + "".join(C(x - 15 + 15 * (i % 3), 84 - 13.5 * (i // 3), 5.6, O, INK, 1.4) for i in range(n)) + Q(x - 38, 24, 76, 18, "#FFF8E3", INK, 1.8, 2) + T(x, 38, "محاولات", 12.5) + T(x, 114, n, 20, c, 800)
+    return S(300, 120, cup7(246, 7, INK), cup7(54, 6, G), A(196, 60, 106, 60, INK, 4), C(150, 34, 7, O, INK, 1.4), A(150, 30, 150, 8, R, 3), T(150, 84, "شيل واحدة", 14, R))
+def eq2(): return S(300, 104, T(226, 52, "=", 52, B, 800), T(74, 52, "==", 52, G, 800), T(226, 90, "حُط", 18, B), T(74, 90, "قد بعض؟", 18, G), L((150, 8), (150, 96), c=LT, w=2))
+def cards25():
+    """25 cards, the middle one was asked and leaves: 12 and 12"""
+    X = lambda i: 286 - 11.4 * i; s = "".join(Q(X(i) - 4.5, 14 if i != 12 else 2, 9, 26, "#fff" if i != 12 else R, INK, 1.4, 1.5) for i in range(25))
+    return S(300, 74, s, T(218, 64, "12", 20, B, 800), T(82, 64, "12", 20, B, 800), T(150, 64, "سألت عنه", 13.5, R))
+def index(cut=0):
+    """the first page of a copybook: name, starts where, how long. cut = the line is struck, the page is still written"""
+    s = Q(158, 6, 136, 98, "#fff", INK, 2.5, 4) + T(226, 26, "الفهرس", 15, B, 800) + T(284, 52, "صورة العيد", 14, GY if cut else INK, 700, "end") + T(226, 74, "صفحة 5 · طولها 3", 13, GY if cut else INK) + T(284, 97, "أغنية", 13, "#5B6472", 700, "end") + (L((166, 60), (288, 60), c=R, w=3) if cut else "")
+    s += Q(8, 6, 118, 98, "#fff", INK, 2.5, 4) + T(67, 26, "صفحة 5", 14, INK, 800) + T(67, 74, "🖼️", 38) + (A(154, 54, 130, 54, INK, 3) if not cut else T(142, 60, "؟", 22, R, 800))
+    return S(300, 130, s, T(150, 125, "اتشطب من الفهرس، والصفحة لسه مكتوبة" if cut else "اسم، وبيبدأ فين، وطوله قد إيه", 15, R if cut else G))
+def locks():
+    """the box goes and comes with two padlocks: no key travels"""
+    s = ""
+    for i, (a, b, t) in enumerate(((1, 0, "قفلي"), (1, 1, "قفلي وقفلك"), (0, 1, "قفلك بس"), (0, 0, "فتحت"))):
+        x = 262 - 75 * i; s += Q(x - 27, 34, 54, 38, "#E0B880", INK, 2.5, 3) + L((x - 27, 45), (x + 27, 45), c="#B9812F", w=2)
+        for on, dx, c in ((a, -11, R), (b, 11, B)):
+            if on: s += P(f"M{x + dx - 5},45 v-6 a5,5 0 0 1 10,0 v6", INK, 2.4) + Q(x + dx - 8, 45, 16, 14, c, INK, 1.6, 2)
+        s += T(x, 92, t, 13) + (A(x - 30, 52, x - 45, 52, INK, 3) if i < 3 else T(x, 66, "✉️", 20))
+    return S(300, 116, s, T(150, 112, "ولا مفتاح اتنقل", 15, G))
+def choco():
+    """melted spots 6 cm apart = half a wave"""
+    s = Q(20, 20, 260, 44, "#6B3A1E", INK, 2.5, 5) + "".join(L((20 + 37 * i, 20), (20 + 37 * i, 64), c="#53290F", w=2) for i in range(1, 7))
+    s += "".join(f'<ellipse cx="{x}" cy="42" rx="17" ry="13" fill="#D89A62" stroke="#F2C9A5" stroke-width="2"/>' for x in (66, 150, 234)) + A(108, 78, 68, 78, R, 3) + A(108, 78, 148, 78, R, 3) + L((66, 60), (66, 84), c=R, w=1.6) + L((150, 60), (150, 84), c=R, w=1.6)
+    s += L(*[(66 + x, 10 - 8 * math.cos(math.pi * x / 84)) for x in range(-42, 211, 4)], c=B, w=2.6)
+    return S(300, 122, s, T(108, 98, "6 سنتي", 15, R, 800), T(150, 118, "نص موجة: 6. الموجة كلها: 12", 14, B))
+def mix(first="mul"):
+    """2 + 3 × 4 with dates: 2 alone and 3 plates of 4 = 14. (2 + 3) × 4: 5 plates of 4 = 20"""
+    dt = lambda x, y: f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="6" ry="4" fill="#7A3E1D" stroke="{INK}" stroke-width="1.1"/>'
+    pl = lambda x, r=25: C(x, 36, r, "#fff", GY, 2.6) + "".join(dt(x + dx * 9, 36 + dy * 8) for dx in (-1, 1) for dy in (-1, 1))
+    if first == "mul": return S(300, 108, dt(268, 30), dt(284, 42), T(240, 44, "+", 24, "#5B6472"), *(pl(202 - 60 * i, 27) for i in range(3)), T(38, 46, "14", 27, G, 800), T(276, 82, "2", 17), T(142, 82, "4 + 4 + 4 = 12", 16), T(142, 104, "2 + 3 × 4 = 14", 17, B, 800))
+    return S(300, 108, *(pl(270 - 47 * i, 22) for i in range(5)), T(28, 46, "20", 25, G, 800), T(165, 78, "5 أطباق، في كل واحد 4", 15), T(165, 102, "(2 + 3) × 4 = 20", 17, B, 800))
+def pct(bad=6):
+    """100 sheets, some of them wrong"""
+    s = "".join(Q(196 + 9.6 * (i % 10), 4 + 9.6 * (i // 10), 8, 8, R if i >= 100 - bad else "#BFEBCF", INK, .8, 1) for i in range(100))
+    return S(300, 104, s, T(98, 46, f"{100 - bad}%", 40, G, 800), T(98, 84, "من كل مية", 16))
+def twins():
+    """64 neurons that start equal stay one neuron. mixed start = 64 different ones"""
+    c = ("#E23B3B", "#2468D8", "#0F8A50", "#F08A1D", "#FFC933", "#7447DB", "#2BB3C0", "#C2417C"); s = ""
+    for x0, same in ((166, 1), (10, 0)): s += "".join(C(x0 + 8 + 15.5 * (i % 8), 10 + 10.5 * (i // 8), 4.4, GY if same else c[(i * 5 + i // 8 * 3) % 8], INK, .8) for i in range(64))
+    return S(300, 140, s, T(228, 108, "بدأوا زي بعض", 14), T(228, 134, "18", 24, R, 800), T(72, 108, "بدأوا ملخبطين", 14), T(72, 134, "94", 24, G, 800))
+def relu():
+    """two straight steps become one. A bend at zero stops them from melting together"""
+    s = L((14, 76), (128, 76), c=GY, w=2) + L((71, 8), (71, 92), c=GY, w=2) + L((20, 76), (71, 76), (122, 14), c=G, w=5) + C(71, 76, 5, R, INK, 1.5) + T(71, 112, "كسرة عند الصفر", 14, G)
+    s += Q(236, 8, 56, 30, "#D9E8FF", B, 2, 5) + T(264, 29, "× 2", 17) + A(234, 23, 222, 23, INK, 3) + Q(162, 8, 58, 30, "#D9E8FF", B, 2, 5) + T(191, 29, "× 3", 17) + T(228, 60, "=", 22) + Q(192, 66, 72, 30, "#FBD5D5", R, 2, 5) + T(228, 87, "× 6", 18, R, 800) + T(228, 112, "طبقتين بقوا واحدة", 14, R)
+    return S(300, 118, s)
+def hundred():
+    """100 cards, one of them matters: the machine that always says fine gets 99"""
+    s = "".join(Q(20 + 13 * (i % 20), 6 + 15 * (i // 20), 11, 13, "#fff" if i != 47 else R, INK, 1.2, 1.5) for i in range(100))
+    return S(300, 112, s, T(150, 102, "قالت على كله: سليم. 99 صح", 16, INK, 800))
+def share10():
+    """100 dates on 10 plates, not equally"""
+    v = (99, 0, 0, 0, 0, 0, 1, 0, 0, 0); s = ""
+    for i, a in enumerate(v): x = 18 + 29.3 * i; s += C(x, 34, 13, "#fff", GY, 2) + T(x, 39, a, 13, G if a > 50 else INK, 800) + T(x, 68, i, 16, B, 800)
+    return S(300, 94, s, T(150, 90, "100 بلحة، ومش بالتساوي", 15))
+def four(): 
+    """20 sums: one pair of hands, or four at the same time"""
+    s = T(232, 40, "✍️", 34) + "".join(T(46 + 38 * (i % 2), 24 + 30 * (i // 2), "✍️", 24) for i in range(4))
+    return S(300, 104, s, T(232, 72, "واحد: 20", 15), T(232, 96, "دقيقة", 17, R, 800), T(66, 76, "4 مع بعض: 5 و 5 و 5 و 5", 13), T(66, 98, "ربع دقيقة", 17, G, 800))
+def emb(car=0):
+    """words as places on paper: how much you eat it, how much it moves. car=1: it lands beside the cat, two questions are not enough"""
+    s = L((40, 8), (40, 124), (292, 124), c=GY, w=2.5) + A(196, 142, 286, 142, G, 2.6) + T(120, 147, "بيتاكل", 14, G) + A(14, 60, 14, 12, B, 2.6) + T(18, 76, "بيتحرك", 11, B)
+    for x, y, e, w in ((252, 88, "🍎", "تفاحة"), (206, 96, "🍲", "كشري"), (72, 34, "🐈", "قطة"), (112, 28, "🐕", "كلب")) + (((158, 34, "🚗", "عربية؟!"),) if car else ()): s += T(x, y, e, 21) + T(x, y + 14, w, 11.5, R if e == "🚗" else INK)
+    s += f'<ellipse cx="92" cy="33" rx="43" ry="25" fill="none" stroke="{O}" stroke-width="2" stroke-dasharray="5 4"/><ellipse cx="230" cy="92" rx="46" ry="25" fill="none" stroke="{O}" stroke-width="2" stroke-dasharray="5 4"/>'
+    return S(300, 152, s)
+def att():
+    """the same word «بالمفتاح»: the word before it decides"""
+    s = ""
+    for y, ws, k, e in ((36, ("قفلت", "الباب", "بالمفتاح", "وحطيته في"), 1, "جيبي"), (108, ("طفيت", "النور", "بالمفتاح", "اللي في"), 1, "الحيطة")):
+        X = (278, 228, 170, 106)
+        for i, w in enumerate(ws): s += Q(X[i] - (22, 23, 31, 29)[i], y - 15, (44, 46, 62, 58)[i], 24, "#FFE08A" if i == k else "#fff", INK, 1.6, 4) + T(X[i], y + 2, w, 13)
+        s += Q(6, y - 15, 58, 24, "#DDF3E4", G, 2, 4) + T(35, y + 2, e, 15, G, 800) + P(f"M{X[1]},{y - 16} Q{(X[1] + 35) / 2},{y - 42} 40,{y - 18}", R, 4.5) + A(44, y - 21, 37, y - 16, R, 4) + P(f"M{X[2]},{y - 16} Q{(X[2] + 40) / 2},{y - 28} 56,{y - 17}", GY, 1.6)
+    return S(300, 126, s)
+def order3():
+    s = ""
+    for y, ws in ((8, ("القطة", "أكلت", "السمكة")), (58, ("السمكة", "أكلت", "القطة"))):
+        for i, w in enumerate(ws): x = 232 - 88 * i; s += Q(x - 38, y, 76, 34, "#fff", INK, 2, 4) + T(x - 4, y + 23, w, 16) + C(x + 34, y + 4, 9, O, INK, 1.4) + T(x + 34, y + 9, i + 1, 13, "#fff", 800)
+    return S(300, 98, s)
+def boxroll():
+    """the same closed box, tilted two ways: the thing inside rolls one way and slides the other. We do not see it: only «؟»"""
+    def one(x, lab, c, roll): 
+        b = f'<g transform="rotate(-11 {x} 46)">' + Q(x - 56, 20, 112, 52, "#E9D3B0", INK, 3, 5) + L((x - 56, 38), (x + 56, 38), c="#C9A874", w=6) + T(x + 4, 62, "؟", 25, c, 800) + (P(f"M{x-14},63 A15,15 0 1 1 {x-16},46", c, 3.2) + A(x - 20, 52, x - 13, 43, c, 3) if roll else A(x + 34, 66, x + 12, 66, c, 3.5) + A(x - 14, 66, x - 38, 66, c, 3.5)) + "</g>"
+        return b + T(x, 112, lab, 17, c, 800)
+    return S(300, 122, one(224, "من هنا: بتتدحرج", G, 1), one(76, "من هنا: بتزحلق", R, 0))
+def years(k=7):
+    """above the line = what people built, under it = what they understood. k = how many are out so far"""
+    I = [(275, "1749", "⚡", "مانعة|صواعق", 0), (227, "1831", "🌀", "مولّد", 0), (187, "1879", "💡", "لمبة", 0), (154, "1897", "🔵", "Electron", 1), (108, "1911", "🔴", "القلب", 1), (69, "1926", "〰", "الكم", 1), (30, "1947", "⬛", "Transistor", 0)]
+    s = L((294, 82), (6, 82), c=INK, w=4) + T(118, 36, "عملنا", 19, G, 800) + T(236, 134, "فهمنا", 19, B, 800)
+    for x, y, e, t, d in I[:k]:
+        c = B if d else G; a = t.split("|"); z = 11.5 if len(t) > 9 and len(a) < 2 else 13
+        s += C(x, 82, 6, c, "#fff", 2) + T(x, 101 if not d else 71, y, 12.5, INK, 800)
+        s += T(x, 113, e, 20) + T(x, 133, t, 12.5 if t == "Electron" else 14, c, 800) if d else T(x, 63, e, 20) + "".join(T(x, 40 - 15 * (len(a) - 1 - i), q, z, c, 800) for i, q in enumerate(a))
+    return S(300, 142, s)
+def fall():
+    """if the planet picture were right, the electron would lose energy and spiral into the heart"""
+    p = [(150 + (74 - 60 * i / 46) * math.cos(.3 + i * .32), 62 + (52 - 41 * i / 46) * math.sin(.3 + i * .32)) for i in range(47)]
+    return S(300, 146, f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in p)}" fill="none" stroke="{GY}" stroke-width="2.4" stroke-dasharray="6 5"/>', C(150, 62, 12, "#FBD5D5", R, 2.5), plus(150, 62, 7), el(*p[0], 8), el(*p[20], 6.5), el(*p[36], 5.5), T(150, 140, "لو كوكب: لازم يقع", 17, R, 800))
+def laststep():
+    """energy as steps: the electron stands on the last one, there is nothing lower to fall to"""
+    s = "".join(Q(40 + 58 * i, 30 + 22 * i, 58, 92 - 22 * i, "#EEF1F6" if i < 3 else "#DDF3E4", INK, 2.5, 2) for i in range(4))
+    return S(300, 150, s, el(243, 85, 10), T(110, 20, "طاقة أكتر", 14, GY), T(150, 143, "آخر سلمة: مفيش تحتها", 16, G, 800))
+def through():
+    """marbles under a board: most go straight, one comes back, so something small sits in the middle"""
+    s = Q(92, 8, 116, 92, "#E9D3B0", INK, 3, 5) + T(150, 60, "؟", 34, INK, 800)
+    for y in (20, 38, 72, 90): s += L((286, y), (212, y), c=G, w=3.5) + A(88, y, 20, y, G, 3.5)
+    s += L((286, 50), (212, 50), c=R, w=4) + A(212, 60, 278, 66, R, 4)
+    return S(300, 126, s, T(52, 121, "أغلبه عدّى", 15, G, 800), T(250, 121, "واحدة رجعت", 15, R, 800))
+def fieldmap():
+    """the compass is moved step by step and an arrow is drawn each time: the arrows make loops from one side to the other"""
+    s = Q(108, 62, 84, 24, "#FBD5D5", INK, 2.5, 3) + Q(108, 62, 42, 24, "#D9E8FF", INK, 2.5, 3)
+    for k, (rx, ry) in enumerate(((62, 34), (92, 56))):
+        for sg in (-1, 1):
+            n = 6 + 2 * k
+            for i in range(n):
+                a, b = math.pi * (i + .16) / n, math.pi * (i + .84) / n; f = lambda t: (150 + rx * math.cos(t), 74 + sg * ry * math.sin(t) + sg * 10)
+                s += A(*f(a), *f(b), G, 2.6)
+    return S(300, 172, s, T(150, 168, "كل سهم: الإبرة بصّت فين", 15, G, 800))
+def twopart():
+    """an extra electron never comes alone: its atom has one more + in the heart, so the piece stays neutral"""
+    s = "".join(C(x, 40, 17, "#FBD5D5", R, 2.5) + plus(x, 40, 8) + el(x + (30 if i % 2 else -30), 40 + (15 if i % 2 else -13), 7) for i, x in enumerate((236, 150, 64)))
+    return S(300, 92, s, T(150, 86, "كل − زيادة، قصاده +: متعادلة", 15.5, INK, 800))
+def script_paper():
+    """a sheet with handwriting: we do not know who wrote it, we know somebody did"""
+    s = f'<g transform="rotate(-3 212 62)">' + Q(148, 6, 134, 112, "#FFFBEA", INK, 2.5, 4) + "".join(P(f"M270,{26 + 17 * i} " + " ".join(f"q-6,{-7 if j % 2 else 8} -12,0" for j in range(9 - (i % 3))), INK, 2.2) for i in range(5)) + "</g>"
+    return S(300, 126, s, T(66, 40, "مين كاتبها؟", 17, INK), T(66, 62, "معرفش", 17, R, 800), T(66, 92, "حد كتبها؟", 17, INK), T(66, 114, "أكيد", 17, G, 800))
+def swing():
+    """a bottle on a thread, let go at the nose without a push: it comes back almost to the same place, never past it"""
+    def b(a, o=1):
+        x, y = 146 + 102 * math.sin(a), 6 + 102 * math.cos(a)
+        return f'<g opacity="{o}">' + L((146, 6), (x, y), c=GY, w=2.2) + f'<g transform="rotate({-math.degrees(a):.1f} {x:.1f} {y:.1f})">' + Q(x - 8, y, 16, 28, "#BFE0F7", INK, 2.2, 4) + Q(x - 4, y - 7, 8, 8, B, INK, 2, 2) + "</g></g>"
+    arc = lambda r, a1, a2: L(*[(146 + r * math.sin(a1 + (a2 - a1) * i / 20), 6 + r * math.cos(a1 + (a2 - a1) * i / 20)) for i in range(21)], c=G, w=2.6, d="7 6")
+    head = C(262, 66, 24, SK, INK, 2.5) + P("M240,58 L230,70 L241,74", INK, 2.5, SK) + C(251, 58, 2.6, INK, INK) + P("M246,80 q6,5 12,2", INK, 2.2)
+    return S(300, 176, Q(118, 0, 56, 7, INK, INK, 1, 2), arc(142, -.78, .5), b(-.8, .45), b(0, .45), b(.72), head, T(146, 172, "ترجع لحد مكانها، ومتعديهوش", 16.5, G, 800))
+def colourfall():
+    """the bigger the fall, the bluer the light"""
+    s = ""
+    for x, h, c, t in ((250, 26, R, "أحمر"), (150, 42, G, "أخضر"), (50, 60, B, "أزرق")):
+        y = 86 - h; s += L((x + 40, y), (x + 4, y), c=INK, w=4) + L((x + 40, 86), (x + 4, 86), c=INK, w=4) + el(x + 22, y - 9, 8) + A(x + 22, y + 3, x + 22, 80, GY, 3) + P(f"M{x},{(y + 86) / 2:.0f} q-5,-9 -10,0 t-10,0 t-10,0 t-8,0", c, 3.4) + T(x, 110, t, 17, c, 800)
+    return S(300, 118, s)
+
+
+# ---------- round 3 of note 127 (29 Dec 2026)
+def zipper():
+    """left = closed (the teeth hold each other), the slider in the middle, right = open"""
+    s = L((8, 40), (150, 40), c=GY, w=9) + L((8, 74), (150, 74), c=GY, w=9) + L((188, 40), (292, 14), c=GY, w=9) + L((188, 74), (292, 100), c=GY, w=9)
+    s += "".join(Q(12 + 18 * i, 42, 9, 20, B, INK, 1.4, 3) for i in range(8)) + "".join(Q(21 + 18 * i, 52, 9, 20, O, INK, 1.4, 3) for i in range(7))
+    s += "".join(Q(196 + 17 * i, 41 - 4.2 * i, 9, 15, B, INK, 1.4, 3) + Q(204 + 17 * i, 59 + 4.2 * i, 9, 15, O, INK, 1.4, 3) for i in range(5))
+    s += Q(146, 30, 44, 54, "#D7DCE5", INK, 3, 9) + Q(160, 84, 16, 24, "#D7DCE5", INK, 2.5, 6)
+    return S(300, 134, s, T(72, 128, "ماسكين في بعض", 14, G), T(250, 128, "سايبين", 14, R))
+def zipteeth():
+    """every tooth = a hook and a hollow; the slider tilts them so the hook gets in"""
+    def t(x, y, c, up): return Q(x, y, 46, 17, c, INK, 2, 5) + (C(x + 40, y + (17 if up else 0), 6, c, INK, 2) if up else C(x + 6, y, 6, c, INK, 2))
+    s = "".join(t(96, 8 + 38 * i, "#A9C6FF", 1) for i in range(3)) + "".join(t(122, 27 + 38 * i, "#FFD79A", 0) for i in range(2))
+    return S(300, 122, L((92, 4), (92, 112), c=GY, w=8), L((172, 4), (172, 112), c=GY, w=8), s, T(236, 46, "خطّاف", 17, B), A(208, 42, 180, 42, B, 3), T(42, 74, "حفرة", 17, O), A(66, 70, 88, 70, O, 3))
+def hands2():
+    """a circle by hand, everybody different; round a cup, all the same"""
+    w = lambda x, y, k: P("M" + " L".join(f"{x + (17 + 3.2 * math.sin(3 * a + k) + 2 * math.cos(5 * a + 2 * k)) * math.cos(a):.1f},{y + (17 + 3.2 * math.sin(3 * a + k) + 2 * math.cos(5 * a + 2 * k)) * math.sin(a):.1f}" for a in [j * math.pi / 14 for j in range(29)]), R, 2.6)
+    return S(300, 100, "".join(w(178 + 46 * i, 36, 1.3 * i) for i in range(3)), "".join(C(30 + 42 * i, 36, 17, "none", G, 2.8) for i in range(3)), T(224, 88, "بالإيد", 17, R), T(72, 88, "بالكوباية", 17, G))
+def rope():
+    """the woven program: wire through the ring = 1, wire outside = 0"""
+    b = "10110"; s = ""; p = [(8, 46)]
+    for i, v in enumerate(b): x = 40 + 55 * i; s += f'<ellipse cx="{x}" cy="46" rx="13" ry="22" fill="none" stroke="{INK}" stroke-width="5"/>'; p += [(x - 20, 46 if v == "1" else 86), (x + 20, 46 if v == "1" else 86)]; s += T(x, 118, v, 22, G if v == "1" else R, 800)
+    return S(300, 124, L(*p, (292, 46), c=O, w=4), s)
+def cylinder():
+    """Banu Musa: pins on a turning cylinder lift the keys of a flute"""
+    s = Q(40, 52, 220, 44, "#E9C28F", INK, 3, 20) + "".join(C(64 + 26 * i, 60 + 14 * ((i * 2) % 3), 4.5, INK, INK) for i in range(8)) + Q(30, 8, 240, 15, "#D9E8FF", INK, 2.5, 7) + "".join(C(62 + 26 * i, 15.5, 4, "#fff", INK, 2) for i in range(8)) + "".join(L((62 + 26 * i, 24), (62 + 26 * i, 48), c=GY, w=2.5) for i in range(8))
+    return S(300, 122, s, T(150, 118, "غيّر مكان المسامير = لحن تاني", 15, B))
 
 if __name__ == "__main__":
     import os
@@ -736,3 +1152,34 @@ if __name__ == "__main__":
     F = '<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;700;800&display=block" rel="stylesheet">'
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "draw.html"), "w", encoding="utf8").write(f'<meta charset="utf-8">{F}<style>body{{margin:8px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font:11px sans-serif}}div{{border:1px solid #ddd;padding:4px}}.d{{width:100%;font-family:"Baloo Bhaijaan 2","Segoe UI Emoji",sans-serif}}</style>' + "".join(f"<div>{k}{v}</div>" for k, v in ALL.items()))
     print(len(ALL), "drawings")
+
+# ---- older drawings, still used by the sample episode
+def place23():
+    s = Q(154, 4, 142, 78, "#fff", G) + glyph(177, 14, 2, 3, "ututu") + T(225, 70, "لخبطناهم: لسه 23", 14, G) + Q(4, 4, 142, 78, "#fff", R) + T(110, 40, "23", 28, INK, 800) + A(88, 31, 62, 31, R) + T(38, 40, "32", 28, R, 800) + T(75, 70, "لخبطناهم: بقت 32", 14, R)
+    return S(300, 88, s)
+def zero3(full=0):
+    s = "".join(Q(42 + 76 * i, 24, 66, 50, "#fff" if v or full else "#FFF3D6", B if v else R, 3) + T(75 + 76 * i, 60, v if v else ("0" if full else ""), 32, INK if v else R, 800) + T(75 + 76 * i, 17, l, 14) for i, (v, l) in enumerate((("2", "مية"), ("", "عشرة"), ("3", "واحد"))))
+    return S(300, 100, s, T(150, 94, "203" if full else "مفيش ولا عشرة. نكتب إيه هنا؟", 15 if not full else 18, G if full else R, 800))
+def swap10():
+    """17 + 5: ten small stones become one big"""
+    s = stone(284, 32, 14, 1) + "".join(stone(166 + 19 * (i % 6), 22 + 21 * (i // 6), 8) for i in range(12)) + f'<rect x="153" y="10" width="98" height="46" rx="16" fill="none" stroke="{R}" stroke-width="2.5" stroke-dasharray="6 5"/>'
+    s += A(146, 32, 116, 32, INK, 4) + stone(24, 32, 14, 1) + stone(56, 32, 14, 1) + stone(82, 32, 8) + stone(102, 32, 8)
+    return S(300, 84, s, T(222, 78, "17 + 5: كبير، و 12 صغيرين", 14), T(62, 78, "22", 18, G, 800))
+def rulersx(a=2, b=3, ans=True):
+    """the same two rulers with 1 2 4 8 16 32 64 on them: steps add, so the numbers multiply"""
+    k = 40; X = lambda v: 30 + k * v; s = Q(12, 6, 276, 40, "#D9E8FF", B, 2.5, 4) + Q(X(a) - 16, 46, 288 - X(a) + 16, 40, "#FFE9B8", O, 2.5, 4)
+    s += "".join(L((X(v), 36), (X(v), 46), w=2) + T(X(v), 28, 2 ** v, 15, G if ans and v == a + b else INK, 800) for v in range(7)) + "".join(L((X(a + v), 46), (X(a + v), 56), w=2) + T(X(a + v), 74, 2 ** v, 15, G if ans and v == b else INK, 800) for v in range(7 - a))
+    if ans: s += C(X(a + b), 23, 14, "none", G, 3) + C(X(a + b), 69, 14, "none", G, 3)
+    else: s += C(X(a), 23, 14, "none", R, 3) + C(X(a), 69, 14, "none", R, 3)
+    return S(300, 114, s, T(150, 108, "4 × 8 = 32" if ans else "الـ 1 تحت الـ 4", 17, G if ans else R, 800))
+def steps235(): return S(300, 96, "".join(T(24 + 42 * v, 88, 2 ** v, 15, INK, 800) for v in range(7)), "".join(P(f"M{24+42*v},70 q21,-34 42,0", B if v < 2 else O, 4) for v in range(5)), T(66, 30, "خطوتين", 15, B, 800), T(171, 30, "3 خطوات", 15, O, 800))
+def pens(p=(0, 0, 0, 1, 0)):
+    """a card with holes comes down on 5 standing pens"""
+    s = Q(54, 96, 192, 24, "#FFE08A", INK, 2.5, 5) + T(150, 114, "إسفنجة", 13)
+    for i, v in enumerate(p): x = 78 + 36 * i; s += Q(x - 5, 22 if v else 62, 10, 74 if v else 34, G if v else GY, INK, 1.8, 3)
+    s += Q(54, 48, 192, 14, "#F2DDB4", INK, 2.5, 3) + "".join(Q(78 + 36 * i - 8, 48, 16, 14, "#fff", INK, 1.5, 2) + Q(78 + 36 * i - 5, 22, 10, 42, G, INK, 1.8, 3) for i, v in enumerate(p) if v)
+    return S(300, 146, s, T(150, 140, "قدامه خرم؟ عدّى وفضل واقف", 14, G))
+def maths(names=0): return tower(["تفاضل وتكامل", "احتمالات", "حساب مثلثات", "جبر", "هندسة"] * names + ["؟"] * (5 - 5 * names) + ["جمع وطرح وضرب وقسمة"], 5, G)      # the floors above have no name before he says it
+
+
+# ---------- 2026-12-24: Aly's edits, episodes 2, 3 and 6

@@ -107,3 +107,19 @@ The computer's checks are NOT a review. A review = every line read twice (once h
 - **Second reader:** give the final text to Codex with: wrong statements, jumps, repeats, what to cut. Take the corrections, keep Aly's own requests, tell him what the reader would cut.
 - **Every changed line with its page** for his review: `record/changed.py <backup> 2 3 8` (copy in the starter kit), then one PDF: summary, hand tests, all lines.
 - **Page counts are a check:** the one-page guide and the map grew by a page after the edits; compare with the backup before sending.
+
+## 11. The book rounds of note 127 (2026-12-29): how a strong source enters a script
+- **Read page by page with the script open beside it.** A keyword search missed the best passages. One notes file per author (`research/reading_science/<author>.md`): exact words, chapter or page, the episode it serves.
+- **The author's own words only**, never a quote inside a quote. Before the quote: the real situation it was said in and the question it answers; after it: what it means for us. A «القائل» line under it (`{القائل: …}` at the end of the picture text).
+- **4 questions before a fact enters:** who else says it, independent and modern? How deep is this source (for everyone / needs focus / textbook / original paper)? How far do we trust it? Is it still true this year? What nobody else says is called an attempt or an opinion on screen too.
+- **A voice from the viewer's own country.** One great scientist who wrote for people (Dr. Ali Moustafa Mosharafa) carries the idea better than ten foreign names. Read ALL his books, then check his old numbers against today (age of the Earth, mass and speed, the ether).
+- **Old and modern together:** the old book gives the beautiful sentence, a university text of this year gives the exact wording. Say the exact one, show both.
+- **Currency check before delivery:** list every line with a year, a record, «لسه», «أكبر», «محدش». AI, mathematics and measurement lines went out of date within weeks. A fresh news line gets a note «check again before recording».
+- **When the news is about the tool or company that helps us (Claude), say so to Aly** and take the confirmation from outside magazines only.
+- **Archives are gold:** referee reports (Royal Society «Making Science»), handwriting, first letters. Free licence → the sheet itself on screen with the credit.
+- **Open a hard topic with a game the viewer plays on himself** (rate yourself 1–7, explain out loud, rate again), before any definition.
+- **Look for the place where the question turns round** (we ask what electricity is made of; it turns out the table itself is held together by it). It is usually missing and it is the strongest line.
+- **A site that shows a human check is never bypassed.** Read it in the visible browser, or photograph the text already saved as a local page that carries its link and date, and tell Aly that this is what the picture is.
+- **Look at every source picture:** pages whose pictures load late push the sentence out of the frame (`shoot.py` loads them first now).
+- **One map for him:** `tools/recipes/ramadanComputer/scripts/books_map.py` = claims (first source, who else, who disagrees, how sure) + books (about, depth, trust, how much we read) + newer editions of what he already owns.
+- **Say the length in his own speed** (ep 1: 79 words a minute) and give the order in which lines can be dropped while recording.

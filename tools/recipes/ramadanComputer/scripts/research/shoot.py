@@ -40,6 +40,7 @@ def go(j):
         r={"id":i,"url":u,"quote":q}
         try:
             p.goto("file:///"+loc.replace("\\","/") if loc else VIEW.get(i,u),timeout=60000,wait_until="domcontentloaded");p.wait_for_timeout(2500)
+            p.evaluate("()=>{for(const i of document.querySelectorAll('img[loading=lazy]'))i.loading='eager';document.documentElement.style.scrollBehavior='auto'}");p.wait_for_timeout(1200)   # pictures that load late push the sentence out of the frame (E534)
             r["context"]=p.evaluate(JS,q);r["found"]=bool(r["context"]);p.wait_for_timeout(int(os.environ.get("WAIT","500")))
             if r["found"]: p.evaluate(JS,q);p.wait_for_timeout(120)   # late images/ads move the page: go back to the sentence just before the picture
             p.screenshot(path=f"{H}/shots/{i}.png")
