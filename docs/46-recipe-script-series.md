@@ -152,3 +152,12 @@ His words: «انا اكتشفت ان الذرة اكتشفت بعد ما هما
 - **The human first:** logic and algorithm belong to people (an umbrella, crossing a street, Aristotle) before the machine; the turn to AI is «what if we do not know our own steps?».
 - **Moving episodes:** copy the archived files to the new numbers, edit with `ed.py`, map every «الحلقة N» (speech, cards, needs, guides, map, risk marks, knowledge, maths map), then read all episodes in order with one question per line: which problem brought this in, is the open question closed, is the name early? The full read found 7 gaps that no script check could find (a tower in the last episode still in the old order, a picture pointing at a wrong episode, a function never named).
 - **When he sends pictures from another AI:** check each fact against a strong source, take what the story needs, say what stayed out and why.
+
+## 14. Note 168 (2027-01-01, late): no experiment by his own hand, every one is shown from a real video
+His words: «اول تشوف بديل من اي تجربة اني معملهاش بنفسي لان حاول تاعمل البلونة و المسطرة و مش نافعين معايا اي حاجة هعرضلها فيديو بدل ما اعملها».
+- **Write every new experiment from a video from the first draft:** find the clip, then write the lines in the clip's order and with the clip's numbers. His hands only hold things that cannot fail (a lemon, a closed box).
+- **Three replacements, in this order:** a real clip · the computer screen (simulator, Python) · a drawing. No clip and no source = the line leaves. `record/instead.py` holds them with the seconds; its check fails when a card has no replacement.
+- **Check a clip twice:** see it from start to end (`tools/yt_board.py`, no download), AND read what is said (auto captions). Of 45 new clips two said something else than their picture: a spark that «did not charge» the jar, a lamp that was only a resistor. Old «green» cards were not safe either: one was a slide, one had dice, one a rude finger sign.
+- **His role on camera:** play, stop one second before the result, ask «تتوقعوا إيه؟», go on. And say openly that it failed at his home (a physics teacher says the same in front of her class: too moist).
+- **Rights:** short clip, channel name on screen, his own words over it; prefer Creative Commons (rare: 5 of 93). Write the owner's contact when the film gives one.
+- **YouTube blocks after about 250 requests an hour** («confirm you're not a bot»): stop, use what is saved. Three at a time, cache everything.

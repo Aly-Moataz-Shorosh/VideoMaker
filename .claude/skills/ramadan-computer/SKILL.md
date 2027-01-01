@@ -51,6 +51,7 @@ All montage tools take the episode from **`RAM_EP`** (`RAM_EP=2 python …`, def
 - Quote = the author's own words + the situation before it + its meaning for us + `{القائل: …}`. Settled words: switch = موصّل / قاطع, door = مفتوح / مقفول.
 - Episode 8 is ONE episode (about 45 minutes at his speed), his decision, never ask. The line of his own story in it is optional, his choice.
 - Before recording 21 and 30: check the late 2026 news lines again (E582, E583, E592, E593).
+- **He does NO experiment by hand (note 168, 2027-01-01): every one is shown from a real video**, his role = play, stop before the result, ask. List with seconds: `record/instead.py` → `08_التعديلات/فيديوهات_بدل_التجارب.pdf`; a new experiment in a script gets its clip first (docs/46 §14).
 - Experiments: `record/risk.py` (red = he must try it, only 15; green = proven in its video; yellow = sure). Never red for anything with a video of the same thing or that surely works. `build.py` prints `RISK …` when an edited line lost its mark. List: `record/risk_list.py` → `11_التجارب_اللي_لازم_تتجرب.pdf`.
 - After every edit: `build.py N` → look at the page → `check_all.py`, `edits.py check`, `record/review/check_numbers.py`; one-page guide `pages.py` and map `map30.py` follow the script. Method: `docs/46` §10–11.
 
