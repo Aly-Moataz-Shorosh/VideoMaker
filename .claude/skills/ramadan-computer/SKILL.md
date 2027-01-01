@@ -20,6 +20,12 @@ Aly Shorosh teaches how a computer is built, from counting with stones to an LLM
 - Say «done», «clean» or ✓ without looking at the FULL-SIZE frame or hearing the second. A small sheet hid black blocks in 3 of 12 frames.
 - Clean his voice, stock sound effects, blur, cream colours, a fact without a source, a joke or word not safe for kids, «الكهربا جابت الفكرة».
 
+## Script rule of 1 Jan 2027 (notes 128–159), before any script edit
+- **Problem → idea → invention → name.** No device enters before the problem it solves; if it must, it is «سلف» and we say where it is opened (charger 4 → 6, LED 5 → 7). A comparison is never the proof.
+- New order, same 30 numbers: 2 = ruler in HIS order · 3 = what the world is made of (elements, Atoms, Electron, who moves, how deep we go) · 4 = we invent a battery (loop, Volt, meter, lamp, Resistor, Ohm). Notes 1–127 use the old 3 and 4.
+- Episode 2 never says WHO moves (not in a drawing either); 3 proves it (zinc, electroscope, UV). «More charge = more push» only «على نفس الحاجة».
+- Next note = 160, next source = E660. Method: `docs/46` §12. Edit `record/epNN.py` with `ed.py`; never run `gen_ep0N.py` again.
+
 ## An episode from start to end
 | # | Step | Who | How / gate |
 | --- | --- | --- | --- |

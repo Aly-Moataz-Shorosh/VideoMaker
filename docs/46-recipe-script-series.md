@@ -124,3 +124,19 @@ The computer's checks are NOT a review. A review = every line read twice (once h
 - **One map for him:** `tools/recipes/ramadanComputer/scripts/books_map.py` = claims (first source, who else, who disagrees, how sure) + books (about, depth, trust, how much we read) + newer editions of what he already owns.
 - **Mark experiments by risk, sparingly** (Aly: «اي حاجة ليها فيديو او مليون المية هتشتغل لو جربتها متعملهاش احمر»): red only when the result is not sure AND nobody filmed this same experiment; green = proven in the card's video; yellow = sure. Red shows inside the script line (what can happen, what to do then) and in one list PDF: `risk.py`, `risk_list.py`. My first pass marked 53, he kept 15.
 - **Say the length in his own speed** (ep 1: 79 words a minute) and give the order in which lines can be dropped while recording.
+
+## 12. What notes 128–159 (2027-01-01) taught: the order of the STORY
+His words: «انت خليتنا بنعمل تجارب على حاجات مصنوعة بالفعل فا بقيت القصة بالشقلوب احنا محتاجين نفهم فا نخترع الاجهزة».
+- **Nothing ready-made enters before its problem.** For every device write: which problem, which idea solves it, then it appears, then its name. Test per episode: a two-column table «problem | invention»; an empty left cell = upside down. (Battery = two metals fighting over Electrons and our wire as the only road; meter = a balance; lamp = a wire that glows, air taken away; resistor = a piece of pencil lead in a cover.)
+- **If it must come early, say it is borrowed** («سلف»), write the episode where it is opened in the notebook, and keep the promise there.
+- **Understanding before the machine, also between episodes:** the episode about what things are made of comes before the battery. When he asks «do we need one more episode?», first look for the content we already have in the wrong place. Swapping two episodes kept the count at 30.
+- **A comparison is not a proof.** Before a ladder, a tap or a tug of war: how did they find it, who, which year, which experiment. The comparison comes after.
+- **Contradictions between neighbours:** list for each key word what every episode says about it (who moves? more charge = more push?). «More = stronger» is only true on the same thing: push is crowding, not a number (Faraday 1833, §363–366, 8 and 15 jars).
+- **When the experiments cannot decide, say it on camera** («يا ده خرج يا عكسه دخل، النتيجة واحدة») and use the gap as the hook of the next episode. Never let a drawing decide it silently.
+- **Start from the viewer's own life** (a shock from a friend's hand, a birthday balloon), then awe, then «magic or magnet?», then questions asked to the thing one by one, each with its year on one growing time line.
+- **History is often the best order.** His own free outline followed 1600 → 1729 → 1733 → 1746 → 1752 without knowing it. Check the real order before inventing one.
+- **Certain / still a guess:** two cards at the end of a discovery episode.
+- **Real debates make depth honest** (Mach and Boltzmann, Einstein and Bohr, Koch and Chalmers): names, year, source, and that they stayed friends. A bet is told as «اتفقوا» and «الهدية» (children).
+- **An experiment he will not do by hand** needs a video, and the lines are written in the order of that video. Silent videos: `tools/stream_sheet.py` shows 8 small frames without a download.
+- **When he thinks out loud and asks for an opinion:** answer first with a table «good / needs work / what I did», and the same honesty about our own text.
+- **Big rewrite:** `gen128.py` in the starter kit builds a new episode from the archived one: `K(ep, "start")` keeps a line he liked word for word, `N(...)` is new. `say2.py 9 10 11` prints only what he says, for reading many episodes with one new rule in mind.
