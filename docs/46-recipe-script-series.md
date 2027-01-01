@@ -161,3 +161,16 @@ His words: «اول تشوف بديل من اي تجربة اني معملهاش
 - **His role on camera:** play, stop one second before the result, ask «تتوقعوا إيه؟», go on. And say openly that it failed at his home (a physics teacher says the same in front of her class: too moist).
 - **Rights:** short clip, channel name on screen, his own words over it; prefer Creative Commons (rare: 5 of 93). Write the owner's contact when the film gives one.
 - **YouTube blocks after about 250 requests an hour** («confirm you're not a bot»): stop, use what is saved. Three at a time, cache everything.
+
+## 15. Notes 168–170 executed (2027-01-02): a whole series moved from his hands to clips, and knowledge taken from videos
+His words: «نفذ كل حاجة و خليك ماشي بطريقتي وفلسفتي», and before it «انا قصدي ناخد منهم للسكريبت مش ناخد لقطات».
+- **A failure is a better hook than an excuse.** His balloon and ruler did not work. Said openly as a riddle («ليه هما آه، وأنا لأ؟»), then solved by the viewer with a fact the episode teaches anyway (water kills the charge = humid air).
+- **Write the lines on what the clip shows, with ITS numbers.** The prediction «5 on 1000 = 5 mA» stayed a real proof only because a clip with exactly 1000 Ohm exists (5.03, then 9.09). Search with the number in the query («1000 ohm aka 1k resistor current measured»). A clip that needs a thing not introduced yet (an LED in ep 3) is wrong even if it is good.
+- **A clip can spoil the story:** its speech says a name too early (mute it), or its picture gives away a later surprise (the glowing pencil lead came before «the pencil conducts!»: moved after it, and it became a second surprise).
+- **«أنا» leaves only the experiments.** «أدعكها، أوصّل» → «تتدعك، يتوصّل، بصوا»; the thinking («نفكر، نخترع، نغيّر حاجة واحدة») stays his. After it: search the scripts for the first-person verbs and for «إيدك» in the picture column; only gestures may remain.
+- **A video he sends = knowledge.** Read all its speech, then three lists: already there / missing / our text says the OPPOSITE. The last one is worth the most: two videos showed that our ep 3 («the charge carries the load») contradicted our own ep 5 («no charge travelled»). Each fact then gets a book or an official page; the video is never the source.
+- **New knowledge should close a loop, not add a stop:** the motor's switch «that presses itself» (ep 5) is now the seed of the Relay that remembers (ep 13); the field runs 2 → 5 → 6 → 24.
+- **Give a device its problem:** the clock was introduced with a band of musicians; now with the adder that says 6, 4, 0 before 8 (checked gate by gate with a small simulation, and in a book).
+- **Same comparison as a fresh local video = change ours,** even if ours was first. Facts stay.
+- **After moving episodes, search «الحلقة الجاية» too:** one promise still pointed at the old order.
+- **Tools:** `instead.py` (clips, check both ways), `[▶name]` in `build.py`, and an index editor that rewrites one row and keeps its drawing (`tools/recipes/ramadanComputer/scripts/rows_edit.py`).

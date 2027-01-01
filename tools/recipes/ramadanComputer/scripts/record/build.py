@@ -4,7 +4,7 @@ import glob, importlib, json, os, re, sys
 sys.stdout.reconfigure(encoding="utf8")
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from pages import P, GROUPS
-import risk
+import risk, instead
 E = {r["id"]: r["url"] for r in json.load(open(os.path.join(H, "../research/evidence.json"), encoding="utf8"))}
 LAT = re.compile(r"(?<![&#\w])[+−]?[A-Za-zÀ-ÿ0-9](?:[A-Za-zÀ-ÿ0-9 +\-−=×÷/µΩ%'’_→>]|[.,:](?=[A-Za-z0-9]))*[A-Za-z0-9%Ω]|(?<![&#\w])[+−]?[A-Za-z0-9](?![\w;])")
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;700;800&family=Nunito:wght@400;700;800&display=block" rel="stylesheet">'
@@ -47,7 +47,7 @@ td{padding:5px 8px;border-bottom:1px solid #DDE2EA;vertical-align:top}td.v{width
 .rk{border-radius:9px;padding:5px 11px 6px;margin:0 0 6px;font-size:11.4pt;line-height:1.45;color:#fff}.rk span{display:block}.rk .rt{display:block;font-size:14pt;font-weight:800}.rk.r{background:#C8102E}.rk.lv-y{background:#FFF3C4;color:#3A2A00}.rk.lv-g{background:#DDF3E4;color:#0B5A2E}.rk.s{padding:1px 11px}.rk.s .rt{font-size:11.4pt}
 tr.r>td{background:#FFECEE}tr.r>td:first-child{border-inline-start:9px solid #C8102E}.ty.r{border:4px solid #C8102E;background:#FFF5F6}.ty.lv-g{border-color:#8FD3A8}
 .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border:3px solid #C8102E;border-radius:13px;padding:7px 13px;margin:0 0 11px;font-size:13pt}.top span{border-radius:9px;padding:2px 11px;font-weight:800}.top .r{background:#C8102E;color:#fff}.top .y{background:#FFD23F;color:#3A2A00}
-.sc td.v code{display:inline-block;max-width:100%}.sr{columns:2;column-gap:26px}.s3{columns:3;column-gap:16px}.s3 .ln{font-size:8.2pt!important;gap:0 6px!important;line-height:1.32!important}.sr .ln{break-inside:avoid;gap:0 10px;font-size:9.4pt;margin-top:1px;line-height:1.4}
+.cl{color:#C8102E;font-weight:800;text-decoration:none}.clt td{font-size:11.6pt!important;padding:4px 7px!important;line-height:1.4!important}.clt td a{color:#C8102E;font-weight:800;text-decoration:none}.clt td:nth-child(2),.clt td:nth-child(3){white-space:nowrap}.tipv{background:#FFF3D6;border-radius:10px;padding:5px 13px;font-size:12pt;margin:3px 0 6px}.tipd{background:#F4F6FA;border-radius:10px;padding:5px 13px;font-size:11.6pt;margin:6px 0}.sc td.v code{display:inline-block;max-width:100%}.sr{columns:2;column-gap:26px}.s3{columns:3;column-gap:16px}.s3 .ln{font-size:8.2pt!important;gap:0 6px!important;line-height:1.32!important}.sr .ln{break-inside:avoid;gap:0 10px;font-size:9.4pt;margin-top:1px;line-height:1.4}
 """
 
 def page(n):
@@ -65,12 +65,15 @@ def page(n):
 
 def cover():
     g = "".join(f'<div class="gr" style="--c:{c}"><h3>{iso(t)}</h3><div>' + "".join(f"<span><b>{n}.</b> {iso(P[n]['t'])}</span>" for n in range(a, b + 1)) + "</div></div>" for t, a, b, c in GROUPS)
-    return f"""<section class="cv" style="--c:#15294B"><h1>دليل التسجيل</h1><p>اسم السلسلة. كل حلقة في صفحة واحدة. افتح صفحة حلقة النهارده بس، وسيب الباقي.</p>
-<ol class="st"><li><span>اقرا <b>«افهمها الأول»</b> لحد ما تقدر تحكيها لصاحبك من غير ما تبص.</span></li><li><span>اعمل التجربة مرة من غير تصوير.</span></li>
-<li><span>صوّر إيدك أو الشاشة. من غير كلام.</span></li><li><span>سجّل صوتك من عمود <b>«قول»</b>، بكلامك انت. غلطت؟ اسكت ثانيتين وعيد الجملة.</span></li><li><span>الريل بيتقص من نفس التصوير ونفس الصوت. مفيش تسجيل زيادة.</span></li></ol>{g}</section>"""
+    return f"""<section class="cv" style="--c:#15294B"><h1>دليل التسجيل</h1><p>كومبيوتر من الصفر. كل حلقة في صفحة واحدة. افتح صفحة حلقة النهارده بس، وسيب الباقي.</p>
+<ol class="st"><li><span>اقرا <b>«افهمها الأول»</b> لحد ما تقدر تحكيها لصاحبك من غير ما تبص.</span></li><li><span>افتح لينكات الفيديوهات مرة، واعرف هتوقّف كل واحد فين.</span></li>
+<li><span>سجّل شاشة الكومبيوتر، لو الحلقة فيها برنامج.</span></li><li><span>سجّل صوتك من عمود <b>«قول»</b>، بكلامك انت. غلطت؟ اسكت ثانيتين وعيد الجملة.</span></li><li><span>الريل بيتقص من نفس التصوير ونفس الصوت. مفيش تسجيل زيادة.</span></li></ol>{g}</section>"""
 
+CLIP = {}   # the clips of the episode being built: name -> row of instead.V
+def clip(m):   # [▶name] in a picture = the link to the clip, with its seconds
+    v = CLIP[m[1]]; return f'<a class="cl" href="https://www.youtube.com/watch?v={v[3]}&t={instead.s(v[4])}s">▶ {m[1]} <bdi dir="ltr" style="white-space:nowrap">{v[4]}–{v[5]}</bdi></a>'
 def onscreen(t):
-    seen = {}; t = re.sub(r" ?\[(E\d+)\]", lambda m: m[0] if seen.setdefault(E[m[1]], m[1]) == m[1] else "", t)   # the same page twice = written once
+    t = re.sub(r"\[▶([^\]]+)\]", clip, t); seen = {}; t = re.sub(r" ?\[(E\d+)\]", lambda m: m[0] if seen.setdefault(E[m[1]], m[1]) == m[1] else "", t)   # the same page twice = written once
     return re.sub(r" ?\[(E\d+)\]", lambda m: f' <a class="e" href="{E[m[1]]}">مصدر: {host(E[m[1]])}</a>', t)   # [E123] in a picture = the source written small on screen
 WHO = re.compile(r" ?\{([^:{}]+): ([^{}]+)\}")   # {القائل: name, book} in a picture = who said it, small under the sentence, so Aly can name them while reading (never on screen, never spoken unless he wants)
 def who(t):
@@ -103,6 +106,7 @@ def script(ep):
     n = ep.N; c = next(g[3] for g in GROUPS if g[1] <= n <= g[2]); w = ("معانا من قبل", "هنكسب النهارده", "والحلقة الجاية محتاجاه ليه")
     cx = "".join(f'<div><b class="k">{a}:</b> {iso(b)}</div>' for a, b in zip(w, ep.CTX))
     for p in risk.check(n, ep) if n > 1 else []: print("RISK", p)   # a changed line lost its experiment mark
+    CLIP.clear(); CLIP.update({v[2]: v for v in instead.V if v[0] == n})
     R = risk.of(n); RT = {x[1]: x for x in R}; plain = lambda s: re.sub(r"\s*لسه متجربتش (?:بالإيد|في Photoshop)[.،:]?\s*", " ", s).strip()
     calm = lambda s: re.sub(r"[^.؟!]*جرّب[^.؟!]*قبل التصوير[^.؟!]*[.؟!]\s*", "", s).strip()   # a card that is not red never says "try it before filming"
     card = lambda t, st, vs, wr: f'<div class="ty {RT[t][0] if t in RT and RT[t][0] == "r" else "lv-" + RT[t][0] if t in RT else ""}">{warn((), RT[t][3], RT[t][4], RT[t][0]) if t in RT else ""}<b>{iso(t)}</b><br>{iso(st)}' + (f"<br><span class=wr>{iso(wr)}</span>" if wr else "") + f'<div class="ln">{"".join(yt(*v) for v in vs)}</div></div>'
@@ -110,6 +114,10 @@ def script(ep):
     T += [(x[1], "الطريقة مكتوبة في السكريبت نفسه، عند نفس العلامة.", [], "") for x in R if x[1] not in names and x[0] == "r"]
     T.sort(key=lambda x: {"r": 0}.get(RT[x[0]][0], 1) if x[0] in RT else 1)   # the ones to try first come first
     ty = "".join(card(*x) for x in T)
+    order = re.findall(r"\[▶([^\]]+)\]", str(ep.S)); mine = sorted(CLIP.values(), key=lambda v: order.index(v[2]))   # in the order they are shown
+    cl = "".join(f'<tr><td><a href="https://www.youtube.com/watch?v={v[3]}&t={instead.s(v[4])}s">▶ {iso(v[2])}</a></td><td><bdi dir="ltr">{v[4]} – {v[5]}</bdi></td><td><bdi dir="ltr"><b>{v[6]}</b></bdi></td><td>{iso(v[7])}</td></tr>' for v in mine)
+    vt = f'<h3>الفيديوهات اللي هتشغّلها ({len(mine)})</h3><p class="tipv"><b>وقّف قبل النتيجة بثانية، واسأل: تتوقعوا إيه؟</b> اللقطات كلها من غير كلام أصحابها، واسم القناة صغير على الشاشة. سيب الصوت بس لما يكون مكتوب «سيب الصوت».</p><table class="clt"><tr><th>الفيديو</th><th>من – لـ</th><th>النتيجة عند</th><th>بيوري إيه</th></tr>{cl}</table>' if mine else ""
+    dr = [t or w for t, w in instead.D.get(n, [])]; vt += f'<p class="tipd"><b>✏️ رسومات متحركة، عليّا أنا:</b> {iso(" · ".join(dr))}</p>' if dr else ""
     nr = sum(x[0] == "r" for x in R)
     top = f'<div class="top"><b>قبل ما تصوّر الحلقة دي:</b><span class="r">⚠️ {nr} {"تجربة واحدة لازم تجربها" if nr == 1 else "لازم تجربهم"} بإيدك</span></div>'.replace("⚠️ 1 تجربة", "⚠️ تجربة") if nr else ""
     body = "".join(f"<h3>{iso(t)}</h3><table>{rows(r, R)}</table>" for t, r in ep.S)
@@ -118,7 +126,7 @@ def script(ep):
     src = "".join(f'<div class="ln"><span>{" · ".join(t)}</span><a href="{u}"><bdi dir="ltr">{host(u)}</bdi></a></div>' for u, t in G.items())
     gm = f'<p class="gm"><b>🎮 اللعبة:</b> {iso(ep.PROMO[0])}<br>{iso(promo(ep))}. ولو لسه: {iso(ep.PROMO[1])}.</p>' if hasattr(ep, "PROMO") else ""
     hd = lambda t: f'<div class="hd"><div class="no">{n}</div><h2>{iso(t)}</h2></div>'
-    return f"""<section class="sc" style="--c:{c}">{hd(ep.T_)}{top}<div class="cx">{cx}</div><h3>التجارب</h3>{ty}<p style="margin-top:8px"><b>محتاج:</b> {iso(ep.NEED)}</p>{gm}</section>
+    return f"""<section class="sc" style="--c:{c}">{hd(ep.T_)}{top}<div class="cx">{cx}</div>{vt}{"<h3>على شاشة الكومبيوتر</h3>" + ty if ty else ""}<p style="margin-top:8px"><b>محتاج:</b> {iso(ep.NEED)}</p>{gm}</section>
 <section class="sc" style="--c:{c}">{hd("السكريبت")}<p style="font-size:12pt"><b>العمود الكبير:</b> كلامك. <b>العمود الصغير:</b> اللي على الشاشة. <b>مصدر:</b> يتكتب صغير على الشاشة مع الجملة. <b>القائل:</b> صاحب الكلام أو التجربة، لو حبيت تذكر اسمه. مش جزء من كلامك. النقط (...) يعني اسكت لحظة. أي كلمة مش شبهك غيّرها.</p>{top}{body}</section>
 <section class="sc" style="--c:#D42A5C">{hd(f"ريل الحلقة {n}")}<div class="idea" style="font-size:12.6pt">{iso(getattr(ep, "REEL_OWN", "كل جملة هنا مسجلة أصلا في الحلقة. بنقصها ونرتبها بس."))} <b>مكتوب على الشاشة من أول لحظة:</b> {iso(ep.REEL_TEXT)}</div>
 <table>{rows(reel(ep))}</table>{f"<h3>المصادر</h3><div class='sr{" s3" if len(ep.SRC) > 56 else ""}'>{src}</div>" if src else ""}</section>"""

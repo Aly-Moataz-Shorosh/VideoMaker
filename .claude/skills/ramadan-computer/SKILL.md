@@ -31,7 +31,7 @@ Aly Shorosh teaches how a computer is built, from counting with stones to an LLM
 | # | Step | Who | How / gate |
 | --- | --- | --- | --- |
 | 1 | Script edits | he sends, I write | against the «اللي اتقال فعلا» files: no «فاكرين؟» on something he never said |
-| 2 | Hand experiments, recording, cut | he | he puts markers (name + comment) = the motion brief |
+| 2 | Opens the clip links once, recording, cut | he | he puts markers (name + comment) = the motion brief |
 | 3 | `python tools/recipes/ramadanComputer/new_episode.py N` | me | makes `input/epN`, brings colour, depth picture, templates; prints the next commands |
 | 4 | Read ALL markers and his notes file, list them as numbered rows | me | nothing starts before the list is complete |
 | 5 | Words by second (`tools/transcribe.py`), cut list (`timeline.py`), free side (`side.py`) | me | every item is tied to ITS word |
@@ -52,7 +52,7 @@ All montage tools take the episode from **`RAM_EP`** (`RAM_EP=2 python …`, def
 - Episode 8 is ONE episode (about 45 minutes at his speed), his decision, never ask. The line of his own story in it is optional, his choice.
 - Before recording 21 and 30: check the late 2026 news lines again (E582, E583, E592, E593).
 - **He does NO experiment by hand (note 168, 2027-01-01): every one is shown from a real video**, his role = play, stop before the result, ask. List with seconds: `record/instead.py` → `08_التعديلات/فيديوهات_بدل_التجارب.pdf`; a new experiment in a script gets its clip first (docs/46 §14).
-- Experiments: `record/risk.py` (red = he must try it, only 15; green = proven in its video; yellow = sure). Never red for anything with a video of the same thing or that surely works. `build.py` prints `RISK …` when an edited line lost its mark. List: `record/risk_list.py` → `11_التجارب_اللي_لازم_تتجرب.pdf`.
+- Experiments (2027-01-02): NONE by his own hand. A clip is written `[▶name]` in the picture column and lives in `record/instead.py` (V rows: id, from, to, second of the result); `build.py` makes the links and the clip table of page 1; `python record/instead.py check` must say 0 problems. Clip speech is OFF. A drawing = «رسمة: …». New experiment = find the clip first, then write the lines in its order and with ITS numbers. `risk.py` only covers the computer screen now. Method: `docs/46` §14–15.
 - After every edit: `build.py N` → look at the page → `check_all.py`, `edits.py check`, `record/review/check_numbers.py`; one-page guide `pages.py` and map `map30.py` follow the script. Method: `docs/46` §10–11.
 
 ## The look in ten lines (full: docs/48)

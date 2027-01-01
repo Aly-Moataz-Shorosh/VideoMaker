@@ -1,4 +1,4 @@
-"""Note 168 (Aly, 1 Jan 2027): no experiment by his own hand, every one is SHOWN from a real video. Data: which video, which seconds, what is seen.
+"""Note 168 (Aly, 1 Jan 2027; executed the same night): no experiment by his own hand, every one is SHOWN from a real video. In the scripts a clip is written [▶its name]; build.py turns it into the link with its seconds and prints the list of clips on the first page. Sound of the people in the clips is OFF (one of them says «electron» four episodes too early). Data: which video, which seconds, what is seen.
 python record/instead.py frames = one real picture per video at the shown second (stream only, nothing downloaded) -> ../research/vid_frames/ | python record/instead.py = ../08_التعديلات/فيديوهات_بدل_التجارب.pdf
 V rows: (episode, [TRY cards it replaces], title, youtube id, from, to, picture second, what we see, new?)   D = drawn motion, S = computer screen, X = leaves the script. check() = every TRY card of 2-30 has a replacement."""
 import base64, importlib, json, os, re, subprocess, sys
@@ -17,14 +17,16 @@ V = [
 (2, ["الورق نط في الطرف التاني"], "الشحنة بتمشي في خيط", "CXth6EBxBCw", "5:31", "6:05", "6:01", "بيدعك الماسورة فوق، والريشة تطير للكورة اللي تحت. نفس تجربة Gray.", 1),
 (2, [], "الحرير اتقطع", "S8zGnwCQ3BM", "4:57", "6:42", "5:52", "حكاية Gray كلها متصورة: السقف هرّبها، والحرير وقّفها، والسلك هرّبها تاني.", 1),
 (2, ["الشريطين اللزق"], "الشريطين اللزق", "O7siDnbEuko", "0:27", "1:40", "1:23", "بيزقوا، وبعدها بيشدوا. وقبل الفصل: مفيش شد لإيده.", 0),
-(2, ["البلاستيك وصوفه، والإزاز وحريره"], "نوعين: إزاز وبلاستيك", "OViHNvouaw8", "0:23", "1:20", "0:38", "كورتين. الإزاز المدعوك بيخليهم يزقوا بعض، والبلاستيك برضه. ومكتوب موجب وسالب.", 1),
+(2, [], "نوعين: إزاز وبلاستيك", "OViHNvouaw8", "0:23", "1:20", "0:38", "كورتين. الإزاز المدعوك بيخليهم يزقوا بعض، والبلاستيك برضه. ومكتوب موجب وسالب.", 1),
 (2, ["الكورة: من الفيديو"], "الكورة: تلمس وتهرب", "3B3gBDPBAFs", "0:05", "0:37", "0:25", "بتتشد، تلمس، تهرب. وبعدها إيده تفضّيها.", 0),
 (2, [], "رايحة جاية لوحدها", "8d7ohdDecQE", "0:24", "0:42", "0:38", "الكورة بين جرسين: تك تك تك. من جامعة Michigan.", 0),
 (2, [], "عنكبوت Franklin", "xLP3-4FZLmc", "7:45", "8:10", "7:53", "حد عمل العنكبوت بتاع Franklin بجد، وبيتنطط بين لوحين.", 1),
 (2, ["الكشّاف", "مسطرتك سالب؟"], "الكشّاف", "HtYYJkrbXE4", "1:30", "4:36", "2:05", "من غير لمس: يفتح ويقفل. باللمس: يفضل فاتح. صباعه: قفل. وهو بيقول إنها سالب، فمش محتاجين نختبر مسطرتك.", 0),
+(2, ["البلاستيك وصوفه، والإزاز وحريره"], "القماشة كمان اتشحنت", "TSBk-94B0OU", "3:18", "4:20", "3:50", "الصوف بيتشد لبلاستيكه، وبيزق الإزاز.", 1),
 (2, [], "ماكينة الدعك", "S8zGnwCQ3BM", "7:02", "7:48", "7:25", "كورة إزاز بتلف بدراع، والشرارة بتنط لإيد واحد.", 1),
 (2, ["الكوباية اللي بتحوّش"], "الكوباية اللي بتحوّش", "e2EWeOVCO5o", "0:36", "1:04", "0:39", "بيفكها قدامك: معدن، جواه بلاستيك، جواه معدن. الحيطة اللي في النص باينة.", 1),
-(2, [], "نملاها، وتلسع", "spuXN0ccRQ8", "6:55", "7:42", "0:50", "نفس طريقتنا: ماسورة بتتدعك بمناديل وتتمسح في الإزازة (من 3:36). وبعدها اللسعة في الضلمة.", 1),
+(2, [], "نملاها", "spuXN0ccRQ8", "3:36", "4:20", "3:42", "ماسورة بتتدعك بمناديل، وتعدّي على مسمار الإزازة.", 1),
+(2, [], "وتلسع في الضلمة", "spuXN0ccRQ8", "6:55", "7:42", "7:01", "النور مطفي، وصباع بيقرب: شرارة.", 1),
 (2, ["حكاية طيارة البرق"], "طيارة البرق", "S8zGnwCQ3BM", "12:13", "13:30", "12:22", "متمثلة بكلام Franklin نفسه. والحكاية الصح في الفيديو اللي عندك من زمان (f0oc4gUCOQI).", 1),
 (3, ["ساعة على ليمونتين"], "ساعة على ليمونتين", "7iZy4RLsB78", "0:46", "2:03", "1:58", "ليمونة اتقطعت نصين، والساعة اشتغلت.", 0),
 (3, ["المسمار بيخس"], "الزنك بيدوب في الحمض", "6L6t8O4J_Eo", "0:53", "2:35", "2:30", "الزنك بيطلّع فقاقيع وبيدوب. من جامعة Harvard. بدل المسمار اللي يستنى يومين.", 1),
@@ -36,17 +38,19 @@ V = [
 (3, ["اللمبة بسلك، وبعدها بسلكين", "القلم الرصاص في الفتحة"], "اللمبة والقلم الرصاص", "a917_y_oxkA", "2:04", "4:10", "3:57", "لمبة صغيرة و 3 بطاريات، وبعدها قلم رصاص في الفتحة: نوّرت أضعف.", 0),
 (3, ["الفقاقيع عند السنين"], "الفقاقيع عند السنين", "sf-sbh9BCm8", "2:10", "2:40", "2:30", "فقاقيع عند السنين، والبطارية شغالة.", 0),
 (3, ["برج العملات"], "برج العملات", "JcRRTHkAl6A", "0:00", "0:08", "0:00", "برج عملات، واللمبة نوّرت عليه.", 0),
-(3, ["الشعرة اللي بتنوّر"], "السن اللي بينوّر", "ELz5lk4tFs4", "1:38", "2:03", "1:56", "سن قلم رفيع جوه برطمان: احمرّ ونوّر. بدل سلكة المواعين.", 0),
+(3, ["الشعرة اللي بتنوّر"], "سلكة المواعين بتنوّر", "vtjCGwpfLW0", "0:36", "1:10", "0:47", "بطارية 9 Volt لمست سلكة مواعين: احمرّت، ونوّرت، واتاكلت.", 1),
+(3, [], "السن اللي بينوّر", "ELz5lk4tFs4", "1:38", "2:03", "1:56", "سن قلم رفيع جوه برطمان: احمرّ ونوّر. بعد ما نعرف إن السن بيوصّل.", 0),
 (3, ["شمعة تحت كوباية"], "شمعة تحت كوباية", "dxdmOqTMlEo", "0:16", "0:28", "0:22", "انطفت في 6 ثواني.", 1),
 (3, ["نفس السن: قريب وبعيد"], "السن: قريب وبعيد", "LkhjLTayEU8", "3:28", "4:03", "3:58", "النور بيقل كل ما السن يطول.", 0),
 (3, ["إيدك ناشفة ومبلولة"], "إيد ناشفة ومبلولة", "Ymn-cDUOSuc", "0:58", "1:32", "1:24", "ناشفة: 950 ألف Ohm. مبلولة: 95 ألف. نزلت لعُشر الرقم.", 1),
-(3, ["نتوقع الرقم، ونقيسه"], "نقيس اللي ماشي", "9Mk1fryIi5Y", "1:32", "2:06", "1:50", "الجهاز جوه السكة: 14.7. رقمهم غير رقمنا، فالحساب في الكلام هيتظبط عليه.", 0),
+(3, ["نتوقع الرقم، ونقيسه"], "نقيس اللي ماشي", "aX-1-WxWbEY", "0:17", "1:42", "1:15", "نفس الـ 1000 Ohm بتاعتنا: 1 Volt قال 1، و 5 قال 5.03، و 9 قال 9.09. غطّي الكلام الإنجليزي اللي تحت.", 1),
 (3, ["قبل اللمبة وبعدها"], "قبل اللمبة وبعدها", "sNdjJ2fOUF0", "0:59", "1:27", "1:20", "جهازين، واحد قبل اللمبة وواحد بعدها: 0.40 و 0.41. وفيه سؤال للناس قبلها.", 1),
 (3, ["صف الجنيهات"], "صف العملات", "6zFkVEI6WAY", "0:00", "0:14", "0:09", "يزق واحدة في الأول، الأخيرة بس تطلع.", 1),
 (4, ["اللمبة على البورد"], "اللمبة على البورد", "JIj1c3qkUDE", "0:55", "2:38", "2:37", "من أول حتة لحد ما نوّرت.", 0),
 (4, ["نفس اللمبة و 3 Resistors"], "نفس اللمبة و 3 Resistors", "sz3Q5z4lbos", "0:43", "1:35", "1:31", "نفس اللمبة، و 3 مقاسات: النور بيعلى.", 0),
 (4, ["الـ Resistor هنا ولا هنا"], "هنا ولا هنا؟", "NUKD9qESO58", "1:08", "2:00", "1:54", "قبل اللمبة وبعد اللمبة: نفس النور.", 1),
-(4, ["مفتاحين ورا بعض، وبعدها جنب بعض"], "مفتاحين ورا بعض (AND)", "Pb3Utem3lsE", "2:07", "2:40", "2:37", "لازم الاتنين. وجنب بعض (OR) في الفيديو التاني بتاعهم: esMrulybe6Q من 2:18.", 0),
+(4, ["مفتاحين ورا بعض، وبعدها جنب بعض"], "مفتاحين ورا بعض (AND)", "Pb3Utem3lsE", "2:07", "2:40", "2:37", "لازم الاتنين.", 0),
+(4, [], "مفتاحين جنب بعض (OR)", "esMrulybe6Q", "2:24", "2:50", "2:34", "نفس المفتاحين، ونفس اللمبة: أي واحد يكفي.", 1),
 (4, ["لمبتين: ورا بعض، وبعدها جنب بعض"], "شيل لمبة من اتنين", "6urXX1fIKHY", "1:10", "2:35", "2:30", "جنب بعض: شالت واحدة (2:24)، والتانية فضلت منورة. ورا بعض: رسمة.", 1),
 (4, ["الزرار اللي بيطفي"], "الزرار اللي بيطفي (NOT)", "xn6tG_-CP70", "0:10", "0:50", "0:20", "منورة لوحدها، ولما يدوس تطفي.", 0),
 (4, ["باب الميكروويف"], "باب الميكروويف", "ToAvMLo-fRU", "0:07", "0:30", "0:16", "شغال، فتح الباب، وقف. ومعاه رسمة المفاتيح.", 0),
@@ -85,7 +89,6 @@ V = [
 (8, ["الصندوق المقفول"], "الصندوق المقفول", "hud8SPCcfu0", "0:39", "1:37", "0:50", "ولاد بيهزوا علب مقفولة ويخمّنوا. من متحف العلوم في لندن.", 0),
 (9, ["اتنين Transistor ورا بعض", "رجعت AND: Transistor تالت"], "NAND من اتنين", "W1UHa_cB-cA", "2:46", "3:20", "3:10", "الأربع حالات. والـ AND في فيديو Ben Eater من 4:31.", 0),
 (10, ["الكارت المخرّم"], "ماكينة بتقرا الكروت", "Uz9cM6TL6xA", "0:00", "0:31", "0:24", "لمبة بتنور مع كل خرم. ماكينة حقيقية، مش فويل وكارت.", 1),
-(10, ["خدعة الـ 5 كروت"], "خدعة الكروت", "cVUsgcjyxJI", "1:08", "2:10", "1:30", "نفس الخدعة قدام ناس. والسر من 1:56.", 0),
 (11, ["امتحان الـ Chip"], "امتحان الـ Chip", "SqQWDvRWeUA", "3:10", "3:50", "3:36", "نفس الـ Chip، والأربع حالات.", 0),
 (11, ["الـ 7 من نور"], "العدسة بتصغّر وتقلب", "7D2QYJBzrh4", "0:51", "1:28", "1:20", "الشباك كله نزل صغير ومقلوب على الحيطة.", 1),
 (13, ["سلك بيفتكر"], "Relay بتفتكر", "40GQiX3sVGo", "5:43", "6:40", "6:10", "داس وساب، وفضلت شغالة.", 0),
@@ -110,11 +113,11 @@ D = {  # drawn motion (mine, in the montage); the word that changes is in the no
 2: [("المعلقة بمسّاكة", "ملقتش فيديو لمعلقة. رسمة، ومعاها قايمة Gilbert من كتابه."), ("نص بيشد ونص لأ", "رسمة، والمصدر موجود."), ("", "الولد الطاير: الرسمة القديمة بتاعته، من الكتاب.")],
 3: [("الـ 1.5 على المسطرة", ""), ("الطرفين على نفس الناحية", ""), ("اللمبة هي العصفور", "ملقتش فيديو يلمس سلك واحد. رسمة، ومعاها عصافير حقيقية."), ("البلح والأطباق", ""), ("حكاية الضفدعة", "")],
 4: [("لمبة السلكة والـ LED: اقلبهم", "الـ LED المقلوبة متصورة في الحلقة 7."), ("الإنذار", "")],
-5: [("الموتور بيتقل", "ملقتش واحد واضح. رسمة، أو لقطة من «شرفشتاين»، ومسموح بيها.")],
+5: [("الموتور بيتقل", "ملقتش واحد واضح."), ("", "المفتاح اللي جوه الموتور.")],
 6: [("العلب المقفولة", "ميزان و 4 علب: الأرقام هي اللعبة، مش الميزان."), ("الـ 28 قصّة", "")],
 8: [("اللمبة المستحيلة", "رسمة الـ Relay: دايس وسايب.")],
 9: [("XOR على ورقة", "")],
-10: [("العد على الإيد", "إيد مرسومة. وفيديو العد فيه رقم 4، فمينفعش للأطفال.")],
+10: [("العد على الإيد", "إيد مرسومة. وفيديو العد فيه رقم 4، فمينفعش للأطفال."), ("خدعة الـ 5 كروت", "الكروت نفسها هي اللعبة، فالمتفرج يلعبها.")],
 11: [("Chip ميتة", "ملقتش فيديو. 4 حالات مرسومين، ودايرة خربانة على البرنامج.")],
 13: [("الكوارتز على الـ Calculator", "")],
 15: [("الساعة", ""), ("طرح بالـ Adder", ""), ("المسطرتين ورا الصفر", "")],
@@ -149,11 +152,12 @@ TITLES = {}
 def check():
     bad = []
     for n in range(2, 31):
-        m = importlib.import_module(f"ep{n:02d}"); TITLES[n] = m.T_; T = [t[0] for t in m.TRY]
-        G = [t for v in V if v[0] == n for t in v[1]] + [t for t, _ in D.get(n, []) if t] + S.get(n, [])
-        bad += [f"ep{n} no replacement: {t}" for t in T if t not in G] + [f"ep{n} unknown card: {t}" for t in G if t not in T] + [f"ep{n} twice: {t}" for t in set(G) if G.count(t) > 1]
+        m = importlib.import_module(f"ep{n:02d}"); TITLES[n] = m.T_; T = [t[0] for t in m.TRY]; txt = str(m.S); C = [v[2] for v in V if v[0] == n]; U = re.findall(r"\[▶([^\]]+)\]", txt)
+        bad += [f"ep{n} screen cards differ: {set(T) ^ set(S.get(n, []))}"] if set(T) != set(S.get(n, [])) else []
+        bad += [f"ep{n} clip never shown: {c}" for c in C if c not in U] + [f"ep{n} no such clip: {u}" for u in set(U) if u not in C] + [f"ep{n} two clips, one name: {c}" for c in set(C) if C.count(c) > 1]
     for v in V:
         if not s(v[4]) < s(v[5]): bad.append(f"times {v[2]}")
+        if not s(v[4]) <= s(v[6]) <= s(v[5]) + 3: bad.append(f"result outside the clip: {v[0]} {v[2]}")
     print(f"videos {len(V)} ({len({v[3] for v in V})} different, {sum(v[8] for v in V)} new) · drawn {sum(map(len, D.values()))} · screen {sum(map(len, S.values()))} · problems {len(bad)}"); print("\n".join(bad)); return not bad
 
 def info(i):
@@ -190,7 +194,7 @@ def pdf():
         return f"""<a class="c" href="{u}"><div class="im"><img src="{img(v)}"><b class="t" dir="ltr">{v[4]} – {v[5]}</b>{'<i class="n">جديد</i>' if v[8] else ''}</div><h3>{iso(v[2])}</h3><p>{iso(v[7])}</p><div class="o"><bdi dir="ltr">{d['channel'].replace('&', '&amp;')}</bdi>{'<em>مسموح</em>' if d['cc'] else ''}</div></a>"""
     nv, nn, cc = len(V), sum(v[8] for v in V), sum(I[v[3]]["cc"] for v in V); b = f"""<h1>فيديوهات بدل التجارب</h1><p class="in">مفيش تجربة واحدة هتعملها بإيدك. كل صورة هنا من الفيديو نفسه، عند الثانية اللي هتتعرض. دوس على الصورة يفتح على طول.</p>
 <div class="lg"><span style="background:#C8102E">🎬 {nv} لقطة فيديو، منهم {nn} جديدة</span><span style="background:#15294B">✏️ {sum(map(len, D.values()))} رسمة متحركة، عليّا أنا</span><span style="background:#1E7F5C">💻 {sum(map(len, S.values()))} من شاشة الكومبيوتر</span></div>
-<div class="tip"><b>طريقة الكلام:</b> انت بتشغّل الفيديو، وتوقّفه قبل النتيجة بثانية، وتسأل الناس: «تتوقعوا إيه؟»، وبعدها تكمّل. وفي الأول جملة صريحة: «أنا جربتها في البيت، ومنفعتش معايا! غالبا من الرطوبة. فجبت لكم ناس نفعت معاهم.» وفي مدرّسة فيزيا حصل معاها نفس الكلام قدام فصلها، وقالت: الجو رطب.</div>
+<div class="tip"><b>طريقة الكلام:</b> انت بتشغّل الفيديو، وتوقّفه قبل النتيجة بثانية، وتسأل الناس: «تتوقعوا إيه؟»، وبعدها تكمّل. كلام أصحاب الفيديوهات مقفول: واحد منهم بيقول اسم الـ Electron قبل وقته بأربع حلقات. وفي الأول جملة صريحة: «أنا جربتها في البيت، ومنفعتش معايا! غالبا من الرطوبة. فجبت لكم ناس نفعت معاهم.» وفي مدرّسة فيزيا حصل معاها نفس الكلام قدام فصلها، وقالت: الجو رطب.</div>
 <div class="tip y"><b>قبل ما تنشر:</b> اسم القناة على الشاشة مع كل لقطة، واللقطة قصيرة وعليها كلامك. {cc} بس عليهم «<em>مسموح</em>» من صاحبهم رسمي (Creative Commons). الباقي حقوقهم لأصحابهم، فممكن يجيلك Claim. وفيلم 1968 بالذات ({sum(v[3] == "S8zGnwCQ3BM" for v in V)} لقطات في الحلقة 2) أصحابه كاتبين إيميل تبعت لهم عليه: footage@avgeeks.com</div>"""
     for n in range(2, 31):
         vs = [v for v in V if v[0] == n]; d, sc = D.get(n, []), S.get(n, [])
@@ -201,14 +205,13 @@ def pdf():
         if d: b += '<div class="r"><b>✏️ رسمة:</b> ' + " · ".join(iso((f"<b>{t}</b>" if t else "") + ((": " if t else "") + w if w else "")) for t, w in d) + "</div>"
         if sc: b += '<div class="r g2"><b>💻 شاشة:</b> ' + " · ".join(ltr(iso(t)) for t in sc) + "</div>"
         b += "</section>"
-    b += '<section class="ch" style="--c:#15294B"><h2>الكلام اللي هيتغير، بعد ما تقول «نفذ»</h2>' + "".join(f"<div><i>{n if n != 'عام' else 'كله'}</i><span>{iso(t)}</span></div>" for n, t in CH) + "</section>"
     css = """@page{size:A4;margin:10mm 10mm 12mm}*{box-sizing:border-box}body{margin:0;font:400 10.6pt/1.4 'Baloo Bhaijaan 2','Nunito',sans-serif;color:#1C2433}h1{font-size:25pt;font-weight:800;color:#C8102E;margin:0;line-height:1.25}.in{font-size:12.5pt;margin:2px 0 7px}
 .lg{display:flex;gap:8px;margin-bottom:8px}.lg span{color:#fff;border-radius:10px;padding:3px 12px;font-weight:700;font-size:11.5pt}.tip{background:#EAF1FB;border-radius:12px;padding:7px 14px;margin:6px 0;font-size:11.6pt}.tip.y{background:#FFF3D6}em{font-style:normal;background:#1E7F5C;color:#fff;border-radius:6px;padding:0 7px;font-size:8.8pt;font-weight:700}
 section{margin-top:11px}h2{font-size:15pt;font-weight:800;margin:0 0 5px;color:var(--c);break-after:avoid}h2 i{display:inline-block;min-width:32px;height:32px;line-height:32px;border-radius:16px;background:var(--c);color:#fff;text-align:center;font-style:normal;margin-inline-end:8px}
 .g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.c{display:block;color:inherit;text-decoration:none;break-inside:avoid;background:#F5F7FB;border-radius:10px;overflow:hidden;padding-bottom:4px}.im{position:relative}.im img{width:100%;display:block;aspect-ratio:2.13;object-fit:cover}.t{position:absolute;left:0;bottom:0;background:#15294Bee;color:#fff;font:800 9.6pt 'Nunito';padding:1px 7px;border-radius:0 8px 0 0}.n{position:absolute;right:0;top:0;background:#FFD23F;color:#1C2433;font-style:normal;font-weight:800;font-size:8.6pt;padding:0 7px;border-radius:0 0 0 8px}
 .c h3{font-size:10.8pt;font-weight:800;margin:3px 7px 0;line-height:1.3;color:var(--c)}.c p{margin:1px 7px;font-size:9.5pt;line-height:1.33}.o{margin:2px 7px 0;font-size:8.2pt;color:#5A667C;display:flex;justify-content:space-between;gap:4px;align-items:center}.o bdi{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .r{background:#F0F2F7;border-radius:9px;padding:4px 11px;margin-top:6px;font-size:10.2pt;break-inside:avoid}.r.g2{background:#E7F4EE}.one i,.ch i{display:inline-block;min-width:25px;height:25px;line-height:25px;border-radius:13px;background:var(--c);color:#fff;text-align:center;font-style:normal;font-weight:800;margin-inline-end:7px;padding:0 5px}.one b{color:var(--c)}.ch div{display:flex;gap:3px;align-items:flex-start;padding:4px 0;border-bottom:1px solid #E6EAF0;font-size:11.6pt;break-inside:avoid}.ch i{flex:none}"""
-    h = os.path.join(H, "instead.html"); o = os.path.abspath(os.path.join(H, "..", "08_التعديلات", "فيديوهات_بدل_التجارب.pdf"))
+    h = os.path.join(H, "instead.html"); o = os.path.abspath(os.path.join(H, "..", "11_الفيديوهات_اللي_هتشغّلها.pdf"))
     open(h, "w", encoding="utf8").write(f'<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>فيديوهات بدل التجارب</title>{build.FONTS}<style>{css}</style></head><body>{b}</body></html>')
     with sync_playwright() as pw:
         x = pw.chromium.launch(channel="msedge"); p = x.new_page(); p.goto("file:///" + h.replace("\\", "/")); p.wait_for_load_state("networkidle"); p.evaluate("document.fonts.ready")
