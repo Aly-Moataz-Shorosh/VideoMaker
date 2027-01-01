@@ -22,7 +22,8 @@ Aly Shorosh teaches how a computer is built, from counting with stones to an LLM
 
 ## Script rule of 1 Jan 2027 (notes 128–159), before any script edit
 - **Problem → idea → invention → name.** No device enters before the problem it solves; if it must, it is «سلف» and we say where it is opened (charger 4 → 6, LED 5 → 7). A comparison is never the proof.
-- New order, same 30 numbers: 2 = ruler in HIS order · 3 = what the world is made of (elements, Atoms, Electron, who moves, how deep we go) · 4 = we invent a battery (loop, Volt, meter, lamp, Resistor, Ohm). Notes 1–127 use the old 3 and 4.
+- Order since 1 Jan 2027 (night), still 30: 2 = ruler · **3 = we invent a battery** · **4 = lamp that listens to rules** · **5 = Relay** · **6 = what the world is made of (atom, Electron)** · 7 = Silicon · 8 = Transistor. Older numbers in notes 1–162 = older orders (README).
+- From 2 to 5 nobody knows who moves: no word Electron / Atom, no − on a moving dot in any drawing (`unk()`), the arrow + → − is «اتفاق». Episode 6 answers and returns to every «لسه». The gear row (15 machines, 100 m, 113 days to read a 7) starts in 2 and returns in 5, 8, 11, 13, 19, 29.
 - Episode 2 never says WHO moves (not in a drawing either); 3 proves it (zinc, electroscope, UV). «More charge = more push» only «على نفس الحاجة».
 - Next note = 160, next source = E660. Method: `docs/46` §12. Edit `record/epNN.py` with `ed.py`; never run `gen_ep0N.py` again.
 
