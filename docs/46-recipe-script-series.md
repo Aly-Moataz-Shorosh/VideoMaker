@@ -174,3 +174,14 @@ His words: «نفذ كل حاجة و خليك ماشي بطريقتي وفلسف
 - **Same comparison as a fresh local video = change ours,** even if ours was first. Facts stay.
 - **After moving episodes, search «الحلقة الجاية» too:** one promise still pointed at the old order.
 - **Tools:** `instead.py` (clips, check both ways), `[▶name]` in `build.py`, and an index editor that rewrites one row and keeps its drawing (`tools/recipes/ramadanComputer/scripts/rows_edit.py`).
+
+## 16. Notes 161, 171, 172 (2027-01-02, night): his own PDF again, and what a GPT summary taught
+- **He does not read the script aloud.** He looks, understands, remembers, and says it his way. So a line is one idea he can catch in a glance: episode 1 = 21 words on average, nothing above 40. Split long lines at the end of an idea; never delete an idea to get there. Prove it: old and new text joined must be identical.
+- **A clip must not change the idea.** The copper wire of his PDF became a thread because the clip had a thread; the note stayed ✓ for a day. After every swap compare with HIS text.
+- **Three columns, not two:** what we SAW, what we CONCLUDED (strong evidence, still not seen), what we do not know. We had written that we «saw» the field.
+- **Every claim carries its limit:** conductor / insulator is a ladder (20 zeros), Ohm's law is not for everything, two effects look different «are they relatives? not known yet».
+- **A mechanism in steps beats a word:** «the air breaks down» became one electron hits, 2, 4, 8.
+- **An outside summary (GPT, a friend) is a list of suspicions, not a source:** check each point against our text, then find the original page. It was right on method; the facts came from Gilbert 1600, Du Fay 1733, OpenStax.
+- **My own first answer was wrong too** («the bigger push made the thread conduct»). His summary corrected it: say so, fix the note.
+- **An old book can hold his failure:** Gilbert wrote in 1600 that damp weather weakens the pull, exactly what broke his test at home.
+- **A promise line after the greeting** must name something that really happens in that episode; no betting words.
