@@ -185,3 +185,4 @@ His words: «نفذ كل حاجة و خليك ماشي بطريقتي وفلسف
 - **My own first answer was wrong too** («the bigger push made the thread conduct»). His summary corrected it: say so, fix the note.
 - **An old book can hold his failure:** Gilbert wrote in 1600 that damp weather weakens the pull, exactly what broke his test at home.
 - **A promise line after the greeting** must name something that really happens in that episode; no betting words.
+- **A hook belongs to the STORY of the series (note 173).** «مش عايز hook ملهاش علاقة بقصة السلسلة»: the flying ring was spectacular and said nothing about the computer. Test for every opening: does it raise the question this episode answers on the way to the series' goal? A spectacular experiment stays, inside, where its question is asked.
