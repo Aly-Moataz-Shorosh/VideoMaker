@@ -722,7 +722,7 @@ def balloon():
         s += Q(x0 + 112, 4, 14, 104, "#C9CFDA", INK, 2, 2); cx, cy = x0 + (83 if ok else 62), 42 if ok else 62
         s += f'<ellipse cx="{cx}" cy="{cy}" rx="28" ry="33" fill="#F7B2B2" stroke="{R}" stroke-width="2.5"/>' + P(f"M{cx},{cy+33} q-5,10 2,18", INK, 2)
         s += "".join(el(cx + (22 if ok else -22), cy - 14 + 14 * i, 6) for i in range(3)) + ("" if ok else A(x0 + 100, 30, x0 + 100, 74, R))
-    return S(300, 132, s, T(222, 128, "الجنب المدعوك: مسك", 14, G), T(74, 128, "الجنب التاني: وقع", 14, R))
+    return S(300, 132, s, T(222, 128, "الجنب المدعوك: مسك", 14, G), T(74, 128, "الجنب التاني: أضعف بكتير", 13, R))
 def flows():
     """same push, but only the wire is a way out"""
     s = L((225, 14), (225, 100), c="#E9A15B", w=16) + "".join(el(x, y, 6.5) for x, y in ((225, 20), (225, 40), (225, 64), (225, 92))) + A(252, 26, 252, 88, G, 4)
@@ -912,7 +912,7 @@ def wavepen():
     """a pen going up and down in its place, somebody pulls the paper: the wave draws itself"""
     s = Q(14, 14, 226, 84, "#fff", GY, 2, 2) + "".join(L((14, y), (240, y), c="#E8ECF2", w=1.2) for y in (35, 56, 77)) + L(*[(20 + x, 56 - 30 * math.sin((214 - x) / 17)) for x in range(0, 215, 3)], c=B, w=4)
     s += T(248, 52, "✏️", 28) + A(276, 56, 276, 22, G, 3.5) + A(276, 56, 276, 90, G, 3.5) + A(120, 112, 60, 112, O, 4)
-    return S(300, 136, s, T(186, 117, "الورقة بتتسحب", 14, O), T(272, 112, "القلم", 14, G))
+    return S(300, 136, s, T(186, 117, "اللوح بيتسحب", 14, O), T(272, 112, "بيترجّ", 14, G))
 def acdc():
     s = L(*[(166 + x, 40 - 24 * math.sin(x / 9)) for x in range(0, 125, 3)], c=B, w=4) + L((166, 40), (291, 40), c=GY, w=1.5, d="4 4") + L((14, 22), (134, 22), c=G, w=4) + L((14, 40), (134, 40), c=GY, w=1.5, d="4 4")
     return S(300, 118, s, T(228, 88, "AC", 21, B, 800), T(228, 110, "الحيطة: رايحة جاية", 14), T(74, 88, "DC", 21, G, 800), T(74, 110, "البطارية: اتجاه واحد", 14))
@@ -1140,6 +1140,136 @@ def cylinder():
     """Banu Musa: pins on a turning cylinder lift the keys of a flute"""
     s = Q(40, 52, 220, 44, "#E9C28F", INK, 3, 20) + "".join(C(64 + 26 * i, 60 + 14 * ((i * 2) % 3), 4.5, INK, INK) for i in range(8)) + Q(30, 8, 240, 15, "#D9E8FF", INK, 2.5, 7) + "".join(C(62 + 26 * i, 15.5, 4, "#fff", INK, 2) for i in range(8)) + "".join(L((62 + 26 * i, 24), (62 + 26 * i, 48), c=GY, w=2.5) for i in range(8))
     return S(300, 122, s, T(150, 118, "غيّر مكان المسامير = لحن تاني", 15, B))
+def tline(*it, hi=None):
+    """how long people needed: years on one line, old on the RIGHT. it = "1600|Gilbert" ... , hi = the index that is lit"""
+    n = len(it); s = L((292, 34), (8, 34), c=INK, w=4)
+    for i, q in enumerate(it):
+        y, t = (q.split("|") + [""])[:2]; x = 268 - i * (236 / max(n - 1, 1)); on = hi is None or i == hi; c = G if on else GY
+        s += C(x, 34, 8 if on else 6, c, "#fff", 2) + T(x, 18, y, 14 if n < 6 else 12.5, c, 800) + "".join(T(x, 56 + 15 * k, w, 12.5 if n < 6 else 11, INK if on else GY) for k, w in enumerate(t.split("/")))
+    return S(300, 78, s)
+def floats():
+    """a rubbed plastic ring floats over a rubbed balloon"""
+    s = C(150, 96, 34, "#CDE9C9", G, 3) + P("M150,130 l-5,8 h10 Z", G, 2, "#CDE9C9") + f'<ellipse cx="150" cy="24" rx="46" ry="12" fill="none" stroke="{B}" stroke-width="5"/>'
+    s += "".join(el(x, y, 6.5) for x, y in ((134, 78), (150, 72), (166, 78))) + "".join(el(x, y, 6.5) for x, y in ((112, 30), (150, 36), (188, 30))) + "".join(A(x, 58, x, 43, R, 3) for x in (132, 168))
+    return S(300, 144, s, T(58, 28, "طايرة", 17, R, 800), T(56, 100, "بلونة", 15))
+def gray(kind="wire"):
+    """charge travels along a wire: the paper jumps at the far end. wire | cord (pack-thread, it also works) | thread (silk: nothing)"""
+    ok = kind != "thread"; cord = kind == "cord"; s = Q(214, 14, 80, 16, "#FFE9B8", O) + "".join(el(x, 30, 6.5) for x in (226, 250, 274))
+    s += L((214, 26), (60, 26), (60, 66), c="#B89B6A" if cord else "#C8773B" if ok else GY, w=3.5 if cord else 6 if ok else 3, d="7 2" if cord else "" if ok else "3 7") + C(60, 74, 9, "#C8773B" if ok else "#fff", INK, 2)
+    s += "".join(f'<rect x="{x}" y="{y}" width="14" height="9" fill="#fff" stroke="{INK}" stroke-width="2" transform="rotate({r} {x} {y})"/>' for x, y, r in (((36, 92, 12), (58, 90, -10), (78, 95, 18)) if ok else ((36, 112, 0), (56, 112, 0), (76, 112, 0))))
+    if ok: s += A(60, 112, 60, 96, G, 3) + A(190, 44, 110, 44, B, 3)
+    return S(300, 126, s, T(180, 78, "الشد وصل الطرف التاني!" if ok else "مفيش", 14.5 if ok else 17, G if ok else R, 800))
+def boyline():
+    """the hanging boy, 1730: the tube near his feet, the bits jump to his face"""
+    s = L((20, 8), (280, 8), w=4) + L((96, 8), (96, 44), c=B, w=2.5, d="4 4") + L((190, 8), (190, 44), c=B, w=2.5, d="4 4") + C(68, 48, 14, SK, INK, 2.5) + Q(82, 38, 92, 20, "#B9C8E8", INK, 2.5, 8) + Q(172, 40, 52, 14, "#7E8897", INK, 2.5, 6)
+    s += Q(236, 40, 58, 14, "#EAF4FF", B, 2.5, 6) + "".join(plus(x, 60, 6) for x in (248, 266, 284)) + "".join(f'<rect x="{x}" y="{y}" width="12" height="8" fill="{Y}" stroke="{INK}" stroke-width="1.6" transform="rotate({r} {x} {y})"/>' for x, y, r in ((50, 80, 14), (68, 76, -8), (80, 86, 20))) + A(68, 100, 68, 90, G, 3)
+    return S(300, 126, s, T(266, 82, "إزاز مدعوك", 13, B), T(76, 120, "الورق نط لوشه", 14, G, 800), T(146, 28, "حرير", 13, B))
+def nodoor(k=1):
+    """the cup without saying WHO moved: 1 = inside is full, 2 = my hand is an open door, both ways give the same end, 3 = the end"""
+    s = Q(196, 8, 34, 96, "#D5DAE3", INK, 2.5, 4) + Q(160, 8, 30, 96, "#E4F0FF", B, 2, 4) + Q(118, 8, 36, 96, "#D5DAE3", INK, 2.5, 4) + "".join(el(213, y, 7) for y in (22, 44, 66, 88))
+    if k == 1: s += "".join(plus(127, y, 6) + el(145, y, 6) for y in (22, 44, 66, 88))
+    if k == 2: s += "".join(plus(136, y, 7) for y in (22, 88)) + Q(16, 40, 60, 32, SK, INK, 2.5, 12) + A(112, 48, 82, 48, B, 3) + el(98, 34, 6) + A(82, 66, 112, 66, R, 3) + plus(98, 80, 6)
+    if k == 3: s += "".join(plus(136, y, 7) for y in (22, 44, 66, 88))
+    t = {1: ("جوه: زحمة من نوع واحد", INK), 2: ("يا ده خرج، يا عكسه دخل", O), 3: ("والنتيجة واحدة: برا بقى العكس", G)}[k]
+    return S(300, 146, s, T(213, 120, "جوه", 13), T(136, 120, "برا", 13), T(46, 90, "إيدي", 13) if k == 2 else "", T(150, 142, t[0], 15.5, t[1], 800))
+def crowd(jar=0):
+    """same amount, two sizes: small = crowded = strong push, big = calm. jar = Faraday's 8 and 15 jars"""
+    D = ((0, 0), (15, 12), (3, 26), (18, 34), (7, 46), (22, 56))
+    s = Q(214, 14, 48, 74, "#F1F7FF", B, 3, 6) + "".join(el(226 + x, 22 + y, 6) for x, y in D) + Q(34, 14, 130, 74, "#F1F7FF", B, 3, 6) + "".join(el(48 + x, 22 + y, 6) for x, y in ((0, 6), (44, 0), (90, 12), (16, 44), (62, 34), (100, 52)))
+    a, b = ("8 برطمانات", "15 برطمان") if jar else ("حاجة صغيرة", "حاجة كبيرة")
+    return S(300, 136, s, T(238, 106, a, 14), T(99, 106, b, 14), T(238, 126, "زقة عالية", 15, R, 800), T(99, 126, "زقة نص تقريبا" if jar else "زقة هادية", 15, G, 800), T(189, 56, "=", 24, INK, 800))
+def ratio(k=0):
+    """3 g of carbon with 4 or with 8 of oxygen, never in between. k=1 = the pieces that explain it"""
+    s = ""
+    for y, o, n in ((26, 4, 1), (76, 8, 2)):
+        if not k: s += Q(214, y - 16, 66, 32, "#59616F", INK, 2, 4) + T(247, y + 7, "3", 20, "#fff", 800) + T(196, y + 7, "+", 22) + Q(180 - o * 16, y - 16, o * 16, 32, "#FBD5D5", R, 2, 4) + T(180 - o * 8, y + 7, o, 20, R, 800)
+        else: s += C(230, y, 17, "#59616F", INK, 2.5) + "".join(C(230 - 30 * (i + 1), y, 15, "#FF9C9C", R, 2.5) for i in range(n)) + T(74, y + 6, "حتة وحتة" if n == 1 else "حتة وحتتين", 16, G, 800)
+    return S(300, 122, s, T(247, 114, "كربون" if not k else "", 14), T(110, 114, "أكسجين. عمرها ما كانت 5 ولا 6" if not k else "مفيش نص حتة", 14.5, R, 800))
+def zincuv(neg=1):
+    """zinc plate on the detector under a special light: negative leaves (the foil closes), positive stays"""
+    s = Q(86, 40, 78, 9, "#9FB0C6", INK, 2.5, 2) + L((125, 49), (125, 84), c=GY, w=5) + Q(82, 74, 86, 66, "none", B, 3, 10)
+    a = 5 if neg else 24
+    for q in (-1, 1): s += L((125, 84), (125 + q * a, 126), c="#7E8897", w=6)
+    s += T(238, 34, "💡", 30) + "".join(L((220 - i * 8, 36 + i * 9), (176 - i * 8, 40 + i * 2), c=V, w=3, d="6 5") for i in range(2))
+    s += ("".join(el(x, y, 7) + A(x, y - 9, x - 4, y - 24, B, 2.5) for x, y in ((100, 32), (122, 32), (146, 32)))) if neg else "".join(plus(x, 30, 7) for x in (98, 114, 130, 146)) + plus(108, 116, 7) + plus(142, 116, 7)
+    return S(300, 166, s, T(46, 116, "قفل!" if neg else "لسه فاتح", 16, R if neg else G, 800), T(150, 160, "عليه سالب: هرب مع النور" if neg else "عليه موجب: ولا حاجة خرجت", 15.5, B if neg else R, 800), T(246, 62, "نور مخصوص", 12.5, V))
+def blue(k=1):
+    """the chemistry before the battery: 1 = nail in blue water gets a copper coat, 2 = copper in zinc water: nothing, 3 = we separate them: only my wire is left"""
+    cup_ = lambda x, f: P(f"M{x-34},22 L{x-28},98 H{x+28} L{x+34},22", INK, 3, f)
+    if k < 3:
+        s = cup_(214, "#BFE0FF") + L((214, 6), (214, 84), c="#8E9AAE", w=9) + L((214, 44), (214, 84), c="#B5532A", w=11) + cup_(86, "#F2F5F9") + L((86, 6), (86, 84), c="#C8773B", w=9)
+        return S(300, 142, s, T(214, 116, "زنك في ميّة نحاس", 13.5), T(86, 116, "نحاس في ميّة زنك", 13.5), T(214, 136, "اتلبّس نحاس!", 15, G, 800), T(86, 136, "ولا حاجة", 15, R, 800))
+    s = Q(24, 42, 252, 62, "#FFF6C9", INK, 3, 10) + L((222, 26), (222, 92), c="#8E9AAE", w=12) + L((78, 26), (78, 92), c="#C8773B", w=12) + L((222, 26), (222, 10), (78, 10), (78, 26), w=3.5) + "".join(el(x, 10, 7) for x in (196, 150, 104)) + A(136, 24, 112, 24, B, 3)
+    return S(300, 146, s, T(222, 122, "زنك: بيسيب", 14, B, 800), T(78, 122, "نحاس: عنده اللي بياخد", 13.5, R, 800), T(150, 143, "مفيش سكة غير السلك بتاعي", 15.5, G, 800))
+def pile(n=3):
+    """coins and foil and wet card, one floor on another: every floor lifts the same step again"""
+    s = ""
+    for i in range(n): y = 112 - i * 34; s += Q(176, y - 8, 90, 9, "#C8773B", INK, 2, 3) + Q(176, y - 18, 90, 9, "#BFE0FF", B, 2, 3) + Q(176, y - 28, 90, 9, "#C9CFDA", INK, 2, 3)
+    for i in range(n): x = 128 - i * 40; y = 112 - i * 34; s += L((x + 20, y), (x - 20, y), (x - 20, y - 34), c=G, w=4) + el(x + 8, y - 9, 7)
+    return S(300, 138, s, T(221, 134, f"{n} أدوار", 15), T(70, 134, "كل دور يرفع كمان سلمة", 14.5, G, 800))
+def scale2():
+    """measuring = a balance: the unknown push on one side, known steps on the other, until nothing moves"""
+    s = L((40, 52), (260, 52), w=5) + L((150, 52), (150, 92), w=5) + Q(118, 90, 64, 9, INK, INK, 2, 3) + batt(224, 26, 40, 26) + "".join(Q(56 + 22 * i, 30, 19, 20, "#DDF3E4", G, 2, 3) for i in range(3)) + T(188, 32, "؟", 20, R, 800)
+    return S(300, 144, s, T(224, 74, "المجهول", 14, R), T(80, 74, "زقات معروفة", 14, G), T(150, 118, "محدش اتحرك؟ يبقوا قد بعض", 15, INK, 800), T(150, 138, "نعد المعروف: ده الرقم", 14.5, G, 800))
+def apple():
+    """1 volt = every heap of charge can lift this apple 1 metre"""
+    s = L((290, 118), (10, 118), w=3)
+    for x, h, v, t in ((254, 14, "1.5", "بطارية"), (196, 26, "5", "شاحن"), (70, 104, "220", "الحيطة")): s += L((x, 118), (x, 118 - h), c=G if v != "220" else R, w=5) + T(x, 118 - h - 2, "🍎", 17) + T(x, 136, v, 16, INK, 800) + T(x, 152, t, 12.5)
+    s += P("M118,118 L126,34 H138 L146,118 Z", GY, 2.5, "#EEF1F6") + L((132, 34), (132, 26), c=GY, w=3)
+    return S(300, 158, s, T(132, 136, "187", 14, GY, 800), T(132, 152, "برج القاهرة", 11.5, GY))
+def bubbles(on=1):
+    """two wires in water: gas on both. Lift one wire and BOTH stop"""
+    s = P("M70,34 L78,122 H222 L230,34", INK, 3, "#E4F0FF") + L((190, 8), (190, 104), w=5) + L((110, 8), (110, 104) if on else (110, 26), w=5)
+    if on: s += "".join(C(x, y, r, "#fff", B, 2) for x, y, r in ((178, 92, 5), (202, 80, 6), (180, 66, 6), (203, 54, 5), (178, 46, 5), (202, 98, 5), (100, 90, 5), (121, 70, 6), (100, 52, 5)))
+    return S(300, 146, s, T(150, 142, "فقاقيع عند الاتنين" if on else "شلت واحد: الاتنين وقفوا", 15.5, G if on else R, 800), T(214, 20, "−", 18, B, 800), T(88, 20, "+", 18, R, 800))
+def bird2():
+    """both legs of the lamp on one wire = the bird. One leg on each side = it lights"""
+    s = L((288, 60), (166, 60), c="#C8773B", w=7) + bulb(226, 24, 0, 13) + L((219, 35), (214, 58), w=3) + L((233, 35), (238, 58), w=3)
+    s += L((134, 34), (12, 34), c="#C8773B", w=7) + L((134, 92), (12, 92), c="#7E8897", w=7) + bulb(72, 63, 1, 13) + L((72, 49), (72, 36), w=3) + L((72, 77), (72, 90), w=3)
+    return S(300, 126, s, T(227, 86, "الرجلين على نفس السلك", 12.5), T(227, 106, "مطفية: زي العصفور", 14, R, 800), T(73, 112, "بين ناحيتين: نوّرت", 14, G, 800))
+def glow():
+    """how the lamp was invented: a thin wire glows and burns in air, in an empty glass it stays"""
+    z = lambda x, c: P(f"M{x-24},70 L{x-24},46 " + " ".join(f"L{x-20+i*8},{38 if i % 2 else 54}" for i in range(6)) + f" L{x+24},46 L{x+24},70", c, 4)
+    s = z(224, O) + T(224, 28, "🔥", 24) + z(84, O) + C(84, 48, 42, "none", B, 3) + "".join(L((84 + 47 * math.cos(a), 48 + 47 * math.sin(a)), (84 + 56 * math.cos(a), 48 + 56 * math.sin(a)), c=Y, w=4) for a in (math.pi, -math.pi * .75, -math.pi / 2, -math.pi / 4, 0))
+    return S(300, 132, s, T(224, 106, "في الهوا: نوّر واتحرق", 14, R, 800), T(84, 106, "من غير هوا: فضل منوّر", 14, G, 800), T(150, 128, "وأهي لمبة", 15, INK, 800))
+def lead2(k=0):
+    """a piece of pencil lead cut and covered = a resistor"""
+    s = Q(176, 26, 112, 10, "#444B57", INK, 2, 3) + A(164, 31, 136, 31, INK, 4) + L((14, 31), (40, 31)) + L((104, 31), (130, 31)) + Q(38, 17, 68, 28, "#F2DDB4", INK, 2.5, 12) + "".join(Q(x, 17, 8, 28, c, c, 0, 0) for x, c in ((54, "#E8C21A"), (68, "#7A3FA0"), (82, "#7A4A21")))
+    return S(300, 72, s, T(232, 60, "سن قلم", 14), T(72, 64, "Resistor", 14, B, 800))
+def depth(*lab, hi=0):
+    """a staircase going down on the right-to-left: every step deeper, the lit one is where this person needs to stand"""
+    n = len(lab); s = ""; w = 268 / n
+    for i, t in enumerate(lab): x = 284 - w * (i + 1); y = 14 + i * 24; on = i == hi; s += Q(x, y, w, 118 - y, "#DDF3E4" if on else "#F4F6FA", G if on else GY, 2.5, 3) + T(x + w / 2, y + 17, t, 12.5 if n > 3 else 14, G if on else INK, 800)
+    return S(300, 122, s)
+def loop0(kind="ok", **k):
+    """the same loop before the resistor is invented: a plain wire, no zigzag"""
+    s = loop(kind, **k)
+    for c in (R, INK): s = s.replace(zig(108, 20, 44, c), L((108, 20), (152, 20), c=c))
+    return s
+def unk(svg, **lab):
+    """a drawing from before we know WHO moves: yellow bits, no + and no −, and no arrow that says from where to where. lab: old words -> new words"""
+    svg = nos(svg); bar = r'<polyline points="[^"]*" fill="none" stroke="(?:#2468D8|%s)"[^>]*/><polygon points="[^"]*" fill="(?:#2468D8|%s)"/>' % (G, G); svg = re.sub(bar, "", svg)
+    for a, b in lab.get("w", {}).items(): assert a in svg, a; svg = svg.replace(a, b)
+    return svg
+def gearrow():
+    """15 machines in a row beside a man, and the same job in one phone"""
+    s = "".join(Q(66 + 15 * i, 16, 13, 50, "#FFE9B8" if i % 2 else "#D9E8FF", INK, 1.6, 2) + C(72.5 + 15 * i, 32, 4, "#fff", INK, 1.4) + C(72.5 + 15 * i, 50, 4, "#fff", INK, 1.4) for i in range(15))
+    s += C(54, 46, 3.4, INK, INK, 1) + L((54, 50), (54, 59), w=2.4) + L((54, 59), (50, 66), w=2) + L((54, 59), (58, 66), w=2) + L((292, 74), (66, 74), c=G, w=2.5) + Q(10, 34, 20, 32, INK, INK, 1, 4) + Q(12.5, 38, 15, 23, "#DCEBD8", INK, 1, 2) + T(20, 54, "7", 14, INK, 800)
+    return S(300, 112, s, T(180, 92, "15 ماكينة: أكتر من 100 متر", 14.5, G), T(180, 109, "تقرا 7 واحدة في 113 يوم", 14.5, R), T(22, 92, "موبايل", 12.5))
+def gaps():
+    """the table of the elements with one empty place that was waited for"""
+    s = ""
+    for r in range(4):
+        for c in range(7):
+            x, y = 262 - 40 * c, 6 + 21 * r; on = (r, c) == (2, 3); s += Q(x - 4, y, 36, 19, "#FFF3A6" if on else "#EEF1F6", O if on else GY, 3 if on else 1.2, 3) + (T(x + 14, y + 15, "؟", 16, R, 800) if on else "")
+    return S(300, 112, s, T(150, 108, "هنا فيه عنصر، لسه محدش لقاه", 15, O))
+def syl():
+    """two true sentences give a third one"""
+    return S(300, 118, Q(30, 4, 240, 26, "#E3ECFC", B, 2, 7), T(150, 22, "كل العصافير ليها ريش", 15), Q(30, 36, 240, 26, "#E3ECFC", B, 2, 7), T(150, 54, "ده عصفور", 15), A(150, 64, 150, 82, G, 3.5), Q(30, 86, 240, 28, "#DDF3E4", G, 2.5, 7), T(150, 105, "يبقى ليه ريش", 16, G, 800))
+def whohow(k=0):
+    """everything we built on one line of years, the last place empty until we catch it"""
+    return tline("1800|بطارية", "1827|قانون أوم", "1831|مولّد", "1879|لمبة", "1897|Electron" if k else "؟|مين ماشي؟", hi=4)
+
 
 if __name__ == "__main__":
     import os
@@ -1152,34 +1282,26 @@ if __name__ == "__main__":
     F = '<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;700;800&display=block" rel="stylesheet">'
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "draw.html"), "w", encoding="utf8").write(f'<meta charset="utf-8">{F}<style>body{{margin:8px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;font:11px sans-serif}}div{{border:1px solid #ddd;padding:4px}}.d{{width:100%;font-family:"Baloo Bhaijaan 2","Segoe UI Emoji",sans-serif}}</style>' + "".join(f"<div>{k}{v}</div>" for k, v in ALL.items()))
     print(len(ALL), "drawings")
-
-# ---- older drawings, still used by the sample episode
-def place23():
-    s = Q(154, 4, 142, 78, "#fff", G) + glyph(177, 14, 2, 3, "ututu") + T(225, 70, "لخبطناهم: لسه 23", 14, G) + Q(4, 4, 142, 78, "#fff", R) + T(110, 40, "23", 28, INK, 800) + A(88, 31, 62, 31, R) + T(38, 40, "32", 28, R, 800) + T(75, 70, "لخبطناهم: بقت 32", 14, R)
-    return S(300, 88, s)
-def zero3(full=0):
-    s = "".join(Q(42 + 76 * i, 24, 66, 50, "#fff" if v or full else "#FFF3D6", B if v else R, 3) + T(75 + 76 * i, 60, v if v else ("0" if full else ""), 32, INK if v else R, 800) + T(75 + 76 * i, 17, l, 14) for i, (v, l) in enumerate((("2", "مية"), ("", "عشرة"), ("3", "واحد"))))
-    return S(300, 100, s, T(150, 94, "203" if full else "مفيش ولا عشرة. نكتب إيه هنا؟", 15 if not full else 18, G if full else R, 800))
-def swap10():
-    """17 + 5: ten small stones become one big"""
-    s = stone(284, 32, 14, 1) + "".join(stone(166 + 19 * (i % 6), 22 + 21 * (i // 6), 8) for i in range(12)) + f'<rect x="153" y="10" width="98" height="46" rx="16" fill="none" stroke="{R}" stroke-width="2.5" stroke-dasharray="6 5"/>'
-    s += A(146, 32, 116, 32, INK, 4) + stone(24, 32, 14, 1) + stone(56, 32, 14, 1) + stone(82, 32, 8) + stone(102, 32, 8)
-    return S(300, 84, s, T(222, 78, "17 + 5: كبير، و 12 صغيرين", 14), T(62, 78, "22", 18, G, 800))
-def rulersx(a=2, b=3, ans=True):
-    """the same two rulers with 1 2 4 8 16 32 64 on them: steps add, so the numbers multiply"""
-    k = 40; X = lambda v: 30 + k * v; s = Q(12, 6, 276, 40, "#D9E8FF", B, 2.5, 4) + Q(X(a) - 16, 46, 288 - X(a) + 16, 40, "#FFE9B8", O, 2.5, 4)
-    s += "".join(L((X(v), 36), (X(v), 46), w=2) + T(X(v), 28, 2 ** v, 15, G if ans and v == a + b else INK, 800) for v in range(7)) + "".join(L((X(a + v), 46), (X(a + v), 56), w=2) + T(X(a + v), 74, 2 ** v, 15, G if ans and v == b else INK, 800) for v in range(7 - a))
-    if ans: s += C(X(a + b), 23, 14, "none", G, 3) + C(X(a + b), 69, 14, "none", G, 3)
-    else: s += C(X(a), 23, 14, "none", R, 3) + C(X(a), 69, 14, "none", R, 3)
-    return S(300, 114, s, T(150, 108, "4 × 8 = 32" if ans else "الـ 1 تحت الـ 4", 17, G if ans else R, 800))
-def steps235(): return S(300, 96, "".join(T(24 + 42 * v, 88, 2 ** v, 15, INK, 800) for v in range(7)), "".join(P(f"M{24+42*v},70 q21,-34 42,0", B if v < 2 else O, 4) for v in range(5)), T(66, 30, "خطوتين", 15, B, 800), T(171, 30, "3 خطوات", 15, O, 800))
-def pens(p=(0, 0, 0, 1, 0)):
-    """a card with holes comes down on 5 standing pens"""
-    s = Q(54, 96, 192, 24, "#FFE08A", INK, 2.5, 5) + T(150, 114, "إسفنجة", 13)
-    for i, v in enumerate(p): x = 78 + 36 * i; s += Q(x - 5, 22 if v else 62, 10, 74 if v else 34, G if v else GY, INK, 1.8, 3)
-    s += Q(54, 48, 192, 14, "#F2DDB4", INK, 2.5, 3) + "".join(Q(78 + 36 * i - 8, 48, 16, 14, "#fff", INK, 1.5, 2) + Q(78 + 36 * i - 5, 22, 10, 42, G, INK, 1.8, 3) for i, v in enumerate(p) if v)
-    return S(300, 146, s, T(150, 140, "قدامه خرم؟ عدّى وفضل واقف", 14, G))
-def maths(names=0): return tower(["تفاضل وتكامل", "احتمالات", "حساب مثلثات", "جبر", "هندسة"] * names + ["؟"] * (5 - 5 * names) + ["جمع وطرح وضرب وقسمة"], 5, G)      # the floors above have no name before he says it
-
-
-# ---------- 2026-12-24: Aly's edits, episodes 2, 3 and 6
+def _gauge(x, y, a):
+    """a small meter: a = needle -1 … 1"""
+    return Q(x - 34, y - 30, 68, 46, "#F7F8FB", INK, 2.5, 8) + f'<path d="M{x-22},{y+6} A22,22 0 0 1 {x+22},{y+6}" fill="none" stroke="{GY}" stroke-width="3"/>' + L((x, y + 8), (x + 21 * a, y - 14 + 6 * abs(a)), c=R, w=3.5)
+def magcoil(st="still"):
+    """a magnet beside a coil: still = the meter says nothing, in / out = it is pushed one way, then the other way"""
+    s = "".join(f'<ellipse cx="{150 + 13 * i}" cy="62" rx="9" ry="34" fill="none" stroke="#C8773B" stroke-width="5"/>' for i in range(5)) + L((150, 96), (150, 112), c="#C8773B", w=4) + L((202, 96), (202, 112), c="#C8773B", w=4) + L((150, 112), (246, 112), c="#C8773B", w=4) + L((246, 112), (246, 88), c="#C8773B", w=4)
+    x = {"still": 66, "in": 84, "out": 50}[st]; s += Q(x - 34, 50, 34, 24, R, INK, 2, 3) + Q(x, 50, 34, 24, B, INK, 2, 3)
+    if st == "in": s += A(44, 36, 104, 36, G, 4)
+    if st == "out": s += A(104, 36, 44, 36, G, 4)
+    s += _gauge(256, 60, {"still": 0, "in": .9, "out": -.9}[st])
+    return S(300, 140, s, T(150, 134, {"still": "واقف: مفيش", "in": "داخل: زقة!", "out": "خارج: زقة بالعكس!"}[st], 16, R if st == "still" else G, 800))
+def steps3(*lab, done=0):
+    """a staircase that is being built: the steps up to `done` are full, right to left"""
+    n = len(lab); w = 292 / n; s = ""
+    for i, t in enumerate(lab):
+        h = 26 + 74 * (i + 1) / n; x = 296 - w * (i + 1); on = i < done
+        s += Q(x, 118 - h, w - 4, h, "#D9F2E1" if on else "#F1F3F7", G if on else GY, 2.5, 4) + T(x + w / 2 - 2, 112 - h + 24, t, min(15, 1.75 * w / max(len(t), 1)), INK if on else "#8791A1", 800)
+    return S(300, 122, s)
+def halfwet():
+    """one ruler, one half wiped with a wet towel: only the dry half still pulls"""
+    s = rul(20, 20, 260, 0) + "".join(el(x, 30, 6.5) for x in (36, 62, 88, 114)) + T(216, 18, "💧💧💧", 15)
+    s += "".join(Q(x, y, 14, 9, "#fff", INK, 2) for x, y in ((40, 62), (66, 56), (92, 64))) + A(74, 88, 74, 74, G, 4) + "".join(Q(x, 96, 14, 9, "#fff", INK, 2) for x in (186, 212, 238)) + L((14, 108), (286, 108), c=GY, w=3)
+    return S(300, 132, s, T(80, 128, "لسه بيشد", 14, G, 800), T(222, 128, "مات", 14, R, 800))

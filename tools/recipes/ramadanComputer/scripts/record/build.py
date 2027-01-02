@@ -5,6 +5,7 @@ sys.stdout.reconfigure(encoding="utf8")
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from pages import P, GROUPS
 import risk, instead
+import card as gcard
 E = {r["id"]: r["url"] for r in json.load(open(os.path.join(H, "../research/evidence.json"), encoding="utf8"))}
 LAT = re.compile(r"(?<![&#\w])[+−]?[A-Za-zÀ-ÿ0-9](?:[A-Za-zÀ-ÿ0-9 +\-−=×÷/µΩ%'’_→>]|[.,:](?=[A-Za-z0-9]))*[A-Za-z0-9%Ω]|(?<![&#\w])[+−]?[A-Za-z0-9](?![\w;])")
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;700;800&family=Nunito:wght@400;700;800&display=block" rel="stylesheet">'
@@ -48,17 +49,15 @@ td{padding:5px 8px;border-bottom:1px solid #DDE2EA;vertical-align:top}td.v{width
 tr.r>td{background:#FFECEE}tr.r>td:first-child{border-inline-start:9px solid #C8102E}.ty.r{border:4px solid #C8102E;background:#FFF5F6}.ty.lv-g{border-color:#8FD3A8}
 .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border:3px solid #C8102E;border-radius:13px;padding:7px 13px;margin:0 0 11px;font-size:13pt}.top span{border-radius:9px;padding:2px 11px;font-weight:800}.top .r{background:#C8102E;color:#fff}.top .y{background:#FFD23F;color:#3A2A00}
 .cl{color:#C8102E;font-weight:800;text-decoration:none}.clt td{font-size:11.6pt!important;padding:4px 7px!important;line-height:1.4!important}.clt td a{color:#C8102E;font-weight:800;text-decoration:none}.clt td:nth-child(2),.clt td:nth-child(3){white-space:nowrap}.tipv{background:#FFF3D6;border-radius:10px;padding:5px 13px;font-size:12pt;margin:3px 0 6px}.tipd{background:#F4F6FA;border-radius:10px;padding:5px 13px;font-size:11.6pt;margin:6px 0}.sc td.v code{display:inline-block;max-width:100%}.sr{columns:2;column-gap:26px}.s3{columns:3;column-gap:16px}.s3 .ln{font-size:8.2pt!important;gap:0 6px!important;line-height:1.32!important}.sr .ln{break-inside:avoid;gap:0 10px;font-size:9.4pt;margin-top:1px;line-height:1.4}
-"""
+""" + gcard.CSS + """"""
 
 def page(n):
     x = P[n]; c = next(g[3] for g in GROUPS if g[1] <= n <= g[2])
-    rows = "".join(f"<tr><td>{iso(a)}</td><td class='v'>{iso(b)}</td></tr>" for a, b in x["say"])
     words = "".join(f"<span><b>{iso(a)}</b>: {iso(b)}</span>" for a, b in x["words"])
     end = f"<div><span class='lb'>آخر جملة</span>{iso(x['end'])}</div>" + (f"<div><span class='lb'>أسئلة لبعدين</span>{iso(x['later'])}</div>" if x["later"] else "<div></div>")
     return f"""<section style="--c:{c}"><div class="hd"><div class="no">{n}</div><h2>{iso(x['t'])}</h2></div>
 <div class="idea"><span class="lb">افهمها الأول</span>{iso(x['idea'])}</div>
 <div class="what"><span class="lb">هو إيه أصلا؟</span>{iso(x['what'])}{links(x)}</div>
-<table><tr><th>قول</th><th>المشاهد يشوف</th></tr>{rows}</table>
 <div class="g"><div><span class="lb">محتاج</span>{iso(x['need'])}</div><div class="w"><span class="lb">الكلام الإنجليزي</span>{words}</div>{end}</div>
 <div class="reel" style="margin-top:10px"><span class="lb">الريل</span><b>أول لقطة:</b> {iso(x['reel'][0])}<br><b>أول جملة، مكتوبة على الشاشة:</b> {iso(x['reel'][1])}</div>
 {f'<div class="nt"><b>خد بالك:</b> {iso(x["note"])}</div>' if x['note'] else ''}</section>"""
@@ -67,7 +66,7 @@ def cover():
     g = "".join(f'<div class="gr" style="--c:{c}"><h3>{iso(t)}</h3><div>' + "".join(f"<span><b>{n}.</b> {iso(P[n]['t'])}</span>" for n in range(a, b + 1)) + "</div></div>" for t, a, b, c in GROUPS)
     return f"""<section class="cv" style="--c:#15294B"><h1>دليل التسجيل</h1><p>كومبيوتر من الصفر. كل حلقة في صفحة واحدة. افتح صفحة حلقة النهارده بس، وسيب الباقي.</p>
 <ol class="st"><li><span>اقرا <b>«افهمها الأول»</b> لحد ما تقدر تحكيها لصاحبك من غير ما تبص.</span></li><li><span>افتح لينكات الفيديوهات مرة، واعرف هتوقّف كل واحد فين.</span></li>
-<li><span>سجّل شاشة الكومبيوتر، لو الحلقة فيها برنامج.</span></li><li><span>سجّل صوتك من عمود <b>«قول»</b>، بكلامك انت. غلطت؟ اسكت ثانيتين وعيد الجملة.</span></li><li><span>الريل بيتقص من نفس التصوير ونفس الصوت. مفيش تسجيل زيادة.</span></li></ol>{g}</section>"""
+<li><span>سجّل شاشة الكومبيوتر، لو الحلقة فيها برنامج.</span></li><li><span>سجّل وانت باصص على <b>كروت السكريبت</b> (06): الصورة والعنوان بس، والكلام كلامك انت. غلطت؟ اسكت ثانيتين وعيد الجملة.</span></li><li><span>الريل بيتقص من نفس التصوير ونفس الصوت. مفيش تسجيل زيادة.</span></li></ol>{g}</section>"""
 
 CLIP = {}   # the clips of the episode being built: name -> row of instead.V
 def clip(m):   # [▶name] in a picture = the link to the clip, with its seconds
@@ -102,6 +101,7 @@ def reel(ep):
         h = [x[0] for x in A if k in x[0]]; assert len(h) == 1, (ep.N, len(h), k); out.append((h[0], pic))
     return out
 
+HELP = {False: """<p style="font-size:12pt"><b>العمود الكبير:</b> كلامك. <b>العمود الصغير:</b> اللي على الشاشة. <b>مصدر:</b> يتكتب صغير على الشاشة مع الجملة. <b>القائل:</b> صاحب الكلام أو التجربة، لو حبيت تذكر اسمه. مش جزء من كلامك. النقط (...) يعني اسكت لحظة. أي كلمة مش شبهك غيّرها.</p>""", True: '<p style="font-size:12.4pt"><b>كل كارت خطوة:</b> بص على الصورة والعنوان، واشرحها بطريقتك. 🕰️ حصلت إمتى. <b>«»</b> مقولة وصاحبها. ▶ لقطة تشغّلها.</p>'}
 def script(ep):
     n = ep.N; c = next(g[3] for g in GROUPS if g[1] <= n <= g[2]); w = ("معانا من قبل", "هنكسب النهارده", "والحلقة الجاية محتاجاه ليه")
     cx = "".join(f'<div><b class="k">{a}:</b> {iso(b)}</div>' for a, b in zip(w, ep.CTX))
@@ -120,16 +120,16 @@ def script(ep):
     dr = [t or w for t, w in instead.D.get(n, [])]; vt += f'<p class="tipd"><b>✏️ رسومات متحركة، عليّا أنا:</b> {iso(" · ".join(dr))}</p>' if dr else ""
     nr = sum(x[0] == "r" for x in R)
     top = f'<div class="top"><b>قبل ما تصوّر الحلقة دي:</b><span class="r">⚠️ {nr} {"تجربة واحدة لازم تجربها" if nr == 1 else "لازم تجربهم"} بإيدك</span></div>'.replace("⚠️ 1 تجربة", "⚠️ تجربة") if nr else ""
-    body = "".join(f"<h3>{iso(t)}</h3><table>{rows(r, R)}</table>" for t, r in ep.S)
+    G_ = hasattr(ep, "CARDS"); body = gcard.html(ep.CARDS, iso, onscreen) if G_ else "".join(f"<h3>{iso(t)}</h3><table>{rows(r, R)}</table>" for t, r in ep.S)
     G = {}   # several lines from the same page = one row: labels, then the link once
     for s, t in ep.SRC: G.setdefault(E[s], []).append(iso(t))
     src = "".join(f'<div class="ln"><span>{" · ".join(t)}</span><a href="{u}"><bdi dir="ltr">{host(u)}</bdi></a></div>' for u, t in G.items())
     gm = f'<p class="gm"><b>🎮 اللعبة:</b> {iso(ep.PROMO[0])}<br>{iso(promo(ep))}. ولو لسه: {iso(ep.PROMO[1])}.</p>' if hasattr(ep, "PROMO") else ""
     hd = lambda t: f'<div class="hd"><div class="no">{n}</div><h2>{iso(t)}</h2></div>'
-    return f"""<section class="sc" style="--c:{c}">{hd(ep.T_)}{top}<div class="cx">{cx}</div>{vt}{"<h3>على شاشة الكومبيوتر</h3>" + ty if ty else ""}<p style="margin-top:8px"><b>محتاج:</b> {iso(ep.NEED)}</p>{gm}</section>
-<section class="sc" style="--c:{c}">{hd("السكريبت")}<p style="font-size:12pt"><b>العمود الكبير:</b> كلامك. <b>العمود الصغير:</b> اللي على الشاشة. <b>مصدر:</b> يتكتب صغير على الشاشة مع الجملة. <b>القائل:</b> صاحب الكلام أو التجربة، لو حبيت تذكر اسمه. مش جزء من كلامك. النقط (...) يعني اسكت لحظة. أي كلمة مش شبهك غيّرها.</p>{top}{body}</section>
+    return f"""<section class="sc" style="--c:{c}">{hd(ep.T_)}{top}<div class="cx">{cx}</div>{"<h3>الحلقة كلها في صفحة</h3>" + gcard.ladder(ep.CARDS, iso) if G_ else ""}{"" if G_ else vt}{"<h3>على شاشة الكومبيوتر</h3>" + ty if ty else ""}<p style="margin-top:8px"><b>محتاج:</b> {iso(ep.NEED)}</p>{gm}</section>
+<section class="sc" style="--c:{c}">{hd("السكريبت")}{HELP[G_]}{top}{body}</section>
 <section class="sc" style="--c:#D42A5C">{hd(f"ريل الحلقة {n}")}<div class="idea" style="font-size:12.6pt">{iso(getattr(ep, "REEL_OWN", "كل جملة هنا مسجلة أصلا في الحلقة. بنقصها ونرتبها بس."))} <b>مكتوب على الشاشة من أول لحظة:</b> {iso(ep.REEL_TEXT)}</div>
-<table>{rows(reel(ep))}</table>{f"<h3>المصادر</h3><div class='sr{" s3" if len(ep.SRC) > 56 else ""}'>{src}</div>" if src else ""}</section>"""
+<table>{rows(reel(ep))}</table>{vt if G_ else ""}{f"<h3>المصادر</h3><div class='sr{" s3" if len(ep.SRC) > 56 else ""}'>{src}</div>" if src else ""}</section>"""
 
 def tail(path):
     """how far down (pt) the text goes on the last page of the script itself (the reel page comes after it)"""

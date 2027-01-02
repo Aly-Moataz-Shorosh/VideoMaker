@@ -20,12 +20,18 @@ Aly Shorosh teaches how a computer is built, from counting with stones to an LLM
 - Say «done», «clean» or ✓ without looking at the FULL-SIZE frame or hearing the second. A small sheet hid black blocks in 3 of 12 frames.
 - Clean his voice, stock sound effects, blur, cream colours, a fact without a source, a joke or word not safe for kids, «الكهربا جابت الفكرة».
 
+## Script FORM since 2 Jan 2027 (notes 174–178), read first
+- **Episodes 2–30 are glance cards**, edited in `CARDS` inside `record/epNN.py` (`record/card.py`: `K("headline", "line"…, f=drawing, p="[▶clip] [E12]", h="1729: …", q=("quote","name","year"), w="warning", no="+")`). Max 10 words in a headline, 4 lines, a picture on every card. Then `build.py NN` → look at the pages.
+- Never: «فاكر / خليك فاكر», a story about a person, a detail nothing is built on, a card without a picture. Every card builds the computer, closes a jump, or teaches how we know.
+- Episode 3 = «نعمل كهربا كتير، ونخزّنها» (make, store, move, measure; battery = closed box, no chemistry; generator and AC live here). «088111» = his mark for Faraday / Feynman / «مش عيب» / last notebook page = episode 8 pages 8–9.
+- Old full texts: `archive/before_note_174/`. Next note = **179**, next source = **E695**. Method: `docs/46` §17.
+
 ## Script rule of 1 Jan 2027 (notes 128–159), before any script edit
 - **Problem → idea → invention → name.** No device enters before the problem it solves; if it must, it is «سلف» and we say where it is opened (charger 4 → 6, LED 5 → 7). A comparison is never the proof.
-- Order since 1 Jan 2027 (night), still 30: 2 = ruler · **3 = we invent a battery** · **4 = lamp that listens to rules** · **5 = Relay** · **6 = what the world is made of (atom, Electron)** · 7 = Silicon · 8 = Transistor. Older numbers in notes 1–162 = older orders (README).
+- Order since 1 Jan 2027 (night), still 30: 2 = ruler · **3 = make much electricity and store it** · **4 = lamp that listens to rules** · **5 = Relay** · **6 = what the world is made of (atom, Electron)** · 7 = Silicon · 8 = Transistor. Older numbers in notes 1–162 = older orders (README).
 - From 2 to 5 nobody knows who moves: no word Electron / Atom, no − on a moving dot in any drawing (`unk()`), the arrow + → − is «اتفاق». Episode 6 answers and returns to every «لسه». The gear row (15 machines, 100 m, 113 days to read a 7) starts in 2 and returns in 5, 8, 11, 13, 19, 29.
-- Episode 2 never says WHO moves (not in a drawing either); 3 proves it (zinc, electroscope, UV). «More charge = more push» only «على نفس الحاجة».
-- Next note = 160, next source = E660. Method: `docs/46` §12. Edit `record/epNN.py` with `ed.py`; never run `gen_ep0N.py` again.
+- Episode 2 never says WHO moves (not in a drawing either); 6 proves it (zinc, electroscope, UV). «More charge = more push» only «على نفس الحاجة».
+- Method: `docs/46` §12. Never run `gen_ep0N.py` again.
 
 ## An episode from start to end
 | # | Step | Who | How / gate |

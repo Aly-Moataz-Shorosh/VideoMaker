@@ -186,3 +186,16 @@ His words: «نفذ كل حاجة و خليك ماشي بطريقتي وفلسف
 - **An old book can hold his failure:** Gilbert wrote in 1600 that damp weather weakens the pull, exactly what broke his test at home.
 - **A promise line after the greeting** must name something that really happens in that episode; no betting words.
 - **A hook belongs to the STORY of the series (note 173).** «مش عايز hook ملهاش علاقة بقصة السلسلة»: the flying ring was spectacular and said nothing about the computer. Test for every opening: does it raise the question this episode answers on the way to the series' goal? A spectacular experiment stays, inside, where its question is asked.
+
+## 17. Notes 174–178 (2027-01-02, «تعديلات 4»): the script became glance cards
+He was upset («انت لخبطتني», «حاسس ان بعدنا عن هدف السلسلة»): every round had added facts, and the page had become something to READ. He films while looking.
+- **One step = one card** (`record/card.py`): number, headline (max 10 words), max 4 short lines, one big picture. Page 1 = the ladder of all headlines. Clips and sources at the end. Episode 2 went from 3,636 words to 765, episode 3 from 3,119 to 464, and no step of understanding was lost.
+- **A quote** stands alone in a box with the name and year. **History** = one small line with the year, he may skip it.
+- **No back references** («فاكر», «خليك فاكر», «من الحلقة 4»): each card stands on the one before it. The story is closed in itself.
+- **Not about persons.** «مش فارقلي مين اللي عمل التجربة»: we do the experiment with the viewer; who did it first is a small line.
+- **Every card serves one of the three goals, or it goes:** (1) build the computer step by step, (2) no jump: cause and experiment before the name, (3) how do we know: qualities or essence, how sure, what is open. «مش هيتبني عليها اي حاجة» = delete, even when the fact is true and sourced. Keep the deleted knowledge in the knowledge file, not in the script.
+- **A device we do not need open stays a closed box.** The battery lost its chemistry: it pushes, it has two ends, it can be swapped for any source.
+- **Essence talk waits** until the working knowledge is finished (electricity, atom, Transistor), then comes in one place, as a ladder of stages with the contradictions of each stage.
+- **Knowledge piles up by review rounds.** After every round ask: did the page get longer? If yes, what left? A review that only adds is a bad review.
+- **Technical:** `7 - 3`, `a = b` inside an Arabic line need `<bdi dir="ltr">` (card.ltr), never on text that already holds links; emoji newer than Emoji 12 print as an empty box; a CSS class name shared by two pages (`.mp`, `.gh`) breaks the second one; look at every page after a change of the shared CSS.
+- **Tools:** `to_cards.py` (old rows → cards, keeps head, reel, sources), `clips_keep.py` (drop clips no card shows), `page_sheet.py` (pages side by side).

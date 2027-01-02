@@ -10,7 +10,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from edits_pics import PICS
 from build import iso, FONTS, CSS, GROUPS, E, host
 OUT, MD = os.path.join(H, "..", "08_التعديلات"), os.path.join(H, "../review_scripts_notes.md")
-CLOSED = 0     # the last note that was executed and reported; later notes also get their own small PDF:
+CLOSED = 178     # notes 1-178 are executed (128-167: 1 Jan 2027, 168-178: 2 Jan); later notes also get their own small PDF:
 NEW = "التعديلات_الجديدة"
 T = open(MD, encoding="utf8").read(); T = T[T.index("\n## S6"):]
 cells = lambda l: [c.strip() for c in l.strip().strip("|").split(" | ")]
@@ -66,7 +66,7 @@ def show(n):
     print(f"\n##### {n} | {NOTES[n]['place']} | {NOTES[n]['st']}", NOTES[n]["say"], *(f"[{'x' if i['done'] else '-' if i['off'] else 'h' if i['hand'] else ' '}] {n}.{i['k']} | {i['ep']} | {i['what']}" for i in ITEMS if i["n"] == n),
           *HOW.get(n, []), *(f"▶ {v} {s}s {w}" for m, v, s, w in VID if m == n), *(f"{s['what']} | {s['link']} | {s['q']}" for s in SRC if s["n"] == n), sep="\n")
 
-CLEAN = [(r"`record/pages\.py`", "دليل التسجيل"), (r"\bصف (?=\d)", "ملاحظة ")]
+CLEAN = [("Monnier, Petit & Tardy", "Monnier و Petit و Tardy"), ("Takács", "Takacs"), ("Blažek", "Blazek"), (r"`record/pages\.py`", "دليل التسجيل"), (r"`E:/root/FCI-H[^`]*`", "ملفك في فولدر الكلية"), (r"\bصف (?=\d)", "ملاحظة ")]
 def txt(s):
     for a, b in CLEAN: s = re.sub(a, b, s)
     s = re.sub(r"https?://[^\s|)،]+", lambda m: f"<a href='{m.group(0)}'>{host(m.group(0))}</a>", s)
@@ -100,12 +100,12 @@ def card(n, it=None):
 <span class="lb">{'هيتعمل' if n in WAIT else 'اتعمل'} إيه</span>{todo(it, True)}{f'<span class="lb">الصيغة</span>{PICS.get(n, chr(32))}{wording(HOW[n])}' if n in HOW else ''}{vids(n)}{f'<span class="lb">المصادر</span>{"".join(map(src, s))}' if s else ''}</div>"""
 
 CSS2 = """body{font-size:12pt}section{break-after:page}.cv h1{font-size:27pt}.cv>p{margin:2px 0 10px}a{color:#1D5FC2;text-decoration:none}bdi,q{overflow-wrap:anywhere}
-.cd{margin:0 0 20px;padding-top:12px;border-top:3px solid var(--c)}.ch{display:flex;gap:10px;align-items:center;break-after:avoid}.ch>b,.nn{flex:none;min-width:38px;height:38px;border-radius:19px;background:var(--c);color:#fff;font:800 15pt/38px 'Nunito';text-align:center}
+.cd{margin:0 0 20px;padding-top:12px;border-top:3px solid var(--c)}.ch{display:flex;gap:10px;align-items:center;break-after:avoid}.ch>b,.nn{flex:none;min-width:38px;height:38px;border-radius:19px;padding:0 6px;background:var(--c);color:#fff;font:800 15pt/38px 'Nunito';text-align:center}
 .ch h3{font-size:14pt;font-weight:800;color:var(--c);line-height:1.3}.say{background:#F4F6FA;border-radius:12px;padding:7px 14px;margin:7px 0 8px;break-inside:avoid}.lb{margin-top:7px;break-after:avoid}
 .td{display:flex;gap:9px;align-items:baseline;padding:2.5px 0;break-inside:avoid;line-height:1.4}.td u{flex:none;width:13px;height:13px;border:2px solid var(--c);border-radius:4px;transform:translateY(2px)}.td.ok u{background:var(--c)}.td.ok span{color:#6A7486}
 .td.hd u{border-color:#E08A00;background:#FFE2AE}.td.wt u{border-color:#C9184A}.td em.hb{background:#FFE2AE;color:#6B4200}.td em.wb{background:#FFD9E2;color:#8E1035}.td.off span{color:#8A94A6;text-decoration:line-through}.td.off u{border-style:dashed;border-color:#8A94A6}.td>b{flex:none;min-width:42px;font:800 11pt 'Nunito';color:var(--c)}.td em{font-style:normal;font-size:10pt;background:#EEF1F6;border-radius:6px;padding:0 6px}
 .li{display:flex;gap:9px;padding:4px 0;break-inside:avoid}.li i{flex:none;font:700 10pt/22px 'Nunito';color:#7A8598;min-width:16px}.li>div,.td span,.bl,.pr{min-width:0}.vis{display:block;color:#5A667C;font-size:10.4pt;line-height:1.45}
-.bl{font-size:11pt;color:#3A465C;padding:2px 12px 2px 0;margin:2px 0;border-inline-start:3px solid #DDE2EA;padding-inline-start:10px;break-inside:avoid}.wn{background:#FFF3D6;border-radius:9px;padding:4px 12px;margin:4px 0;font-size:11pt;break-inside:avoid}.pr{padding:3px 0}
+.bl{font-size:11pt;color:#3A465C;padding:2px 12px 2px 0;margin:2px 0;border-inline-start:3px solid #DDE2EA;padding-inline-start:10px;break-inside:avoid}.wn{background:#FFF3D6;border-radius:9px;padding:4px 12px;margin:4px 0;font-size:11pt;break-inside:avoid}.pr{padding:3px 0}.pr:has(+.li){break-after:avoid}
 .tt th,.tt td{font-size:10.8pt;padding:4px 7px}.tt tr{break-inside:avoid}.eg1{font-family:'Segoe UI Historic';font-size:15pt;line-height:1;unicode-bidi:isolate;direction:ltr}.sr{font-size:9.6pt;line-height:1.4;padding:3px 0;border-bottom:1px solid #E6EAF0;break-inside:avoid}.sr q{display:block;color:#5A667C;quotes:none}
 .all td{font-size:11pt;padding:5px 7px;line-height:1.4}.all tr{break-inside:avoid}.all th{font-size:11pt}.od .li{font-size:12.6pt;padding:2.5px 0}.od .li i{color:var(--c);font-weight:800;font-size:12pt}.g2{columns:2;column-gap:26px}.g2 .td{font-size:10.8pt}.eg{margin:12px 0 2px;color:var(--c);font-weight:800;font-size:13.5pt;break-after:avoid;column-span:none}"""
 
@@ -137,7 +137,7 @@ def main(only_new=False):
     big = [e for e in eps if len(own[e]) > 1]; small = [e for e in eps if e not in big]; done = sum(i["done"] for i in ITEMS)
     row = lambda n, x: f"<tr><td><b>{n}</b></td><td>{txt(where(x['place']))}</td><td>{txt(x['say'])}</td><td style='white-space:nowrap'>{sum(i['done'] for i in ITEMS if i['n'] == n)} من {sum(i['n'] == n for i in ITEMS)}</td></tr>"
     by = "".join(f"<div class='eg'>{t}</div>{todo(it)}" for t, it in [(f"الحلقة {e}", ep_items(e)) for e in eps] + [("عام، ومراجعة الآخر", ep_items("عام"))])
-    if new: put(NEW, f"""<section class="cv" style="--c:#15294B"><h1>التعديلات الجديدة</h1><p>من رقم {new[0]} لرقم {new[-1]}. مستنيين «نفذ»: {len(WAIT)}. خلصوا: {sum(not any(free(i) for i in ITEMS if i['n'] == n) for n in new)}.</p>{"".join(card(n) for n in new)}</section>""")
+    if new: put(NEW, f"""<section class="cv" style="--c:#15294B"><h1>التعديلات الجديدة</h1><p>من رقم {new[0]} لرقم {new[-1]}. مستني «نفذ»: {sum(n in WAIT for n in new)} ملاحظات، فيهم {sum(free(i) and i['n'] in WAIT and i['n'] in new for i in ITEMS)} حاجة. خلصوا: {sum(not any(free(i) for i in ITEMS if i['n'] == n) for n in new)}.</p>{"".join(card(n) for n in new)}</section>""")
     put("00_كل_التعديلات_بالأرقام", f"""<section class="cv" style="--c:#15294B"><h1>كل التعديلات بالأرقام</h1><p>{len(NOTES)} ملاحظة قلتها، متكسرين لـ {len(ITEMS)} حاجة للتنفيذ. اتنفذ منهم: {done}. بإيدك انت (تجارب وصورة): {sum(i['hand'] for i in ITEMS)}. لسه متعملش: {sum(free(i) and i['n'] not in WAIT for i in ITEMS)}. اتلغى بقرارك: {sum(i['off'] for i in ITEMS)}. من 1 لـ {CLOSED} قلت عليهم «نفذ» يوم 24 ديسمبر.{f" ومستني «نفذ» على: {' و '.join(map(str, sorted(WAIT)))}." if WAIT else ""}</p>
 <table class="all"><tr><th>رقم</th><th>المكان</th><th>كلامك</th><th>اتنفذ</th></tr>{"".join(row(n, x) for n, x in NOTES.items())}</table></section>
 <section style="--c:#15294B"><h2>قايمة التنفيذ</h2><p>كل مربع حاجة واحدة. الرقم الأول رقم ملاحظتك. وبعد ✓ مكانها في الـ PDF.</p><div class="g2">{by}</div></section>""")
